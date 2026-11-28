@@ -192,6 +192,10 @@ happened and what it did to the position, not just a column of prices.
   QLD through its fall of 2022, spent plainly and spent by the ladder. QLD's
   30 month-end closes are typed into the file and the ladder comes from
   `TTF_ENGINE.tierFor`. See "The fall of 2022" below
+- `js/since.js` — the two charts under them: US$800 a month into SSO and
+  into QLD by the ladder, every month since the funds began in June 2006.
+  Nothing is typed into the file. The prices are Yahoo's monthly history,
+  read on every load. See "Every month since 2006" below
 - `js/chartkit.js` — what every chart shares (`TTF_CHART`). The colours, read
   from the `--k-*` variables in each page's `:root`. `fit()` draws a chart at
   the width it is shown at and again when that changes. `plate()` puts a white
@@ -226,8 +230,9 @@ step that drag-and-drop deploys skip. The proxy needs no build.
 Home, Strategy, Progress, Journal, My Story, Privacy.
 
 Home runs: the signal now, the overview, the four facts in a strip, The two
-indexes, The family of funds, How it works (the two ideas, the ladder, then
-both of them in QLD's fall of 2022), The engine, Where to start, Comments.
+indexes, The family of funds, How it works (the two ideas, the ladder, both
+of them in QLD's fall of 2022, then the ladder on both funds every month
+since 2006), The engine, Where to start, Comments.
 
 Two sections were taken off Home on 22 Nov 2026 at the owner's request. "What
 I'm trying" said the plan holds most of the money in cash near a high, and
@@ -464,6 +469,65 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
 - **Colours**: orange is the fund, blue the record high, and the rung colours
   are the tier colours. The bars under "Dollar-cost averaging" are ink
 
+## Every month since 2006 (Home, "How it works", added 29 Nov 2026)
+
+Under the two charts of 2022, the ladder is run on both of the plan's funds
+for as long as they have traded. SSO and QLD both began in June 2006. Two
+charts, one for each fund, each starting with nothing and putting in US$800
+on the first trading day of every month from July 2006 to the month the page
+is opened in. Orange is what the holding was worth at each month's end,
+shares and reserve together. Blue is the money put in. The grey shading is
+the months it was worth less than had gone in, and the red dot is the month
+it stood furthest under. The strip along the foot is the rung each month's
+buy was on. A table and three paragraphs give the result. The anchor is
+`#since-2006`.
+
+- **Nothing is typed in.** `js/since.js` holds no prices and no results. It
+  reads each fund's monthly history from Yahoo through `TTF_LIVE.series`,
+  the same two feeds the signal at the top of Home already loads
+  (`/api/price-sso` and `/api/price-qld`), so it adds no request. Every
+  figure on the page for this block is worked out in the reader's browser:
+  the two captions, the table, the three paragraphs, and the month and the
+  amount in the paragraph above the charts. There is nothing to update each
+  month or each year. The right-hand end is Yahoo's latest price, so the
+  last point moves with the market
+- **If Yahoo does not answer**, or sends a history with a missing month or a
+  month-end close more than half again above or below both its neighbours,
+  nothing is drawn and one line says so. There is no stored copy to fall
+  back on. That is the site's rule and it is deliberate. Do not add one
+- **The rule is the engine's** (`TTF_ENGINE.tierFor`) and the US$800 is
+  `CONTRIBUTION` in `js/config.js`. If either fund's contribution changes,
+  the block follows. If the two differ, it draws nothing, because the table
+  is written for one amount
+- **The arithmetic is the same as the charts of 2022.** Each buy is sized and
+  filled at the last close of the month before. That close is measured
+  against the highest price the fund had traded up to then (each month's
+  high from Yahoo, with the suspect-high screen in `js/live.js`). Fractions
+  of a share are allowed. Distributions, interest on the reserve, brokerage,
+  currency and tax are left out, and the note under the block says so. It
+  also says the owner started in August 2026, so every month before that is
+  a rule applied to past prices
+- **Both charts share one log scale**, set from the two holdings together,
+  so a fall of a given size is the same height in either chart and at either
+  end. On a plain scale the first fifteen years, the financial crisis
+  included, would be a flat line along the bottom
+- **What it showed when it was built.** On prices to the end of October 2026,
+  244 buys and US$195,200 into each fund came to about 11 times the money in
+  SSO and about 33 times in QLD. Both were furthest under at the end of
+  February 2009, about 71% and 64% below the money put in, and under it at
+  roughly one month-end in six for SSO and one in nine for QLD. Spending the
+  whole US$800 every month with no ladder finished about 0.4% and 1.1%
+  ahead of the ladder. So the page says what the 2022 section says: nearly
+  all of the result comes from buying every month. The last paragraph has
+  three endings and picks the one the figures support. These numbers are a
+  check from the day it was built, not the page's figures. The page's own
+  are the ones to quote
+- **Checked by** working every figure out a second time, separately, from
+  the same prices. All of them matched. The block was also loaded with one
+  feed missing, to see the line that replaces the charts
+- **Colours** as everywhere: orange is the fund, blue is what it is measured
+  against, and the rungs are the tier colours
+
 ## Tables (restyled 22 Nov 2026)
 
 Every table on the site has one look. It is written out in each page's own
@@ -547,6 +611,9 @@ upload it to the chat, get the two files back, commit.
 - **No sell rule is published** for the monthly funds
 - The home page growth chart is the **hardcoded** version, ending 2025, the
   last complete year, so it matches the annual table beside it
+- The two **since-2006 charts are the live kind** (29 Nov 2026). They hold
+  no prices and no results, and they show nothing when Yahoo does not answer.
+  Do not type a history into `js/since.js` to make them always draw
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS

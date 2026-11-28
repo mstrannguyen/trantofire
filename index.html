@@ -412,6 +412,10 @@
   .dp-key i.dpk-high{width:20px;height:0;border-top:2px dashed var(--k-blue);margin-left:16px}
   .dp-key i.dpk-t{width:11px;height:11px;border-radius:2px;margin-left:14px}
   .dp-key i.t0{margin-left:0}
+  /* how it works: the ladder on both funds since they began (js/since.js) */
+  .sn-key i.snk-val{width:20px;height:2px;background:var(--k-orange)}
+  .sn-key i.snk-put{width:20px;height:2px;background:var(--k-blue);margin-left:16px}
+  .sn-state{font-size:14.5px;color:#5A4850}
   .dp-key i.t0{background:var(--k-up)} .dp-key i.t1{background:var(--k-h1)} .dp-key i.t2{background:var(--k-h2)} .dp-key i.t3{background:var(--k-h3)}
   .annual .pos{color:#2F6B33;font-weight:600}
   .annual.dp-table th,.annual.dp-table td:first-child{white-space:normal}
@@ -748,6 +752,31 @@
     <p>That is a small gain, and it comes from starting at the top, which is the case the reserve is for. The reserve is never large. Near the high, at a fifth of the cash each month, it levels off at about four months of contributions. When the fund climbs instead, that waiting cash is a cost. Start both again at the end of 2022 and run them to the end of 2025, and each puts in US$28,800. The monthly buyer finishes with US$52,544 and the ladder with US$50,049, which is 4.7% less. In both periods most of the result came from buying every month. Why I hold a reserve anyway is <a href="strategy/index.html#why">on the Strategy page</a>.</p>
     <p class="cmp-note">QLD's month-end closes are from Digrin's price history. They agree with ChartRow's year-end prices, and with Yahoo Finance on the twelve month-ends I checked. Prices are on today's share count. QLD split two for one in November 2025, so in 2022 a share traded at twice these figures. Each buy is sized and filled at the last close before the first trading day of the month. The ladder measures that close against the highest price QLD had traded, which was on 22 November 2021. Month-end closes cannot show that day, so I worked it out from QQQ's high: US$47.26. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. QLD is the one charted because it fell further of my two funds. This is arithmetic on the past, not a forecast and not advice.</p>
   </div>
+
+  <div class="wrap narrow" id="since-2006">
+    <h3 class="dp-h">And every month since the two funds began.</h3>
+    <p>2022 is one fall, and I picked it because it started at a high. SSO and QLD both began trading in June 2006, a little over a year before the financial crisis, so there is a longer test than that. Each chart below starts with nothing and puts <span id="sn-monthly">US$800</span> into one fund on the first trading day of every month, from <span id="sn-from">July 2006</span> to this month, spent by the ladder above. The orange line is what the holding was worth at each month's end, shares and reserve together. The blue line is the money that had gone in.</p>
+    <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
+  </div>
+
+  <div class="wrap" id="sn-figs" hidden>
+    <div class="ix-grid dp-grid">
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">SSO</span><span class="ix-read" id="sn-sso-read"></span></figcaption>
+        <div class="cmp-chart ix-chart" id="sn-sso"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">QLD</span><span class="ix-read" id="sn-qld-read"></span></figcaption>
+        <div class="cmp-chart ix-chart" id="sn-qld"></div>
+      </figure>
+    </div>
+    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>Worth at each month's end</span> <span><i class="snk-put"></i>Money put in</span><br><span><i class="ixk-fall"></i>Worth less than had gone in</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
+  </div>
+
+  <div class="wrap narrow" id="sn-words" hidden>
+    <div id="sn-out"></div>
+    <p class="cmp-note">Every price is from Yahoo Finance's monthly history for the fund, read each time this page loads, on today's share count. Nothing is stored here, so the right-hand end moves with the market and this month's figure is the latest price, not a month-end. Each buy is sized and filled at the last close of the month before, as in the charts of 2022 above. The ladder measures that close against the highest price the fund had traded up to then. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. I started buying in August 2026, so every month before that is a rule applied to past prices and not something I did. This is arithmetic on the past, not a forecast and not advice.</p>
+  </div>
 </section>
 
 <section class="band band-blush">
@@ -862,6 +891,7 @@
 <script src="js/chartkit.js?v=2" defer></script>
 <script src="js/indexes.js?v=1" defer></script>
 <script src="js/dips.js?v=1" defer></script>
+<script src="js/since.js?v=1" defer></script>
 <script src="js/compare.js?v=17" defer></script>
 <script src="js/comments.js?v=4" defer></script>
 </body>
