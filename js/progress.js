@@ -143,6 +143,7 @@
 
       var pts = rows.map(function (d, i) { return [x(i), y(d.price)]; });
       if (n > 1) {
+        CK.area(s, pts, H - B, K.ink, 0.07);
         s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.ink,
           "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       } else {

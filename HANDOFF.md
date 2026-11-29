@@ -193,22 +193,27 @@ happened and what it did to the position, not just a column of prices.
   30 month-end closes are typed into the file and the ladder comes from
   `TTF_ENGINE.tierFor`. See "The fall of 2022" below
 - `js/since.js` — the two charts under them: US$800 a month into SSO and
-  into QLD by the ladder, every month since the funds began in June 2006.
-  Nothing is typed into the file. The prices are Yahoo's monthly history,
-  read on every load. See "Every month since 2006" below
+  into QLD by the ladder, every month since the funds began in June 2006,
+  beside the same money in SPY and in QQQ. Nothing is typed into the file.
+  The prices are Yahoo's monthly history, read on every load. See "Every
+  month since 2006" below
 - `js/chartkit.js` — what every chart shares (`TTF_CHART`). The colours, read
   from the `--k-*` variables in each page's `:root`. `fit()` draws a chart at
   the width it is shown at and again when that changes. `plate()` puts a white
   plate behind words on the plot, `spread()` moves right-hand labels apart,
   `caption()` puts "break even" where no line runs, `thin()` drops a date
-  along the foot that would touch its neighbour. Loaded on Home, Strategy and
-  Progress, before the chart scripts
+  along the foot that would touch its neighbour. Three more give the charts
+  their look (29 Nov 2026): `area()` is the soft fill under a chart's main
+  line, `mark()` is the dot with a halo where a line ends, and `band()` is a
+  shaded stretch of the plot with a wash and rounded upper corners. Loaded
+  on Home, Strategy and Progress, before the chart scripts
 - `js/journal.js` / `js/journal-render.js` — the Journal, one figures block
   per fund
 - `js/funds.js` — fills the return columns in the home page fund table
 - `js/comments.js` — FastComments loader. Tenant ID lives here
-- `_redirects` — the `/api/price*` PROXY rules. Twelve of them: monthly for
-  TQQQ, QQQ, QLD, UPRO, SSO, VOO; daily for TQQQ, QQQ, QLD, SSO, VOO, UPRO
+- `_redirects` — the `/api/price*` PROXY rules. Thirteen of them: monthly for
+  TQQQ, QQQ, QLD, UPRO, SSO, VOO, SPY; daily for TQQQ, QQQ, QLD, SSO, VOO,
+  UPRO. SPY's is for the since-2006 charts on Home alone
 - `_headers` — CSP `script-src 'self'`, so NO inline scripts. HSTS commented out
 
 **Nothing on the site is a typed-in figure that could go stale**, with four
@@ -232,7 +237,7 @@ Home, Strategy, Progress, Journal, My Story, Privacy.
 Home runs: the signal now, the overview, the four facts in a strip, The two
 indexes, The family of funds, How it works (the two ideas, the ladder, both
 of them in QLD's fall of 2022, then the ladder on both funds every month
-since 2006), The engine, Where to start, Comments.
+since 2006 beside SPY and QQQ), The engine, Where to start, Comments.
 
 Two sections were taken off Home on 22 Nov 2026 at the owner's request. "What
 I'm trying" said the plan holds most of the money in cash near a high, and
@@ -472,61 +477,98 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
 ## Every month since 2006 (Home, "How it works", added 29 Nov 2026)
 
 Under the two charts of 2022, the ladder is run on both of the plan's funds
-for as long as they have traded. SSO and QLD both began in June 2006. Two
-charts, one for each fund, each starting with nothing and putting in US$800
-on the first trading day of every month from July 2006 to the month the page
-is opened in. Orange is what the holding was worth at each month's end,
-shares and reserve together. Blue is the money put in. The grey shading is
-the months it was worth less than had gone in, and the red dot is the month
-it stood furthest under. The strip along the foot is the rung each month's
-buy was on. A table and three paragraphs give the result. The anchor is
-`#since-2006`.
+for as long as they have traded, beside the same money in the unleveraged
+fund on the same index. SSO and QLD both began in June 2006. Two charts, one
+for each fund, each starting with nothing and putting in US$800 on the first
+trading day of every month from July 2006 to the month the page is opened
+in. Three lines on each:
+
+- **orange**: SSO or QLD by the ladder, shares and reserve together, at each
+  month's end
+- **dashed blue**: the same dollars on the same days in SPY (beside SSO) or
+  QQQ (beside QLD), with the same reserve beside them. Dashed as the
+  unleveraged fund's line is on Progress
+- **grey**: the money put in
+
+The grey shading is the months SSO or QLD was worth less than had gone in,
+and the red dot is the month it stood furthest under. The strip along the
+foot is the rung each month's buy was on. A table and two paragraphs give
+the result. The anchor is `#since-2006`.
 
 - **Nothing is typed in.** `js/since.js` holds no prices and no results. It
-  reads each fund's monthly history from Yahoo through `TTF_LIVE.series`,
-  the same two feeds the signal at the top of Home already loads
-  (`/api/price-sso` and `/api/price-qld`), so it adds no request. Every
+  reads four monthly histories from Yahoo through `TTF_LIVE.series`: SSO's
+  and QLD's, which Home already loads for the signal and the fund table, and
+  QQQ's and SPY's. `/api/price-spy` was added to `_redirects` and `SPY` to
+  `ROUTES` in `js/live.js` for this block, and nothing else uses them. Every
   figure on the page for this block is worked out in the reader's browser:
-  the two captions, the table, the three paragraphs, and the month and the
+  the two captions, the table, the two paragraphs, and the month and the
   amount in the paragraph above the charts. There is nothing to update each
   month or each year. The right-hand end is Yahoo's latest price, so the
   last point moves with the market
-- **If Yahoo does not answer**, or sends a history with a missing month or a
-  month-end close more than half again above or below both its neighbours,
-  nothing is drawn and one line says so. There is no stored copy to fall
-  back on. That is the site's rule and it is deliberate. Do not add one
+- **If Yahoo does not answer** for any of the four, or sends a history with
+  a missing month, a month-end close more than half again above or below
+  both its neighbours, or no adjusted prices, nothing is drawn and one line
+  says so. There is no stored copy to fall back on. That is the site's rule
+  and it is deliberate. Do not add one
 - **The rule is the engine's** (`TTF_ENGINE.tierFor`) and the US$800 is
   `CONTRIBUTION` in `js/config.js`. If either fund's contribution changes,
-  the block follows. If the two differ, it draws nothing, because the table
-  is written for one amount
-- **The arithmetic is the same as the charts of 2022.** Each buy is sized and
-  filled at the last close of the month before. That close is measured
-  against the highest price the fund had traded up to then (each month's
-  high from Yahoo, with the suspect-high screen in `js/live.js`). Fractions
-  of a share are allowed. Distributions, interest on the reserve, brokerage,
-  currency and tax are left out, and the note under the block says so. It
-  also says the owner started in August 2026, so every month before that is
-  a rule applied to past prices
-- **Both charts share one log scale**, set from the two holdings together,
+  the block follows. If the two differ, it draws nothing and says why,
+  because the table is written for one amount
+- **The same money, as on Progress.** SPY and QQQ have no ladder of their
+  own. Each month they get the dollars the ladder spent on SSO or QLD, at
+  their own close the same day, and the reserve is the same on both sides.
+  So the gap between the orange line and the blue one is the fund and
+  nothing else. The rung comes from SSO's or QLD's fall, never the index's
+- **SPY, not VOO**, for the S&P 500. Progress compares SSO with VOO, but VOO
+  only began in September 2010. The note under the block says so
+- **Distributions are counted here.** Where the site prices a buy (Progress,
+  the Journal, the charts of 2022) it uses the plain close and says
+  distributions are left out. Over a few months that hardly matters. Over
+  twenty years it does, and SPY and QQQ pay more than SSO and QLD, so
+  leaving them out would flatter the leveraged side. Each buy grows by
+  Yahoo's adjusted close (`total` in `TTF_LIVE.series`, which the fund table
+  on Home already uses for its returns, as the two index charts use adjusted
+  closes): a buy of $X is worth $X times the adjusted close now over the
+  adjusted close then. The rung is still read off the plain close against
+  the highest plain price traded. The note under the block and the table's
+  caption both say distributions are put back in
+- **Otherwise the arithmetic is the charts of 2022.** Each buy is sized and
+  filled at the last close of the month before. Fractions of a share are
+  allowed. Interest on the reserve, brokerage, currency and tax are left
+  out, and the note says so. It also says the owner started in August 2026,
+  so every month before that is a rule applied to past prices
+- **Both charts share one log scale**, set from all four holdings together,
   so a fall of a given size is the same height in either chart and at either
   end. On a plain scale the first fifteen years, the financial crisis
   included, would be a flat line along the bottom
 - **What it showed when it was built.** On prices to the end of October 2026,
-  244 buys and US$195,200 into each fund came to about 11 times the money in
-  SSO and about 33 times in QLD. Both were furthest under at the end of
-  February 2009, about 71% and 64% below the money put in, and under it at
-  roughly one month-end in six for SSO and one in nine for QLD. Spending the
-  whole US$800 every month with no ladder finished about 0.4% and 1.1%
-  ahead of the ladder. So the page says what the 2022 section says: nearly
-  all of the result comes from buying every month. The last paragraph has
-  three endings and picks the one the figures support. These numbers are a
-  check from the day it was built, not the page's figures. The page's own
-  are the ones to quote
+  244 buys and US$195,200 into each fund came to about 12 times the money in
+  SSO against about 4.7 times for the same money in SPY, and about 34 times
+  in QLD against about 8.3 times in QQQ. All four were furthest under at the
+  end of February 2009: SSO about 70% below the money put in and SPY about
+  41%, QLD about 64% and QQQ about 34%. SSO was under the money put in at 37
+  of the 244 month-ends and SPY at 29, QLD at 25 and QQQ at 17. These
+  numbers are a check from the day it was built, not the page's figures. The
+  page's own are the ones to quote
+- **The table is five rows and stays that way**: put in, worth now by the
+  ladder, the same money in the unleveraged fund, and how far under the
+  money put in each of the two went. It first also counted the buys on each
+  rung and the month-ends under the money put in. The owner had both rows
+  taken out the same day (29 Nov 2026: "Keep that table simpler"). The
+  month-end counts are not on the page at all now, and the rungs are still
+  the strip along the foot of each chart
+- **SSO and QLD are shown by the ladder only.** The block first had a table
+  row and a closing paragraph for each fund bought with no ladder, the whole
+  US$800 spent every month. The owner had them taken out the same day (29 Nov
+  2026). Do not put them back. The comparison in this block is with SPY and
+  QQQ. The charts of 2022 above it, and "Why not just buy every month" on
+  Strategy, still set plain monthly buying of QLD beside the ladder, and
+  were left as they are
 - **Checked by** working every figure out a second time, separately, from
-  the same prices. All of them matched. The block was also loaded with one
-  feed missing, to see the line that replaces the charts
+  daily prices. All of them matched. The block was also loaded with one feed
+  missing, to see the line that replaces the charts
 - **Colours** as everywhere: orange is the fund, blue is what it is measured
-  against, and the rungs are the tier colours
+  against, and the rungs are the tier colours. The money put in is grey
 
 ## Tables (restyled 22 Nov 2026)
 
@@ -611,9 +653,20 @@ upload it to the chat, get the two files back, commit.
 - **No sell rule is published** for the monthly funds
 - The home page growth chart is the **hardcoded** version, ending 2025, the
   last complete year, so it matches the annual table beside it
+- **The charts' look (29 Nov 2026)**: a soft fill under the main line, a
+  halo on the dot where a line ends, shaded bands as a wash with rounded
+  corners, and a faint shadow under every chart card. It is done with
+  `area()`, `mark()` and `band()` in `js/chartkit.js` and one `box-shadow` in
+  each page's styles, so a new chart gets it the same way. The colours did
+  not change
 - The two **since-2006 charts are the live kind** (29 Nov 2026). They hold
   no prices and no results, and they show nothing when Yahoo does not answer.
   Do not type a history into `js/since.js` to make them always draw
+- The since-2006 charts **count distributions** and compare with **SPY and
+  QQQ on the same dollars** (29 Nov 2026). Twenty years of a leveraged fund
+  beside a plain one is not a fair picture with distributions left out
+- The since-2006 block **does not show SSO or QLD bought without the
+  ladder** (29 Nov 2026, the owner's call)
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
@@ -701,7 +754,23 @@ correction, dozens of times. Cut on sight:
   page is every." "It is worth more than any of the analysis above."
 - Signposting. "The bigger point is", "two things worth knowing before",
   "read the first point again".
-- Filler adverbs: genuinely, simply, truly, precisely.
+- Filler adverbs: genuinely, simply, truly, precisely, actually,
+  deliberately, quietly, exactly.
+- Asides about the writing or the drawing itself. "The drawing is mine; any
+  clumsiness in it is mine too", "which is easier to draw than to do",
+  "especially the annoying ones", "whether I like it or not".
+- "The honest version", "put plainly", "one thing to be clear about". Say
+  the thing.
+- Short fragments for effect. "Painful, but bounded." "It cuts both ways,
+  and hard." "It's a sales pitch."
+- Headings that are epigrams. A heading says what the section is: "What
+  these funds are", "The risks", "The practical rules".
+
+The whole site was read for these on 29 Nov 2026 (the owner: "Language less
+AI", "Remove things like any clumsiness is mine") and about a tenth of the
+words came out. No figure, source or rule changed. The Journal's entries
+were left as written, because they are dated records. New copy has to pass
+the same list.
 - Em-dashes in prose. Currently zero across all six pages. Keep it there.
 
 **Say the plain thing and stop.** "TQQQ has consistently outperformed it

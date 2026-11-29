@@ -24,6 +24,11 @@
 /api/price-sso  https://query1.finance.yahoo.com/v8/finance/chart/SSO?interval=1mo&range=max  200
 /api/price-voo  https://query1.finance.yahoo.com/v8/finance/chart/VOO?interval=1mo&range=max  200
 
+# SPY, for the two charts on Home that run from 2006 (js/since.js). It is the
+# unleveraged S&P 500 fund there, because VOO only began in September 2010.
+
+/api/price-spy  https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1mo&range=max  200
+
 # Daily closes for the three funds the benchmark compares. Monthly bars only
 # appear once a month has ended, which left the comparison waiting; daily data
 # lets every buy be priced on the day it actually happened. Five years is

@@ -58,12 +58,22 @@
           { "text-anchor": frac < 0.02 ? "start" : (frac > 0.98 ? "end" : "middle") });
       }), 8);
 
+      // a soft fill under the tallest line, drawn before any of the lines
+      var tall = o.series.reduce(function (a, p) { return p.pts[p.pts.length - 1][1] > a.pts[a.pts.length - 1][1] ? p : a; }, o.series[0]);
+      CK.area(s, tall.pts.map(function (q) { return [xf(q[0]), yf(q[1])]; }), H - B, tall.colour, 0.1);
+
       o.series.forEach(function (p) {
         var d = p.pts.map(function (q, i) {
           return (i ? "L" : "M") + xf(q[0]).toFixed(1) + "," + yf(q[1]).toFixed(1);
         }).join(" ");
         s.appendChild(el("path", { d: d, fill: "none", stroke: p.colour, "stroke-width": p.w,
           "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": p.dash || "" }));
+      });
+
+      // where each line ends
+      o.series.forEach(function (p) {
+        var q = p.pts[p.pts.length - 1];
+        CK.mark(s, xf(q[0]), yf(q[1]), p.colour, 3.5);
       });
 
       // shared starting dot. Its label sits below it, on a plate: every line

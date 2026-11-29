@@ -223,13 +223,14 @@
       // the average price paid, the price, and each purchase on it
       var ay = yf(C.avg);
       s.appendChild(el("line", { x1: L, y1: ay.toFixed(1), x2: W - R, y2: ay.toFixed(1), stroke: CK.K.ink, "stroke-width": "1.5", "stroke-dasharray": "5 4", "stroke-opacity": ".8" }));
+      CK.area(s, pts, yT1, CK.K.orange, 0.12);
       s.appendChild(el("path", { d: d2(pts), fill: "none", stroke: CK.K.orange, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
       rows.forEach(function (r, k) {
         s.appendChild(el("circle", { cx: pts[k][0].toFixed(1), cy: pts[k][1].toFixed(1), r: W < 420 ? "2.2" : "2.8",
           fill: C.rungs ? rungColour(r.tier) : CK.K.ink, stroke: CK.K.card, "stroke-width": "1" }));
       });
       var last = pts[n];
-      s.appendChild(el("circle", { cx: last[0].toFixed(1), cy: last[1].toFixed(1), r: "4", fill: CK.K.orange, stroke: CK.K.card, "stroke-width": "2" }));
+      CK.mark(s, last[0], last[1], CK.K.orange, 4);
 
       // the words on the price panel: where it ended, where it began, the low, the average
       var endT = CK.text(s, W - R + 8, last[1] + 4, "$" + cents(B.end.p), { "font-size": "12", "font-weight": "600", fill: CK.txt(CK.K.orange) });

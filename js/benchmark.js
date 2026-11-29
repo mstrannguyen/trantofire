@@ -69,7 +69,7 @@
         mult: m.mult + "\u00d7",
         n:    m.mult,
         index: m.index,
-        note: sym === sleeve.sym ? "what I actually hold"
+        note: sym === sleeve.sym ? "what I hold"
               : m.mult === 1 ? m.index + ", unleveraged"
               : m.mult === 2 ? "twice the daily move"
               : "three times the daily move"

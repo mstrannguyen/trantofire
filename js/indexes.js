@@ -173,8 +173,7 @@
       // the falls, shaded from each high to its low
       falls.forEach(function (f) {
         var a = xf(f.hiDay), w = Math.max(2, f.x - a);
-        s.appendChild(el("rect", { x: (f.x - w).toFixed(1), y: T, width: w.toFixed(1), height: H - T - B,
-          fill: CK.K.ink, "fill-opacity": ".08" }));
+        CK.band(s, f.x - w, w, T, H - B);
       });
 
       // the grid, with the starting $10k a little firmer than the rest
@@ -192,13 +191,14 @@
 
       // the line
       var pts = S.d.map(function (d, k) { return [xf(d), yf(S.v[k])]; });
+      CK.area(s, pts, H - B, CK.K.blue, 0.14);
       s.appendChild(el("path", { d: pts.map(function (p, k) { return (k ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "),
         fill: "none", stroke: CK.K.blue, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
       // where it starts and where it ends
       s.appendChild(el("circle", { cx: pts[0][0], cy: pts[0][1], r: "3.5", fill: CK.K.ink, stroke: CK.K.card, "stroke-width": "1.5" }));
       var last = pts[n - 1];
-      s.appendChild(el("circle", { cx: last[0], cy: last[1], r: "4", fill: CK.K.blue, stroke: CK.K.card, "stroke-width": "2" }));
+      CK.mark(s, last[0], last[1], CK.K.blue, 4);
       var endLabel = CK.text(s, W - R + 9, last[1] + 4, short(S.v[n - 1]), { "font-size": "12.5", "font-weight": "600", fill: CK.txt(CK.K.blue) });
 
       // each low, marked, and named where neither the line nor another label is.

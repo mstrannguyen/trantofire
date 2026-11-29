@@ -141,7 +141,7 @@
     .receipt-grid{grid-template-columns:repeat(2,1fr);gap:10px 22px}
   }
   /* charts */
-  .chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 30px 26px;margin-top:26px}
+  .chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 30px 26px;margin-top:26px;box-shadow:0 1px 2px rgba(58,43,49,.05),0 18px 34px -26px rgba(58,43,49,.32)}
   .chart h3{font-size:22px;margin-bottom:4px}
   .chart .sub{font-size:14.5px;color:var(--muted);margin:0 0 22px}
   .chart svg{width:100%;height:auto;display:block;overflow:visible}
@@ -285,7 +285,7 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">Progress</p>
     <h1>Every month, <em>whatever it says</em>.</h1>
-    <p class="lede">Each month I log one number per fund: its last close before I bought, which is the price the buy is sized on. If I paid something different, that goes in beside it. Everything else follows from the rules. Each fund runs its own reserve and its own high-water mark, so they never touch. Figures in US dollars.</p>
+    <p class="lede">Each month I log one number per fund: its last close before I bought, which is the price the buy is sized on. If I paid something different, that goes in beside it. Everything else follows from the rules. Each fund has its own reserve and its own high-water mark, so neither affects the other. Figures in US dollars.</p>
   </div>
 </header>
 
@@ -355,19 +355,19 @@
       <div class="wrap">
         <div class="chart hidden" id="bench-chart-block">
           <h3 id="bench-chart-h">The same money, day by day</h3>
-          <p class="sub">Return on the money spent, measured at every close since the first buy. Both lines spend exactly what the rules spent, on the same days, and pay the same $3 brokerage, so the gap between them comes from the leverage. Each open circle is a buy. The shading shows which is ahead: orange where the leveraged fund leads, blue where the unleveraged one does. New money starts out down by its brokerage, so both lines dip a little on a buy day, and more in the early months when each buy was small.</p>
+          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what the rules spent, on the same days, with the same $3 brokerage, so the gap between them is the leverage. Each open circle is a buy. The shading shows which is ahead: orange where the leveraged fund leads, blue where the unleveraged one does. Both lines dip a little on a buy day, because new money starts down by its brokerage.</p>
           <div id="bench-chart"></div>
           <div class="legend">
             <span><i style="background:var(--k-orange)"></i><span id="bench-lg-own">What the rules bought</span></span>
             <span><i class="dash"></i><span id="bench-lg-base">The same money in the unleveraged fund</span></span>
           </div>
           <p class="note" id="bench-chart-sum" style="margin-top:14px"></p>
-          <p class="note" style="margin-top:6px">The dashed line is close, not exact. It buys at the closing price on each buy day, in fractions of a share, with dividends left out, and when the log does not record the buy day it is worked out from the price I paid.</p>
+          <p class="note" style="margin-top:6px">The dashed line is an estimate. It buys at the closing price on each buy day, in fractions of a share, with dividends left out, and when the log does not record the buy day it is worked out from the price I paid.</p>
         </div>
 
         <div class="chart" id="block-price">
           <h3>The price, the high-water mark, and every buy</h3>
-          <p class="sub">The blue step is the record high, which only ever ratchets upward. The dashed lines are the tier boundaries, and they rise with it. Every triangle is a purchase: the deeper the tier, the bigger the marker and the bigger the share of cash going in.</p>
+          <p class="sub">The blue step is the record high, which only moves up. The dashed lines are the tier boundaries, and they rise with it. Each triangle is a buy: the deeper the tier, the bigger the marker.</p>
           <div id="chart0"></div>
           <div class="legend">
             <span><i style="background:var(--k-blue)"></i>High-water mark</span>
@@ -381,7 +381,7 @@
 
         <div class="chart" style="margin-top:28px">
           <h3 id="h-value">What the fund has done with the money in it</h3>
-          <p class="sub">The shares only. The cash reserve is left out of both sides, because it is not the fund and counting it would measure the deployment schedule rather than the fund. Above the line is profit on the money actually invested.</p>
+          <p class="sub">The shares only. The cash reserve is left out, because it is not the fund. Above the line is profit on the money spent on shares.</p>
           <div id="chart1"></div>
           <div class="legend">
             <span><i style="background:var(--k-orange)"></i>Value of the shares, less what they cost</span>
@@ -390,7 +390,7 @@
 
         <div class="chart hidden" id="block-return">
           <h3>Both ways of reading the return</h3>
-          <p class="sub">The same gain, measured twice. The orange line divides it by the money actually spent on shares. The blue line divides it by every dollar contributed, including the cash still waiting for a dip. Early on the ladder leaves most of the money in cash, so the blue line sits close to flat while the orange one swings. They converge as the reserve gets spent.</p>
+          <p class="sub">The same gain, measured twice. The orange line divides it by the money spent on shares. The blue line divides it by every dollar contributed, including the cash still waiting for a dip. Early on the ladder leaves most of the money in cash, so the blue line sits close to flat while the orange one swings. They converge as the reserve gets spent.</p>
           <div id="chart3"></div>
           <div class="legend">
             <span><i style="background:var(--k-orange)"></i>Return on money invested</span>
@@ -400,7 +400,7 @@
 
         <div class="chart" id="block-drawdown">
           <h3>Drawdown from the high-water mark</h3>
-          <p class="sub">Shaded bands mark the tiers. The deeper the line, the harder the rules make me buy.</p>
+          <p class="sub">The shaded bands are the tiers. The deeper the line, the more of the cash the rules spend.</p>
           <div id="chart2"></div>
           <div class="legend">
             <span><i class="d1"></i>−20% · deploy 33%</span>
@@ -442,7 +442,7 @@
           </table>
         </div>
 
-        <p class="note" id="srcnote">Every figure here is derived from the monthly prices in the site's own data file, using the rules published on the Strategy page. Where a month is marked ≠, what I actually bought differed from what the rules called for, and both numbers are shown. Figures in US dollars and they include the $3 brokerage my broking app charges on every buy, which is taken from the cash after the rules have set the share count and is separate from anything the fund charges. They ignore FX conversion costs and tax, which would make the real return a little worse, and dividends, which would make it a little better. Each fund's management fee is not subtracted here, because a fund charges it inside its own price rather than billing you, so these figures already carry it. Subtracting it again would count it twice. The estimate below shows roughly what it has cost, and there is a fuller explanation <a href="../index.html#fees">on the home page</a>. It cuts the other way too: the cash reserve is credited with interest at 4% a year, accrued monthly. The rate is fixed in the site's settings, and at the end of 2026 it is less than a high-interest saver or an offset account pays. The interest counts as return, not as money in, and the figure below shows how much of the gain came from it.</p>
+        <p class="note" id="srcnote">Every figure here is worked out from the monthly prices in the site's data file, by the rules on the Strategy page. A month marked ≠ is one where what I bought differed from what the rules called for, and both numbers are shown. Figures are in US dollars and include the $3 brokerage on every buy, which comes out of the cash after the rules have set the share count. They leave out currency conversion costs and tax, which would make the return a little worse, and dividends, which would make it a little better. The funds' management fees are not subtracted, because they are already inside the prices. The estimate below shows roughly what they have cost, and <a href="../index.html#fees">the home page</a> explains why. The cash reserve is credited with interest at 4% a year, added monthly. The rate is fixed in the site's settings, and at the end of 2026 it is less than a high-interest saver or an offset account pays. Interest counts as return, not as money in, and the figure below shows how much of the gain came from it.</p>
         <p class="note" id="srcnote-figs"></p>
       </div>
     </section>
@@ -460,7 +460,7 @@
 
         <p class="note" id="bench-state" style="margin-top:18px"></p>
 
-        <p class="note">The card for the fund I hold shows the shares I actually bought at the prices I actually paid, valued at today's price. The other two spend the same money on the same days, at each fund's closing price that day, and are valued the same way. Money in is identical across the three, so the only thing being measured is the leverage. The comparison funds buy fractional shares, which they have to, because a month's deployment often would not buy one whole share of the unleveraged fund, while the real portfolio buys whole shares and strands the rest as cash, so this flatters the comparison slightly. Closes are corrected for splits but not for distributions, the same as everywhere else on this page, so the unleveraged fund is understated by the most. And the tier ladder runs off the drawdown of the fund I actually hold, so a portfolio built on one of the others would have had its own high-water mark and bought in different months. The schedule is held fixed to isolate the fund choice.</p>
+        <p class="note">The card for the fund I hold shows the shares I bought at the prices I paid, valued at today's price. The other two spend the same money on the same days at each fund's close, and are valued the same way. They buy fractions of a share, because a month's spending often would not buy one whole share of the unleveraged fund, while I buy whole shares and keep the rest as cash. That flatters the comparison slightly. Closes are corrected for splits but not for distributions, so the unleveraged fund is understated by the most. The tiers follow the fall of the fund I hold, so a portfolio built on one of the others would have bought in different months.</p>
       </div>
     </section>
 
@@ -494,12 +494,12 @@
 <script src="../js/config.js?v=20" defer></script>
 <script src="../js/data.js?v=18" defer></script>
 <script src="../js/engine.js?v=15" defer></script>
-<script src="../js/live.js?v=21" defer></script>
+<script src="../js/live.js?v=22" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
-<script src="../js/chartkit.js?v=2" defer></script>
-<script src="../js/benchmark.js?v=14" defer></script>
-<script src="../js/progress.js?v=30" defer></script>
+<script src="../js/chartkit.js?v=3" defer></script>
+<script src="../js/benchmark.js?v=15" defer></script>
+<script src="../js/progress.js?v=31" defer></script>
 
 <script src="../js/comments.js?v=4" defer></script>
 </body>

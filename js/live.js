@@ -152,11 +152,17 @@
      ignored for all three funds, the same way the rest of this site ignores
      them. QQQ pays out the most of the three, so QQQ is the one that
      understates by the most.
+
+     The two charts on Home that run from 2006 (js/since.js) do count
+     distributions, as the fund table's returns do (js/funds.js). Twenty
+     years is long enough for them to matter, so those charts grow each buy
+     by `total`, the adjusted close. SPY is here for those charts alone. It
+     stands for the S&P 500 there because VOO only began in September 2010.
      --------------------------------------------------------------------- */
 
   var ROUTES = { TQQQ: PROXY, QQQ: "/api/price-qqq", QLD: "/api/price-qld",
                  UPRO: "/api/price-upro", SSO: "/api/price-sso",
-                 VOO: "/api/price-voo" };
+                 VOO: "/api/price-voo", SPY: "/api/price-spy" };
   var seriesCache = {};
 
   function monthKey(unixSeconds) {

@@ -99,7 +99,7 @@
   .band-blush{background:var(--blush-soft)}
 
   /* counter-cyclical diagram */
-  .figure{margin:52px auto 0;max-width:960px;max-width:min(960px,calc(100% - 40px));background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px 24px 18px;box-sizing:border-box}
+  .figure{margin:52px auto 0;max-width:960px;max-width:min(960px,calc(100% - 40px));background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px 24px 18px;box-sizing:border-box;box-shadow:0 1px 2px rgba(58,43,49,.05),0 18px 34px -26px rgba(58,43,49,.32)}
   .figure svg{width:100%;height:auto;display:block;overflow:visible}
   /* Each drawing is on the page twice: one for wide screens, and one drawn for a phone, with its words at a size a phone can read. */
   .figure .fig-n{display:none}
@@ -256,9 +256,9 @@
   .dca-fig figcaption{margin:0 6px 12px}
   .dca-name{display:block;font-family:var(--display);font-size:27px;line-height:1.2}
   .dca-read{display:block;font-size:13.5px;line-height:1.5;color:#5A4850;min-height:1.5em;margin-top:2px}
-  .dca-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:22px 16px 12px;touch-action:pan-y}
+  .dca-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:22px 16px 12px;touch-action:pan-y;box-shadow:0 1px 2px rgba(58,43,49,.05),0 18px 34px -26px rgba(58,43,49,.32)}
   .dca-chart svg{width:100%;height:auto;display:block;overflow:visible}
-  .dca-chart:empty{padding:0;border:0;background:none}   /* nothing drawn yet: no empty card, but still a width to draw at */
+  .dca-chart:empty{padding:0;border:0;background:none;box-shadow:none}   /* nothing drawn yet: no empty card, but still a width to draw at */
   @media (max-width:560px){ .dca-chart{padding:18px 10px 10px} .dca-name{font-size:24px} }
   .dca-key{font-size:13.5px;line-height:1.7;color:#5A4850;text-align:center;max-width:74ch;margin:8px auto 0}
   .dca-swatches{max-width:none;margin-top:22px;line-height:2}
@@ -326,8 +326,8 @@
     <span class="orn"></span>
     <p class="eyebrow">The intention</p>
     <h2>Take more risk when risk is cheap.</h2>
-    <p class="lede">Most people do the opposite without meaning to. Confidence rises with the market, so we buy hardest near the top and go quiet after a crash, which is when future returns are best. Counter-cyclical leverage flips that instinct and makes it mechanical, so it doesn't depend on how brave I feel that week.</p>
-    <p class="lede">On the way up my leverage falls. I buy a small slice and let cash pile up next to it. On the way down it rises. The cash converts into shares, faster the deeper it goes. The cash isn't sitting idle. It's waiting for a trigger I already agreed to.</p>
+    <p class="lede">Most people do the opposite. Confidence rises with the market, so we buy most near the top and least after a crash, when future returns are best. Counter-cyclical leverage reverses that with fixed rules, so it does not depend on how I feel that week.</p>
+    <p class="lede">As the market rises my leverage falls: I buy a little and the cash builds up. As it falls my leverage rises: the cash turns into shares, faster the deeper the fall.</p>
   </div>
 
   <div class="figure">
@@ -442,7 +442,7 @@
       <text x="278.9" y="212.2" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="var(--k-up-t)">Bank cash</text>
     </svg>
   </div>
-  <p class="figcap">The concept is Henrique Centieiro's counter-cyclical leverage framework, published on TradingView. The drawing is mine; any clumsiness in it is mine too.</p>
+  <p class="figcap">The idea is Henrique Centieiro's counter-cyclical leverage framework, published on TradingView. The drawing is mine.</p>
 </section>
 
 <section class="band">
@@ -450,8 +450,8 @@
     <span class="orn"></span>
     <p class="eyebrow">Optimal leverage</p>
     <h2>The point where more leverage stops paying.</h2>
-    <p class="lede">Leverage does not just scale a return up. Tony Cooper's 2010 paper works out the long-run compound return of a leveraged fund and finds it traces a hill. Returns climb as leverage rises, reach a peak, then fall away. Go far enough past the peak and the long-run return turns negative while the index underneath it is still going up.</p>
-    <p class="lede">The peak sits at roughly the index's return divided by the square of its volatility. Volatility is squared in that sum and the return is not, so volatility carries far more weight. Everything below follows from that.</p>
+    <p class="lede">More leverage does not always mean more return. Tony Cooper's 2010 paper works out the long-run compound return of a leveraged fund and finds it traces a hill. Returns climb as leverage rises, reach a peak, then fall. Far enough past the peak, the long-run return is negative while the index is still rising.</p>
+    <p class="lede">The peak sits at roughly the index's return divided by the square of its volatility. Volatility is squared in that sum and the return is not, so volatility carries far more weight.</p>
   </div>
 
   <div class="figure">
@@ -549,7 +549,7 @@
       <text transform="translate(17 190) rotate(-90)" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#8A7A7E" letter-spacing="2">LONG-RUN RETURN</text>
     </svg>
   </div>
-  <p class="figcap">The shape of Cooper's result, drawn from his return and volatility figures for the two indexes. The vertical scale is left unlabelled because the height of the hill depends on which decades you measure, so the position of the peak is the only part worth reading off it.</p>
+  <p class="figcap">The shape of Cooper's result, drawn from his return and volatility figures for the two indexes. The vertical scale has no numbers because the height of the hill depends on which decades are measured. Only the position of the peak should be read from it.</p>
 
   <div class="wrap narrow">
     <div class="table-scroll">
@@ -573,7 +573,7 @@
       </table>
     </div>
 
-    <p style="margin-top:34px">The Nasdaq-100 returned <em>more</em> than the S&amp;P 500 across these windows and it still has the lower ceiling, because it was about a third more volatile and volatility is the term that gets squared. The livelier index is the one that tolerates less leverage. Across the ten markets Cooper tested, the optimum usually landed near 2, reached 3 in a few cases, and never reached 4.</p>
+    <p style="margin-top:34px">The Nasdaq-100 returned <em>more</em> than the S&amp;P 500 across these windows and it still has the lower ceiling, because it was about a third more volatile and volatility is the term that gets squared. The more volatile index takes less leverage. Across the ten markets Cooper tested, the optimum usually landed near 2, reached 3 in a few cases, and never reached 4.</p>
   </div>
 
   <div class="wrap">
@@ -584,7 +584,7 @@
       </li>
       <li>
         <h3>Above the peak</h3>
-        <p>Each extra turn still adds the full volatility and now subtracts return, so you carry more risk to earn less. The error runs the other way too. A stretch of lower returns or higher volatility pulls the peak to the left, and a position that was slightly past it becomes badly past it, with nothing to announce that it happened.</p>
+        <p>Each extra turn still adds the full volatility and now subtracts return, so you carry more risk to earn less. The error runs the other way too. A stretch of lower returns or higher volatility pulls the peak to the left, and a position that was slightly past it becomes badly past it, with no warning.</p>
       </li>
     </ul>
   </div>
@@ -599,7 +599,7 @@
     <span class="orn"></span>
     <p class="eyebrow">The tier ladder</p>
     <h2>How much I deploy, by depth.</h2>
-    <p class="lede">One number decides everything: how far the fund has fallen from its record high, the highest price it has traded. That sets the percentage. Each fund is measured against its own high and runs its own ladder, so a crash in one does not touch the other's cash. The percentage applies to <strong>all the cash I have available</strong>, which is last month's reserve, the interest it earned, and this month's US$800. <strong>The price that decides it is the fund's last close before I place the order</strong>, not a month-end figure or an average. That close is the number in my log, with the price I paid beside it when the two differ, so anyone can check the tier against it.</p>
+    <p class="lede">One number decides it: how far the fund has fallen from its record high, the highest price it has traded. That sets the percentage. Each fund is measured against its own high and has its own ladder, so a crash in one does not touch the other's cash. The percentage applies to <strong>all the cash I have available</strong>: last month's reserve, the interest it earned, and this month's US$800. <strong>The price that decides it is the fund's last close before I place the order</strong>, not a month-end figure or an average. That close is in my log, with the price I paid beside it when the two differ, so anyone can check the tier.</p>
     <div class="hwm-pair">
       <dl class="hwm"><dt>QLD high-water mark</dt><dd><span data-hwm="QLD">loading</span><small>record high, live from Yahoo Finance</small></dd></dl>
       <dl class="hwm"><dt>SSO high-water mark</dt><dd><span data-hwm="SSO">loading</span><small>record high, live from Yahoo Finance</small></dd></dl>
@@ -613,7 +613,7 @@
           <span class="flag">Where we are now</span>
           <h3>Near the high</h3>
           <p class="deploy">Deploy <span class="amt">20%</span> of all available cash</p>
-          <p class="rung-note">Four fifths of everything I hold stays in cash. This is the boring state and it might last years. Most of the work is not spending money.</p>
+          <p class="rung-note">Four fifths of the cash stays in reserve. This can last for years.</p>
         </div>
       </div>
       <div class="rung r1">
@@ -621,7 +621,7 @@
         <div>
           <h3>Correction</h3>
           <p class="deploy">Deploy <span class="amt">33%</span> of all available cash</p>
-          <p class="rung-note">A third of the pile. On a 2× fund a −20% print means the index itself is down about half that.</p>
+          <p class="rung-note">A third of the cash. On a 2× fund, 20% down means the index is down about half that.</p>
         </div>
       </div>
       <div class="rung r2">
@@ -629,7 +629,7 @@
         <div>
           <h3>Bear market</h3>
           <p class="deploy">Deploy <span class="amt">67%</span> of all available cash</p>
-          <p class="rung-note">Two thirds, in one order. Whatever is left carries into next month and gets counted again.</p>
+          <p class="rung-note">Two thirds, in one order. The rest carries into next month.</p>
         </div>
       </div>
       <div class="rung r3">
@@ -637,7 +637,7 @@
         <div>
           <h3>Everything in</h3>
           <p class="deploy">Deploy <span class="amt">100%</span> of all available cash</p>
-          <p class="rung-note">The entire reserve, in the month the headlines are worst. After that I'm fully invested and all I have left is next month's US$800. This is the tier I'll find hardest to do, and the one most likely to hurt.</p>
+          <p class="rung-note">The whole reserve. After that I am fully invested and all I have is next month's US$800. This is the tier I expect to find hardest.</p>
         </div>
       </div>
     </div>
@@ -650,7 +650,7 @@
     <span class="orn"></span>
     <p class="eyebrow">Worked example</p>
     <h2>Four months of eight hundred dollars.</h2>
-    <p class="lede">Starting from nothing, with US$800 going in on the same day every month, which is what I actually contribute. The rules take their slice, whatever is left waits for next month, and the market does what it does. This is where the reserve comes from.</p>
+    <p class="lede">Starting from nothing, with US$800 going in on the same day every month. The rules spend their share and the rest waits for next month. This is how the reserve builds.</p>
   </div>
   <div class="wrap narrow">
     <div class="table-scroll">
@@ -666,8 +666,8 @@
       </table>
     </div>
 
-    <p style="margin-top:34px">The first three months look like nothing is happening. Each one buys a small parcel and leaves four fifths of the cash alone, so by month four there is $1,562 sitting idle.</p>
-    <p>Then the market falls, and month four puts <strong>$1,583</strong> to work in a single buy, nearly ten times what month one managed, at prices 43% below the high. That money only exists because the three months before it refused to spend.</p>
+    <p style="margin-top:34px">In the first three months each buy is small and four fifths of the cash is kept, so by month four there is $1,562 waiting.</p>
+    <p>Then the market falls, and month four spends <strong>$1,583</strong> in one buy, nearly ten times month one's, at prices 43% below the high. That money was there because the three months before it spent little.</p>
     <p>Two things this table leaves out, both of which the real log on the Progress page includes: the reserve earns 4% a year while it waits, and every buy costs $3 in brokerage and gets rounded down to whole shares.</p>
   </div>
 </section>
@@ -718,7 +718,7 @@
     </div>
 
     <p style="margin-top:34px">So the warning is right about money that is already in the fund when it falls, and it says nothing about money that goes in afterwards. The same fall that takes almost everything from the first purchase puts the fund on sale for every purchase after it. The first chart assumes the buyer never adds another dollar. I add money every month.</p>
-    <p>Three cautions. TQQQ did not exist before February 2010, so nobody lived through the first ten years of these charts, and the rebuilt fund is my arithmetic on QQQ's daily moves. The final figure owes a great deal to the years from February 2010 to the end of 2021, when the real fund multiplied about 190 times, and one year can take most of it back: in 2022 the monthly buyer went from $15.7 million to $3.3 million. And it needed someone who kept paying in while 94% down, which is easier to draw than to do.</p>
+    <p>Three cautions. TQQQ did not exist before February 2010, so nobody lived through the first ten years of these charts, and the rebuilt fund is my arithmetic on QQQ's daily moves. The final figure owes a great deal to the years from February 2010 to the end of 2021, when the real fund multiplied about 190 times, and one year can take most of it back: in 2022 the monthly buyer went from $15.7 million to $3.3 million. And it needed someone who kept paying in while 94% down.</p>
     <p>TQQQ is not one of the two funds in this plan. I used it because it is the fund the warning is about and the hardest case I could build. QLD and SSO aim for twice their index's move each day, so they fall less far. My rules also do one thing a fixed monthly amount doesn't: they hold part of each month's money back near the high and spend more of it as the fund falls. That is the ladder above.</p>
     <p class="src-note" style="margin-top:30px">Both charts run from the close of 27 March 2000, the Nasdaq-100's high, to the close of 31 December 2025. From 11 February 2010 the fund is TQQQ's own adjusted closes from Yahoo Finance. Before that it is rebuilt from QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.47% a year for what the swaps cost. The 0.47% is the figure that makes the same sum, run from February 2010 to the end of 2025, land on the real fund's result. The $800 goes in at the first close of each month from April 2000. Fractions of a share are allowed, and brokerage, currency and tax are left out. This is arithmetic on the past, not a forecast and not advice.</p>
   </div>
@@ -746,16 +746,16 @@
       </table>
     </div>
 
-    <p style="margin-top:34px">Start at the bottom of 2003 and the two finish neck and neck. Nothing is gained by holding cash, because the market only went up from there. Start at the top of 2007, right before the crash, and holding cash finishes about sixteen percent ahead. Same fund, the same $83 a month, the same finishing day. The second run is five years shorter, which is most of why its totals are smaller. Whether holding cash helped came down to the starting point, and nobody gets to know theirs in advance.</p>
+    <p style="margin-top:34px">Start at the bottom of 2003 and the two finish level. Nothing is gained by holding cash, because the market only went up from there. Start at the top of 2007, right before the crash, and holding cash finishes about sixteen percent ahead. Same fund, the same $83 a month, the same finishing day. The second run is five years shorter, which is most of why its totals are smaller. Whether holding cash helped came down to the starting point, and nobody gets to know theirs in advance.</p>
     <p>Those are Collins's figures, for his rules on a 3× fund, bought once a quarter, to a day in the middle of the 2022 fall. My ladder buys every month, and near a high its reserve levels off at about four months of contributions. Run on QLD from the start of 2022 until the fund was back where it began in May 2024, it finished US$464 ahead of plain monthly buying, on US$23,200 put in. Started again at the end of 2022 and run to the end of 2025, it finished 4.7% behind. Both sums are <a href="../index.html#fall-2022">on the Home page</a>.</p>
-    <p>I am beginning in August 2026 with the Nasdaq off its record high and the S&amp;P close to one, which is neither a clean low nor a fresh peak. Holding the reserve is what I am paying to not have to guess which one it turns out to be.</p>
+    <p>I am beginning in August 2026 with the Nasdaq off its record high and the S&amp;P close to one, which is neither a clean low nor a fresh peak. I hold the reserve so that I do not have to guess which it will turn out to be.</p>
 
-    <p style="margin-top:34px">There is a second reason, and it is the one I think actually keeps a person in the game. A plain monthly buyer has to <em>endure</em> a crash. Someone holding a reserve gets to <em>use</em> one. On a twenty-year horizon you end up hoping for the pullbacks, because that is when the shares go on sale. That is a completely different experience to watching the number fall with nothing to do about it, and I suspect it is the difference between still being here in year four and quietly giving up.</p>
+    <p style="margin-top:34px">There is a second reason. A plain monthly buyer can only sit through a crash. Someone holding a reserve has something to do in one. Over twenty years that makes a fall something I can use, and I think it will make it easier to keep going.</p>
     <div class="clarify" style="margin-top:34px">
-      <p class="clarify-h">The discipline this actually requires</p>
-      <p>None of the numbers on this page happen without one boring behaviour: contributing on schedule, and deploying the reserve when the rules say to, in exactly the months it feels most insane to do so. The 80/20 and tier methods only beat plain buying because they <strong>spend into the fear</strong>. Skip the contributions during a crash, or freeze and hold the cash "until things calm down," and what is left is whatever I happened to buy before it started. Collins reckons $1,000 put into TQQQ once, in January 2000, would be about level twenty years later. Rebuilt day by day, the way the charts above are, it is about $70. The fund fell 99.95% from its high that March, and a position that stops being added to has no way back from a fall like that.</p>
-      <p>A 2026 paper out of the University of Waterloo gets to the same place from another direction. Forsyth, van Staden and Li test leveraged funds against a century of market data, rebuilt back to 1926 because the funds themselves only date from 2006 and their real record covers an unusually kind stretch of history. They find these funds reward a strategy that decides how much to hold and keeps changing it, and punish one that buys and then sits. Their other warning is about which index sits underneath: a leveraged fund on a broad market behaves nothing like one on a narrow, volatile sector, and most of the horror stories come from the second kind.</p>
-      <p>So the hard part was never picking the fund. It is being the kind of person who still sends money in during the month the headlines are worst. That is the real experiment here.</p>
+      <p class="clarify-h">What this requires of me</p>
+      <p>None of the numbers on this page happen unless I contribute on schedule and spend the reserve when the rules say to, in the months when that is hardest. The 80/20 and tier methods only beat plain buying because they <strong>buy during the falls</strong>. If I skip contributions in a crash, or hold the cash until things calm down, all I have is what I bought before it started. Collins reckons $1,000 put into TQQQ once, in January 2000, would be about level twenty years later. Rebuilt day by day, the way the charts above are, it is about $70. The fund fell 99.95% from its high that March, and a position that stops being added to has no way back from a fall like that.</p>
+      <p>A 2026 paper from the University of Waterloo reaches the same conclusion another way. Forsyth, van Staden and Li test leveraged funds against a century of market data, rebuilt back to 1926 because the funds themselves only date from 2006 and their real record covers an unusually good period. They find these funds reward a strategy that decides how much to hold and keeps changing it, and punish one that buys and then sits. Their other warning is about which index sits underneath: a leveraged fund on a broad market behaves nothing like one on a narrow, volatile sector, and most of the bad outcomes come from the second kind.</p>
+      <p>So the hard part is not choosing the fund. It is still sending money in during the worst months. That is what this experiment tests.</p>
     </div>
 
     <p class="src-note">Figures from B.D. Collins, <em>$1,000 to $1,000,000</em>. His 80/20 method spends 20% of the cash while the Nasdaq-100 is within 15% of its high, then 40%, 60% and 80% as it falls further, bought once a quarter. My tiers come from Henrique Centieiro. They run the same idea every month on each fund's own fall, with steps at 20%, 40% and 60%. The Waterloo paper is Forsyth, van Staden and Li, <a href="https://cs.uwaterloo.ca/~paforsyt/letf_explanation.pdf">Making Leveraged Exchange-Traded Funds Work for your Portfolio</a>, March 2026.</p>
@@ -774,10 +774,10 @@
   <div class="wrap narrow">
     <p>Ian Ayres and Barry Nalebuff, both at Yale, set the idea out in <em>Lifecycle Investing</em> in 2010, and their argument is about diversifying across time rather than only across assets. In your first years of investing you have very little money in the market and decades of future contributions that are not in it yet. By the end you have a large balance and almost nothing left to add. Measured across a whole working life, you are badly underexposed early and heavily exposed late, which is the opposite of what most people assume they are doing.</p>
     <p>Their fix is to take more exposure early, when the amount at stake is small, and less later, when it is not. Using stock data back to 1871 they found that borrowing when young and holding more conservative investments when older beat both standard lifecycle funds and being fully in equities. Instead of shifting from shares into bonds as you age, you start leveraged and reduce the leverage.</p>
-    <p>They cap it at two to one, and say so explicitly: past that, on their numbers, the risk of being wiped out early outweighs the extra exposure. Two is where I have ended up, which was not the plan when I started reading them.</p>
+    <p>They cap it at two to one, and say so explicitly: past that, on their numbers, the risk of being wiped out early outweighs the extra exposure. Two is where I have ended up.</p>
     <p>They write about borrowing, because that is what leverage meant when they wrote. Margin loans and deep in-the-money call options are the tools in the book. Three-times funds barely existed at the time: UPRO launched in 2009 and TQQQ in 2010, the year the book came out, with no record to test the idea against.</p>
-    <p>A leveraged ETF gets to a similar place without a loan in my name. The leverage sits inside the fund, so nobody lends to me, there is no margin call, and I cannot lose more than I put in. What I can still do is watch it fall ninety percent and hold it, which is a different problem and not the one they were warning about.</p>
-    <p>I started at 2&#215;, but I have never actually carried 2&#215;. Holding cash back to average in and to buy the dips means the leverage I am really running is under two, and it moves with the market rather than sitting still. That is the level I am comfortable holding for the next twenty years.</p>
+    <p>A leveraged ETF gets to a similar place without a loan in my name. The leverage sits inside the fund, so nobody lends to me, there is no margin call, and I cannot lose more than I put in. It can still fall ninety percent while I hold it, which is a different risk from the one they wrote about.</p>
+    <p>The funds are 2&#215;, but I have never carried 2&#215;. Holding cash back means the leverage I run is under two, and it moves with the market. That is a level I am comfortable holding for the next twenty years.</p>
     <p>The cost is that this will not keep up with TQQQ or UPRO in a good run. What I get for it is a drawdown I can keep contributing through.</p>
 
     <p class="src-note">Ian Ayres and Barry Nalebuff, <em>Lifecycle Investing</em> (2010), and their paper <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1149340">Life-Cycle Investing and Leverage: Buying Stock on Margin Can Reduce Retirement Risk</a>.</p>
@@ -789,7 +789,7 @@
     <span class="orn"></span>
     <p class="eyebrow">Other ways to do this</p>
     <h2>What I didn't build this on.</h2>
-    <p class="lede">None of these is a bad idea. They are just not what the monthly schedule runs on, and the reasons are below.</p>
+    <p class="lede">None of these is a bad idea. They are not what I chose, for the reasons below.</p>
   </div>
   <div class="wrap">
     <ul class="ruled">
@@ -797,19 +797,19 @@
         <div class="what">A higher multiple: TQQQ and UPRO</div>
         <div class="body">
         <p>TQQQ is 3× the Nasdaq-100 that QLD tracks. UPRO is 3× the S&amp;P 500 that SSO tracks. A higher multiple compounds harder through a bull run, and for a while that is what I intended to buy every month.</p>
-        <p>What changed my mind is the other side of it. Three times the daily move falls a great deal further when the index turns, and takes far longer to come back from it. QLD lost about 60% in 2022 and TQQQ lost 79%, on the same index in the same year. That is the difference between a drawdown I can keep buying through and one I might not.</p>
+        <p>What changed my mind is how far they fall. Three times the daily move falls much further when the index turns, and takes far longer to come back. QLD lost about 60% in 2022 and TQQQ lost 79%, on the same index in the same year. That is the difference between a drawdown I can keep buying through and one I might not.</p>
         </div>
       </li>
       <li>
         <div class="what">The SMA method</div>
         <div class="body">
-        <p>Collins' second system buys when TQQQ's weekly price closes above its 14-week moving average and sells after a 40% fall from the high since, sitting in cash through downturns instead of riding them. It sidesteps the drawdowns that make TQQQ frightening, and on his numbers it works. It also asks me to read a chart every week and to be right about when to get back in. For now I would rather have rules that never ask me to make a call. That is a preference, not a verdict on the method, which on Collins' numbers works well.</p>
+        <p>Collins' second system buys when TQQQ's weekly price closes above its 14-week moving average and sells after a 40% fall from the high since, sitting in cash through downturns instead of riding them. It avoids the worst of TQQQ's falls. It also asks me to read a chart every week and to be right about when to get back in. For now I would rather have rules that never ask me to make a call. That is my preference. On Collins' numbers the method works well.</p>
         </div>
       </li>
       <li>
         <div class="what">The 9-Sig strategy</div>
         <div class="body">
-        <p>A separate system, from Jason Kelly rather than Collins. It pairs TQQQ with a bond or cash reserve, starts around 60/40, and every quarter rebalances the TQQQ position back to a 9% growth target, selling the surplus in good quarters and buying the shortfall in bad ones. It shares my instinct exactly: react to price with fixed rules, never forecast. Selling is half the method, and every sale in a good quarter is a taxable event. Under the rules coming in from July 2027 that costs more than it used to, because the gain no longer gets halved and a 30% floor applies whatever I earn that year. That is a cost to weigh rather than a reason to rule it out. It is on my list, and I may run a separate portfolio on it in future.</p>
+        <p>A separate system, from Jason Kelly rather than Collins. It pairs TQQQ with a bond or cash reserve, starts around 60/40, and every quarter rebalances the TQQQ position back to a 9% growth target, selling the surplus in good quarters and buying the shortfall in bad ones. Like mine, it reacts to price with fixed rules and never forecasts. Selling is half the method, and every sale in a good quarter is a taxable event. Under the rules coming in from July 2027 that costs more than it used to, because the gain no longer gets halved and a 30% floor applies whatever I earn that year. That is a cost to weigh rather than a reason to rule it out. It is on my list, and I may run a separate portfolio on it in future.</p>
         </div>
       </li>
     </ul>
@@ -819,18 +819,17 @@
 <section class="risk">
   <div class="wrap narrow center">
     <span class="orn"></span>
-    <p class="eyebrow">Please read this part twice</p>
+    <p class="eyebrow">The risks</p>
     <h2>How this goes wrong.</h2>
-    <p class="lede">A soft website does not make a leveraged strategy safe. I'm publishing the failure modes with the same detail as the rules, because a strategy page that only lists the upside isn't a strategy page. It's a sales pitch.</p>
+    <p class="lede">This is a leveraged strategy and it can fail. These are the ways, in the same detail as the rules.</p>
   </div>
   <div class="wrap">
     <ul class="risk-list">
       <li><h3>The bottom tier is the last one</h3><p>At −60% the rules spend the entire reserve. If the fall keeps going to −70% or −80%, and from its 2021 high to its 2022 low QLD fell 64% while TQQQ fell 82%, all I have left is the next US$800 a month. There is nothing below that.</p></li>
       <li><h3>Daily reset, not 2× the period</h3><p>QLD and SSO target twice their index's <em>daily</em> move. Over months and years in choppy markets, compounding drags the result well below 2× the index return, sometimes below zero while the index is flat.</p></li>
       <li><h3>Currency and concentration</h3><p>An Australian buying a US-domiciled fund is also taking an unhedged AUD/USD bet, in an index where a handful of companies carry most of the weight.</p></li>
-      <li><h3>The rules have not met a crash yet</h3><p>The ladder is easy on a spreadsheet. Emptying the entire reserve into a market that has more than halved is a different thing on the day. Nothing here has been through that, so treat the deepest tiers as written rather than proven.</p></li>
+      <li><h3>The rules have not met a crash yet</h3><p>The ladder is easy on a spreadsheet. Spending the whole reserve in a market that has more than halved will be harder. Nothing here has been through that yet, so treat the deepest tiers as written, not proven.</p></li>
     </ul>
-    <p class="pull">Read the <span>risk section</span> twice. The tier table can wait.</p>
   </div>
 </section>
 
@@ -838,14 +837,14 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">The mechanics</p>
-    <h2>The unglamorous rules.</h2>
+    <h2>The practical rules.</h2>
   </div>
   <div class="wrap">
     <ul class="grid2">
       <li><h3>The last close decides the tier, and the price I pay decides the cost</h3><p>One number sets the drawdown, the tier, the deployment percentage and the share count: the fund's last close before I place the order. It is the number published in the log. The price I am filled at only decides what those shares cost and how much is left in the reserve, and when it differs from the close both figures go on the record.</p></li>
-      <li><h3>Every trade costs $3</h3><p>That is what my broking app charges to place the trade, not anything the fund charges. The tier decides the share count on its own, and brokerage comes out of the cash afterwards, so the fee never shrinks the buy, it just leaves a little less in the reserve. Over twenty years that is 480 monthly buys across the two funds, $1,440, which the site tracks and reports rather than hiding.</p></li>
+      <li><h3>Every trade costs $3</h3><p>That is what my broking app charges to place the trade, not anything the fund charges. The tier decides the share count on its own, and brokerage comes out of the cash afterwards, so the fee never makes the buy smaller. It leaves a little less in the reserve. Over twenty years that is 480 monthly buys across the two funds, $1,440, which the site reports.</p></li>
       <li><h3>Whole shares only</h3><p>Multiply the pile by the tier percentage, then round the purchase down to full shares. Take a baseline month and a last close of $90: 20% of an $800 contribution is $160, which buys one share at $90. Brokerage of $3 comes out of the cash as well, and the other $707 waits in the reserve.</p></li>
-      <li><h3>Fixed in USD, not AUD</h3><p>I contribute US$800 a month to each fund, so the AUD it costs me changes with the exchange rate. I'm choosing a steady position size in the currency the fund actually trades in, and accepting a variable bill at home.</p></li>
+      <li><h3>Fixed in USD, not AUD</h3><p>I contribute US$800 a month to each fund. The amount is steady in the currency the funds trade in, and what it costs me in Australian dollars changes with the exchange rate.</p></li>
     </ul>
   </div>
 </section>
@@ -855,7 +854,7 @@
     <span class="orn"></span>
     <p class="eyebrow">Comments</p>
     <h2>What would you do differently?</h2>
-    <p class="lede">If you run leveraged ETFs, or a set of rules of your own, I'd like to hear how you settled on them and whether they have held up. Flaws in mine are worth hearing too, and better now than in year four.</p>
+    <p class="lede">If you run leveraged ETFs, or a set of rules of your own, I'd like to hear how you settled on them and whether they have held up. If you see a flaw in mine, tell me.</p>
   </div>
   <div class="wrap">
     <div class="fc-slot" data-comments="strategy"
@@ -874,10 +873,10 @@
   </div>
 </footer>
 
-<script src="../js/chartkit.js?v=2" defer></script>
-<script src="../js/dca.js?v=1" defer></script>
+<script src="../js/chartkit.js?v=3" defer></script>
+<script src="../js/dca.js?v=2" defer></script>
 <script src="../js/config.js?v=20" defer></script>
-<script src="../js/live.js?v=21" defer></script>
+<script src="../js/live.js?v=22" defer></script>
 <script src="../js/marks.js?v=4" defer></script>
 <script src="../js/comments.js?v=4" defer></script>
 </body>

@@ -269,13 +269,14 @@
       var rb = CK.text(s, rx + 6, T + 9, "real fund", { "text-anchor": "start", "font-size": "10.5" });
 
       // the money put in, and the holding
+      CK.area(s, vp, H - B, CK.K.cyan, 0.12);
       s.appendChild(el("path", { d: d2(mp), fill: "none", stroke: CK.K.ink, "stroke-width": "1.5", "stroke-dasharray": "5 4", "stroke-opacity": ".8" }));
       s.appendChild(el("path", { d: d2(vp), fill: "none", stroke: CK.K.cyan, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
       // where it starts and where each line ends
       s.appendChild(el("circle", { cx: vp[0][0], cy: vp[0][1], r: "3.5", fill: CK.K.ink, stroke: CK.K.card, "stroke-width": "1.5" }));
       var last = vp[n - 1], lastM = mp[n - 1];
-      s.appendChild(el("circle", { cx: last[0], cy: last[1], r: "4", fill: CK.K.cyan, stroke: CK.K.card, "stroke-width": "2" }));
+      CK.mark(s, last[0], last[1], CK.K.cyan, 4);
       var ends = [{ y: last[1], h: 15, str: endShort(V[n - 1]), fill: CK.txt(CK.K.cyan), w: "600" },
                   { y: lastM[1], h: 15, str: endShort(M[n - 1]) + " in", fill: CK.K.ink, w: "400" }];
       CK.spread(ends, T + 8, H - B - 6, 2);

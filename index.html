@@ -334,7 +334,7 @@
   }
 
   /* engine: the growth-of-$10k chart */
-  .cmp-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:30px 26px 20px}
+  .cmp-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:30px 26px 20px;box-shadow:0 1px 2px rgba(58,43,49,.05),0 18px 34px -26px rgba(58,43,49,.32)}
   .cmp-chart svg{width:100%;height:auto;display:block;overflow:visible}
   @media (max-width:560px){ .cmp-chart{padding:22px 14px 14px} }
   .cmp-legend{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:22px;font-size:13.5px;color:#5A4850}
@@ -391,7 +391,7 @@
   .ix-name{font-family:var(--display);font-size:27px;line-height:1.2}
   .ix-read{font-size:13.5px;line-height:1.5;color:#5A4850;min-height:1.5em}
   .ix-chart{padding:22px 16px 12px;touch-action:pan-y}
-  .ix-chart:empty{padding:0;border:0;background:none}   /* nothing drawn yet: no empty card, but still a width to draw at */
+  .ix-chart:empty{padding:0;border:0;background:none;box-shadow:none}   /* nothing drawn yet: no empty card, but still a width to draw at */
   @media (max-width:560px){ .ix-chart{padding:18px 10px 10px} .ix-name{font-size:24px} }
   .ix-key{font-size:13.5px;line-height:1.7;color:#5A4850;text-align:center;max-width:74ch;margin:22px auto 0}
   .ix-key i{display:inline-block;vertical-align:middle;margin-right:7px}
@@ -414,7 +414,9 @@
   .dp-key i.t0{margin-left:0}
   /* how it works: the ladder on both funds since they began (js/since.js) */
   .sn-key i.snk-val{width:20px;height:2px;background:var(--k-orange)}
-  .sn-key i.snk-put{width:20px;height:2px;background:var(--k-blue);margin-left:16px}
+  .sn-key i.snk-idx{width:22px;height:2px;background:repeating-linear-gradient(90deg,var(--k-blue) 0 5px,transparent 5px 8px);margin-left:16px}
+  .sn-key i.snk-put{width:20px;height:2px;background:#8A7A7E}
+  .sn-key i.snk-gap{margin-left:16px}
   .sn-state{font-size:14.5px;color:#5A4850}
   .dp-key i.t0{background:var(--k-up)} .dp-key i.t1{background:var(--k-h1)} .dp-key i.t2{background:var(--k-h2)} .dp-key i.t3{background:var(--k-h3)}
   .annual .pos{color:#2F6B33;font-weight:600}
@@ -493,7 +495,7 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">Sydney · A monthly journal</p>
     <h2 class="hero-h">Twenty years of investing, <em>written down as it happens</em>.</h2>
-    <p class="lede">I'm Tran. Every month I put US$800 into a 2&#215; Nasdaq-100 fund and US$800 into a 2&#215; S&amp;P 500 fund, following rules I wrote down before I started. Then I publish what happened, and what was going on in the markets that month. I'm not counting down to a retirement date and I have nothing to sell you. This is one experiment, running on money set aside for it.</p>
+    <p class="lede">I'm Tran. Every month I put US$800 into a 2&#215; Nasdaq-100 fund and US$800 into a 2&#215; S&amp;P 500 fund, following rules I wrote down before I started. Then I publish what happened and what the markets were doing that month. I am not selling anything. This is one experiment, run with money set aside for it.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="strategy/index.html">Read the strategy</a>
       <a class="btn btn-line" href="progress/index.html">See the numbers</a>
@@ -610,14 +612,14 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">The family of funds</p>
-    <h2>What these things actually are.</h2>
-    <p class="lede">Leveraged ETFs come in a small family. They all aim for a multiple of one index's daily move, and they are cheap to hold by the standards of anything geared. Here are the four people mention most, with what they track, what they cost, how big they are and how they have actually done.</p>
+    <h2>What these funds are.</h2>
+    <p class="lede">A leveraged ETF aims for a multiple of one index's move each day. These are the four best known, with what they track, what they cost, how big they are and how they have done.</p>
   </div>
 
   <div class="wrap">
     <div class="table-scroll">
       <table class="funds">
-        <caption>Fee and fund size are as at 20 November 2026, from ProShares. Fee is the net annual expense ratio, after the fee waiver ProShares applies. Before the waiver the four are 0.94%, 0.96%, 0.88% and 0.88%. Fund size is net assets, rounded. The three return columns come from Yahoo's monthly history and count distributions as reinvested. One year is the total return across that year. Five years and since start are annualised, so each is the yearly rate that compounds out to the total for the period, not the total itself. Because the periods land on month ends rather than exact anniversaries, these sit a little away from the figures ProShares publishes.</caption>
+        <caption>Fee and size are ProShares' figures for 20 November 2026. The fee is the net annual expense ratio, after ProShares' fee waiver. Before the waiver the four are 0.94%, 0.96%, 0.88% and 0.88%. Size is net assets, rounded. The three return columns are worked out from Yahoo's monthly history, with distributions reinvested. One year is the total return for that year. Five years and since start are yearly rates. The periods end on month ends, so the figures differ a little from the ones ProShares publishes.</caption>
         <thead><tr><th>Fund</th><th>Tracks</th><th>Fee</th><th>Started</th><th>Size</th><th>1 year<span class="hsub">total</span></th><th>5 years<span class="hsub">a year</span></th><th>Since start<span class="hsub">a year</span></th></tr></thead>
         <tbody>
           <tr><td class="band-name">TQQQ</td><td>Nasdaq-100<span class="fsub">3× daily</span></td><td>0.78%</td><td>Feb 2010</td><td>$24b</td><td id="f-TQQQ-1y">—</td><td id="f-TQQQ-5y">—</td><td id="f-TQQQ-all">—</td></tr>
@@ -628,7 +630,7 @@
       </table>
     </div>
     <p class="note" id="f-asof" style="margin-top:16px"></p>
-    <p style="margin-top:28px">All four come from the same place. ProShares, based in Bethesda, Maryland, has run leveraged and inverse funds since 2006 and lists more than 160 ETFs holding about $120 billion, which makes it the thirteenth largest ETF provider in the United States. TQQQ is its biggest single fund and the largest leveraged ETF in the world.</p>
+    <p style="margin-top:28px">All four are run by ProShares. Based in Bethesda, Maryland, it has run leveraged and inverse funds since 2006 and lists more than 160 ETFs holding about $120 billion, which makes it the thirteenth largest ETF provider in the United States. TQQQ is its biggest single fund and the largest leveraged ETF in the world.</p>
 
     <div class="clarify" id="inside" style="margin-top:34px">
       <p class="clarify-h">What is inside them</p>
@@ -650,21 +652,21 @@
       <p style="margin-top:22px">The money that is not in shares sits in Treasury bills and a money market fund. That is how a fund the size of TQQQ can promise three times a daily move without owning three times the stock.</p>
     </div>
     <div class="feenote" id="fees">
-      <p class="feenote-h">Where that fee actually goes</p>
-      <p>Nobody sends you a bill for it. An ETF takes its management fee out of its own assets, a little every day, which lowers the fund's net asset value. The market price follows that value. So QLD's 0.89% is not charged to you on top of the price, it is charged <em>inside</em> it.</p>
-      <p>Put plainly: when a fund shows $66.00, that $66.00 is already after the fee. If the fund had charged nothing, the price would have been slightly higher.</p>
-      <p>That is why this site never subtracts the management fee from the portfolio value. Doing so would count it twice, and the number on the Progress page would stop matching a broker statement. Instead the site estimates what the fee has cost and reports it as a separate line, so the drag is visible rather than buried. Brokerage is the opposite case, and a different thing entirely. The $3 is what my broking app charges to place the trade. It has nothing to do with ProShares or the fund. It leaves my own cash account on every buy, so it is deducted for real.</p>
+      <p class="feenote-h">Where the fee goes</p>
+      <p>An ETF takes its management fee out of its own assets, a little every day. That lowers the fund's net asset value, and the market price follows it. So QLD's 0.89% is already <em>inside</em> the price. Nobody sends a bill for it.</p>
+      <p>When a fund shows $66.00, that is after the fee. With no fee the price would be slightly higher.</p>
+      <p>So this site does not subtract the management fee from the portfolio value. That would count it twice, and the Progress page would no longer match a broker statement. The site estimates what the fee has cost and shows it on a line of its own. Brokerage is different. The $3 is what my broking app charges for each trade. It comes out of my cash on every buy, so it is subtracted.</p>
     </div>
 
-    <p style="margin-top:32px">The pattern is simple. Four versions of the same idea: pick an index, pick a multiple. Nasdaq-100 or S&amp;P 500, doubled or tripled. I want to sit at about twice the index and stay there with as little maintenance as possible, so I buy the two doubles: QLD on the Nasdaq-100 and SSO on the S&amp;P 500. The tier rules decide how fast the money goes in.</p>
+    <p style="margin-top:32px">The four are two indexes, each doubled or tripled. I want about twice the index with as little upkeep as possible, so I buy the two doubles: QLD on the Nasdaq-100 and SSO on the S&amp;P 500. The tier rules decide how fast the money goes in.</p>
   </div>
 
   <div class="wrap narrow">
     <div class="clarify">
-      <p class="clarify-h">One thing worth clearing up</p>
-      <p><strong>Holding a leveraged ETF is not the same as borrowing money to invest.</strong> When you buy on margin, you owe a debt, you pay interest on it, and if the market falls far enough your broker can force a sale to recover the loan. That is a margin call, and it is how leveraged individuals get wiped out at the worst possible moment.</p>
-      <p>A leveraged ETF works differently. The leverage lives inside the fund, built with swaps and futures on top of the shares it owns, and the fund manages it. You buy a share like any other share. The most you can ever lose is what you put in. There is no loan in your name, no interest bill arriving each month, and <strong>no margin call can come for you.</strong> If the fund falls 90%, your holding falls 90% and that is the end of it. Painful, but bounded.</p>
-      <p>That is the one genuine mercy of these funds, and it is why a strategy like mine is even thinkable. I can hold through an 80% drawdown without anyone forcing me out. A margin trader attempting the same thing would very likely be sold out near the bottom, which is the exact opposite of what the rules here tell me to do.</p>
+      <p class="clarify-h">Not the same as borrowing</p>
+      <p><strong>Holding a leveraged ETF is not the same as borrowing to invest.</strong> If you buy on margin you owe a debt and pay interest on it, and if the market falls far enough your broker can sell your shares to recover the loan. That is a margin call.</p>
+      <p>In a leveraged ETF the leverage is inside the fund, built with swaps and futures on top of the shares it owns. You buy a share like any other. The most you can lose is what you put in. There is no loan in your name, no interest bill and <strong>no margin call.</strong> If the fund falls 90%, your holding falls 90% and no further.</p>
+      <p>That is why a plan like mine is possible. I can hold through an 80% fall and nobody can force me out. A margin trader trying the same would probably be sold out near the bottom, which is when my rules tell me to buy.</p>
     </div>
   </div>
 </section>
@@ -674,45 +676,45 @@
     <span class="orn"></span>
     <p class="eyebrow">How it works</p>
     <h2>Dollar-cost averaging, with a plan for the dips.</h2>
-    <p class="lede">Two ideas doing one job. The first is deliberately dull. The second is what turns a falling market from something to dread into a schedule of larger purchases.</p>
+    <p class="lede">Two ideas work together. The first is the same amount every month. The second spends more of it when prices are lower.</p>
   </div>
   <div class="wrap">
     <div class="split">
       <div class="card card-old">
-        <p class="when">Every month, no exceptions</p>
+        <p class="when">Every month</p>
         <h3>Dollar-cost averaging</h3>
-        <p>A fixed US$800 goes into each fund every month, whatever the price is doing. It takes the decision I'm worst at, picking the right moment, off the table completely. Part of it buys shares now. The rest waits as cash.</p>
+        <p>A fixed US$800 goes into each fund every month, whatever the price is doing, so I never have to pick a moment. Part of it buys shares now. The rest waits as cash.</p>
       </div>
       <div class="card card-new">
-        <p class="when">Only as the market falls</p>
+        <p class="when">As the market falls</p>
         <h3>Buying the dips</h3>
-        <p>How much of that cash I deploy is set by one number: how far the fund sits below its high. Near the top I spend a little and let the reserve grow. The deeper the fall, the more I commit.</p>
+        <p>How much of that cash I spend depends on one number: how far the fund is below its record high. Near the high I spend a little and the reserve grows. The further it falls, the more I spend.</p>
       </div>
     </div>
 
     <div class="ladder">
       <div class="rung">
         <div class="rung-mark">Near the high</div>
-        <div class="rung-cond">Less than 20% below the record. The market is calm, or still climbing.</div>
+        <div class="rung-cond">Less than 20% below the record high.</div>
         <div class="rung-deploy">20%<small>of all cash on hand</small></div>
       </div>
       <div class="rung">
         <div class="rung-mark">−20%</div>
-        <div class="rung-cond">The first real pullback.</div>
+        <div class="rung-cond">A correction.</div>
         <div class="rung-deploy">33%</div>
       </div>
       <div class="rung">
         <div class="rung-mark">−40%</div>
-        <div class="rung-cond">A proper correction, the kind that makes headlines.</div>
+        <div class="rung-cond">A bear market.</div>
         <div class="rung-deploy">67%</div>
       </div>
       <div class="rung">
         <div class="rung-mark">−60% or worse</div>
-        <div class="rung-cond">A full crash.</div>
+        <div class="rung-cond">A crash.</div>
         <div class="rung-deploy">100%</div>
       </div>
     </div>
-    <p class="fine center ladder-note">Each figure is a share of all the cash on hand: this month's US$800 plus everything already waiting in reserve, with the interest it has earned. Whole shares only, and the remainder rolls into next month. Brokerage of $3 a buy, charged by my broking app rather than the fund, comes out of the cash separately. Drawdown is measured from each fund's own record high, the highest price it has traded, taken live from Yahoo Finance: QLD's <span data-hwm="QLD">record high</span> and SSO's <span data-hwm="SSO">record high</span>. The price on the other side of that sum is the fund's last close before I buy.</p>
+    <p class="fine center ladder-note">Each figure is a share of all the cash on hand: this month's US$800 plus what is waiting in reserve, with the interest it has earned. Whole shares only, and the rest carries into next month. Brokerage of $3 a buy, charged by my broking app and not the fund, comes out of the cash separately. The fall is measured from each fund's record high, the highest price it has traded, taken live from Yahoo Finance: QLD's <span data-hwm="QLD">record high</span> and SSO's <span data-hwm="SSO">record high</span>. It is measured to the fund's last close before I buy.</p>
   </div>
 
   <div class="wrap narrow" id="fall-2022">
@@ -755,7 +757,7 @@
 
   <div class="wrap narrow" id="since-2006">
     <h3 class="dp-h">And every month since the two funds began.</h3>
-    <p>2022 is one fall, and I picked it because it started at a high. SSO and QLD both began trading in June 2006, a little over a year before the financial crisis, so there is a longer test than that. Each chart below starts with nothing and puts <span id="sn-monthly">US$800</span> into one fund on the first trading day of every month, from <span id="sn-from">July 2006</span> to this month, spent by the ladder above. The orange line is what the holding was worth at each month's end, shares and reserve together. The blue line is the money that had gone in.</p>
+    <p>2022 is one fall, chosen because it began at a high. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$800</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Orange is what the holding was worth at each month's end, shares and reserve together. Dashed blue is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Grey is the money put in.</p>
     <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
   </div>
 
@@ -770,12 +772,12 @@
         <div class="cmp-chart ix-chart" id="sn-qld"></div>
       </figure>
     </div>
-    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>Worth at each month's end</span> <span><i class="snk-put"></i>Money put in</span><br><span><i class="ixk-fall"></i>Worth less than had gone in</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
+    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>SSO or QLD, by the ladder</span> <span><i class="snk-idx"></i>The same money in SPY or QQQ</span><br><span><i class="snk-put"></i>Money put in</span> <span><i class="ixk-fall snk-gap"></i>SSO or QLD worth less than that</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
   </div>
 
   <div class="wrap narrow" id="sn-words" hidden>
     <div id="sn-out"></div>
-    <p class="cmp-note">Every price is from Yahoo Finance's monthly history for the fund, read each time this page loads, on today's share count. Nothing is stored here, so the right-hand end moves with the market and this month's figure is the latest price, not a month-end. Each buy is sized and filled at the last close of the month before, as in the charts of 2022 above. The ladder measures that close against the highest price the fund had traded up to then. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. I started buying in August 2026, so every month before that is a rule applied to past prices and not something I did. This is arithmetic on the past, not a forecast and not advice.</p>
+    <p class="cmp-note">Prices are Yahoo Finance's monthly history for the four funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures SSO's or QLD's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days, with the same reserve beside them. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started buying in August 2026, so everything before that is a rule applied to past prices. This is arithmetic on the past, not a forecast and not advice.</p>
   </div>
 </section>
 
@@ -783,7 +785,7 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">The engine</p>
-    <h2>Three times the day, not three times the decade.</h2>
+    <h2>A daily multiple, compounded for fifteen years.</h2>
     <p class="lede">A leveraged fund aims for a multiple of its index's move on a single day, then resets and does it again tomorrow. TQQQ targets three times the Nasdaq-100, QLD targets two. Because those daily results compound on one another, a long climb carries the fund far past a plain multiple of the index. Here is what $10,000 became in the plain index, in the 2× and 3× funds on it, and in a line showing what tripling the index would have produced. All four start from the same point on the left.</p>
   </div>
 
@@ -818,8 +820,8 @@
       </table>
     </div>
 
-    <p style="margin-top:34px">QQQ, the plain tracker, turned $10,000 into about $129,000. Tripling that return would have reached roughly $366,000. The 2× fund on the same index reached about $565,000. TQQQ actually reached about $1.44 million. That is not three times QQQ. It is about eleven times it, and about four times what tripling the index implies. The daily reset, compounding day after day through one of the strongest runs the Nasdaq has ever had, is the whole reason. (This is a lump sum left untouched, to show the fund's own behaviour. My actual plan buys a fixed amount every month instead, which behaves quite differently. That is what the <a href="progress/index.html">Progress page</a> tracks.)</p>
-    <p>It cuts both ways, and hard. Look at 2022: the index fell 33% and TQQQ fell 79%, wiping out four fifths of a balance in a single year. The same compounding that built the tall line hollows the fund out in any market that chops sideways or falls. That is the <a href="strategy/index.html">risk this whole plan is built around</a>, not a footnote to it. What a fall far worse than that did to one purchase made at the top in 2000, and to someone who kept buying every month, is <a href="strategy/index.html#dca">on the Strategy page</a>.</p>
+    <p style="margin-top:34px">QQQ turned $10,000 into about $129,000. Tripling that return would have reached about $366,000. QLD, the 2× fund on the same index, reached about $565,000, and TQQQ about $1.44 million. That is about eleven times QQQ, and about four times what tripling the index would give. The reason is the daily reset, compounding through one of the strongest runs the Nasdaq has had. This is one sum left untouched, to show how the funds behave. My plan buys a fixed amount every month, which behaves differently, and the <a href="progress/index.html">Progress page</a> tracks that.</p>
+    <p>It works the other way too. In 2022 the index fell 33% and TQQQ fell 79%, four fifths of a balance in one year. The same compounding wears the fund down in a market that falls or goes sideways. That is the <a href="strategy/index.html">main risk in this plan</a>. What a far worse fall did to one purchase made at the top in 2000, and to someone who kept buying every month, is <a href="strategy/index.html#dca">on the Strategy page</a>.</p>
     <p class="cmp-note">A single $10,000 left alone from the end of 2010, distributions reinvested, with nothing added. QQQ, QLD and TQQQ are Yahoo Finance annual total returns, compounded, and the series stops at the end of 2025, the last complete year. 3× QQQ triples QQQ's growth and is not a fund you can buy. A log scale is used because the end values are too far apart to show on a straight one. Figures ignore brokerage, currency conversion and tax.</p>
   </div>
 </section>
@@ -830,7 +832,7 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">Where to start</p>
-    <h2>Three pages, and nothing to buy.</h2>
+    <h2>Three pages to read next.</h2>
   </div>
   <div class="wrap">
     <div class="doors">
@@ -847,7 +849,7 @@
       <a class="door" href="updates/index.html">
         <div class="k">The commentary</div>
         <h3>Journal</h3>
-        <p>What I actually did, how it felt, and what the market was doing that month. Short in the quiet months, longer in the ugly ones.</p>
+        <p>What I did, how it felt, and what the market was doing that month.</p>
       </a>
     </div>
   </div>
@@ -873,7 +875,7 @@
     <div class="foot-mark"><img class="mk" src="mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
     <p>The information here is general in nature and does not take into account your objectives, financial situation or needs. Before acting on anything you read, consider whether it is appropriate for you, read the relevant Product Disclosure Statement, and seek advice from a licensed financial adviser and a registered tax agent, particularly regarding the 2027 capital gains transitional rules.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because both funds are US-listed and I contribute a fixed US$800 to each of them every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD and 0.84% for SSO, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The AUD cost of that varies with the exchange rate, and that movement is part of my return whether I like it or not.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because both funds are US-listed and I contribute a fixed US$800 to each of them every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD and 0.84% for SSO, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
     <p class="foot-links"><a href="privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
@@ -883,16 +885,16 @@
 <script src="js/config.js?v=20" defer></script>
 <script src="js/data.js?v=18" defer></script>
 <script src="js/engine.js?v=15" defer></script>
-<script src="js/live.js?v=21" defer></script>
+<script src="js/live.js?v=22" defer></script>
 <script src="js/funds.js?v=2" defer></script>
 <script src="js/signal.js?v=15" defer></script>
 <script src="js/marks.js?v=4" defer></script>
 
-<script src="js/chartkit.js?v=2" defer></script>
-<script src="js/indexes.js?v=1" defer></script>
-<script src="js/dips.js?v=1" defer></script>
-<script src="js/since.js?v=1" defer></script>
-<script src="js/compare.js?v=17" defer></script>
+<script src="js/chartkit.js?v=3" defer></script>
+<script src="js/indexes.js?v=2" defer></script>
+<script src="js/dips.js?v=2" defer></script>
+<script src="js/since.js?v=5" defer></script>
+<script src="js/compare.js?v=18" defer></script>
 <script src="js/comments.js?v=4" defer></script>
 </body>
 </html>

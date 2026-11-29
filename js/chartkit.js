@@ -233,6 +233,51 @@
     return "url(#" + id + ")";
   }
 
+  /* The soft fill under a line, down to a level: strongest at the line's
+     highest point and gone by the level. pts is the line as [x, y]. It goes
+     in before the line, so the line is drawn over it. */
+  function area(s, pts, base, colour, strength) {
+    if (!pts || pts.length < 2) return null;
+    var top = Infinity;
+    pts.forEach(function (p) { if (p[1] < top) top = p[1]; });
+    if (!(base > top + 1)) return null;
+    var a = strength === undefined ? 0.15 : strength;
+    var fill = wash(s, colour, top, base, [[0, a], [1, 0]]);
+    var d = "M" + pts[0][0].toFixed(1) + "," + base.toFixed(1) + " " +
+      pts.map(function (q) { return "L" + q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") +
+      " L" + pts[pts.length - 1][0].toFixed(1) + "," + base.toFixed(1) + " Z";
+    var path = el("path", { d: d, fill: fill, stroke: "none" });
+    s.appendChild(path);
+    return path;
+  }
+
+  /* The marker where a line ends, or on a point that matters: the dot on a
+     ring of the card's colour, with a soft halo of its own colour round it. */
+  function mark(s, x, y, colour, r) {
+    var rad = r || 4;
+    s.appendChild(el("circle", { cx: (+x).toFixed(1), cy: (+y).toFixed(1), r: (rad + 3).toFixed(1), fill: colour, "fill-opacity": ".2" }));
+    var c = el("circle", { cx: (+x).toFixed(1), cy: (+y).toFixed(1), r: String(rad), fill: colour, stroke: K.card, "stroke-width": "2" });
+    s.appendChild(c);
+    return c;
+  }
+
+  /* A shaded stretch of the plot, such as a fall or the months a holding was
+     under water: a wash that is lightest at the top, with its upper corners
+     rounded. */
+  function band(s, x, w, y0, y1, colour, strength) {
+    var a = strength === undefined ? 0.1 : strength;
+    var r = Math.max(0, Math.min(4, w / 2));
+    var x1 = x + w;
+    var d = "M" + x.toFixed(1) + "," + y1.toFixed(1) + " V" + (y0 + r).toFixed(1) +
+      " Q" + x.toFixed(1) + "," + y0.toFixed(1) + " " + (x + r).toFixed(1) + "," + y0.toFixed(1) +
+      " H" + (x1 - r).toFixed(1) +
+      " Q" + x1.toFixed(1) + "," + y0.toFixed(1) + " " + x1.toFixed(1) + "," + (y0 + r).toFixed(1) +
+      " V" + y1.toFixed(1) + " Z";
+    var path = el("path", { d: d, fill: wash(s, colour || K.ink, y0, y1, [[0, a * 0.4], [1, a]]), stroke: "none" });
+    s.appendChild(path);
+    return path;
+  }
+
   /* Draw at the width the chart is shown at, and again when that changes.
      wide is the width the chart was designed at: a host that wide or wider
      gets exactly that drawing, scaled up as before. Narrower, the drawing is
@@ -276,5 +321,5 @@
   window.TTF_CHART = { K: K, FONT: FONT, txt: txt, el: el, svg: svg, text: text, box: box,
                        bounds: bounds, plate: plate, keepIn: keepIn, spread: spread,
                        crosses: crosses, overlap: overlap, caption: caption, thin: thin,
-                       wash: wash, fit: fit, clear: clear };
+                       wash: wash, area: area, mark: mark, band: band, fit: fit, clear: clear };
 })();
