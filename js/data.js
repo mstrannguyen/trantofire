@@ -62,7 +62,7 @@ window.TTF_DATA = [
   { month: "2026-09", price: 90.24 },
   { month: "2026-10", price: 95.27, date: "2026-10-14" },
   { month: "2026-11", price: 82.59, fill: 83.69, date: "2026-11-02" },
-  // { month: "2026-12", price: 0.00 },
+  { month: "2026-12", price: 73.35, fill: 75.59, date: "2026-12-01" },
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },
@@ -366,7 +366,7 @@ window.TTF_DATA_SSO = [
   { month: "2026-10", price: 69.98, date: "2026-10-14" },
   { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02", shares: 6,
     note: "Sized at the limit price instead of the last close" },
-  // { month: "2026-12", price: 0.00 },
+  { month: "2026-12", price: 62.74, fill: 63.87, date: "2026-12-01" },
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },

@@ -97,6 +97,71 @@
 window.TTF_JOURNAL = [
 
   {
+    month: "2026-12",
+    title: "QLD's first Dip month, after the worst November since 2008",
+    mood:  "QLD on the first rung, SSO on baseline",
+
+    body: [
+      "QLD is on the first rung for the first time since the log began. Its last close of November was more than 20% under its record, so the ladder released a third of the QLD cash instead of a fifth. Last month's entry said another bad stretch for tech would do that, and November was one. SSO fell as well but is still inside the baseline band, for a fifth month, and a fifth of its cash went in.",
+
+      "Both orders went in on 1 December and both filled above the last close. The market opened the month with a rally, the Nasdaq Composite up 1.3% on the day and the S&P 500 up 0.8%, so the shares cost more than the price the buys were sized at. The rules size a buy at the last close and the fill only decides what the shares cost. Both share counts are the ones the rules called for, and the difference came out of each reserve."
+    ],
+
+    macro: {
+      heading: "Markets and macro",
+
+      body: [
+        "November was the worst November for US shares since 2008. The Nasdaq-100 finished it about 4.6% lower, the S&P 500 3.1% and the Dow 1.8%, and those figures hide most of what happened. All three indexes were more than 10% below their records at some point. At the close on 20 November the Nasdaq Composite stood about 18% under its October record and had briefly given up its whole gain for 2026. The S&P 500 then had its best week since April 2025, and the Nasdaq-100 ended the month about 13% under its record close of 6 October.",
+
+        "It began with the midterm elections on 3 November, in which Democrats won both chambers of Congress. Shares rallied the next day and the Dow rose about 3%. On Thursday 5 November the rally reversed. The Nasdaq-100 fell 6.3%, the Nasdaq Composite 5.5% and the S&P 500 4.4%, and the Philadelphia Semiconductor Index lost about 12%. The fear was that a Democratic Congress, and curbs from states and councils, would slow the building of AI data centres. TheStreet called it the worst day after a midterm election on record.",
+
+        "Then came Nvidia, which is nearly 6% of the S&P 500. On 12 November its board announced that Jensen Huang had resigned as chief executive during a board investigation, and the chief financial officer, Colette Kress, took over. Five days later the company reported record quarterly revenue of $115.8 billion, more than double a year earlier, and the selling went on. The S&P 500 fell for seven sessions in a row to 20 November, its longest run since February 2020, and the Nasdaq Composite lost 10% that week, its worst week since March 2020. Nvidia fell to its lowest since June 2025. On Monday 23 November the board reinstated Huang. Nvidia rose about 32% that day, the Nasdaq Composite 6.5% and the S&P 500 4.7%, the best day for both indexes since April 2025. Nvidia still finished November about a quarter lower.",
+
+        "Two other things belong in the record. Anthropic priced its listing at $83 a share on 18 November, the largest share offering on record. The shares fell below that price within a week and then recovered. And on 25 November the White House proposed new tariffs on 14 trading partners, China, Japan and the European Union among them, with a public hearing set for 25 January.",
+
+        "The Fed did not meet in November, and the data all pointed one way. Employers added 165,000 jobs in October against the 65,000 expected, and unemployment eased to 4.1%. On 10 November consumer prices came in 0.4% higher for October and core prices 0.3% higher, each a tenth above forecasts. There was no annual rate, because the 2025 shutdown left no October prices to compare with, so September's 3.7% is still the last official figure. The ten-year Treasury yield rose to 5.00% that day and went above 5.1% in the middle of the month. Governor Christopher Waller said a half-point rise should be considered in December. Futures put the odds of a December hike at 67% on 5 November and at 100% a week later. The Fed meets on 8 and 9 December with its range at 3.75 to 4.00%, and a quarter point is what is priced. The ten-year came back down in the last two weeks and finished the month at 4.93%, almost where it began.",
+
+        "Oil fell by nearly a fifth, and not because the war ended. The war with Iran is nine months old. Brent settled at $117.64 on 30 October, its highest since April, and at $95.66 on 30 November, just under 19% lower. US crude lost almost 21%, its largest monthly fall since March 2020. Gulf producers kept exporting through the attacks, and on 10 November Brent went below $90 for the first time since August when President Trump held off further strikes. Two days later he wrote that the United States does not need a deal with Iran. Tankers are still being attacked in the Strait of Hormuz, the US blockade of Iranian ports continues, and in the last days of the month the fighting between Saudi Arabia and the Houthis escalated.",
+
+        "At home the RBA raised the cash rate to 4.85% on 3 November, its fifth rise this year and the highest rate since 2008. The vote was 6 to 3, with three members wanting to hold. The bank now expects inflation to stay above 3% until late 2027, about three quarters later than it forecast in August. On 25 November the ABS reported that consumer prices rose 4.9% in the year to October, up from 4.3%. Electricity was up 25.2% now that last year's rebates have ended, and transport 10.6% on the price of fuel. The trimmed mean, which left fuel out this month, rose to 3.8% from 3.6%. The board meets again on 8 December, and 35 of the 37 forecasters in Finder's survey expect it to hold.",
+
+        "For these two funds the month did two things. It took QLD down to the first rung. Nvidia and the other chipmakers are a much bigger share of the Nasdaq-100 than of the S&P 500, so the same month cost that index more, and QLD about twice that again. It also showed what a month like this costs a 2x fund on top of the index's fall. A fund that resets its leverage every day loses a little extra when the index swings hard in both directions, and November had a 6% fall in a day, a 10% fall in a week and a 6% rise in a day. QLD's last close of November was about 11% under its last close of October, where twice the Nasdaq-100's fall is about 9%. SSO's was about 7% under, against about 6%.",
+
+        "QLD moved to the first rung. SSO stayed on the baseline tier."
+      ],
+
+      table: {
+        caption: "The rates behind the month.",
+        head: [ "", "Level", "For context" ],
+        rows: [
+          [ "Fed funds",       "3.75 to 4.00%", "no meeting, next is 8 to 9 December" ],
+          [ "US CPI",          "0.4%",          "October on September, no annual rate" ],
+          [ "Ten-year yield",  "4.93%",         "from 4.94%, above 5.1% mid-month" ],
+          [ "Brent crude",     "$95.66",        "down from $117.64" ],
+          [ "RBA cash rate",   "4.85%",         "fifth rise of 2026" ],
+          [ "Australian CPI",  "4.9%",          "up from 4.3%" ]
+        ],
+        note: "US CPI is for October, published on 10 November. The ten-year is the 30 November close against the end of October. Brent is the front-month settlement on 30 November against 30 October. The RBA rise was on 3 November. Australian CPI is for the year to October, published on 25 November."
+      },
+
+      chart: {
+        title: "November, by index",
+        bars: [
+          { label: "Nasdaq-100", value: -4.6 },
+          { label: "S&P 500",    value: -3.1 },
+          { label: "Dow",        value: -1.8 }
+        ],
+        suffix: "%",
+        decimals: 1,
+        plus: true,
+        note: "Calendar November. The Nasdaq-100 figure is rounded, since sources put it between -4.5% and -4.7%. The buys happen on their own day, so the fund prices logged here will not line up with these figures."
+      },
+
+      note: "Sources: Chase, TheStreet and The Boston Report on the month's index figures, The Weekend Spread, Yahoo Finance and 24/7 Wall St. on the Nasdaq-100 and the ten-year yield, Yahoo Finance on 4 and 5 November, Reuters on the Nasdaq's month, Nvidia and Anthropic, CBS News on Nvidia's board, The Motley Fool on the jobs report, the odds of a hike, Governor Waller and 1 December, the Bureau of Labor Statistics via Wichita Liberty on October's CPI, Reuters on oil at the end of the month, Hormuz Now on Brent in October and the war, the ABC and SBS on the RBA, the ABS on Australian inflation, and Finder on the December forecasts."
+    }
+  },
+
+  {
     month: "2026-11",
     title: "A record on 6 October, then earnings week",
     mood:  "Baseline on both, QLD near the first rung",
