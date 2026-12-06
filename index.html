@@ -416,6 +416,7 @@
   .sn-key i.snk-val{width:20px;height:2px;background:var(--k-orange)}
   .sn-key i.snk-idx{width:22px;height:2px;background:repeating-linear-gradient(90deg,var(--k-blue) 0 5px,transparent 5px 8px);margin-left:16px}
   .sn-key i.snk-put{width:20px;height:2px;background:#8A7A7E}
+  .sn-key i.snk-tri{width:20px;height:2px;background:var(--k-cyan)}
   .sn-key i.snk-gap{margin-left:16px}
   .sn-state{font-size:14.5px;color:#5A4850}
   .dp-key i.t0{background:var(--k-up)} .dp-key i.t1{background:var(--k-h1)} .dp-key i.t2{background:var(--k-h2)} .dp-key i.t3{background:var(--k-h3)}
@@ -757,27 +758,27 @@
 
   <div class="wrap narrow" id="since-2006">
     <h3 class="dp-h">And every month since the two funds began.</h3>
-    <p>2022 is one fall, chosen because it began at a high. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$800</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Orange is what the holding was worth at each month's end, shares and reserve together. Dashed blue is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Grey is the money put in.</p>
+    <p>2022 is one fall, chosen because it began at a high. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$800</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Orange is what SSO or QLD was worth at each month's end, shares and reserve together. Dashed blue is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Teal is the same ladder and the same monthly amount in UPRO or TQQQ, the 3× fund on the same index. It is there for comparison. UPRO only began in June 2009 and TQQQ in February 2010, so left of the dotted line each is rebuilt from its index. Grey is the money put in.</p>
     <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
   </div>
 
   <div class="wrap" id="sn-figs" hidden>
     <div class="ix-grid dp-grid">
       <figure class="ix-fig">
-        <figcaption><span class="ix-name">SSO</span><span class="ix-read" id="sn-sso-read"></span></figcaption>
+        <figcaption><span class="ix-name">SSO, beside SPY and UPRO</span><span class="ix-read" id="sn-sso-read"></span></figcaption>
         <div class="cmp-chart ix-chart" id="sn-sso"></div>
       </figure>
       <figure class="ix-fig">
-        <figcaption><span class="ix-name">QLD</span><span class="ix-read" id="sn-qld-read"></span></figcaption>
+        <figcaption><span class="ix-name">QLD, beside QQQ and TQQQ</span><span class="ix-read" id="sn-qld-read"></span></figcaption>
         <div class="cmp-chart ix-chart" id="sn-qld"></div>
       </figure>
     </div>
-    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>SSO or QLD, by the ladder</span> <span><i class="snk-idx"></i>The same money in SPY or QQQ</span><br><span><i class="snk-put"></i>Money put in</span> <span><i class="ixk-fall snk-gap"></i>SSO or QLD worth less than that</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
+    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>SSO or QLD, by the ladder</span> <span><i class="snk-idx"></i>The same money in SPY or QQQ</span><br><span><i class="snk-tri"></i>UPRO or TQQQ, by the same ladder</span><br><span><i class="snk-put"></i>Money put in</span> <span><i class="ixk-fall snk-gap"></i>SSO or QLD worth less than that</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's SSO or QLD buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Left of the dotted line UPRO or TQQQ is rebuilt from SPY or QQQ, because UPRO only began in June 2009 and TQQQ in February 2010.<br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
   </div>
 
   <div class="wrap narrow" id="sn-words" hidden>
     <div id="sn-out"></div>
-    <p class="cmp-note">Prices are Yahoo Finance's monthly history for the four funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures SSO's or QLD's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days, with the same reserve beside them. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started buying in August 2026, so everything before that is a rule applied to past prices. This is arithmetic on the past, not a forecast and not advice.</p>
+    <p class="cmp-note">Prices are Yahoo Finance's monthly history for the six funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures a fund's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days as SSO and QLD, with the same reserve beside them. UPRO and TQQQ run the ladder on their own prices and keep their own reserve. UPRO began on 25 June 2009 and TQQQ on 11 February 2010. Before that each is rebuilt from SPY's or QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.53% a year for UPRO, or 0.47% for TQQQ, for what the swaps cost. Each of those two figures is the one that makes the same sum, run from the fund's first day to the end of 2025, land on the real fund's result. The rebuilt months are my arithmetic and not prices anyone traded at. They are the only prices in these two charts that are not read from Yahoo. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started buying in August 2026, so everything before that is a rule applied to past prices. This is arithmetic on the past, not a forecast and not advice.</p>
   </div>
 </section>
 
@@ -893,7 +894,7 @@
 <script src="js/chartkit.js?v=3" defer></script>
 <script src="js/indexes.js?v=2" defer></script>
 <script src="js/dips.js?v=2" defer></script>
-<script src="js/since.js?v=5" defer></script>
+<script src="js/since.js?v=8" defer></script>
 <script src="js/compare.js?v=18" defer></script>
 <script src="js/comments.js?v=4" defer></script>
 </body>

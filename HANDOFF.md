@@ -192,11 +192,12 @@ happened and what it did to the position, not just a column of prices.
   QLD through its fall of 2022, spent plainly and spent by the ladder. QLD's
   30 month-end closes are typed into the file and the ladder comes from
   `TTF_ENGINE.tierFor`. See "The fall of 2022" below
-- `js/since.js` — the two charts under them: US$800 a month into SSO and
-  into QLD by the ladder, every month since the funds began in June 2006,
-  beside the same money in SPY and in QQQ. Nothing is typed into the file.
-  The prices are Yahoo's monthly history, read on every load. See "Every
-  month since 2006" below
+- `js/since.js` — the two charts under them: US$800 a month by the ladder,
+  every month since SSO and QLD began in June 2006, three funds on each
+  index: SSO beside SPY and UPRO, and QLD beside QQQ and TQQQ. UPRO and TQQQ
+  are rebuilt from SPY and QQQ before they existed, and those rebuilt months
+  are the only prices typed into the file. Every other price is Yahoo's
+  monthly history, read on every load. See "Every month since 2006" below
 - `js/chartkit.js` — what every chart shares (`TTF_CHART`). The colours, read
   from the `--k-*` variables in each page's `:root`. `fit()` draws a chart at
   the width it is shown at and again when that changes. `plate()` puts a white
@@ -237,7 +238,8 @@ Home, Strategy, Progress, Journal, My Story, Privacy.
 Home runs: the signal now, the overview, the four facts in a strip, The two
 indexes, The family of funds, How it works (the two ideas, the ladder, both
 of them in QLD's fall of 2022, then the ladder on both funds every month
-since 2006 beside SPY and QQQ), The engine, Where to start, Comments.
+since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), The
+engine, Where to start, Comments.
 
 Two sections were taken off Home on 22 Nov 2026 at the owner's request. "What
 I'm trying" said the plan holds most of the money in cash near a high, and
@@ -474,41 +476,101 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
 - **Colours**: orange is the fund, blue the record high, and the rung colours
   are the tier colours. The bars under "Dollar-cost averaging" are ink
 
-## Every month since 2006 (Home, "How it works", added 29 Nov 2026)
+## Every month since 2006 (Home, "How it works", added 29 Nov 2026, 3x funds added 6 Dec 2026)
 
 Under the two charts of 2022, the ladder is run on both of the plan's funds
 for as long as they have traded, beside the same money in the unleveraged
-fund on the same index. SSO and QLD both began in June 2006. Two charts, one
-for each fund, each starting with nothing and putting in US$800 on the first
-trading day of every month from July 2006 to the month the page is opened
-in. Three lines on each:
+fund on the same index and the same ladder in the 3x fund on it. SSO and QLD
+both began in June 2006. Two charts, one for each fund, each starting with
+nothing and putting in US$800 on the first trading day of every month from
+July 2006 to the month the page is opened in. Four lines on each:
 
 - **orange**: SSO or QLD by the ladder, shares and reserve together, at each
   month's end
 - **dashed blue**: the same dollars on the same days in SPY (beside SSO) or
   QQQ (beside QLD), with the same reserve beside them. Dashed as the
   unleveraged fund's line is on Progress
+- **teal**: the same ladder and the same US$800 a month in UPRO (beside SSO)
+  or TQQQ (beside QLD), on its own prices with its own reserve. Teal is the
+  site's 3x colour. A comparison only
 - **grey**: the money put in
 
 The grey shading is the months SSO or QLD was worth less than had gone in,
 and the red dot is the month it stood furthest under. The strip along the
-foot is the rung each month's buy was on. A table and two paragraphs give
-the result. The anchor is `#since-2006`.
+foot is the rung each month's SSO or QLD buy was on. A dotted line marks the
+3x fund's first month. A table and three paragraphs give the result. The
+anchor is `#since-2006`.
 
-- **Nothing is typed in.** `js/since.js` holds no prices and no results. It
-  reads four monthly histories from Yahoo through `TTF_LIVE.series`: SSO's
-  and QLD's, which Home already loads for the signal and the fund table, and
-  QQQ's and SPY's. `/api/price-spy` was added to `_redirects` and `SPY` to
-  `ROUTES` in `js/live.js` for this block, and nothing else uses them. Every
-  figure on the page for this block is worked out in the reader's browser:
-  the two captions, the table, the two paragraphs, and the month and the
-  amount in the paragraph above the charts. There is nothing to update each
-  month or each year. The right-hand end is Yahoo's latest price, so the
-  last point moves with the market
-- **If Yahoo does not answer** for any of the four, or sends a history with
-  a missing month, a month-end close more than half again above or below
-  both its neighbours, or no adjusted prices, nothing is drawn and one line
-  says so. There is no stored copy to fall back on. That is the site's rule
+- **UPRO and TQQQ start with the others, rebuilt before they existed** (6 Dec
+  2026, the owner's call: "use the original graph but simulated for upro and
+  tqqq so they all start at the same time since sso and qld inception").
+  UPRO began on 25 June 2009 and TQQQ on 11 February 2010. Before those days
+  each is rebuilt from SPY's or QQQ's adjusted closes the way `js/dca.js`
+  rebuilds TQQQ for the Strategy page: three times each day's move, less
+  0.95% a year for the fee, less twice (the federal funds rate + a spread) a
+  year for what the swaps cost, a 252nd of the yearly cost each day. The
+  federal funds rate is the same yearly average (4.97% in 2006, 5.02, 1.92,
+  0.16, and 0.18 in 2010). The spread is 0.471% for TQQQ, Strategy's figure,
+  and 0.530% for UPRO, fitted the same way: with it the same sum from 25 June
+  2009 to the end of 2025 multiplies 102.0 times, as the real fund did, and
+  its falls of 2011, 2018, 2020 and 2022 come out within two thirds of a
+  point of the real ones (the widest is 2020: 76.2% rebuilt, 76.8% real).
+  The rebuilt fund is scaled to meet the real one at its first close. The
+  TQQQ months are the Strategy series: all 44 month-ends match `js/dca.js`
+  to better than one part in a million. If the formula changes, change it in
+  both files
+- **What is typed in.** `REBUILT` in `js/since.js` holds, for each month
+  from June 2006 to the month before the fund's first, the rebuilt fund's
+  last close and its highest close, as multiples of the real fund's close at
+  the end of its first month (June 2009 for UPRO, February 2010 for TQQQ):
+  36 months for UPRO and 44 for TQQQ, to seven significant figures. June
+  2006 is counted from the 21st, the day SSO and QLD began. They are
+  multiples so that a share split changes nothing: the page multiplies them
+  by Yahoo's close and adjusted close for that first month. The high is the
+  highest close, because the rebuild has no prices within a day. These
+  months are history and need no upkeep
+- **The dotted line** on each chart is the 3x fund's first month, as on the
+  Strategy charts, and the key says the fund is rebuilt to the left of it.
+  The read-out under a pointer adds "(rebuilt)" there
+- **UPRO and TQQQ are a comparison.** They are not part of the plan and the
+  page never says they are. Their result is in each caption and the third
+  paragraph under the table. That paragraph says neither fund existed in
+  2006 and that nobody lived through the rebuilt part, then gives how far
+  under the money put in each went, the deepest fall of each leveraged
+  fund's price from one month's end to a later one, and what 2022 did to
+  each 3x holding. Keep all of that beside the result
+- **Two versions made on 5 Dec 2026 were not kept.** One started UPRO's and
+  TQQQ's lines the month after each fund began, with nothing rebuilt. The
+  other started all six funds together in March 2010, the month after TQQQ
+  began. Neither was uploaded. Do not go back to either unless asked
+- **Each fund's own record high.** The ladder measures a fund's close
+  against the highest price that fund had traded up to then. For UPRO and
+  TQQQ the rebuilt months count, so their highs of 2007 stand as the record
+  for years after the real funds began
+
+- **Nothing else is typed in.** `js/since.js` holds no real prices and no
+  results. It reads six monthly histories from Yahoo through
+  `TTF_LIVE.series`: SSO's and QLD's, which Home already loads for the signal
+  and the fund table, QQQ's and SPY's, and UPRO's and TQQQ's. `/api/price-spy`
+  was added to `_redirects` and `SPY` to `ROUTES` in `js/live.js` for this
+  block, and nothing else uses them. UPRO's and TQQQ's come through
+  `/api/price-upro` and `/api/price`, which the site already had. Every figure
+  on the page for this block is worked out in the reader's browser: the two
+  captions, the table, the three paragraphs, and the month and the amount in
+  the paragraph above the charts. There is nothing to update each month or
+  each year. The right-hand end is Yahoo's latest price, so the last point
+  moves with the market
+- **If Yahoo does not answer** for any of the six, or sends a history with
+  a missing month, a month-end close that cannot be right, or no adjusted
+  prices, nothing is drawn and one line says so. A close cannot be right if
+  it is more than 1.5 times both its neighbours or under both by as much.
+  For UPRO and TQQQ that is 1.75 times, because a 3x fund's real month-ends
+  have come as close as 1.46 (TQQQ, March 2020). Nothing is drawn either if
+  SSO or QLD does not begin in June 2006, or UPRO or TQQQ in the month its
+  rebuilt months lead up to: a history that begins anywhere else arrived cut
+  short. SPY and QQQ are checked from June 2006. A history one month behind
+  the newest is allowed and the charts end a month earlier. There is no
+  stored copy of the real prices to fall back on. That is the site's rule
   and it is deliberate. Do not add one
 - **The rule is the engine's** (`TTF_ENGINE.tierFor`) and the US$800 is
   `CONTRIBUTION` in `js/config.js`. If either fund's contribution changes,
@@ -524,35 +586,47 @@ the result. The anchor is `#since-2006`.
 - **Distributions are counted here.** Where the site prices a buy (Progress,
   the Journal, the charts of 2022) it uses the plain close and says
   distributions are left out. Over a few months that hardly matters. Over
-  twenty years it does, and SPY and QQQ pay more than SSO and QLD, so
-  leaving them out would flatter the leveraged side. Each buy grows by
+  twenty years it does, and SPY and QQQ pay more than SSO and QLD, so leaving
+  them out would flatter the leveraged side. The rebuilt months are made from
+  the index fund's adjusted closes, so they count them too. Each buy grows by
   Yahoo's adjusted close (`total` in `TTF_LIVE.series`, which the fund table
   on Home already uses for its returns, as the two index charts use adjusted
   closes): a buy of $X is worth $X times the adjusted close now over the
-  adjusted close then. The rung is still read off the plain close against
-  the highest plain price traded. The note under the block and the table's
-  caption both say distributions are put back in
+  adjusted close then. The rung is still read off the plain close against the
+  highest plain price traded. The note under the block and the table's caption
+  both say distributions are put back in
 - **Otherwise the arithmetic is the charts of 2022.** Each buy is sized and
   filled at the last close of the month before. Fractions of a share are
   allowed. Interest on the reserve, brokerage, currency and tax are left
   out, and the note says so. It also says the owner started in August 2026,
   so every month before that is a rule applied to past prices
-- **Both charts share one log scale**, set from all four holdings together,
-  so a fall of a given size is the same height in either chart and at either
-  end. On a plain scale the first fifteen years, the financial crisis
-  included, would be a flat line along the bottom
+- **Both charts share one log scale**, set from every line drawn, so a fall of
+  a given size is the same height in either chart and at either end. On a
+  plain scale the first fifteen years, the financial crisis included, would be
+  a flat line along the bottom
 - **What it showed when it was built.** On prices to the end of October 2026,
   244 buys and US$195,200 into each fund came to about 12 times the money in
   SSO against about 4.7 times for the same money in SPY, and about 34 times
   in QLD against about 8.3 times in QQQ. All four were furthest under at the
   end of February 2009: SSO about 70% below the money put in and SPY about
   41%, QLD about 64% and QQQ about 34%. SSO was under the money put in at 37
-  of the 244 month-ends and SPY at 29, QLD at 25 and QQQ at 17. These
-  numbers are a check from the day it was built, not the page's figures. The
-  page's own are the ones to quote
+  of the 244 month-ends and SPY at 29, QLD at 25 and QQQ at 17. The 3x
+  lines on the same prices (6 Dec 2026): about 23 times the money in UPRO
+  and about 86 times in TQQQ. UPRO was furthest under the money put in at
+  the end of February 2009, by about 86%, and TQQQ at the end of November
+  2008, by about 82%. UPRO was under it at 42 month-ends, the last in
+  December 2011, and TQQQ at 29, the last in August 2010. The deepest falls
+  in price between month-ends were about 94% for UPRO against 81% for SSO,
+  and about 93% for TQQQ against 81% for QLD, all to February 2009. In 2022
+  the UPRO holding went from about US$2.3m to US$1.0m and the TQQQ holding
+  from about US$10.6m to US$2.2m. UPRO's first buy near its high after the
+  fall was in July 2014 and TQQQ's in August 2013. These numbers are a check
+  from the day it was built, not the page's figures. The page's own are the
+  ones to quote
 - **The table is five rows and stays that way**: put in, worth now by the
   ladder, the same money in the unleveraged fund, and how far under the
-  money put in each of the two went. It first also counted the buys on each
+  money put in each of the two went. The 3x funds are not in it. It first
+  also counted the buys on each
   rung and the month-ends under the money put in. The owner had both rows
   taken out the same day (29 Nov 2026: "Keep that table simpler"). The
   month-end counts are not on the page at all now, and the rungs are still
@@ -561,14 +635,21 @@ the result. The anchor is `#since-2006`.
   row and a closing paragraph for each fund bought with no ladder, the whole
   US$800 spent every month. The owner had them taken out the same day (29 Nov
   2026). Do not put them back. The comparison in this block is with SPY and
-  QQQ. The charts of 2022 above it, and "Why not just buy every month" on
+  QQQ, and with UPRO and TQQQ by the same ladder. The charts of 2022 above
+  it, and "Why not just buy every month" on
   Strategy, still set plain monthly buying of QLD beside the ladder, and
   were left as they are
 - **Checked by** working every figure out a second time, separately, from
   daily prices. All of them matched. The block was also loaded with one feed
-  missing, to see the line that replaces the charts
+  missing, to see the line that replaces the charts. For the 3x lines (6 Dec
+  2026) the rebuilt months were worked out a second time by separate code
+  and matched to the seventh figure, every figure on the page was worked out
+  again, and the block was loaded with a feed missing, a month short, two
+  months short, cut short at the front, with a wrong price, with a hole and
+  without adjusted prices
 - **Colours** as everywhere: orange is the fund, blue is what it is measured
-  against, and the rungs are the tier colours. The money put in is grey
+  against, teal is 3x, and the rungs are the tier colours. The money put in
+  is grey
 
 ## Tables (restyled 22 Nov 2026)
 
@@ -667,6 +748,11 @@ upload it to the chat, get the two files back, commit.
   beside a plain one is not a fair picture with distributions left out
 - The since-2006 block **does not show SSO or QLD bought without the
   ladder** (29 Nov 2026, the owner's call)
+- The since-2006 charts carry **UPRO and TQQQ in teal, rebuilt before each
+  fund existed** (6 Dec 2026, the owner's call). The rebuilt months in
+  `js/since.js` are the one typed series in that file. Keep the dotted line,
+  the "(rebuilt)" in the read-out and the cautions in the third paragraph,
+  and keep the rebuild's formula the same as `js/dca.js`
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
