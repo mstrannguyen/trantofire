@@ -167,9 +167,7 @@ window.TTF_JOURNAL = [
     mood:  "Baseline on both, QLD near the first rung",
 
     body: [
-      "Baseline on both funds for a fourth month, but QLD is closer to the first rung than it has been since the log began. The Nasdaq-100 set a record on 6 October and spent the rest of the month giving it back, so QLD went in a long way under a fresh high while SSO sits only a little below its own. Another bad stretch for tech and the next QLD buy is a Dip month, which releases a third of the cash instead of a fifth.",
-
-      "SSO came in one share short of what the rules called for, and the log shows both numbers. I sized the order at my limit price, a little above the last close, rather than at the close, and at the limit the baseline fifth came up just short of the last share. The rules size the buy at the last close, and at that price it covered it. The share that was not bought is still in the reserve and waits for December with the rest."
+      "Baseline on both funds for a fourth month, but QLD is closer to the first rung than it has been since the log began. The Nasdaq-100 set a record on 6 October and spent the rest of the month giving it back, so QLD went in a long way under a fresh high while SSO sits only a little below its own. Another bad stretch for tech and the next QLD buy is a Dip month, which releases a third of the cash instead of a fifth."
     ],
 
     macro: {
@@ -334,7 +332,7 @@ window.TTF_JOURNAL = [
     mood:  "Starting a long way under the high",
 
     body: [
-      "Both funds went in on the baseline tier, which releases a fifth of the available cash and not a share more. QLD was about 11% under its record and SSO under 4%, and neither is far enough down for the ladder to open up. That came to one share of QLD and two of SSO. The $1,369 left across the two reserves waits, earning interest while it does nothing, ready for a month that is worse than this one."
+      "Both funds went in on the baseline tier, which releases a fifth of the available cash and not a share more. QLD was about 11% under its record and SSO under 4%, and neither is far enough down for the ladder to open up. That came to one share of QLD and one of SSO. The $836 left across the two reserves waits, earning interest while it does nothing, ready for a month that is worse than this one."
     ],
 
     macro: {

@@ -345,7 +345,7 @@ window.TTF_DATA = [
 /* ---------------------------------------------------------------------------
    THE SSO SLEEVE.
 
-   Same rules, same US$800 a month, same tier ladder, different index. It runs
+   Same rules, same US$500 a month, same tier ladder, different index. It runs
    its own reserve and its own high-water mark, so the two never touch.
 
    Edit it exactly the way you edit the QLD log above: find the month, delete
@@ -358,14 +358,12 @@ window.TTF_DATA = [
 window.TTF_DATA_SSO = [
 
   // ───────── 2026 ─────────
-  { month: "2026-08", price: 67.62, shares: 2 },   // 2 shares actually bought,
-  // which is what the rules called for: a few percent below SSO's record high is
-  // the baseline tier, 20% of 800 is 160, and 160 buys 2 whole shares at 67.62.
+  { month: "2026-08", price: 67.62 },   // a few percent below SSO's record high is
+  // the baseline tier, 20% of 500 is 100, and 100 buys 1 whole share at 67.62.
   // No figure quoted here on purpose, since the high comes live from Yahoo
   { month: "2026-09", price: 70.54 },
   { month: "2026-10", price: 69.98, date: "2026-10-14" },
-  { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02", shares: 6,
-    note: "Sized at the limit price instead of the last close" },
+  { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02" },
   { month: "2026-12", price: 62.74, fill: 63.87, date: "2026-12-01" },
 
   // ───────── 2027 ─────────

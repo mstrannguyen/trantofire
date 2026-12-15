@@ -3,12 +3,12 @@
 
    Two charts of the same 29 months. QLD closed 2021 at $44.51, was $17.52 a
    year later, and on 31 May 2024 closed a month above where it started for
-   the first time, at $44.56. Each chart starts with nothing and puts in $800
+   the first time, at $44.56. Each chart starts with nothing and puts in $500
    on the first trading day of every month from January 2022.
 
-     Dollar-cost averaging   all $800 is spent, whatever the price. The bars
+     Dollar-cost averaging   all $500 is spent, whatever the price. The bars
                              under the chart are the shares it bought.
-     Buying the dips         the same $800 goes into the cash on hand, and the
+     Buying the dips         the same $500 goes into the cash on hand, and the
                              ladder decides how much of that cash is spent.
                              The bars are the dollars spent, in the colour of
                              the rung.
@@ -51,7 +51,7 @@
   var CK = window.TTF_CHART, E = window.TTF_ENGINE;
   if (!CK || !E || !E.tierFor) return;
 
-  var MONTHLY = 800;
+  var MONTHLY = 500;
   var SPLIT = 2;         // two for one, November 2025
   var HIGH = 47.26;      // 22 November 2021, on today's share count
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -120,12 +120,12 @@
   var CHARTS = {
     dca: {
       name: "Dollar-cost averaging", avg: B.dAvg,
-      bar: function (r) { return r.shares; }, barMax: 52, barGrid: [20, 40],
-      barFmt: function (v) { return String(v); }, barNote: "shares each US$800 bought"
+      bar: function (r) { return r.shares; }, barMax: 33, barGrid: [10, 20],
+      barFmt: function (v) { return String(v); }, barNote: "shares each US$500 bought"
     },
     ladder: {
       name: "Buying the dips", avg: B.lAvg, rungs: true,
-      bar: function (r) { return r.spend; }, barMax: 1750, barGrid: [800, 1600],
+      bar: function (r) { return r.spend; }, barMax: 1100, barGrid: [500, 1000],
       barFmt: function (v) { return "$" + commas(v); }, barNote: "dollars the ladder spent"
     }
   };
