@@ -20,20 +20,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* The site's colours. The same block on every page. Yellow (--sun) is for
-       bands, rules, buttons and marks, never for small words on a light
-       ground: those are --ink, --ink2 or --muted, each 4.5:1 or better on
-       every ground it sits on. */
-    --page:#FFF9E3;       /* the page */
-    --cream:#FFF3C4;      /* a band across the page, a quiet panel */
-    --pale:#FFE680;       /* a stronger tint: the Dip card */
-    --head:#FFFBEE;       /* a table's heading row */
-    --sun:#FFCC00;        /* the yellow */
-    --sun-deep:#F2BF00;   /* a yellow button under the pointer */
-    --ink:#231F20;        /* words, and the dark panels */
-    --ink2:#4A433B;       /* longer text, labels */
-    --muted:#6B6358;      /* notes */
-    --hair:rgba(92,74,0,.2);
+    /* The site's colours. The same block on every page. Coral is for rules,
+       marks and buttons, never for small words on a light ground: those are
+       --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
+       sits on. White words sit on --btn. */
+    --page:#FFF9F4;       /* the page, a warm ivory */
+    --blush:#FCEAE2;      /* a section's band, a quiet panel */
+    --head:#FFF3ED;       /* a table's heading row */
+    --band:#F8D3C6;       /* the band a page's title sits on */
+    --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
+    --btn:#C4432F;        /* a button, a label */
+    --btn-deep:#A93623;   /* a button under the pointer */
+    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
+    --step2:#EC9880;      /* Deep dip */
+    --glint:#F4B49D;      /* small words on a dark panel */
+    --ink:#3B2326;        /* words, and the dark panels */
+    --ink2:#5B4145;       /* longer text, labels */
+    --muted:#765C5E;      /* notes */
+    --hair:rgba(122,42,30,.2);
+    --wash:rgba(217,87,63,.12);
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
@@ -65,13 +70,13 @@
   p{margin:0 0 22px}
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
-  a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+  a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
   .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
   :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
-  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--coral)}
 
   .nav{border-bottom:1px solid var(--hair)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
@@ -82,7 +87,7 @@
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--sun)}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--coral)}
 
   .hero{padding:80px 0 64px;position:relative}
   .hero-in{position:relative}
@@ -99,37 +104,37 @@
   .band:not(.band-blush) + .band:not(.band-blush),
   .band-blush + .band-blush{padding-top:32px}
 
-  .band-blush{background:var(--cream)}
+  .band-blush{background:var(--blush)}
 
   /* status states */
   .state{max-width:640px;margin:64px auto;text-align:center;padding:44px 36px;border:1px solid var(--hair);border-radius:18px;background:#fff}
   .state h3{margin-bottom:12px}
   .state p{margin:0;color:var(--ink2);font-size:16px}
-  .state code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--cream);padding:2px 7px;border-radius:4px;word-break:break-all}
-  .state.err{border-color:var(--sun)}
-  .spin{width:26px;height:26px;border:2px solid rgba(35,31,32,.15);border-top-color:var(--sun);border-radius:50%;margin:0 auto 20px;animation:sp .9s linear infinite}
+  .state code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--blush);padding:2px 7px;border-radius:4px;word-break:break-all}
+  .state.err{border-color:var(--coral)}
+  .spin{width:26px;height:26px;border:2px solid rgba(35,31,32,.15);border-top-color:var(--coral);border-radius:50%;margin:0 auto 20px;animation:sp .9s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
 
   /* headline stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
-  .stat{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:28px 26px;box-shadow:inset 0 5px 0 var(--sun)}
+  .stat{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:28px 26px;box-shadow:inset 0 5px 0 var(--coral)}
   .stat dt{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
   .stat dd{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1}
   .stat dd small{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted);margin-top:9px;letter-spacing:.01em;line-height:1.5}
   .pos{color:#1D6F2C}
   .neg{color:#B42318}
 
-  .tierpill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;border-radius:100px;background:var(--sun);color:var(--ink)}
-  .tierpill.t0{background:var(--cream);color:var(--ink);border:1px solid var(--sun)}
-  .tierpill.t1{background:var(--pale);color:var(--ink)}
-  .tierpill.t2{background:var(--sun);color:var(--ink)}
+  .tierpill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;border-radius:100px;background:var(--step2);color:var(--ink)}
+  .tierpill.t0{background:var(--blush);color:var(--ink);border:1px solid var(--coral)}
+  .tierpill.t1{background:var(--step1);color:var(--ink)}
+  .tierpill.t2{background:var(--step2);color:var(--ink)}
   .tierpill.t3{background:var(--ink);color:#fff}
 
 
   /* latest buy receipt */
   .receipt{background:var(--ink);color:#F7F6F3;border-radius:20px;padding:40px 42px;margin-top:8px}
-  .receipt .eyebrow{color:var(--sun);margin-bottom:10px}
+  .receipt .eyebrow{color:var(--glint);margin-bottom:10px}
   .receipt h3{color:#fff;font-size:clamp(28px,3.4vw,38px);font-weight:300;margin:0 0 20px}
   .receipt-line{font-size:clamp(17px,1.9vw,20px);line-height:1.6;color:#D5D0C8;margin:0 0 30px;max-width:52ch}
   .receipt-line b{color:#fff;font-weight:600}
@@ -163,7 +168,7 @@
   .legend i.d3{background:repeating-linear-gradient(90deg,var(--k-h3) 0 5px,transparent 5px 8.5px)}
 
   /* Tables. The same look on every page of the site: a pale heading band with
-     dark words and a yellow rule under it, white rows on a rounded panel, and
+     dark words and a coral rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
      is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
 
@@ -173,7 +178,7 @@
   .tally{max-width:760px;margin:30px auto 0;border:1px solid var(--hair);border-radius:18px;background:#fff;overflow:hidden}
   .tally h3{font-family:var(--display);font-size:25px;font-weight:400;margin:0;padding:26px 30px 20px}
   table.tally-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
-  table.tally-table th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:14px 14px 12px;border-bottom:3px solid var(--sun)}
+  table.tally-table th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:14px 14px 12px;border-bottom:3px solid var(--coral)}
   table.tally-table td{text-align:right;padding:15px 14px;border-bottom:1px solid var(--hair)}
   table.tally-table th:first-child,table.tally-table td:first-child{text-align:left;padding-left:30px}
   table.tally-table th:last-child,table.tally-table td:last-child{padding-right:30px}
@@ -190,26 +195,26 @@
   }
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:30px;border:1px solid var(--hair);border-radius:18px;background:#fff}
   table.log{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:0;table-layout:auto}
-  table.log th{background:var(--head);color:var(--ink);text-align:right;font-size:13px;font-weight:600;letter-spacing:.03em;padding:16px 11px 14px;border-bottom:3px solid var(--sun);white-space:nowrap;position:sticky;top:0}
+  table.log th{background:var(--head);color:var(--ink);text-align:right;font-size:13px;font-weight:600;letter-spacing:.03em;padding:16px 11px 14px;border-bottom:3px solid var(--coral);white-space:nowrap;position:sticky;top:0}
   table.log th:first-child,table.log td:first-child{text-align:left;padding-left:20px}
   table.log th:last-child,table.log td:last-child{padding-right:20px}
 
-  table.log tr.today td{background:rgba(255,204,0,.16);border-bottom:2px solid var(--sun);font-weight:500}
-  table.log tr.today td:first-child{box-shadow:inset 4px 0 0 var(--sun)}
+  table.log tr.today td{background:var(--wash);border-bottom:2px solid var(--coral);font-weight:500}
+  table.log tr.today td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
   table.log tr.today .mth{font-size:17px;font-weight:600}
   .sub-note{font-family:var(--body);font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.04em}
   table.log td{text-align:right;padding:14px 11px;border-bottom:1px solid var(--hair);white-space:nowrap}
   table.log tr:last-child td{border-bottom:0}
-  table.log tbody tr:hover{background:var(--cream)}
+  table.log tbody tr:hover{background:var(--blush)}
   table.log .pos,table.log .neg{font-weight:600}
   .mth{font-family:var(--display);font-size:18.5px;font-weight:600;color:var(--ink)}
   .reb{display:block;font-family:var(--body);font-size:12px;color:#8E4A2C;letter-spacing:.02em;margin-top:3px}
   /* The tier a month landed on. The four step darker as the fall deepens, in
      the same four colours as the tier cards on Home and the tier named at the
      top of this page. */
-  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px var(--sun)}
-  .sig.s1{background:var(--pale);box-shadow:none}
-  .sig.s2{background:var(--sun);box-shadow:none}
+  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--blush);color:var(--ink);box-shadow:inset 0 0 0 1px var(--coral)}
+  .sig.s1{background:var(--step1);box-shadow:none}
+  .sig.s2{background:var(--step2);box-shadow:none}
   .sig.s3{background:var(--ink);color:#fff;box-shadow:none}
 
 
@@ -223,15 +228,15 @@
     background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px 20px;cursor:pointer;
     text-align:center;transition:border-color .15s,color .15s}
   .sleeve-tabs button span{display:block;font-family:inherit;font-size:12px;color:var(--muted);margin-top:3px}
-  .sleeve-tabs button:hover{border-color:var(--sun);color:var(--ink)}
-  .sleeve-tabs button.on{border-color:var(--sun);color:var(--ink);box-shadow:inset 0 -2px 0 var(--sun)}
+  .sleeve-tabs button:hover{border-color:var(--coral);color:var(--ink)}
+  .sleeve-tabs button.on{border-color:var(--coral);color:var(--ink);box-shadow:inset 0 -2px 0 var(--coral)}
   .note{font-size:13.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--hair);padding-top:20px;margin-top:32px}
 
   .foot{padding:60px 0 78px;border-top:1px solid var(--hair)}
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:24px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:2px}
 
   @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){
@@ -256,7 +261,7 @@
   /* benchmark: same money, three funds (js/benchmark.js) */
   .bench-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 40px}
   .bcard{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:24px 22px}
-  .bcard.lead{border-color:var(--sun);border-width:1.5px;background:var(--cream);box-shadow:none}
+  .bcard.lead{border-color:var(--coral);border-width:1.5px;background:var(--blush);box-shadow:none}
   .bsym{font-family:var(--display);font-size:22px;margin:0 0 2px}
   .bsym span{font-family:var(--body);font-size:12px;letter-spacing:.1em;color:var(--ink2);vertical-align:middle}
   .bnote{font-size:12.5px;color:var(--muted);margin:0 0 16px}
@@ -273,12 +278,12 @@
   .bval.down{color:#B42318}
   @media (max-width:720px){ .bench-cards{grid-template-columns:1fr} }
 
-  /* the title sits on the yellow, edge to edge */
-  .hero{background:var(--sun);color:var(--ink)}
+  /* the title sits on the blush band, edge to edge */
+  .hero{background:var(--band);color:var(--ink)}
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}
-  .hero a{text-decoration-color:var(--ink)}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 12px;letter-spacing:.1em} }
+  .hero a{text-decoration-color:currentColor}
+  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
 </style>
 </head>
 <body>
@@ -386,7 +391,7 @@
           <div id="chart0"></div>
           <div class="legend">
             <span><i style="background:var(--k-blue)"></i>High-water mark</span>
-            <span><i style="background:#231F20"></i><span id="lg-price">Price</span></span>
+            <span><i style="background:#3B2326"></i><span id="lg-price">Price</span></span>
             <span><i class="tri" style="border-bottom-color:var(--k-up)"></i>Baseline &middot; deploy 20%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h1)"></i>Dip &middot; 33%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h2)"></i>Deep dip &middot; 67%</span>
@@ -512,7 +517,7 @@
 <script src="../js/live.js?v=22" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
-<script src="../js/chartkit.js?v=4" defer></script>
+<script src="../js/chartkit.js?v=5" defer></script>
 <script src="../js/benchmark.js?v=16" defer></script>
 <script src="../js/progress.js?v=32" defer></script>
 

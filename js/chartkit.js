@@ -33,7 +33,7 @@
     blue: "var(--k-blue)", orange: "var(--k-orange)", cyan: "var(--k-cyan)",
     up: "var(--k-up)", h1: "var(--k-h1)", h2: "var(--k-h2)", h3: "var(--k-h3)",
     red: "var(--k-red)",
-    ink: "#231F20", grey: "#857C70", greyText: "#6B6358", axis: "#6B6358", card: "#FFFFFF"
+    ink: "#3B2326", grey: "#857C70", greyText: "#765C5E", axis: "#765C5E", card: "#FFFFFF"
   };
 
   /* The text step of a chart colour. Anything else comes back as it went in. */

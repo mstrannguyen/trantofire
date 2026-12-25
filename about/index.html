@@ -20,20 +20,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* The site's colours. The same block on every page. Yellow (--sun) is for
-       bands, rules, buttons and marks, never for small words on a light
-       ground: those are --ink, --ink2 or --muted, each 4.5:1 or better on
-       every ground it sits on. */
-    --page:#FFF9E3;       /* the page */
-    --cream:#FFF3C4;      /* a band across the page, a quiet panel */
-    --pale:#FFE680;       /* a stronger tint: the Dip card */
-    --head:#FFFBEE;       /* a table's heading row */
-    --sun:#FFCC00;        /* the yellow */
-    --sun-deep:#F2BF00;   /* a yellow button under the pointer */
-    --ink:#231F20;        /* words, and the dark panels */
-    --ink2:#4A433B;       /* longer text, labels */
-    --muted:#6B6358;      /* notes */
-    --hair:rgba(92,74,0,.2);
+    /* The site's colours. The same block on every page. Coral is for rules,
+       marks and buttons, never for small words on a light ground: those are
+       --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
+       sits on. White words sit on --btn. */
+    --page:#FFF9F4;       /* the page, a warm ivory */
+    --blush:#FCEAE2;      /* a section's band, a quiet panel */
+    --head:#FFF3ED;       /* a table's heading row */
+    --band:#F8D3C6;       /* the band a page's title sits on */
+    --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
+    --btn:#C4432F;        /* a button, a label */
+    --btn-deep:#A93623;   /* a button under the pointer */
+    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
+    --step2:#EC9880;      /* Deep dip */
+    --glint:#F4B49D;      /* small words on a dark panel */
+    --ink:#3B2326;        /* words, and the dark panels */
+    --ink2:#5B4145;       /* longer text, labels */
+    --muted:#765C5E;      /* notes */
+    --hair:rgba(122,42,30,.2);
+    --wash:rgba(217,87,63,.12);
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
   }
@@ -51,15 +56,15 @@
   p{margin:0 0 24px}
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
-  a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+  a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
   .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
   :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
-  .fill{background:rgba(255,204,0,.16);border-bottom:1.5px dashed var(--sun);padding:1px 5px;border-radius:3px;color:#5C4A00;font-size:.94em}
+  .fill{background:var(--wash);border-bottom:1.5px dashed var(--coral);padding:1px 5px;border-radius:3px;color:#5B4145;font-size:.94em}
 
-  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--coral)}
 
   .nav{border-bottom:1px solid var(--hair)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
@@ -70,7 +75,7 @@
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--sun)}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--coral)}
 
   .hero{padding:88px 0 72px;position:relative}
   .hero-in{position:relative}
@@ -87,12 +92,12 @@
   .band:not(.band-blush) + .band:not(.band-blush),
   .band-blush + .band-blush{padding-top:32px}
 
-  .band-blush{background:var(--cream)}
+  .band-blush{background:var(--blush)}
   .chapter{margin-bottom:14px}
 
   /* pull quote */
   .quote{
-    margin:44px 0;padding:0 0 0 30px;border-left:3px solid var(--sun);
+    margin:44px 0;padding:0 0 0 30px;border-left:3px solid var(--coral);
     font-family:var(--display);font-size:clamp(23px,2.9vw,31px);font-weight:300;
     line-height:1.32;color:var(--ink);
   }
@@ -105,16 +110,16 @@
   .src h3{font-size:23px;line-height:1.2;margin-bottom:10px}
   .src .by{font-size:14px;color:var(--muted);margin:0 0 14px}
   .src p{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink2)}
-  .src a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--sun)}
+  .src a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--coral)}
 
   /* comparison table */
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   /* Tables. The same look on every page of the site: a pale heading band with
-     dark words and a yellow rule under it, white rows on a rounded panel, and
+     dark words and a coral rule under it, white rows on a rounded panel, and
      the first column in the darker ink. */
   .compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px;font-size:16px;margin-top:40px}
   .compare caption{caption-side:top;text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink2);margin-bottom:24px}
-  .compare th{background:var(--head);color:var(--ink);text-align:left;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 16px 13px;border-bottom:3px solid var(--sun)}
+  .compare th{background:var(--head);color:var(--ink);text-align:left;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 16px 13px;border-bottom:3px solid var(--coral)}
   .compare td{padding:17px 16px;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.5}
   .compare th:first-child{border-top-left-radius:15px}
   .compare th:last-child{border-top-right-radius:15px}
@@ -137,16 +142,16 @@
   /* ledger */
   .ledger-band{background:var(--ink);color:#EDEAE4;padding:88px 0}
   .ledger-band h2{color:#fff}
-  .ledger-band .eyebrow{color:var(--sun)}
+  .ledger-band .eyebrow{color:var(--glint)}
   .ledger-band .lede{color:#CFCAC2}
-  .ledger-band .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
+  .ledger-band .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--coral)}
   .ledger{margin:48px auto 0;max-width:780px;border-top:1px solid rgba(255,255,255,.2)}
   .ledger-row{display:grid;grid-template-columns:36px 1fr 130px;gap:22px;align-items:baseline;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.13)}
   .ledger-row .g{font-size:18px;line-height:1;font-weight:600}
   .ledger-row .item{font-size:17px;line-height:1.5;color:#EDEAE4}
   .ledger-row .val{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:right;color:#AEA9A5}
-  .no .g{color:#958E85}
-  .yes .g,.yes .val{color:var(--sun)}
+  .no .g{color:#A39C93}
+  .yes .g,.yes .val{color:var(--glint)}
   .ledger-head{display:grid;grid-template-columns:36px 1fr 130px;gap:22px;padding:0 0 14px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#AEA9A5}
   .ledger-head span:last-child{text-align:right}
   .ledger-note{font-size:15px;line-height:1.75;color:#BDB7AE;margin:32px auto 0;max-width:780px}
@@ -161,7 +166,7 @@
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:26px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:2px}
 
   @media (max-width:1000px){
     .sources,.myths{grid-template-columns:1fr;gap:20px}
@@ -197,12 +202,12 @@
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
 
-  /* the title sits on the yellow, edge to edge */
-  .hero{background:var(--sun);color:var(--ink)}
+  /* the title sits on the blush band, edge to edge */
+  .hero{background:var(--band);color:var(--ink)}
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}
-  .hero a{text-decoration-color:var(--ink)}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 12px;letter-spacing:.1em} }
+  .hero a{text-decoration-color:currentColor}
+  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
 </style>
 </head>
 <body>

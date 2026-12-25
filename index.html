@@ -20,20 +20,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* The site's colours. The same block on every page. Yellow (--sun) is for
-       bands, rules, buttons and marks, never for small words on a light
-       ground: those are --ink, --ink2 or --muted, each 4.5:1 or better on
-       every ground it sits on. */
-    --page:#FFF9E3;       /* the page */
-    --cream:#FFF3C4;      /* a band across the page, a quiet panel */
-    --pale:#FFE680;       /* a stronger tint: the Dip card */
-    --head:#FFFBEE;       /* a table's heading row */
-    --sun:#FFCC00;        /* the yellow */
-    --sun-deep:#F2BF00;   /* a yellow button under the pointer */
-    --ink:#231F20;        /* words, and the dark panels */
-    --ink2:#4A433B;       /* longer text, labels */
-    --muted:#6B6358;      /* notes */
-    --hair:rgba(92,74,0,.2);
+    /* The site's colours. The same block on every page. Coral is for rules,
+       marks and buttons, never for small words on a light ground: those are
+       --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
+       sits on. White words sit on --btn. */
+    --page:#FFF9F4;       /* the page, a warm ivory */
+    --blush:#FCEAE2;      /* a section's band, a quiet panel */
+    --head:#FFF3ED;       /* a table's heading row */
+    --band:#F8D3C6;       /* the band a page's title sits on */
+    --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
+    --btn:#C4432F;        /* a button, a label */
+    --btn-deep:#A93623;   /* a button under the pointer */
+    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
+    --step2:#EC9880;      /* Deep dip */
+    --glint:#F4B49D;      /* small words on a dark panel */
+    --ink:#3B2326;        /* words, and the dark panels */
+    --ink2:#5B4145;       /* longer text, labels */
+    --muted:#765C5E;      /* notes */
+    --hair:rgba(122,42,30,.2);
+    --wash:rgba(217,87,63,.12);
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
@@ -68,7 +73,7 @@
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
 
-  a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+  a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
   .eyebrow{
     font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.28em;
     text-transform:uppercase;color:var(--ink2);margin:0 0 22px;
@@ -80,7 +85,7 @@
   :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 
   /* ornament */
-  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--coral)}
 
   /* ---------- nav ---------- */
   .nav{background:var(--page);border-bottom:1px solid var(--hair)}
@@ -92,8 +97,8 @@
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover{opacity:1;border-bottom:2px solid var(--sun)}
-  .nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--sun)}
+  .nav-links a:hover{opacity:1;border-bottom:2px solid var(--coral)}
+  .nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--coral)}
 
   /* ---------- hero ---------- */
   .hero{padding:40px 0 24px;position:relative;overflow:hidden}
@@ -108,7 +113,7 @@
     line-height:.98;letter-spacing:.01em;margin:0;color:var(--ink)}
   .masthead-tag{font-family:var(--body);font-size:clamp(11px,2.2vw,14px);font-weight:600;
     letter-spacing:.34em;text-transform:uppercase;color:var(--ink2);margin:18px 0 0}
-  .masthead::after{content:"";display:block;width:78px;height:1px;background:var(--sun);opacity:.55;margin:32px auto 0}
+  .masthead::after{content:"";display:block;width:78px;height:1px;background:var(--coral);opacity:.55;margin:32px auto 0}
   .hero-h{font-family:var(--display);font-size:clamp(30px,4.6vw,50px);font-weight:300;line-height:1.16;max-width:17ch;margin:0 auto}
   @media (max-width:560px){
     .masthead{padding:8px 20px 34px}
@@ -122,13 +127,13 @@
     font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
     text-decoration:none;padding:17px 34px;border-radius:100px;display:inline-block;transition:.25s ease;
   }
-  .btn-solid{background:var(--sun);color:var(--ink)}
-  .btn-solid:hover{background:var(--sun-deep)}
+  .btn-solid{background:var(--btn);color:#fff}
+  .btn-solid:hover{background:var(--btn-deep)}
   .btn-line{border:1px solid var(--hair);color:var(--ink)}
   .btn-line:hover{border-color:var(--ink)}
 
   /* ---------- figures strip ---------- */
-  .strip{background:var(--cream);margin-top:80px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .strip{background:var(--blush);margin-top:80px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
   .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
   .strip-grid div{padding:38px 20px;border-left:1px solid var(--hair)}
   .strip-grid div:first-child{border-left:0}
@@ -156,18 +161,18 @@
   .signal-band{padding:70px 0 10px}
   .sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .sig-grid-2up{grid-template-columns:repeat(2,1fr)}
-  /* A figure is a white card with the yellow along its top. The tier cards
-     step up as the fall deepens: cream, pale yellow, yellow, near-black. The
+  /* A figure is a white card with coral along its top. The tier cards
+     step up as the fall deepens: pale blush, blush, coral, near-black. The
      words on each are measured on their own ground, 4.5:1 or better. */
-  .sig-card{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 30px;text-align:center;box-shadow:inset 0 5px 0 var(--sun)}
+  .sig-card{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 30px;text-align:center;box-shadow:inset 0 5px 0 var(--coral)}
   .sig-card dt{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
   .sig-card dd{margin:0;font-family:var(--display);font-size:clamp(38px,4.6vw,52px);font-weight:300;line-height:1;letter-spacing:-.02em}
   .sig-card .sub{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}
-  .sig-card.act{background:var(--cream);box-shadow:none}
-  .sig-card.act.t1{background:var(--pale);border-color:transparent}
-  .sig-card.act.t2{background:var(--sun);border-color:transparent}
+  .sig-card.act{background:var(--blush);box-shadow:none}
+  .sig-card.act.t1{background:var(--step1);border-color:transparent}
+  .sig-card.act.t2{background:var(--step2);border-color:transparent}
   .sig-card.act.t3{background:var(--ink);border-color:var(--ink);color:#F7F6F3}
-  .sig-card.act.t3 dt{color:var(--sun)}
+  .sig-card.act.t3 dt{color:var(--glint)}
   .sig-card.act.t3 dd{color:#fff}
   .sig-card.act.t3 .sub{color:#D5D0C8}
   .sig-card .hold{margin-top:14px;padding-top:14px;border-top:1px solid rgba(35,31,32,.16);font-size:13.5px}
@@ -192,7 +197,7 @@
   .band:not(.band-blush) + .band:not(.band-blush),
   .band-blush + .band-blush{padding-top:32px}
 
-  .band-blush{background:var(--cream)}
+  .band-blush{background:var(--blush)}
 
   /* the 1 July 2027 split — soft card pair */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
@@ -204,7 +209,7 @@
   .card-old .when{color:var(--muted)}
   .card-old p{color:var(--ink2)}
   .card-new{background:var(--ink);color:#F7F6F3}
-  .card-new .when{color:var(--sun)}
+  .card-new .when{color:var(--glint)}
   .card-new h3{color:#fff}
   .card-new p{color:#D5D0C8}
 
@@ -218,7 +223,7 @@
   .bench{width:100%;border-collapse:collapse;font-size:16px;margin-top:44px}
   .bench th{
     text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--muted);padding:0 18px 16px 0;border-bottom:2px solid var(--sun);
+    color:var(--muted);padding:0 18px 16px 0;border-bottom:2px solid var(--coral);
   }
   .bench td{padding:22px 18px 22px 0;border-bottom:1px solid var(--hair);vertical-align:top}
   .bench tr:last-child td{border-bottom:0}
@@ -229,9 +234,9 @@
   /* risk — kept heavy on purpose */
   .risk{background:var(--ink);color:#EDEAE4;padding:88px 0}
   .risk h2{color:#fff}
-  .risk .eyebrow{color:var(--sun)}
+  .risk .eyebrow{color:var(--glint)}
   .risk .lede{color:#CFCAC2}
-  .risk .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
+  .risk .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--coral)}
   .risk-list{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px}
   .risk-list li{padding:30px 0;border-top:1px solid rgba(255,255,255,.16)}
   .risk-list h3{color:#fff;font-size:23px;margin-bottom:8px}
@@ -243,7 +248,7 @@
     background:#fff;border:1px solid var(--hair);border-radius:18px;padding:40px 34px;
     text-decoration:none;color:var(--ink);display:block;transition:.28s ease;
   }
-  .door:hover{border-color:var(--sun);transform:translateY(-4px)}
+  .door:hover{border-color:var(--coral);transform:translateY(-4px)}
   .door .k{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
   .door h3{font-size:27px;margin-bottom:12px}
   .door p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink2)}
@@ -253,7 +258,7 @@
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:26px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:2px}
 
   @media (max-width:900px){
     .strip-grid{grid-template-columns:repeat(2,1fr)}
@@ -312,12 +317,12 @@
   .cmp-legend i.dot{background:repeating-linear-gradient(90deg,var(--k-blue) 0 3px,transparent 3px 6.3px);border-radius:0}
   .cmp-legend i.dash{background:repeating-linear-gradient(90deg,#857C70 0 7px,transparent 7px 11px);width:25px;border-radius:0}
   /* Tables. The same look on every page of the site: a pale heading band with
-     dark words and a yellow rule under it, white rows on a rounded panel, and
+     dark words and a coral rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
      is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
   .annual,.funds{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px}
   .annual caption,.funds caption{caption-side:top;text-align:center;font-size:13.5px;line-height:1.6;color:var(--ink2);margin-bottom:22px}
-  .annual th,.funds th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;border-bottom:3px solid var(--sun)}
+  .annual th,.funds th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;border-bottom:3px solid var(--coral)}
   .annual td,.funds td{text-align:right;border-bottom:1px solid var(--hair)}
   .annual th:first-child,.annual td:first-child,.funds th:first-child,.funds td:first-child{text-align:left}
   .annual td:first-child,.funds td:first-child{color:var(--ink)}
@@ -336,7 +341,7 @@
   .annual .neg{color:#B42318;font-weight:600}
   .annual tr.crash td{background:rgba(180,35,24,.09)}
   .annual tr.crash td:first-child{box-shadow:inset 4px 0 0 #B42318}
-  .annual tfoot td{background:var(--cream);border-top:2px solid var(--sun);padding-top:15px;padding-bottom:15px;font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap}
+  .annual tfoot td{background:var(--blush);border-top:2px solid var(--coral);padding-top:15px;padding-bottom:15px;font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap}
   @media (max-width:560px){
     .annual{font-size:14px}
     .annual th{font-size:12.5px;padding:12px 4px 10px}
@@ -427,7 +432,7 @@
   .clarify strong{color:var(--ink)}
   @media (max-width:560px){ .clarify{padding:28px 24px} }
 
-  .feenote{background:var(--cream);border-left:3px solid var(--sun);border-radius:0 14px 14px 0;padding:28px 32px;margin-top:34px}
+  .feenote{background:var(--blush);border-left:3px solid var(--coral);border-radius:0 14px 14px 0;padding:28px 32px;margin-top:34px}
   .feenote-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:0 0 16px}
   .feenote p{margin:0 0 15px;font-size:16px;line-height:1.7}
   .feenote p:last-child{margin-bottom:0}
@@ -440,13 +445,13 @@
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
 
-  /* the name sits on the yellow, edge to edge */
+  /* the name sits on the blush band, edge to edge */
   .hero{padding:0 0 24px}
-  .masthead{background:var(--sun)}
+  .masthead{background:var(--band)}
   .masthead-tag{color:var(--ink)}
   .masthead::after{display:none}
   .hero-in{padding-top:58px}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 12px;letter-spacing:.1em} }
+  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
 </style>
 </head>
 <body>
@@ -869,7 +874,7 @@
 <script src="js/signal.js?v=15" defer></script>
 <script src="js/marks.js?v=4" defer></script>
 
-<script src="js/chartkit.js?v=4" defer></script>
+<script src="js/chartkit.js?v=5" defer></script>
 <script src="js/indexes.js?v=3" defer></script>
 <script src="js/dips.js?v=3" defer></script>
 <script src="js/since.js?v=9" defer></script>
