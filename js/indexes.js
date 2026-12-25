@@ -32,7 +32,7 @@
 
   var DAY0 = Date.UTC(1999, 11, 31), MS = 86400000, START = 10000;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var LOSS = "#A33220";
+  var LOSS = "#B42318";
 
   /* d: days after 31 Dec 1999.  v: what $10,000 had become, in dollars.
      falls: [name, the day of the high, the day of the low, the day it closed

@@ -20,15 +20,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ivory:#FBF7F1;--blush:#EDD9D2;--blush-soft:#F6EAE6;--clay:#E3C7BE;
-    --plum:#3A2B31;--plum-deep:#2A1E23;--brass:#B0894F;--sage:#8D9C86;--muted:#8A7A7E;
-    --hair:rgba(58,43,49,.14);
+    /* The site's colours. The same block on every page. Yellow (--sun) is for
+       bands, rules, buttons and marks, never for small words on a light
+       ground: those are --ink, --ink2 or --muted, each 4.5:1 or better on
+       every ground it sits on. */
+    --page:#FFF9E3;       /* the page */
+    --cream:#FFF3C4;      /* a band across the page, a quiet panel */
+    --pale:#FFE680;       /* a stronger tint: the Dip card */
+    --head:#FFFBEE;       /* a table's heading row */
+    --sun:#FFCC00;        /* the yellow */
+    --sun-deep:#F2BF00;   /* a yellow button under the pointer */
+    --ink:#231F20;        /* words, and the dark panels */
+    --ink2:#4A433B;       /* longer text, labels */
+    --muted:#6B6358;      /* notes */
+    --hair:rgba(92,74,0,.2);
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--ivory);color:var(--plum);font-family:var(--body);font-size:19px;line-height:1.78;font-variant-numeric:lining-nums tabular-nums}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.78;font-variant-numeric:lining-nums tabular-nums}
   .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
   .narrow{max-width:680px;margin-left:auto;margin-right:auto}
   .center{text-align:center}
@@ -40,31 +51,28 @@
   p{margin:0 0 24px}
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
-  a{color:var(--brass)}
-  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin:0 0 22px}
-  .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:#54424A}
+  a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
+  .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
-  :focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:3px}
-  .fill{background:rgba(176,137,79,.2);border-bottom:1.5px dashed var(--brass);padding:1px 5px;border-radius:3px;color:#6B4E1E;font-size:.94em}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+  .fill{background:rgba(255,204,0,.16);border-bottom:1.5px dashed var(--sun);padding:1px 5px;border-radius:3px;color:#5C4A00;font-size:.94em}
 
-  .orn{display:block;margin:0 auto 26px;width:64px;height:1px;background:var(--brass);opacity:.65;position:relative}
-  .orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;background:var(--brass);transform:rotate(45deg)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
 
   .nav{border-bottom:1px solid var(--hair)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
-  .mark{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:var(--plum)}
-  .mark span{color:var(--brass)}
+  .mark{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+  .mark span{margin-left:-10px}
   .mk{width:56px;height:42px;flex:0 0 56px;display:block}
   .foot-mark{display:inline-flex;align-items:center;gap:10px}
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-  .nav-links a{text-decoration:none;color:var(--plum);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:1px solid var(--brass)}
+  .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--sun)}
 
-  .hero{padding:96px 0 24px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;top:-150px;right:-170px;width:520px;height:520px;border-radius:50%;
-    background:radial-gradient(circle at 40% 40%,var(--blush) 0%,rgba(237,217,210,0) 70%);opacity:.85;pointer-events:none}
+  .hero{padding:88px 0 72px;position:relative}
   .hero-in{position:relative}
   .hero h1{max-width:17ch;margin:0 auto}
   .hero .lede{max-width:58ch;margin:30px auto 0}
@@ -79,81 +87,81 @@
   .band:not(.band-blush) + .band:not(.band-blush),
   .band-blush + .band-blush{padding-top:32px}
 
-  .band-blush{background:var(--blush-soft)}
+  .band-blush{background:var(--cream)}
   .chapter{margin-bottom:14px}
 
   /* pull quote */
   .quote{
-    margin:44px 0;padding:0 0 0 30px;border-left:3px solid var(--brass);
+    margin:44px 0;padding:0 0 0 30px;border-left:3px solid var(--sun);
     font-family:var(--display);font-size:clamp(23px,2.9vw,31px);font-weight:300;
-    line-height:1.32;color:var(--plum);
+    line-height:1.32;color:var(--ink);
   }
   .quote p{margin:0}
 
   /* source cards */
   .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:44px 0 0}
   .src{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 32px}
-  .src .kind{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+  .src .kind{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
   .src h3{font-size:23px;line-height:1.2;margin-bottom:10px}
   .src .by{font-size:14px;color:var(--muted);margin:0 0 14px}
-  .src p{margin:0;font-size:15.5px;line-height:1.62;color:#5A4850}
-  .src a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(176,137,79,.5)}
+  .src p{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink2)}
+  .src a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--sun)}
 
   /* comparison table */
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  /* Tables. The same look on every page of the site: a plum heading band with
-     ivory words and a brass rule under it, white rows on a rounded panel, and
+  /* Tables. The same look on every page of the site: a pale heading band with
+     dark words and a yellow rule under it, white rows on a rounded panel, and
      the first column in the darker ink. */
-  .compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(58,43,49,.22);border-radius:16px;font-size:16px;margin-top:40px}
-  .compare caption{caption-side:top;text-align:center;font-size:14.5px;line-height:1.6;color:#5A4850;margin-bottom:24px}
-  .compare th{background:var(--plum);color:var(--ivory);text-align:left;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 16px 13px;border-bottom:3px solid var(--brass)}
+  .compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px;font-size:16px;margin-top:40px}
+  .compare caption{caption-side:top;text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink2);margin-bottom:24px}
+  .compare th{background:var(--head);color:var(--ink);text-align:left;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 16px 13px;border-bottom:3px solid var(--sun)}
   .compare td{padding:17px 16px;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.5}
   .compare th:first-child{border-top-left-radius:15px}
   .compare th:last-child{border-top-right-radius:15px}
   .compare tr:last-child td{border-bottom:0}
   .compare tr:last-child td:first-child{border-bottom-left-radius:15px}
   .compare tr:last-child td:last-child{border-bottom-right-radius:15px}
-  .compare .rowlab{font-size:14px;font-weight:600;color:#5A4850;white-space:nowrap}
-  .compare .hi{font-family:var(--display);font-size:27px;font-weight:600;line-height:1.2;color:var(--plum-deep)}
+  .compare .rowlab{font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+  .compare .hi{font-family:var(--display);font-size:27px;font-weight:600;line-height:1.2;color:var(--ink)}
   .src-note{font-size:13.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--hair);padding-top:20px;margin-top:36px}
 
   /* misconception cards */
   .myths{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .myths li{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 32px}
-  .myth-n{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+  .myth-n{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
   .myths h3{font-size:23px;line-height:1.26;margin-bottom:20px}
-  .myths p{margin:0 0 16px;font-size:16px;line-height:1.68;color:#5A4850}
+  .myths p{margin:0 0 16px;font-size:16px;line-height:1.68;color:var(--ink2)}
   .myths p:last-child{margin-bottom:0}
-  .myths strong{color:var(--plum)}
+  .myths strong{color:var(--ink)}
 
   /* ledger */
-  .ledger-band{background:var(--plum-deep);color:#E4D9DC;padding:88px 0}
+  .ledger-band{background:var(--ink);color:#EDEAE4;padding:88px 0}
   .ledger-band h2{color:#fff}
-  .ledger-band .eyebrow{color:var(--brass)}
-  .ledger-band .lede{color:#C3B2B7}
-  .ledger-band .orn{background:var(--brass)}
+  .ledger-band .eyebrow{color:var(--sun)}
+  .ledger-band .lede{color:#CFCAC2}
+  .ledger-band .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
   .ledger{margin:48px auto 0;max-width:780px;border-top:1px solid rgba(255,255,255,.2)}
   .ledger-row{display:grid;grid-template-columns:36px 1fr 130px;gap:22px;align-items:baseline;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.13)}
   .ledger-row .g{font-size:18px;line-height:1;font-weight:600}
-  .ledger-row .item{font-size:17px;line-height:1.5;color:#E4D9DC}
-  .ledger-row .val{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:right;color:#9E8B91}
-  .no .g{color:#7A666D}
-  .yes .g,.yes .val{color:var(--brass)}
-  .ledger-head{display:grid;grid-template-columns:36px 1fr 130px;gap:22px;padding:0 0 14px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9E8B91}
+  .ledger-row .item{font-size:17px;line-height:1.5;color:#EDEAE4}
+  .ledger-row .val{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:right;color:#AEA9A5}
+  .no .g{color:#958E85}
+  .yes .g,.yes .val{color:var(--sun)}
+  .ledger-head{display:grid;grid-template-columns:36px 1fr 130px;gap:22px;padding:0 0 14px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#AEA9A5}
   .ledger-head span:last-child{text-align:right}
-  .ledger-note{font-size:15px;line-height:1.75;color:#B3A2A8;margin:32px auto 0;max-width:780px}
+  .ledger-note{font-size:15px;line-height:1.75;color:#BDB7AE;margin:32px auto 0;max-width:780px}
 
   .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px;margin-top:48px;padding:0;list-style:none}
   .grid2 li{padding:30px 0;border-top:1px solid var(--hair)}
   .grid2 h3{font-size:22px;margin-bottom:8px}
-  .grid2 p{margin:0;font-size:16px;line-height:1.7;color:#5A4850}
+  .grid2 p{margin:0;font-size:16px;line-height:1.7;color:var(--ink2)}
 
 
   .foot{padding:64px 0 80px;border-top:1px solid var(--hair)}
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:26px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(176,137,79,.4);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
 
   @media (max-width:1000px){
     .sources,.myths{grid-template-columns:1fr;gap:20px}
@@ -171,7 +179,7 @@
     .compare th:first-child,.compare td:first-child{padding-left:12px}
     .compare th:last-child,.compare td:last-child{padding-right:12px}
     .compare .rowlab{font-size:13px;white-space:normal}
-    .hero{padding:58px 0 12px}
+    .hero{padding:50px 0 44px}
     .band,.ledger-band{padding:64px 0}
     .band:not(.band-blush) + .band:not(.band-blush),
     .band-blush + .band-blush{padding-top:24px}
@@ -183,11 +191,18 @@
   }
 
   /* comments (FastComments, see js/comments.js) */
-  .comments{padding:64px 0 80px;border-top:1px solid var(--hair);background:var(--ivory)}
+  .comments{padding:64px 0 80px;border-top:1px solid var(--hair);background:var(--page)}
   .comments h2{font-size:clamp(24px,3.4vw,34px);font-weight:300;margin:0 0 16px}
   .comments .lede{max-width:50ch;margin:0 auto 38px}
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
+
+  /* the title sits on the yellow, edge to edge */
+  .hero{background:var(--sun);color:var(--ink)}
+  .hero .eyebrow{color:var(--ink)}
+  .hero .lede{color:var(--ink)}
+  .hero a{text-decoration-color:var(--ink)}
+  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 12px;letter-spacing:.1em} }
 </style>
 </head>
 <body>
@@ -338,8 +353,8 @@
     <p class="eyebrow center">Chapter five</p>
     <h2 class="center chapter">Where I am right now.</h2>
     <p>Exploring and testing. I want that written down before there is a track record.</p>
-    <p>This is one part of my finances, and every figure here is that part only. It is two funds: US$500 a month into QLD and US$500 into SSO, the 2&#215; Nasdaq-100 and 2&#215; S&amp;P 500 funds, each with its own reserve.</p>
-    <p>From August 2026 I put US$500 a month into QLD and US$500 into SSO, under Henrique's rules: 20% of the available cash near the high, a third at −20%, two thirds at −40%, all of it at −60%. I chose two doubles over a triple because I want about twice the index and to leave it alone. Every month I publish the price, the drawdown, what I bought, what is left in cash, and how it compares with the same money in the unleveraged fund.</p>
+    <p>This is one part of my finances, and every figure here is that part only. It is two funds: US$250 a month into QLD and US$250 into SSO, the 2&#215; Nasdaq-100 and 2&#215; S&amp;P 500 funds, each with its own reserve.</p>
+    <p>From August to December 2026 I put US$500 a month into each. From January 2027 it is US$250 into each, US$500 a month in total. The rules are Henrique's: 20% of the available cash near the high, a third at −20%, two thirds at −40%, all of it at −60%. I chose two doubles over a triple because I want about twice the index and to leave it alone. Every month I publish the price, the drawdown, what I bought, what is left in cash, and how it compares with the same money in the unleveraged fund.</p>
     <p>I publish it mostly to hold myself to it. A plan that exists only in a spreadsheet is easy to drop when the market is down and the rules say to spend the reserve. One that other people can see is harder to walk away from.</p>
     <div class="quote"><p>I am not aiming to retire. I am aiming to have the choice.</p></div>
     <p>I want to keep doing work I like, in an expensive city, and build enough that staying is my choice. If leverage helps, good. If it does not, this site will show why.</p>

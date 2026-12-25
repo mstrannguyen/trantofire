@@ -35,7 +35,9 @@ window.TTF = {
       index:        "Nasdaq-100",
       mult:         2,
       data:         "TTF_DATA",          // window.TTF_DATA
-      CONTRIBUTION: 500,                 // US$ per month
+      CONTRIBUTION: 250,                 // US$ per month, from January 2027.
+      // August to December 2026 were US$500, and each of those months says so
+      // on its own line in js/data.js (contribution: 500).
       // No record high is stored. It comes from Yahoo's full split-adjusted
       // monthly history on every load, and from the 52-week high where the
       // running month's bar has not caught up with its own peak. If the fetch
@@ -55,7 +57,7 @@ window.TTF = {
       index:        "S&P 500",
       mult:         2,
       data:         "TTF_DATA_SSO",      // window.TTF_DATA_SSO
-      CONTRIBUTION: 500,
+      CONTRIBUTION: 250,                 // the same: 500 to December 2026
       // Live from Yahoo, same as QLD above. Nothing stored.
       //
       // Note for anyone checking this against a data site: SSO ran a 2:1
@@ -82,7 +84,7 @@ window.TTF = {
   // above. HIGH_WATER_MARK stays null on purpose: there is no stored record
   // high anywhere on this site.
   HIGH_WATER_MARK: null,
-  CONTRIBUTION:    500,
+  CONTRIBUTION:    250,
   EXPENSE_RATIO:   0.0089
 };
 

@@ -165,7 +165,7 @@
 
       var last = rows[n - 1];
       side.push({ y: y(last.high),  h: 22, boxed: K.blue, ink: "#FFFFFF", text: usd(last.high, 2) });
-      side.push({ y: y(last.price), h: 22, boxed: K.ink,  ink: "#FBF7F1", text: usd(last.price, 2) });
+      side.push({ y: y(last.price), h: 22, boxed: K.ink,  ink: "#FFFFFF", text: usd(last.price, 2) });
       CK.spread(side, T - 6, H - B + 12, 2);
 
       var bx = W - R + (narrow ? 10 : 12), bw = narrow ? 66 : 84;
@@ -256,7 +256,7 @@
         /* The site's gain and loss colours. This used the Baseline and Crash
            tier colours, which mean something else on the price chart above. */
         var sc  = E.signClass(pl[i], 2);
-        var col = sc === "pos" ? "#2F6B33" : sc === "neg" ? "#A33220" : K.grey;
+        var col = sc === "pos" ? "#1D6F2C" : sc === "neg" ? "#B42318" : K.grey;
         s.appendChild(el("circle", { cx: cx, cy: cy, r: "4.5", fill: col, stroke: K.card, "stroke-width": "1.5" }));
         var anchor = n === 1 ? "middle" : (i === 0 ? "start" : (i === n - 1 ? "end" : "middle"));
 
@@ -290,7 +290,7 @@
       });
 
       // after the line and its callouts, and placed clear of both
-      CK.caption(s, "break even", z, L, W - R, [pts], taken, { fill: "#7A6A6F" });
+      CK.caption(s, "break even", z, L, W - R, [pts], taken, { fill: "#6B6358" });
 
       xLabels(s, rows.map(function (d) { return d.label; }), x, H, n);
     });
@@ -361,7 +361,7 @@
           ends.push({ y: cy + 3, h: 36, colour: CK.txt(col), name: line[2],
                       text: E.signedPct(vals[n - 1]) });
         });
-      CK.caption(s, "break even", z, L, W - R, drawn, null, { fill: "#7A6A6F" });
+      CK.caption(s, "break even", z, L, W - R, drawn, null, { fill: "#6B6358" });
 
       /* Two months of similar returns put the end labels on top of each other.
          Both are placed only after both positions are known, and moved apart

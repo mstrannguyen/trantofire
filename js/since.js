@@ -153,7 +153,7 @@
   };
   var GAP3 = 1.75;     // how far a 3x fund's month-end may sit from both its neighbours and still be believed
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var LOSS = "#A33220";
+  var LOSS = "#B42318";
   var RUNGS = ["Near the high", "−20%", "−40%", "−60%"];
   var strips = 0;      // one clip path for each strip drawn, each with its own name
 
@@ -541,7 +541,7 @@
     var wrap = tag("div", "table-scroll");
     wrap.style.marginTop = "40px";
     wrap.innerHTML = '<table class="annual falls dp-table sn-table"><caption>US$' + commas(monthly) + " into each fund on the first trading day of every month, from " + monthName(A.first) +
-      " to " + monthName(A.last) + ", in US dollars, with distributions put back in. Valued at Yahoo Finance's latest price" + (asOf ? ", as at " + asOf + " Sydney time" : "") + ".</caption>" +
+      " to " + monthName(A.last) + ", in US dollars, rounded to the nearest dollar, with distributions put back in. Valued at Yahoo Finance's latest price" + (asOf ? ", as at " + asOf + " Sydney time" : "") + ".</caption>" +
       "<thead><tr><th></th><th>SSO</th><th>QLD</th></tr></thead><tbody>" +
       row("Put in", A.n + " buys", function (S) { return { t: "$" + commas(S.put) }; }) +
       row("Worth now, by the ladder", null, function (S) { return { t: "$" + commas(S.value), sub: "$" + commas(S.inShares) + " in shares, $" + commas(S.cash) + " in reserve" }; }) +

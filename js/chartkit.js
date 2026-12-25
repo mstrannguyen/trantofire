@@ -16,8 +16,8 @@
      h1 h2 h3 Dip, Deep dip, Crash, lighter to darker
      red      a bar below zero in a Journal chart
 
-   Gains and losses printed as figures keep the site's own #2F6B33 and
-   #A33220. The tier colours mean tiers only.
+   Gains and losses printed as figures keep the site's own #1D6F2C and
+   #B42318. The tier colours mean tiers only.
 
    WIDTH. A chart is drawn at the width it is shown at, so its words stay
    the size they are set in. Before, every chart was drawn 880 wide and
@@ -33,7 +33,7 @@
     blue: "var(--k-blue)", orange: "var(--k-orange)", cyan: "var(--k-cyan)",
     up: "var(--k-up)", h1: "var(--k-h1)", h2: "var(--k-h2)", h3: "var(--k-h3)",
     red: "var(--k-red)",
-    ink: "#3A2B31", grey: "#8A7A7E", greyText: "#6B5F62", axis: "#8A7A7E", card: "#FFFFFF"
+    ink: "#231F20", grey: "#857C70", greyText: "#6B6358", axis: "#6B6358", card: "#FFFFFF"
   };
 
   /* The text step of a chart colour. Anything else comes back as it went in. */

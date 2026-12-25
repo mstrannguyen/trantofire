@@ -29,7 +29,12 @@ one. Anything else you read in an old file or an old chat is superseded.
 ### The two funds on the monthly schedule
 
 - **QLD** (2× Nasdaq-100) and **SSO** (2× S&P 500)
-- **US$500 a month into each**, fixed in USD, so US$1,000 in total
+- **US$250 a month into each** from January 2027, fixed in USD, so US$500 in
+  total. August to December 2026 were US$500 each and stay as logged: those
+  ten lines in `js/data.js` carry `contribution: 500`, `CONTRIBUTION` in
+  `js/config.js` is 250, and My Story, Strategy, Progress and the footers say
+  when it changed. Do not take `contribution: 500` off those lines: the
+  shares, the reserves and the money put in would all move
 - Each runs its own reserve and its own record high. Nothing is shared
 - Deploy % of ALL available cash (prior reserve + this month's contribution),
   by drawdown from the record high:
@@ -191,11 +196,11 @@ happened and what it did to the position, not just a column of prices.
   the 27 Mar 2000 high to the end of 2025, bought once and bought every
   month. One series is typed into the file and both holdings are worked out
   from it. See "Dollar-cost averaging" below
-- `js/dips.js` — the two charts in Home's "How it works": US$500 a month into
+- `js/dips.js` — the two charts in Home's "How it works": US$250 a month into
   QLD through its fall of 2022, spent plainly and spent by the ladder. QLD's
   30 month-end closes are typed into the file and the ladder comes from
   `TTF_ENGINE.tierFor`. See "The fall of 2022" below
-- `js/since.js` — the two charts under them: US$500 a month by the ladder,
+- `js/since.js` — the two charts under them: US$250 a month by the ladder,
   every month since SSO and QLD began in June 2006, three funds on each
   index: SSO beside SPY and UPRO, and QLD beside QQQ and TQQQ. UPRO and TQQQ
   are rebuilt from SPY and QQQ before they existed, and those rebuilt months
@@ -255,9 +260,9 @@ Home's footer lost the line that dated the tax settings "described here",
 because none are now. It still tells readers to see a tax agent about the
 2027 rules.
 
-The sections alternate ivory and blush from the strip down: the strip is
-blush, The two indexes ivory, The family of funds blush, How it works ivory,
-The engine blush, Where to start ivory. Take a section out or put one in and
+The sections alternate the page's colour and cream from the strip down: the
+strip is cream, The two indexes page, The family of funds cream, How it works
+page, The engine cream, Where to start page. Take a section out or put one in and
 the classes after it (`band` or `band band-blush`) need to flip to keep that.
 
 Strategy runs: The intention, Optimal leverage (Cooper), The tier ladder,
@@ -326,7 +331,7 @@ Every page was read against its sources and against the other pages.
   example prints 2.88 and 1.48 times; worked exactly it is 2.75 and 1.50, and
   My Story gives the exact figures and says so
 - **The rule reads the same everywhere.** Cash available is last month's
-  reserve, its interest and the month's $500. The fund's last close before the
+  reserve, its interest and the month's $250. The fund's last close before the
   order, against its record high (the highest price it has traded), picks the
   tier: less than 20% below is Baseline, then 20%, 40% and 60%. That share of
   all the cash buys whole shares at that close, rounded down. The price paid
@@ -378,7 +383,8 @@ A section between the worked example and "Why not just buy every month": what
 dollar-cost averaging is, and what it did in the hardest case there is. Two
 charts of TQQQ from the Nasdaq-100's high on 27 Mar 2000 to the end of 2025:
 $10,000 put in that day and nothing after, and the same $10,000 followed by
-$500 at the first close of every month. It answers "a 3x fund gets wiped
+$500 at the first close of every month, what the plan puts into its two funds
+together. It answers "a 3x fund gets wiped
 out": true of one purchase, and silent about the purchases after it. Home's
 "The engine" has one sentence pointing here (`strategy/index.html#dca`).
 
@@ -428,18 +434,18 @@ Under the ladder, the two ideas in the section's heading are run through a
 real fall in one of the plan's own funds. QLD closed 2021 at $44.51, was
 $17.52 a year later, and on 31 May 2024 closed a month above where it started
 for the first time, at $44.56. Two charts of those 29 months, each starting
-with nothing and putting in US$500 on the first trading day of every month:
+with nothing and putting in US$250 on the first trading day of every month:
 "Dollar-cost averaging" spends all of it, "Buying the dips" spends what the
 ladder says. A table and three paragraphs give the result, and the last one
 gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
 
 - **What it found, and the page says so.** Bought once at the end of 2021,
-  $10,000 was $10,011 on 31 May 2024. $500 every month: $14,500 put in, worth
-  $23,303 (+60.7%), at an average of $27.73 a share. By the ladder: the same
-  $14,500, $22,036 in shares and $1,557 in reserve, $23,593 (+62.7%), at an
-  average of $26.17. **The ladder's gain over plain monthly buying was $290.**
-  Started again at the end of 2022 and run to the end of 2025 ($18,000 put
-  in), the monthly buyer had $32,840 and the ladder $31,280, **4.7% less**.
+  $10,000 was $10,011 on 31 May 2024. $250 every month: $7,250 put in, worth
+  $11,652 (+60.7%), at an average of $27.73 a share. By the ladder: the same
+  $7,250, $11,018 in shares and $778 in reserve, $11,797 (+62.7%), at an
+  average of $26.17. **The ladder's gain over plain monthly buying was $145.**
+  Started again at the end of 2022 and run to the end of 2025 ($9,000 put
+  in), the monthly buyer had $16,420 and the ladder $15,640, **4.7% less**.
   The reserve is small, about four months of contributions near a high, so
   most of the result in both periods comes from buying every month. Do not
   write the ladder up as doing more than this
@@ -485,7 +491,7 @@ Under the two charts of 2022, the ladder is run on both of the plan's funds
 for as long as they have traded, beside the same money in the unleveraged
 fund on the same index and the same ladder in the 3x fund on it. SSO and QLD
 both began in June 2006. Two charts, one for each fund, each starting with
-nothing and putting in US$500 on the first trading day of every month from
+nothing and putting in US$250 on the first trading day of every month from
 July 2006 to the month the page is opened in. Four lines on each:
 
 - **orange**: SSO or QLD by the ladder, shares and reserve together, at each
@@ -493,7 +499,7 @@ July 2006 to the month the page is opened in. Four lines on each:
 - **dashed blue**: the same dollars on the same days in SPY (beside SSO) or
   QQQ (beside QLD), with the same reserve beside them. Dashed as the
   unleveraged fund's line is on Progress
-- **teal**: the same ladder and the same US$500 a month in UPRO (beside SSO)
+- **teal**: the same ladder and the same US$250 a month in UPRO (beside SSO)
   or TQQQ (beside QLD), on its own prices with its own reserve. Teal is the
   site's 3x colour. A comparison only
 - **grey**: the money put in
@@ -593,7 +599,7 @@ anchor is `#since-2006`.
   month each fund began, nothing depends on where a history begins, and the 3x
   funds are extras. There is no stored copy of the real prices to fall back
   on. That is the site's rule and it is deliberate. Do not add one
-- **The rule is the engine's** (`TTF_ENGINE.tierFor`) and the US$500 is
+- **The rule is the engine's** (`TTF_ENGINE.tierFor`) and the US$250 is
   `CONTRIBUTION` in `js/config.js`. If either fund's contribution changes,
   the block follows. If the two differ, it draws nothing and says why,
   because the table is written for one amount
@@ -654,7 +660,7 @@ anchor is `#since-2006`.
   the strip along the foot of each chart
 - **SSO and QLD are shown by the ladder only.** The block first had a table
   row and a closing paragraph for each fund bought with no ladder, the whole
-  US$500 spent every month. The owner had them taken out the same day (29 Nov
+  the monthly amount spent every month. The owner had them taken out the same day (29 Nov
   2026). Do not put them back. The comparison in this block is with SPY and
   QQQ, and with UPRO and TQQQ by the same ladder. The charts of 2022 above
   it, and "Why not just buy every month" on
@@ -679,19 +685,20 @@ Every table on the site has one look. It is written out in each page's own
 block is a change to make on all five (Home, Strategy, My Story, Progress,
 Journal).
 
-- **Heading row**: solid plum (`--plum`) with ivory words in sentence case,
-  13.5px at weight 600 (12.5px on a phone), and a 3px brass rule under it.
+- **Heading row**: pale (`--head`) with dark words in sentence case, 13.5px at
+  weight 600 (12.5px on a phone), and a 3px yellow rule under it (25 Dec 2026;
+  it was solid plum with ivory words and a brass rule).
   The old headings were 10px grey capitals with wide letter-spacing. Sentence
   case is also narrower, which is why the monthly log now fits a 1200px
   window and the smaller tables fit a phone
-- **Rows**: white, on a panel with a 1px `rgba(58,43,49,.22)` border and 16px
+- **Rows**: white, on a panel with a 1px `--hair` border and 16px
   corners. The tables are `border-collapse:separate` with the four corner
   cells rounded, because a collapsed table ignores `border-radius`. The first
-  column is `--plum-deep`, and where it names a fund, a month or an index it
+  column is `--ink`, and where it names a fund, a month or an index it
   is the display face at weight 600
-- **Captions and small labels** are `#5A4850` and `#6B5A60`. `--muted` is
-  under 4.5:1 on white and is no longer used inside a table
-- **Gains and losses** are still `#2F6B33` / `#A33220`, now at weight 600. In
+- **Captions and small labels** are `--ink2` and `--muted`, both 4.5:1 or
+  better on every ground on the site
+- **Gains and losses** are `#1D6F2C` / `#B42318`, at weight 600. In
   the Journal, a table cell that is only a signed percentage ("+2.7%",
   "-3.3%") is given the colour by `tone()` in `js/journal-render.js`; a
   figure that is not a gain or a loss, such as an inflation rate, is written
@@ -699,12 +706,11 @@ Journal).
 - **The growth table on Home**: QQQ's two columns are `--k-blue-t` and TQQQ's
   two are `--k-cyan-t` (the "$10k in TQQQ" column used to be plain ink).
   2022 has a loss-coloured bar down its left edge, and the totals row is on
-  blush-soft, the darkest tint that keeps the teal figures at 4.5:1 at the
+  cream, a tint that keeps the teal figures at 4.5:1 at the
   size a phone shows them
 - **Tier pills on Progress**, in the two tables (`.sig`) and at the top of the
-  page (`.tierpill`), take the four colours of Home's tier cards: `#F6EAE6`
-  with a brass ring, `#E6C6BA`, `#C08872`, plum. They were blush-soft, blush
-  and a pale clay, and Dip and Deep dip were hard to tell apart
+  page (`.tierpill`), take the four colours of Home's tier cards: cream with a
+  yellow ring, pale yellow, yellow, near-black
 - **On a phone** every table fits the page from 360px up, except the fund
   table on Home (eight columns) and the monthly log on Progress (fourteen),
   which slide sideways inside their own box. The fund table's caption is held
@@ -775,6 +781,21 @@ upload it to the chat, get the two files back, commit.
   the "(rebuilt)" in the read-out and the cautions in the third paragraph,
   and keep the rebuild's formula the same as `js/dca.js`. A problem with
   UPRO's or TQQQ's history may only ever cost a teal line, never the charts
+- **The yellow look (25 Dec 2026, the owner's call).** The ivory, blush, plum
+  and brass went. Every page has the same block of colours at the top of its
+  `<style>`: `--page`, `--cream`, `--pale`, `--head`, `--sun`, `--sun-deep`,
+  `--ink`, `--ink2`, `--muted`, `--hair`. Change one and change all six pages.
+  - A page's title sits on a band of the yellow, edge to edge (`.hero`; on
+    Home the band is `.masthead`, the horse and the name)
+  - **Yellow is never the colour of small words on a light ground.** There the
+    words are ink and the yellow is behind or under them. On the near-black
+    panels small words may be yellow
+  - A figure's card is white with the yellow along its top. The tier cards go
+    cream, pale yellow, yellow, near-black as the fall deepens
+  - Links are ink on a yellow line. The small rule over a section's name is a
+    plain bar, with no diamond on it
+  - Every word on every page was measured at 4.5:1 or better on its own ground
+    (3:1 from 24px up). The charts' `--k-*` colours did not change
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
@@ -799,12 +820,12 @@ upload it to the chat, get the two files back, commit.
     **red** `#B91C1C`: Baseline, Dip, Deep dip, Crash, on the price chart's
     markers and boundaries and the drawdown chart's bands
   - `#2563EB` and `#E11D48`: a Journal bar above and below zero
-  - Gains and losses printed as figures stay `#2F6B33` / `#A33220`, on the
+  - Gains and losses printed as figures are `#1D6F2C` / `#B42318`, on the
     value chart's callouts too
   - Chosen with a colour-blind simulation and a contrast check, not by eye:
     every mark is 3:1 or better against the white card and every coloured
     word 4.5:1 or better. The tier cards and rungs keep the page's own
-    blush, clay and plum, and the pills on Progress take the tier cards' four
+    cream, two yellows and near-black, and the pills on Progress take the tier cards' four
     colours (see Tables)
 - **Charts are drawn at the width they are shown at** (20 Nov 2026). Each used
   to be drawn 880 wide and scaled down, and on a phone its labels came out at
@@ -820,7 +841,7 @@ upload it to the chat, get the two files back, commit.
   `E.signClass`. Gains show +, losses −, anything rounding to zero neither.
   Profits and interest are shown **to the cent**, and a total is built from
   its rounded parts, so "profit on shares + interest = profit" adds up as
-  printed. Gain and loss colours are `#2F6B33` / `#A33220` everywhere; the
+  printed. Gain and loss colours are `#1D6F2C` / `#B42318` everywhere; the
   tier colours mean tiers only
 - **One name per measure**: "on money invested" (shares only, against what
   was spent on them) and "on money in" (cash and interest included, against
@@ -901,7 +922,7 @@ funds contradict each other. Where a number can be computed, compute it.
 
 **Check the arithmetic reconciles as displayed**, not just exactly. A reader
 multiplying the rounded figures on screen should land where the table does:
-the worked example's month four is 67% of $1,476, which is $989.
+the worked example's month four is 67% of $738, which is $494.
 
 **Test the code, do not assume it.** Bugs found only by running it: a chart
 function deleted by an over-wide replacement, benchmark labels drawn exactly

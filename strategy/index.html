@@ -6,12 +6,12 @@
 <title>The Strategy | Tran to Fire</title>
 <link rel="canonical" href="https://trantofire.au/strategy/">
 <link rel="icon" href="../favicon.png">
-<meta name="description" content="The full tier ladder: US$500 a month into each of QLD and SSO, deploying 20% near the high and up to 100% in a crash. Every rule published before the first buy.">
+<meta name="description" content="The full tier ladder: US$250 a month into each of QLD and SSO, deploying 20% near the high and up to 100% in a crash. Every rule published before the first buy.">
 <meta property="og:title" content="The Strategy | Tran to Fire">
-<meta property="og:description" content="The full tier ladder: US$500 a month into each of QLD and SSO, deploying 20% near the high and up to 100% in a crash. Every rule published before the first buy.">
+<meta property="og:description" content="The full tier ladder: US$250 a month into each of QLD and SSO, deploying 20% near the high and up to 100% in a crash. Every rule published before the first buy.">
 <meta property="og:site_name" content="Tran to Fire">
 <meta name="twitter:title" content="The Strategy | Tran to Fire">
-<meta name="twitter:description" content="The full tier ladder: US$500 a month into each of QLD and SSO, deploying 20% near the high and up to 100% in a crash. Every rule published before the first buy.">
+<meta name="twitter:description" content="The full tier ladder: US$250 a month into each of QLD and SSO, deploying 20% near the high and up to 100% in a crash. Every rule published before the first buy.">
 <meta property="og:image" content="https://trantofire.au/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,9 +20,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ivory:#FBF7F1;--blush:#EDD9D2;--blush-soft:#F6EAE6;--clay:#E3C7BE;
-    --plum:#3A2B31;--plum-deep:#2A1E23;--brass:#B0894F;--sage:#8D9C86;--muted:#8A7A7E;
-    --hair:rgba(58,43,49,.14);
+    /* The site's colours. The same block on every page. Yellow (--sun) is for
+       bands, rules, buttons and marks, never for small words on a light
+       ground: those are --ink, --ink2 or --muted, each 4.5:1 or better on
+       every ground it sits on. */
+    --page:#FFF9E3;       /* the page */
+    --cream:#FFF3C4;      /* a band across the page, a quiet panel */
+    --pale:#FFE680;       /* a stronger tint: the Dip card */
+    --head:#FFFBEE;       /* a table's heading row */
+    --sun:#FFCC00;        /* the yellow */
+    --sun-deep:#F2BF00;   /* a yellow button under the pointer */
+    --ink:#231F20;        /* words, and the dark panels */
+    --ink2:#4A433B;       /* longer text, labels */
+    --muted:#6B6358;      /* notes */
+    --hair:rgba(92,74,0,.2);
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
@@ -39,7 +50,7 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--ivory);color:var(--plum);font-family:var(--body);font-size:19px;line-height:1.75;font-variant-numeric:lining-nums tabular-nums}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.75;font-variant-numeric:lining-nums tabular-nums}
   .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
   .narrow{max-width:720px;margin-left:auto;margin-right:auto}
   .center{text-align:center}
@@ -51,36 +62,34 @@
   p{margin:0 0 22px}
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
-  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin:0 0 22px}
-  .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:#54424A}
+  a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
+  .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
-  :focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:3px}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 
-  .orn{display:block;margin:0 auto 26px;width:64px;height:1px;background:var(--brass);opacity:.65;position:relative}
-  .orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;background:var(--brass);transform:rotate(45deg)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
 
   .nav{border-bottom:1px solid var(--hair)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
-  .mark{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:var(--plum)}
-  .mark span{color:var(--brass)}
+  .mark{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+  .mark span{margin-left:-10px}
   .mk{width:56px;height:42px;flex:0 0 56px;display:block}
   .foot-mark{display:inline-flex;align-items:center;gap:10px}
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-  .nav-links a{text-decoration:none;color:var(--plum);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:1px solid var(--brass)}
+  .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--sun)}
 
-  .hero{padding:96px 0 0;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;top:-160px;left:-180px;width:520px;height:520px;border-radius:50%;
-    background:radial-gradient(circle at 60% 40%,var(--blush) 0%,rgba(237,217,210,0) 70%);opacity:.8;pointer-events:none}
+  .hero{padding:88px 0 76px;position:relative}
   .hero-in{position:relative}
   .hero h1{max-width:16ch;margin:0 auto}
   .hero .lede{max-width:60ch;margin:30px auto 0}
 
-  .strip{background:var(--blush-soft);margin-top:80px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .strip{background:var(--cream);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
   .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
-  .strip-grid div{padding:38px 20px;border-left:1px solid rgba(58,43,49,.09)}
+  .strip-grid div{padding:38px 20px;border-left:1px solid var(--hair)}
   .strip-grid div:first-child{border-left:0}
   .strip-grid dt{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
   .strip-grid dd{margin:0;font-family:var(--display);font-size:30px;line-height:1.15}
@@ -96,10 +105,10 @@
   .band:not(.band-blush) + .band:not(.band-blush),
   .band-blush + .band-blush{padding-top:32px}
 
-  .band-blush{background:var(--blush-soft)}
+  .band-blush{background:var(--cream)}
 
   /* counter-cyclical diagram */
-  .figure{margin:52px auto 0;max-width:960px;max-width:min(960px,calc(100% - 40px));background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px 24px 18px;box-sizing:border-box;box-shadow:0 1px 2px rgba(58,43,49,.05),0 18px 34px -26px rgba(58,43,49,.32)}
+  .figure{margin:52px auto 0;max-width:960px;max-width:min(960px,calc(100% - 40px));background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px 24px 18px;box-sizing:border-box;box-shadow:0 1px 2px rgba(35,31,32,.05),0 18px 34px -26px rgba(35,31,32,.32)}
   .figure svg{width:100%;height:auto;display:block;overflow:visible}
   /* Each drawing is on the page twice: one for wide screens, and one drawn for a phone, with its words at a size a phone can read. */
   .figure .fig-n{display:none}
@@ -110,12 +119,12 @@
   }
   @media (max-width:380px){ .figure{padding:14px 8px 10px;max-width:calc(100% - 20px)} }
   .figcap{text-align:center;font-size:14.5px;line-height:1.7;color:var(--muted);margin:22px auto 0;max-width:64ch}
-  .figcap a{color:var(--brass)}
+  .figcap a{color:var(--ink2)}
   .src-note{font-size:14.5px;line-height:1.7;color:var(--muted)}
-  .src-note a{color:var(--brass)}
+  .src-note a{color:var(--ink2)}
 
   .hwm-pair{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-  .hwm{display:inline-block;border:1px solid rgba(176,137,79,.4);border-radius:100px;padding:14px 30px;margin:0;background:#fff}
+  .hwm{display:inline-block;border:1px solid var(--sun);border-radius:100px;padding:14px 30px;margin:0;background:#fff}
   .hwm dt{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
   .hwm dd{margin:0;font-family:var(--display);font-size:30px;line-height:1.1}
   .hwm dd small{display:block;font-family:var(--body);font-size:11.5px;color:var(--muted);margin-top:4px}
@@ -128,34 +137,35 @@
   .rung .num small{display:block;font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.62;margin-bottom:9px;line-height:1}
   .rung h3{font-size:27px;margin-bottom:12px}
   .deploy{font-size:16px;line-height:1.7;margin:0 0 12px;font-weight:500}
-  .deploy .amt{font-family:var(--display);font-size:26px;color:var(--brass);font-weight:500}
+  .deploy .amt{font-family:var(--display);font-size:26px;color:var(--ink);font-weight:600}
   .rung-note{margin:0;font-size:15.5px;line-height:1.65;opacity:.82}
-  .r0{background:#fff;border-color:rgba(176,137,79,.55)}
-  .r1{background:var(--blush-soft)}
-  .r2{background:var(--clay)}
-  .r3{background:var(--plum);color:#EFE5E7;border-color:var(--plum)}
+  .r0{background:#fff;border-color:var(--sun)}
+  .r1{background:var(--pale);border-color:transparent}
+  .r2{background:var(--sun);border-color:transparent}
+  .r3{background:var(--ink);color:#F7F6F3;border-color:var(--ink)}
+  .r1 .lab,.r2 .lab,.r1 .rung-note,.r2 .rung-note{color:var(--ink2);opacity:1}
   .r3 h3{color:#fff}
-  .r3 .deploy .amt{color:#E0B978}
-  .r3 .rung-note{color:#C7B5BA}
-  .flag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--brass);color:#fff;padding:6px 14px;border-radius:100px;margin-bottom:14px}
+  .r3 .deploy .amt{color:var(--sun)}
+  .r3 .rung-note{color:#D5D0C8}
+  .flag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--sun);color:var(--ink);padding:6px 14px;border-radius:100px;margin-bottom:14px}
   .gauge-foot{text-align:center;font-size:14.5px;color:var(--muted);margin:30px 0 0}
 
-  /* Tables. The same look on every page of the site: a plum heading band with
-     ivory words and a brass rule under it, white rows on a rounded panel, and
+  /* Tables. The same look on every page of the site: a pale heading band with
+     dark words and a yellow rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
-     is #2F6B33 or #A33220, as everywhere else, and a weight heavier here. */
-  .money,.methods{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(58,43,49,.22);border-radius:16px;font-size:16px}
-  .money caption,.methods caption{caption-side:top;text-align:center;line-height:1.6;color:#5A4850}
-  .money th,.methods th{background:var(--plum);color:var(--ivory);font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 18px 13px;border-bottom:3px solid var(--brass)}
+     is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
+  .money,.methods{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px;font-size:16px}
+  .money caption,.methods caption{caption-side:top;text-align:center;line-height:1.6;color:var(--ink2)}
+  .money th,.methods th{background:var(--head);color:var(--ink);font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 18px 13px;border-bottom:3px solid var(--sun)}
   .money td,.methods td{border-bottom:1px solid var(--hair)}
   .money th:first-child,.methods th:first-child{border-top-left-radius:15px}
   .money th:last-child,.methods th:last-child{border-top-right-radius:15px}
   .money tr:last-child td,.methods tr:last-child td{border-bottom:0}
   .money tr:last-child td:first-child,.methods tr:last-child td:first-child{border-bottom-left-radius:15px}
   .money tr:last-child td:last-child,.methods tr:last-child td:last-child{border-bottom-right-radius:15px}
-  .money .band-name,.methods .band-name{font-family:var(--display);font-weight:600;line-height:1.25;color:var(--plum-deep)}
-  .money .sub,.methods .sub{display:block;font-family:var(--body);font-size:12.5px;font-weight:400;line-height:1.5;color:#6B5A60;margin-top:2px}
-  .money .total,.methods .total{font-weight:600;color:var(--plum-deep)}
+  .money .band-name,.methods .band-name{font-family:var(--display);font-weight:600;line-height:1.25;color:var(--ink)}
+  .money .sub,.methods .sub{display:block;font-family:var(--body);font-size:12.5px;font-weight:400;line-height:1.5;color:var(--muted);margin-top:2px}
+  .money .total,.methods .total{font-weight:600;color:var(--ink)}
 
   .money{margin-top:44px}
   .money caption{font-size:15.5px;margin-bottom:26px}
@@ -167,37 +177,37 @@
   .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px;margin-top:52px;padding:0;list-style:none}
   .grid2 li{padding:32px 0;border-top:1px solid var(--hair)}
   .grid2 h3{font-size:23px;margin-bottom:8px}
-  .grid2 p{margin:0;font-size:16px;line-height:1.7;color:#5A4850}
+  .grid2 p{margin:0;font-size:16px;line-height:1.7;color:var(--ink2)}
 
   .ruled{list-style:none;padding:0;margin:48px 0 0}
   .ruled li{display:grid;grid-template-columns:190px 1fr;column-gap:34px;row-gap:0;padding:32px 0;border-top:1px solid var(--hair)}
-  .ruled .what{font-family:var(--display);font-size:27px;color:var(--brass);line-height:1.2}
-  .ruled p{margin:0;font-size:16.5px;line-height:1.7;color:#5A4850}
+  .ruled .what{font-family:var(--display);font-size:27px;color:var(--ink2);line-height:1.2}
+  .ruled p{margin:0;font-size:16.5px;line-height:1.7;color:var(--ink2)}
   .ruled li > .body{grid-column:2}
   .ruled .body p ~ p{margin-top:20px}
 
-  .risk{background:var(--plum-deep);color:#E4D9DC;padding:88px 0}
+  .risk{background:var(--ink);color:#EDEAE4;padding:88px 0}
   .risk h2{color:#fff}
-  .risk .eyebrow{color:var(--brass)}
-  .risk .lede{color:#C3B2B7}
-  .risk .orn{background:var(--brass)}
+  .risk .eyebrow{color:var(--sun)}
+  .risk .lede{color:#CFCAC2}
+  .risk .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--sun)}
   .risk-list{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px}
   .risk-list li{padding:30px 0;border-top:1px solid rgba(255,255,255,.16)}
   .risk-list h3{color:#fff;font-size:23px;margin-bottom:8px}
-  .risk-list p{margin:0;font-size:16px;line-height:1.7;color:#B3A2A8}
+  .risk-list p{margin:0;font-size:16px;line-height:1.7;color:#BDB7AE}
   .pull{font-family:var(--display);font-weight:300;font-size:clamp(26px,3.6vw,40px);line-height:1.24;color:#fff;margin:64px auto 0;max-width:22ch;text-align:center}
-  .pull span{color:var(--brass);font-style:italic}
+  .pull span{color:var(--sun);font-style:italic}
 
   .foot{padding:64px 0 80px;border-top:1px solid var(--hair)}
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:26px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(176,137,79,.4);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--sun);padding-bottom:2px}
 
   @media (max-width:900px){
     .strip-grid{grid-template-columns:repeat(2,1fr)}
     .strip-grid div:nth-child(3){border-left:0}
-    .strip-grid div:nth-child(3),.strip-grid div:nth-child(4){border-top:1px solid rgba(58,43,49,.09)}
+    .strip-grid div:nth-child(3),.strip-grid div:nth-child(4){border-top:1px solid var(--hair)}
     .rung{grid-template-columns:1fr;gap:20px;text-align:center;padding:34px 28px}
     .rung .depth{display:flex;align-items:baseline;justify-content:center;gap:16px}
     .rung .lab{margin-top:0}
@@ -208,7 +218,7 @@
   }
   @media (max-width:640px){
     .wrap{padding:0 22px}
-    .hero{padding:60px 0 0}
+    .hero{padding:52px 0 48px}
     .band,.risk{padding:64px 0}
     .band:not(.band-blush) + .band:not(.band-blush),
     .band-blush + .band-blush{padding-top:24px}
@@ -220,8 +230,8 @@
   .methods td{text-align:right;padding:18px;vertical-align:top}
   .methods th:first-child,.methods td:first-child{text-align:left}
   .methods .band-name{font-size:21px;white-space:nowrap}
-  .methods .ok{color:#2F6B33;font-weight:600}
-  .methods .bad{color:#A33220;font-weight:600}
+  .methods .ok{color:#1D6F2C;font-weight:600}
+  .methods .bad{color:#B42318;font-weight:600}
   @media (max-width:560px){
     .money,.methods{font-size:14.5px}
     .money th,.methods th{font-size:12.5px;padding:12px 6px 10px}
@@ -248,43 +258,50 @@
     .money th:last-child,.money td:last-child{padding-right:8px}
     .money .band-name{font-size:16px}
   }
-  .bad-inline{color:#A85A48;font-weight:600}
+  .bad-inline{color:#8E4A2C;font-weight:600}
   /* the two dollar-cost averaging charts, laid out as the two index charts on Home are */
   .dca-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
   @media (max-width:860px){ .dca-grid{grid-template-columns:1fr;gap:26px} }
   .dca-fig{margin:0;min-width:0}
   .dca-fig figcaption{margin:0 6px 12px}
   .dca-name{display:block;font-family:var(--display);font-size:27px;line-height:1.2}
-  .dca-read{display:block;font-size:13.5px;line-height:1.5;color:#5A4850;min-height:1.5em;margin-top:2px}
-  .dca-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:22px 16px 12px;touch-action:pan-y;box-shadow:0 1px 2px rgba(58,43,49,.05),0 18px 34px -26px rgba(58,43,49,.32)}
+  .dca-read{display:block;font-size:13.5px;line-height:1.5;color:var(--ink2);min-height:1.5em;margin-top:2px}
+  .dca-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:22px 16px 12px;touch-action:pan-y;box-shadow:0 1px 2px rgba(35,31,32,.05),0 18px 34px -26px rgba(35,31,32,.32)}
   .dca-chart svg{width:100%;height:auto;display:block;overflow:visible}
   .dca-chart:empty{padding:0;border:0;background:none;box-shadow:none}   /* nothing drawn yet: no empty card, but still a width to draw at */
   @media (max-width:560px){ .dca-chart{padding:18px 10px 10px} .dca-name{font-size:24px} }
-  .dca-key{font-size:13.5px;line-height:1.7;color:#5A4850;text-align:center;max-width:74ch;margin:8px auto 0}
+  .dca-key{font-size:13.5px;line-height:1.7;color:var(--ink2);text-align:center;max-width:74ch;margin:8px auto 0}
   .dca-swatches{max-width:none;margin-top:22px;line-height:2}
   .dca-key i{display:inline-block;vertical-align:middle;margin-right:7px}
   .dca-key span{white-space:nowrap;margin:0 9px}
   .dca-key i.k-line{width:22px;height:3px;border-radius:2px;background:var(--k-cyan)}
-  .dca-key i.k-dash{width:26px;height:0;border-top:2px dashed var(--plum)}
-  .dca-key i.k-under{width:18px;height:12px;border-radius:2px;background:rgba(163,50,32,.16)}
+  .dca-key i.k-dash{width:26px;height:0;border-top:2px dashed var(--ink)}
+  .dca-key i.k-under{width:18px;height:12px;border-radius:2px;background:rgba(180,35,24,.16)}
   .dca-table{margin-top:34px}
   .dca-table td{white-space:nowrap}
   .dca-table th{white-space:normal}
   .dca-table .band-name .sub{white-space:normal}
   @media (max-width:560px){ .dca-table .band-name{font-size:16.5px} .dca-table .sub{font-size:12px} }
   .clarify{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 36px}
-  .clarify-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:0 0 18px}
+  .clarify-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px}
   .clarify p{margin:0 0 18px;font-size:16.5px;line-height:1.7}
   .clarify p:last-child{margin-bottom:0}
-  .clarify strong{color:var(--plum)}
+  .clarify strong{color:var(--ink)}
   @media (max-width:560px){ .clarify{padding:26px 22px} }
 
   /* comments (FastComments, see js/comments.js) */
-  .comments{padding:64px 0 80px;border-top:1px solid var(--hair);background:var(--ivory)}
+  .comments{padding:64px 0 80px;border-top:1px solid var(--hair);background:var(--page)}
   .comments h2{font-size:clamp(24px,3.4vw,34px);font-weight:300;margin:0 0 16px}
   .comments .lede{max-width:50ch;margin:0 auto 38px}
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
+
+  /* the title sits on the yellow, edge to edge */
+  .hero{background:var(--sun);color:var(--ink)}
+  .hero .eyebrow{color:var(--ink)}
+  .hero .lede{color:var(--ink)}
+  .hero a{text-decoration-color:var(--ink)}
+  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 12px;letter-spacing:.1em} }
 </style>
 </head>
 <body>
@@ -306,7 +323,7 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">The Strategy</p>
     <h1>My rules, written down <em>before I needed them</em>.</h1>
-    <p class="lede">US$500 a month into a 2× Nasdaq-100 fund and another US$500 into a 2× S&amp;P 500 fund, both under the same rules. Each fund is measured against its own record high. Sitting close to that high I invest only a fifth of the cash I'm holding for it and bank the rest. The further it falls, the bigger the share I spend, and at −60% I spend all of it. Every rule is written out below.</p>
+    <p class="lede">US$250 a month into a 2× Nasdaq-100 fund and another US$250 into a 2× S&amp;P 500 fund, both under the same rules. Each fund is measured against its own record high. Sitting close to that high I invest only a fifth of the cash I'm holding for it and bank the rest. The further it falls, the bigger the share I spend, and at −60% I spend all of it. Every rule is written out below.</p>
   </div>
 </header>
 
@@ -314,7 +331,7 @@
   <div class="wrap">
     <dl class="strip-grid">
       <div><dt>Holding</dt><dd>QLD · SSO<small>2× Nasdaq-100 and 2× S&amp;P 500, daily reset</small></dd></div>
-      <div><dt>Contribution</dt><dd>US$500 each<small>US$1,000 a month, fixed in USD</small></dd></div>
+      <div><dt>Contribution</dt><dd>US$250 each<small>US$500 a month, fixed in USD</small></dd></div>
       <div><dt>Started</dt><dd>Aug 2026<small>First buy</small></dd></div>
       <div><dt>Horizon</dt><dd>20 years<small>240 months, a buy in each fund</small></dd></div>
     </dl>
@@ -337,8 +354,8 @@
 
       <defs>
         <linearGradient id="under" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#EDD9D2" stop-opacity=".75"/>
-          <stop offset="100%" stop-color="#EDD9D2" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#FFE680" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#FFE680" stop-opacity="0"/>
         </linearGradient>
         <marker id="arrowDown" markerWidth="9" markerHeight="9" refX="4.5" refY="8" orient="auto">
           <path d="M0,0 L9,0 L4.5,9 Z" fill="var(--k-orange)"/>
@@ -349,8 +366,8 @@
       </defs>
 
       <!-- baseline -->
-      <line x1="40" y1="392" x2="920" y2="392" stroke="#3A2B31" stroke-opacity=".18"/>
-      <text x="40" y="418" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#8A7A7E" letter-spacing="2.4">TIME</text>
+      <line x1="40" y1="392" x2="920" y2="392" stroke="#231F20" stroke-opacity=".18"/>
+      <text x="40" y="418" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#6B6358" letter-spacing="2.4">TIME</text>
 
       <!-- area under curve -->
       <path d="M40,300 C110,268 150,214 210,206 C270,198 288,290 340,318 C392,346 424,268 480,236
@@ -360,7 +377,7 @@
       <!-- price line -->
       <path d="M40,300 C110,268 150,214 210,206 C270,198 288,290 340,318 C392,346 424,268 480,236
                C536,204 556,318 606,348 C656,378 690,236 748,178 C806,120 860,104 920,88"
-            fill="none" stroke="#3A2B31" stroke-width="2.4" stroke-linecap="round"/>
+            fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round"/>
 
       <!-- high-water marks -->
       <line x1="210" y1="206" x2="470" y2="206" stroke="var(--k-blue)" stroke-width="1.5" stroke-dasharray="5 5"/>
@@ -388,9 +405,9 @@
 
       <!-- legend -->
       <circle cx="46" cy="46" r="5.5" fill="var(--k-orange)"/>
-      <text x="60" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#5A4850">Leverage up, spend the reserve</text>
+      <text x="60" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#4A433B">Leverage up, spend the reserve</text>
       <circle cx="360" cy="46" r="5.5" fill="var(--k-up)"/>
-      <text x="374" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#5A4850">Leverage down, rebuild the reserve</text>
+      <text x="374" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#4A433B">Leverage down, rebuild the reserve</text>
     </svg>
     <svg class="fig-n" viewBox="0 0 330 310" role="img" aria-labelledby="ccl-title-n ccl-desc-n" xmlns="http://www.w3.org/2000/svg">
       <title id="ccl-title-n">Counter-cyclical leverage</title>
@@ -398,8 +415,8 @@
 
       <defs>
         <linearGradient id="under-n" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#EDD9D2" stop-opacity=".75"/>
-          <stop offset="100%" stop-color="#EDD9D2" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#FFE680" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#FFE680" stop-opacity="0"/>
         </linearGradient>
         <marker id="arrowDown-n" markerWidth="9" markerHeight="9" refX="4.5" refY="8" orient="auto">
           <path d="M0,0 L9,0 L4.5,9 Z" fill="var(--k-orange)"/>
@@ -411,15 +428,15 @@
 
       <!-- legend, one entry to a row -->
       <circle cx="19" cy="14" r="5" fill="var(--k-orange)"/>
-      <text x="31" y="18.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#5A4850">Leverage up, spend the reserve</text>
+      <text x="31" y="18.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#4A433B">Leverage up, spend the reserve</text>
       <circle cx="19" cy="36" r="5" fill="var(--k-up)"/>
-      <text x="31" y="40.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#5A4850">Leverage down, rebuild the reserve</text>
+      <text x="31" y="40.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#4A433B">Leverage down, rebuild the reserve</text>
 
-      <line x1="14" y1="282" x2="316" y2="282" stroke="#3A2B31" stroke-opacity=".18"/>
-      <text x="14" y="301" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#8A7A7E" letter-spacing="2">TIME</text>
+      <line x1="14" y1="282" x2="316" y2="282" stroke="#231F20" stroke-opacity=".18"/>
+      <text x="14" y="301" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#6B6358" letter-spacing="2">TIME</text>
 
       <path d="M14,225.7 C38,206.1 51.8,173.1 72.3,168.2 C92.9,163.3 99.1,219.6 117,236.7 C134.8,253.9 145.8,206.1 165,186.6 C184.2,167 191.1,236.7 208.2,255.1 C225.4,273.4 237.1,186.6 257,151.1 C276.9,115.6 295.4,105.8 316,96 L316,282 L14,282 Z" fill="url(#under-n)"/>
-      <path d="M14,225.7 C38,206.1 51.8,173.1 72.3,168.2 C92.9,163.3 99.1,219.6 117,236.7 C134.8,253.9 145.8,206.1 165,186.6 C184.2,167 191.1,236.7 208.2,255.1 C225.4,273.4 237.1,186.6 257,151.1 C276.9,115.6 295.4,105.8 316,96" fill="none" stroke="#3A2B31" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14,225.7 C38,206.1 51.8,173.1 72.3,168.2 C92.9,163.3 99.1,219.6 117,236.7 C134.8,253.9 145.8,206.1 165,186.6 C184.2,167 191.1,236.7 208.2,255.1 C225.4,273.4 237.1,186.6 257,151.1 C276.9,115.6 295.4,105.8 316,96" fill="none" stroke="#231F20" stroke-width="2.2" stroke-linecap="round"/>
 
       <line x1="72.3" y1="168.2" x2="161.6" y2="168.2" stroke="var(--k-blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <line x1="165" y1="186.6" x2="206.2" y2="186.6" stroke="var(--k-blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
@@ -460,15 +477,15 @@
       <desc id="opt-desc">Two curves showing compound return rising with leverage, peaking, then falling. The S&amp;P 500 curve peaks near three times leverage. The Nasdaq-100 curve peaks near two times, which is where I sit, and is already falling by three times.</desc>
 
       <!-- grid -->
-      <line x1="287.4" y1="64" x2="287.4" y2="372" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="478.9" y1="64" x2="478.9" y2="372" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="670.3" y1="64" x2="670.3" y2="372" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="861.7" y1="64" x2="861.7" y2="372" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="96" y1="64" x2="96" y2="372" stroke="#3A2B31" stroke-opacity=".18"/>
+      <line x1="287.4" y1="64" x2="287.4" y2="372" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="478.9" y1="64" x2="478.9" y2="372" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="670.3" y1="64" x2="670.3" y2="372" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="861.7" y1="64" x2="861.7" y2="372" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="96" y1="64" x2="96" y2="372" stroke="#231F20" stroke-opacity=".18"/>
 
       <!-- break-even -->
-      <line x1="96" y1="285.4" x2="900" y2="285.4" stroke="#3A2B31" stroke-opacity=".22" stroke-dasharray="4 5"/>
-      <text x="150" y="277" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#8A7A7E">Break even</text>
+      <line x1="96" y1="285.4" x2="900" y2="285.4" stroke="#231F20" stroke-opacity=".22" stroke-dasharray="4 5"/>
+      <text x="150" y="277" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#6B6358">Break even</text>
 
       <!-- S&P 500 -->
       <polyline fill="none" stroke="var(--k-blue)" stroke-width="3.2" stroke-dasharray="11 7" stroke-linecap="round" stroke-linejoin="round"
@@ -492,18 +509,18 @@
       <text x="692" y="162" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="var(--k-cyan-t)">already past its peak</text>
 
       <!-- axes -->
-      <text x="287.4" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#8A7A7E">1×</text>
-      <text x="478.9" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#8A7A7E">2×</text>
-      <text x="670.3" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#8A7A7E">3×</text>
-      <text x="861.7" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#8A7A7E">4×</text>
-      <text x="498" y="426" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#8A7A7E" letter-spacing="2.4">DAILY LEVERAGE</text>
-      <text transform="translate(74 218) rotate(-90)" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#8A7A7E" letter-spacing="2.4">LONG-RUN RETURN</text>
+      <text x="287.4" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#6B6358">1×</text>
+      <text x="478.9" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#6B6358">2×</text>
+      <text x="670.3" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#6B6358">3×</text>
+      <text x="861.7" y="398" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#6B6358">4×</text>
+      <text x="498" y="426" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#6B6358" letter-spacing="2.4">DAILY LEVERAGE</text>
+      <text transform="translate(74 218) rotate(-90)" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#6B6358" letter-spacing="2.4">LONG-RUN RETURN</text>
 
       <!-- legend -->
       <line x1="96" y1="42" x2="138" y2="42" stroke="var(--k-blue)" stroke-width="3.2" stroke-dasharray="11 7"/>
-      <text x="148" y="47" font-family="EB Garamond,Georgia,serif" font-size="14.5" font-weight="600" fill="#3A2B31">S&amp;P 500, 1950 to 2009</text>
+      <text x="148" y="47" font-family="EB Garamond,Georgia,serif" font-size="14.5" font-weight="600" fill="#231F20">S&amp;P 500, 1950 to 2009</text>
       <line x1="352" y1="42" x2="394" y2="42" stroke="var(--k-orange)" stroke-width="3.2"/>
-      <text x="404" y="47" font-family="EB Garamond,Georgia,serif" font-size="14.5" font-weight="600" fill="#3A2B31">Nasdaq-100, 1971 to 2009</text>
+      <text x="404" y="47" font-family="EB Garamond,Georgia,serif" font-size="14.5" font-weight="600" fill="#231F20">Nasdaq-100, 1971 to 2009</text>
     </svg>
     <svg class="fig-n" viewBox="0 0 330 340" role="img" aria-labelledby="opt-title-n opt-desc-n" xmlns="http://www.w3.org/2000/svg">
       <title id="opt-title-n">Long-run return against daily leverage</title>
@@ -511,17 +528,17 @@
 
       <!-- legend, one entry to a row -->
       <line x1="14" y1="16" x2="44" y2="16" stroke="var(--k-blue)" stroke-width="3" stroke-dasharray="9 6"/>
-      <text x="53" y="20.5" font-family="EB Garamond,Georgia,serif" font-size="13" font-weight="600" fill="#3A2B31">S&amp;P 500, 1950 to 2009</text>
+      <text x="53" y="20.5" font-family="EB Garamond,Georgia,serif" font-size="13" font-weight="600" fill="#231F20">S&amp;P 500, 1950 to 2009</text>
       <line x1="14" y1="38" x2="44" y2="38" stroke="var(--k-orange)" stroke-width="3"/>
-      <text x="53" y="42.5" font-family="EB Garamond,Georgia,serif" font-size="13" font-weight="600" fill="#3A2B31">Nasdaq-100, 1971 to 2009</text>
+      <text x="53" y="42.5" font-family="EB Garamond,Georgia,serif" font-size="13" font-weight="600" fill="#231F20">Nasdaq-100, 1971 to 2009</text>
 
-      <line x1="98.8" y1="88" x2="98.8" y2="292" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="163.5" y1="88" x2="163.5" y2="292" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="228.3" y1="88" x2="228.3" y2="292" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="293" y1="88" x2="293" y2="292" stroke="#3A2B31" stroke-opacity=".07"/>
-      <line x1="34" y1="88" x2="34" y2="292" stroke="#3A2B31" stroke-opacity=".18"/>
-      <line x1="34" y1="234.6" x2="306" y2="234.6" stroke="#3A2B31" stroke-opacity=".22" stroke-dasharray="4 5"/>
-      <text x="52.3" y="227.6" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#8A7A7E">Break even</text>
+      <line x1="98.8" y1="88" x2="98.8" y2="292" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="163.5" y1="88" x2="163.5" y2="292" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="228.3" y1="88" x2="228.3" y2="292" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="293" y1="88" x2="293" y2="292" stroke="#231F20" stroke-opacity=".07"/>
+      <line x1="34" y1="88" x2="34" y2="292" stroke="#231F20" stroke-opacity=".18"/>
+      <line x1="34" y1="234.6" x2="306" y2="234.6" stroke="#231F20" stroke-opacity=".22" stroke-dasharray="4 5"/>
+      <text x="52.3" y="227.6" font-family="EB Garamond,Georgia,serif" font-size="12" fill="#6B6358">Break even</text>
 
       <polyline fill="none" stroke="var(--k-blue)" stroke-width="2.8" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"
         points="34,234.6 40.5,225.8 47,217.4 53.4,209.2 59.9,201.4 66.4,193.8 72.9,186.6 79.3,179.5 85.8,172.9 92.3,166.5 98.8,160.5 105.2,154.7 111.7,149.2 118.2,144 124.7,139.1 131.1,134.6 137.6,130.3 144.1,126.3 150.6,122.6 157,119.3 163.5,116.1 170,113.4 176.5,110.9 183,108.7 189.4,106.8 195.9,105.2 202.4,103.9 208.9,102.9 215.3,102.2 221.8,101.8 228.3,101.7 234.8,102 241.2,102.4 247.7,103.2 254.2,104.4 260.7,105.8 267.1,107.5 273.6,109.5 280.1,111.7 286.6,114.3 293,117.2 299.5,120.4 306,123.9"/>
@@ -541,12 +558,12 @@
       <text x="237.3" y="148.6" font-family="EB Garamond,Georgia,serif" font-size="12.5" font-weight="600" fill="var(--k-cyan-t)">3× Nasdaq-100</text>
       <text x="237.3" y="163.6" font-family="EB Garamond,Georgia,serif" font-size="12" fill="var(--k-cyan-t)">past its peak</text>
 
-      <text x="98.8" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#8A7A7E">1×</text>
-      <text x="163.5" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#8A7A7E">2×</text>
-      <text x="228.3" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#8A7A7E">3×</text>
-      <text x="293" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#8A7A7E">4×</text>
-      <text x="170" y="331" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#8A7A7E" letter-spacing="2">DAILY LEVERAGE</text>
-      <text transform="translate(17 190) rotate(-90)" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#8A7A7E" letter-spacing="2">LONG-RUN RETURN</text>
+      <text x="98.8" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#6B6358">1×</text>
+      <text x="163.5" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#6B6358">2×</text>
+      <text x="228.3" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#6B6358">3×</text>
+      <text x="293" y="310" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="12.5" fill="#6B6358">4×</text>
+      <text x="170" y="331" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#6B6358" letter-spacing="2">DAILY LEVERAGE</text>
+      <text transform="translate(17 190) rotate(-90)" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#6B6358" letter-spacing="2">LONG-RUN RETURN</text>
     </svg>
   </div>
   <p class="figcap">The shape of Cooper's result, drawn from his return and volatility figures for the two indexes. The vertical scale has no numbers because the height of the hill depends on which decades are measured. Only the position of the peak should be read from it.</p>
@@ -599,7 +616,7 @@
     <span class="orn"></span>
     <p class="eyebrow">The tier ladder</p>
     <h2>How much I deploy, by depth.</h2>
-    <p class="lede">One number decides it: how far the fund has fallen from its record high, the highest price it has traded. That sets the percentage. Each fund is measured against its own high and has its own ladder, so a crash in one does not touch the other's cash. The percentage applies to <strong>all the cash I have available</strong>: last month's reserve, the interest it earned, and this month's US$500. <strong>The price that decides it is the fund's last close before I place the order</strong>, not a month-end figure or an average. That close is in my log, with the price I paid beside it when the two differ, so anyone can check the tier.</p>
+    <p class="lede">One number decides it: how far the fund has fallen from its record high, the highest price it has traded. That sets the percentage. Each fund is measured against its own high and has its own ladder, so a crash in one does not touch the other's cash. The percentage applies to <strong>all the cash I have available</strong>: last month's reserve, the interest it earned, and this month's US$250. <strong>The price that decides it is the fund's last close before I place the order</strong>, not a month-end figure or an average. That close is in my log, with the price I paid beside it when the two differ, so anyone can check the tier.</p>
     <div class="hwm-pair">
       <dl class="hwm"><dt>QLD high-water mark</dt><dd><span data-hwm="QLD">loading</span><small>record high, live from Yahoo Finance</small></dd></dl>
       <dl class="hwm"><dt>SSO high-water mark</dt><dd><span data-hwm="SSO">loading</span><small>record high, live from Yahoo Finance</small></dd></dl>
@@ -637,7 +654,7 @@
         <div>
           <h3>Everything in</h3>
           <p class="deploy">Deploy <span class="amt">100%</span> of all available cash</p>
-          <p class="rung-note">The whole reserve. After that I am fully invested and all I have is next month's US$500. This is the tier I expect to find hardest.</p>
+          <p class="rung-note">The whole reserve. After that I am fully invested and all I have is next month's US$250. This is the tier I expect to find hardest.</p>
         </div>
       </div>
     </div>
@@ -649,25 +666,25 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">Worked example</p>
-    <h2>Four months of five hundred dollars.</h2>
-    <p class="lede">Starting from nothing, with US$500 going in on the same day every month. The rules spend their share and the rest waits for next month. This is how the reserve builds.</p>
+    <h2>Four months of two hundred and fifty dollars.</h2>
+    <p class="lede">Starting from nothing, with US$250 going in on the same day every month. The rules spend their share and the rest waits for next month. This is how the reserve builds.</p>
   </div>
   <div class="wrap narrow">
     <div class="table-scroll">
       <table class="money">
-        <caption>All figures in US dollars, rounded to the nearest dollar. Cash available is last month's carry plus the new $500.</caption>
+        <caption>All figures in US dollars, rounded to the nearest dollar. Cash available is last month's carry plus the new $250.</caption>
         <thead><tr><th>Month</th><th>The fund vs its high</th><th>Tier</th><th>Cash available</th><th>Deployed</th><th>Carried forward</th></tr></thead>
         <tbody>
-          <tr><td class="band-name">Month 1</td><td>−4%</td><td>Baseline <span class="sub">20%</span></td><td>$500</td><td class="total">$100</td><td>$400</td></tr>
-          <tr><td class="band-name">Month 2</td><td>−9%</td><td>Baseline <span class="sub">20%</span></td><td>$900</td><td class="total">$180</td><td>$720</td></tr>
-          <tr><td class="band-name">Month 3</td><td>−14%</td><td>Baseline <span class="sub">20%</span></td><td>$1,220</td><td class="total">$244</td><td>$976</td></tr>
-          <tr><td class="band-name">Month 4</td><td>−43%</td><td>Deep dip <span class="sub">67%</span></td><td>$1,476</td><td class="total">$989</td><td>$487</td></tr>
+          <tr><td class="band-name">Month 1</td><td>−4%</td><td>Baseline <span class="sub">20%</span></td><td>$250</td><td class="total">$50</td><td>$200</td></tr>
+          <tr><td class="band-name">Month 2</td><td>−9%</td><td>Baseline <span class="sub">20%</span></td><td>$450</td><td class="total">$90</td><td>$360</td></tr>
+          <tr><td class="band-name">Month 3</td><td>−14%</td><td>Baseline <span class="sub">20%</span></td><td>$610</td><td class="total">$122</td><td>$488</td></tr>
+          <tr><td class="band-name">Month 4</td><td>−43%</td><td>Deep dip <span class="sub">67%</span></td><td>$738</td><td class="total">$494</td><td>$244</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p style="margin-top:34px">In the first three months each buy is small and four fifths of the cash is kept, so by month four there is $976 waiting.</p>
-    <p>Then the market falls, and month four spends <strong>$989</strong> in one buy, nearly ten times month one's, at prices 43% below the high. That money was there because the three months before it spent little.</p>
+    <p style="margin-top:34px">In the first three months each buy is small and four fifths of the cash is kept, so by month four there is $488 waiting.</p>
+    <p>Then the market falls, and month four spends <strong>$494</strong> in one buy, nearly ten times month one's, at prices 43% below the high. That money was there because the three months before it spent little.</p>
     <p>Two things this table leaves out, both of which the real log on the Progress page includes: the reserve earns 4% a year while it waits, and every buy costs $3 in brokerage and gets rounded down to whole shares.</p>
   </div>
 </section>
@@ -679,7 +696,7 @@
     <p class="eyebrow">Dollar-cost averaging</p>
     <h2>The same amount every month, whatever the price.</h2>
     <p class="lede">Dollar-cost averaging is putting in the same amount on a fixed schedule and never waiting for a better price. A fixed amount buys more shares when the price is low and fewer when it is high. $500 buys 5 shares at $100 and 10 shares at $50. That is 15 shares for $1,000, or $66.67 each, when the two prices average $75.</p>
-    <p class="lede">The warning people give about a 3× fund is that one crash wipes it out. I tested that on the worst day I could find to start: 27 March 2000, the top of the dot-com boom, in TQQQ, the 3× fund on the Nasdaq-100. One chart is $10,000 put in that day and left alone. The other is the same $10,000 followed by $500 a month, the amount I put into each of my own funds.</p>
+    <p class="lede">The warning people give about a 3× fund is that one crash wipes it out. I tested that on the worst day I could find to start: 27 March 2000, the top of the dot-com boom, in TQQQ, the 3× fund on the Nasdaq-100. One chart is $10,000 put in that day and left alone. The other is the same $10,000 followed by $500 a month, the amount I put into my two funds together.</p>
   </div>
 
   <div class="wrap">
@@ -747,7 +764,7 @@
     </div>
 
     <p style="margin-top:34px">Start at the bottom of 2003 and the two finish level. Nothing is gained by holding cash, because the market only went up from there. Start at the top of 2007, right before the crash, and holding cash finishes about sixteen percent ahead. Same fund, the same $83 a month, the same finishing day. The second run is five years shorter, which is most of why its totals are smaller. Whether holding cash helped came down to the starting point, and nobody gets to know theirs in advance.</p>
-    <p>Those are Collins's figures, for his rules on a 3× fund, bought once a quarter, to a day in the middle of the 2022 fall. My ladder buys every month, and near a high its reserve levels off at about four months of contributions. Run on QLD from the start of 2022 until the fund was back where it began in May 2024, it finished US$290 ahead of plain monthly buying, on US$14,500 put in. Started again at the end of 2022 and run to the end of 2025, it finished 4.7% behind. Both sums are <a href="../index.html#fall-2022">on the Home page</a>.</p>
+    <p>Those are Collins's figures, for his rules on a 3× fund, bought once a quarter, to a day in the middle of the 2022 fall. My ladder buys every month, and near a high its reserve levels off at about four months of contributions. Run on QLD from the start of 2022 until the fund was back where it began in May 2024, it finished US$145 ahead of plain monthly buying, on US$7,250 put in. Started again at the end of 2022 and run to the end of 2025, it finished 4.7% behind. Both sums are <a href="../index.html#fall-2022">on the Home page</a>.</p>
     <p>I am beginning in August 2026 with the Nasdaq off its record high and the S&amp;P close to one, which is neither a clean low nor a fresh peak. I hold the reserve so that I do not have to guess which it will turn out to be.</p>
 
     <p style="margin-top:34px">There is a second reason. A plain monthly buyer can only sit through a crash. Someone holding a reserve has something to do in one. Over twenty years that makes a fall something I can use, and I think it will make it easier to keep going.</p>
@@ -825,7 +842,7 @@
   </div>
   <div class="wrap">
     <ul class="risk-list">
-      <li><h3>The bottom tier is the last one</h3><p>At −60% the rules spend the entire reserve. If the fall keeps going to −70% or −80%, and from its 2021 high to its 2022 low QLD fell 64% while TQQQ fell 82%, all I have left is the next US$500 a month. There is nothing below that.</p></li>
+      <li><h3>The bottom tier is the last one</h3><p>At −60% the rules spend the entire reserve. If the fall keeps going to −70% or −80%, and from its 2021 high to its 2022 low QLD fell 64% while TQQQ fell 82%, all I have left is the next US$250 a month. There is nothing below that.</p></li>
       <li><h3>Daily reset, not 2× the period</h3><p>QLD and SSO target twice their index's <em>daily</em> move. Over months and years in choppy markets, compounding drags the result well below 2× the index return, sometimes below zero while the index is flat.</p></li>
       <li><h3>Currency and concentration</h3><p>An Australian buying a US-domiciled fund is also taking an unhedged AUD/USD bet, in an index where a handful of companies carry most of the weight.</p></li>
       <li><h3>The rules have not met a crash yet</h3><p>The ladder is easy on a spreadsheet. Spending the whole reserve in a market that has more than halved will be harder. Nothing here has been through that yet, so treat the deepest tiers as written, not proven.</p></li>
@@ -843,8 +860,8 @@
     <ul class="grid2">
       <li><h3>The last close decides the tier, and the price I pay decides the cost</h3><p>One number sets the drawdown, the tier, the deployment percentage and the share count: the fund's last close before I place the order. It is the number published in the log. The price I am filled at only decides what those shares cost and how much is left in the reserve, and when it differs from the close both figures go on the record.</p></li>
       <li><h3>Every trade costs $3</h3><p>That is what my broking app charges to place the trade, not anything the fund charges. The tier decides the share count on its own, and brokerage comes out of the cash afterwards, so the fee never makes the buy smaller. It leaves a little less in the reserve. Over twenty years that is 480 monthly buys across the two funds, $1,440, which the site reports.</p></li>
-      <li><h3>Whole shares only</h3><p>Multiply the pile by the tier percentage, then round the purchase down to full shares. Take a baseline month and a last close of $90: 20% of a $500 contribution is $100, which buys one share at $90. Brokerage of $3 comes out of the cash as well, and the other $407 waits in the reserve.</p></li>
-      <li><h3>Fixed in USD, not AUD</h3><p>I contribute US$500 a month to each fund. The amount is steady in the currency the funds trade in, and what it costs me in Australian dollars changes with the exchange rate.</p></li>
+      <li><h3>Whole shares only</h3><p>Multiply the pile by the tier percentage, then round the purchase down to full shares. Take a baseline month with $500 of cash on hand and a last close of $90: 20% of it is $100, which buys one share at $90. Brokerage of $3 comes out of the cash as well, and the other $407 waits in the reserve.</p></li>
+      <li><h3>Fixed in USD, not AUD</h3><p>I contribute US$250 a month to each fund, from January 2027. From August to December 2026 it was US$500. The amount is steady in the currency the funds trade in, and what it costs me in Australian dollars changes with the exchange rate.</p></li>
     </ul>
   </div>
 </section>
@@ -867,15 +884,15 @@
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio, including the parts that don't work.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$500 to each of them every month; the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage and interest, and every figure ignores FX conversion costs, tax and dividends.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month (US$500 to December 2026); the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage and interest, and every figure ignores FX conversion costs, tax and dividends.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
 </footer>
 
-<script src="../js/chartkit.js?v=3" defer></script>
-<script src="../js/dca.js?v=2" defer></script>
-<script src="../js/config.js?v=20" defer></script>
+<script src="../js/chartkit.js?v=4" defer></script>
+<script src="../js/dca.js?v=3" defer></script>
+<script src="../js/config.js?v=21" defer></script>
 <script src="../js/live.js?v=22" defer></script>
 <script src="../js/marks.js?v=4" defer></script>
 <script src="../js/comments.js?v=4" defer></script>

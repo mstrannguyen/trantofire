@@ -34,6 +34,8 @@
                 every later drawdown would be measured from the wrong number.
        note:    a short line shown beside that month in the log
        contribution: if you put in something other than the usual amount
+                (CONTRIBUTION in js/config.js: 250 from January 2027). August to
+                December 2026 were 500 and carry it on their lines. Leave it there.
 
        { month: "2026-09", price: 71.20, fill: 71.35, fee: 9.50,
          shares: 6, note: "Order only partly filled" },
@@ -58,11 +60,11 @@
 window.TTF_DATA = [
 
   // ───────── 2026 ─────────
-  { month: "2026-08", price: 90.21 },
-  { month: "2026-09", price: 90.24 },
-  { month: "2026-10", price: 95.27, date: "2026-10-14" },
-  { month: "2026-11", price: 82.59, fill: 83.69, date: "2026-11-02" },
-  { month: "2026-12", price: 73.35, fill: 75.59, date: "2026-12-01" },
+  { month: "2026-08", price: 90.21, contribution: 500 },
+  { month: "2026-09", price: 90.24, contribution: 500 },
+  { month: "2026-10", price: 95.27, date: "2026-10-14", contribution: 500 },
+  { month: "2026-11", price: 82.59, fill: 83.69, date: "2026-11-02", contribution: 500 },
+  { month: "2026-12", price: 73.35, fill: 75.59, date: "2026-12-01", contribution: 500 },
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },
@@ -345,7 +347,7 @@ window.TTF_DATA = [
 /* ---------------------------------------------------------------------------
    THE SSO SLEEVE.
 
-   Same rules, same US$500 a month, same tier ladder, different index. It runs
+   Same rules, same amount a month, same tier ladder, different index. It runs
    its own reserve and its own high-water mark, so the two never touch.
 
    Edit it exactly the way you edit the QLD log above: find the month, delete
@@ -358,13 +360,13 @@ window.TTF_DATA = [
 window.TTF_DATA_SSO = [
 
   // ───────── 2026 ─────────
-  { month: "2026-08", price: 67.62 },   // a few percent below SSO's record high is
+  { month: "2026-08", price: 67.62, contribution: 500 },   // a few percent below SSO's record high is
   // the baseline tier, 20% of 500 is 100, and 100 buys 1 whole share at 67.62.
   // No figure quoted here on purpose, since the high comes live from Yahoo
-  { month: "2026-09", price: 70.54 },
-  { month: "2026-10", price: 69.98, date: "2026-10-14" },
-  { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02" },
-  { month: "2026-12", price: 62.74, fill: 63.87, date: "2026-12-01" },
+  { month: "2026-09", price: 70.54, contribution: 500 },
+  { month: "2026-10", price: 69.98, date: "2026-10-14", contribution: 500 },
+  { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02", contribution: 500 },
+  { month: "2026-12", price: 62.74, fill: 63.87, date: "2026-12-01", contribution: 500 },
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },

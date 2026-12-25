@@ -410,7 +410,7 @@
       // after the lines, and placed where neither of them runs
       CK.caption(s, "break even", z, L, W - R,
         [pts.map(function (p, i) { return [x(i), y(p.own)]; }), pts.map(function (p, i) { return [x(i), y(p.base)]; })],
-        null, { fill: "#7A6A6F" });
+        null, { fill: "#6B6358" });
 
       /* end labels, placed after both are known so they cannot overlap */
       var lp = pts[n - 1];
@@ -536,7 +536,7 @@
       if (hEarly && baseEarly) hEarly.textContent = sleeve.sym + " against " + baseEarly + ", day by day";
       var hostEarly = $("bench-chart");
       if (hostEarly && !hostEarly.firstChild) hostEarly.innerHTML =
-        '<div style="aspect-ratio:880/340;display:flex;align-items:center;justify-content:center;color:#8A7A7E;font-size:14px">Loading daily prices\u2026</div>';
+        '<div style="aspect-ratio:880/340;display:flex;align-items:center;justify-content:center;color:#6B6358;font-size:14px">Loading daily prices\u2026</div>';
       var sumEarly = $("bench-chart-sum");
       if (sumEarly) sumEarly.textContent = "";
       blkEarly.classList.remove("hidden");
