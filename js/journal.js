@@ -64,7 +64,7 @@
    CHART. A simple horizontal bar chart, drawn from numbers. Use it for a run
    of month-end prices, or for monthly returns. NUMBERS ONLY here, no quotes
    and no % or $ inside the value. Negative values are drawn to the left of a
-   zero line automatically and coloured coral.
+   zero line automatically and coloured red.
 
        chart: {
          title:    "TQQQ, month-end close",

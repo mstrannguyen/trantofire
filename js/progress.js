@@ -62,26 +62,26 @@
 
   /* Price, the high-water mark, the tier thresholds, and every buy.
 
-     Coral is the record high. The tiers run from light blue at Baseline
-     through yellow and salmon to deep coral at Crash, the same colours as the legend under
+     Blue is the record high. The tiers run from green at Baseline through
+     amber and orange to red at Crash, the same colours as the legend under
      the chart and the bands on the drawdown chart. */
   function drawPriceChart(host, rows) {
     var n = rows.length;
     if (!n) { CK.clear(host); return; }
 
     var TIER = [
-      { at: 0.60, colour: K.t3, label: "\u221260% \u00b7 100%" },
-      { at: 0.40, colour: K.t2, label: "\u221240% \u00b7 67%" },
-      { at: 0.20, colour: K.t1, label: "\u221220% \u00b7 33%" }
+      { at: 0.60, colour: K.h3, label: "\u221260% \u00b7 100%" },
+      { at: 0.40, colour: K.h2, label: "\u221240% \u00b7 67%" },
+      { at: 0.20, colour: K.h1, label: "\u221220% \u00b7 33%" }
     ];
     /* Colour and size both carry the tier. Size is the useful half: a bigger
        triangle is a bigger share of the pile going in, so the markers grow as
        the price falls without anyone needing to read the legend. */
     var MARK = {
-      "Baseline": { c: K.t0, r: 5.0 },
-      "Dip":      { c: K.t1, r: 6.5 },
-      "Deep dip": { c: K.t2, r: 8.0 },
-      "Crash":    { c: K.t3, r: 9.5 }
+      "Baseline": { c: K.up, r: 5.0 },
+      "Dip":      { c: K.h1, r: 6.5 },
+      "Deep dip": { c: K.h2, r: 8.0 },
+      "Crash":    { c: K.h3, r: 9.5 }
     };
 
     var lo = Infinity, hi = 0;
@@ -134,12 +134,12 @@
 
       TIER.forEach(function (tier) {
         var vals = rows.map(function (d) { return d.high * (1 - tier.at); });
-        s.appendChild(el("path", { d: step(vals), fill: "none", stroke: CK.line(tier.colour),
+        s.appendChild(el("path", { d: step(vals), fill: "none", stroke: tier.colour,
           "stroke-width": "1.5", "stroke-opacity": ".9", "stroke-dasharray": "5 4" }));
         side.push({ y: y(vals[n - 1]), h: 14, text: tier.label, colour: tier.colour });
       });
       s.appendChild(el("path", { d: step(rows.map(function (d) { return d.high; })),
-        fill: "none", stroke: K.index, "stroke-width": "2" }));
+        fill: "none", stroke: K.blue, "stroke-width": "2" }));
 
       var pts = rows.map(function (d, i) { return [x(i), y(d.price)]; });
       if (n > 1) {
@@ -159,12 +159,12 @@
         s.appendChild(el("path", {
           d: "M" + px + "," + (py - m.r * 1.25) + " L" + (px + m.r) + "," + (py + m.r * 0.55) +
              " L" + (px - m.r) + "," + (py + m.r * 0.55) + " Z",
-          fill: m.c, stroke: CK.txt(m.c), "stroke-width": "1", "stroke-linejoin": "round"
+          fill: m.c, stroke: K.card, "stroke-width": "1"
         }));
       });
 
       var last = rows[n - 1];
-      side.push({ y: y(last.high),  h: 22, boxed: CK.txt(K.index), ink: "#FFFFFF", text: usd(last.high, 2) });
+      side.push({ y: y(last.high),  h: 22, boxed: K.blue, ink: "#FFFFFF", text: usd(last.high, 2) });
       side.push({ y: y(last.price), h: 22, boxed: K.ink,  ink: "#FFFFFF", text: usd(last.price, 2) });
       CK.spread(side, T - 6, H - B + 12, 2);
 
@@ -227,7 +227,7 @@
       var yTop = y(top), yBot = y(bot);
       if (yBot - yTop > 0.5) {
         var zo = (z - yTop) / (yBot - yTop);
-        var fill = CK.wash(s, K.fund, yTop, yBot,
+        var fill = CK.wash(s, K.orange, yTop, yBot,
           [[0, top > 0 ? 0.30 : 0.02], [zo, 0.02], [1, bot < 0 ? 0.30 : 0.02]]);
         s.appendChild(el("path", { d: pathFrom(pts) + " L" + x(n - 1) + "," + z + " L" + x(0) + "," + z + " Z",
           fill: fill }));
@@ -235,7 +235,7 @@
       s.appendChild(el("line", { x1: L, y1: z, x2: W - R, y2: z, stroke: K.ink,
         "stroke-opacity": ".5", "stroke-width": "1.4" }));
       if (n > 1) {
-        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.fund,
+        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.orange,
           "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       }
       function argmin(a) { var b = 0; for (var i = 1; i < a.length; i++) if (a[i] < a[b]) b = i; return b; }
@@ -307,9 +307,9 @@
      Both series are percentages, so they share one axis. A dual axis here
      would mislead, because the two denominators grow at different rates.
 
-     Blue is the money in the fund, as on the charts above it, and coral is
+     Orange is the money in the fund, as on the charts above it, and blue is
      the measure it is set against. */
-  var RET_INVESTED = K.fund, RET_TOTAL = K.index;
+  var RET_INVESTED = K.orange, RET_TOTAL = K.blue;
 
   function drawReturnChart(host, rows) {
     var n = rows.length;
@@ -390,14 +390,14 @@
       var x = function (i) { return n < 2 ? (L + W - R) / 2 : L + (W - L - R) * (i / (n - 1)); };
       var y = function (v) { return T + (H - T - B) * (v / floor); };
       var s = CK.svg(host, W, H, "Drawdown from the record high at each buy, against the three tiers");
-      [[-0.20, -0.40, K.t1, ".20"], [-0.40, -0.60, K.t2, ".26"], [-0.60, floor, K.t3, ".24"]]
+      [[-0.20, -0.40, K.h1, ".13"], [-0.40, -0.60, K.h2, ".16"], [-0.60, floor, K.h3, ".19"]]
         .forEach(function (b) {
           var y1 = y(b[0]), y2 = y(b[1]);
           s.appendChild(el("rect", { x: L, y: y1, width: W - L - R, height: Math.max(0, y2 - y1), fill: b[2], "fill-opacity": b[3] }));
         });
-      [[0, K.ink], [-0.20, K.t1], [-0.40, K.t2], [-0.60, K.t3]].forEach(function (v) {
+      [[0, K.ink], [-0.20, K.h1], [-0.40, K.h2], [-0.60, K.h3]].forEach(function (v) {
         var gy = y(v[0]);
-        s.appendChild(el("line", { x1: L, y1: gy, x2: W - R, y2: gy, stroke: CK.line(v[1]),
+        s.appendChild(el("line", { x1: L, y1: gy, x2: W - R, y2: gy, stroke: v[1],
           "stroke-opacity": v[0] === 0 ? ".25" : ".75", "stroke-dasharray": v[0] === 0 ? "" : "4 4" }));
         CK.text(s, L - (narrow ? 7 : 10), gy + 4, (v[0] * 100) + "%", { "text-anchor": "end" });
       });

@@ -18,8 +18,8 @@
      the falls in the table and on the chart       low / high - 1
      the years to get back in the table            back day - high day
 
-   Coral, the colour of the plain index everywhere on this page. The falls
-   are shaded yellow and their names are neutral. A fall printed as a figure is the
+   Blue, the colour of the plain index everywhere on this page. Shading and
+   the names of the falls are neutral. A fall printed as a figure is the
    site's loss colour, as on every other page.
 
    Pure SVG through js/chartkit.js, drawn at the width it is shown at. Moving
@@ -173,7 +173,7 @@
       // the falls, shaded from each high to its low
       falls.forEach(function (f) {
         var a = xf(f.hiDay), w = Math.max(2, f.x - a);
-        CK.band(s, f.x - w, w, T, H - B, CK.K.t1, 0.42);
+        CK.band(s, f.x - w, w, T, H - B);
       });
 
       // the grid, with the starting $10k a little firmer than the rest
@@ -191,15 +191,15 @@
 
       // the line
       var pts = S.d.map(function (d, k) { return [xf(d), yf(S.v[k])]; });
-      CK.area(s, pts, H - B, CK.K.index, 0.14);
+      CK.area(s, pts, H - B, CK.K.blue, 0.14);
       s.appendChild(el("path", { d: pts.map(function (p, k) { return (k ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "),
-        fill: "none", stroke: CK.K.index, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+        fill: "none", stroke: CK.K.blue, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
       // where it starts and where it ends
       s.appendChild(el("circle", { cx: pts[0][0], cy: pts[0][1], r: "3.5", fill: CK.K.ink, stroke: CK.K.card, "stroke-width": "1.5" }));
       var last = pts[n - 1];
-      CK.mark(s, last[0], last[1], CK.K.index, 4);
-      var endLabel = CK.text(s, W - R + 9, last[1] + 4, short(S.v[n - 1]), { "font-size": "12.5", "font-weight": "600", fill: CK.txt(CK.K.index) });
+      CK.mark(s, last[0], last[1], CK.K.blue, 4);
+      var endLabel = CK.text(s, W - R + 9, last[1] + 4, short(S.v[n - 1]), { "font-size": "12.5", "font-weight": "600", fill: CK.txt(CK.K.blue) });
 
       // each low, marked, and named where neither the line nor another label is.
       // A name may run into the right-hand gutter, which only holds the end value.
@@ -244,7 +244,7 @@
 
       // the month under a pointer or a finger
       var hair = el("line", { x1: 0, y1: T, x2: 0, y2: H - B, stroke: CK.K.ink, "stroke-opacity": ".45", "stroke-width": "1", visibility: "hidden" });
-      var dot = el("circle", { r: "4.5", fill: CK.K.index, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
+      var dot = el("circle", { r: "4.5", fill: CK.K.blue, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
       s.appendChild(hair); s.appendChild(dot);
       var pad = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "#fff", "fill-opacity": "0" });
       s.appendChild(pad);

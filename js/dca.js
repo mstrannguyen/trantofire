@@ -27,7 +27,7 @@
    day to BUY) and its last. Then change the figures on the page that these
    charts print: the captions, the table and the paragraphs around them.
 
-   Navy, the colour of 3x everywhere on the site. The money put in is ink,
+   Teal, the colour of 3x everywhere on the site. The money put in is ink,
    dashed. The tint is the site's loss colour: the holding was worth less
    than the money put in.
 
@@ -269,15 +269,15 @@
       var rb = CK.text(s, rx + 6, T + 9, "real fund", { "text-anchor": "start", "font-size": "10.5" });
 
       // the money put in, and the holding
-      CK.area(s, vp, H - B, CK.K.tri, 0.12);
+      CK.area(s, vp, H - B, CK.K.cyan, 0.12);
       s.appendChild(el("path", { d: d2(mp), fill: "none", stroke: CK.K.ink, "stroke-width": "1.5", "stroke-dasharray": "5 4", "stroke-opacity": ".8" }));
-      s.appendChild(el("path", { d: d2(vp), fill: "none", stroke: CK.K.tri, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      s.appendChild(el("path", { d: d2(vp), fill: "none", stroke: CK.K.cyan, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
       // where it starts and where each line ends
       s.appendChild(el("circle", { cx: vp[0][0], cy: vp[0][1], r: "3.5", fill: CK.K.ink, stroke: CK.K.card, "stroke-width": "1.5" }));
       var last = vp[n - 1], lastM = mp[n - 1];
-      CK.mark(s, last[0], last[1], CK.K.tri, 4);
-      var ends = [{ y: last[1], h: 15, str: endShort(V[n - 1]), fill: CK.txt(CK.K.tri), w: "600" },
+      CK.mark(s, last[0], last[1], CK.K.cyan, 4);
+      var ends = [{ y: last[1], h: 15, str: endShort(V[n - 1]), fill: CK.txt(CK.K.cyan), w: "600" },
                   { y: lastM[1], h: 15, str: endShort(M[n - 1]) + " in", fill: CK.K.ink, w: "400" }];
       CK.spread(ends, T + 8, H - B - 6, 2);
       var placed = [];
@@ -328,7 +328,7 @@
 
       // the close under a pointer or a finger
       var hair = el("line", { x1: 0, y1: T, x2: 0, y2: H - B, stroke: CK.K.ink, "stroke-opacity": ".45", "stroke-width": "1", visibility: "hidden" });
-      var dot = el("circle", { r: "4.5", fill: CK.K.tri, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
+      var dot = el("circle", { r: "4.5", fill: CK.K.cyan, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
       s.appendChild(hair); s.appendChild(dot);
       var pad = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "#fff", "fill-opacity": "0" });
       s.appendChild(pad);

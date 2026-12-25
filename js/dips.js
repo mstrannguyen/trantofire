@@ -41,7 +41,7 @@
    under the charts and the paragraphs after it. Change a price here and
    those change too.
 
-   Blue is the fund, as everywhere on the site. Coral is the record high.
+   Orange is the fund, as everywhere on the site. Blue is the record high.
    The rung colours are the tier colours. Pure SVG through js/chartkit.js,
    drawn at the width it is shown at. Moving a pointer or a finger across a
    chart reads out the month under it. */
@@ -115,7 +115,7 @@
              hi: Math.max.apply(null, rows.map(function (x) { return x.spend; })) };
   })();
 
-  function rungColour(tier) { return [CK.K.t0, CK.K.t1, CK.K.t2, CK.K.t3][tier.n] || CK.K.t0; }
+  function rungColour(tier) { return [CK.K.up, CK.K.h1, CK.K.h2, CK.K.h3][tier.n] || CK.K.up; }
 
   var CHARTS = {
     dca: {
@@ -182,13 +182,13 @@
       // the price panel: dollars on one chart, the rungs on the other
       if (C.rungs) {
         var hy = yf(HIGH);
-        s.appendChild(el("line", { x1: L, y1: hy.toFixed(1), x2: W - R, y2: hy.toFixed(1), stroke: CK.K.index, "stroke-width": "1.5", "stroke-dasharray": "5 4" }));
+        s.appendChild(el("line", { x1: L, y1: hy.toFixed(1), x2: W - R, y2: hy.toFixed(1), stroke: CK.K.blue, "stroke-width": "1.5", "stroke-dasharray": "5 4" }));
         levels.push(hy);
-        CK.text(s, L - 8, hy + 4, "high", { "text-anchor": "end", fill: CK.txt(CK.K.index) });
+        CK.text(s, L - 8, hy + 4, "high", { "text-anchor": "end", fill: CK.txt(CK.K.blue) });
         E.TIERS.forEach(function (t) {
           if (!t.at) return;
           var gy = yf(HIGH * (1 - t.at)), c = rungColour(t);
-          s.appendChild(el("line", { x1: L, y1: gy.toFixed(1), x2: W - R, y2: gy.toFixed(1), stroke: CK.line(c), "stroke-opacity": ".7" }));
+          s.appendChild(el("line", { x1: L, y1: gy.toFixed(1), x2: W - R, y2: gy.toFixed(1), stroke: c, "stroke-opacity": ".55" }));
           levels.push(gy);
           CK.text(s, L - 8, gy + 4, "−" + Math.round(t.at * 100) + "%", { "text-anchor": "end", fill: CK.txt(c) });
         });
@@ -212,7 +212,7 @@
       rows.forEach(function (r, k) {
         var v = C.bar(r), by = bf(v);
         s.appendChild(el("rect", { x: (pts[k][0] - bw / 2).toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: Math.max(1, yB1 - by).toFixed(1),
-          rx: Math.min(1.5, bw / 3).toFixed(1), fill: C.rungs ? rungColour(r.tier) : CK.K.fund, "fill-opacity": C.rungs ? "1" : ".45" }));
+          rx: Math.min(1.5, bw / 3).toFixed(1), fill: C.rungs ? rungColour(r.tier) : CK.K.ink, "fill-opacity": C.rungs ? "1" : ".55" }));
       });
 
       CK.thin([2022, 2023, 2024].map(function (y) {
@@ -223,17 +223,17 @@
       // the average price paid, the price, and each purchase on it
       var ay = yf(C.avg);
       s.appendChild(el("line", { x1: L, y1: ay.toFixed(1), x2: W - R, y2: ay.toFixed(1), stroke: CK.K.ink, "stroke-width": "1.5", "stroke-dasharray": "5 4", "stroke-opacity": ".8" }));
-      CK.area(s, pts, yT1, CK.K.fund, 0.12);
-      s.appendChild(el("path", { d: d2(pts), fill: "none", stroke: CK.K.fund, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      CK.area(s, pts, yT1, CK.K.orange, 0.12);
+      s.appendChild(el("path", { d: d2(pts), fill: "none", stroke: CK.K.orange, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
       rows.forEach(function (r, k) {
         s.appendChild(el("circle", { cx: pts[k][0].toFixed(1), cy: pts[k][1].toFixed(1), r: W < 420 ? "2.2" : "2.8",
-          fill: C.rungs ? rungColour(r.tier) : CK.K.ink, stroke: C.rungs ? CK.txt(rungColour(r.tier)) : CK.K.card, "stroke-width": "1" }));
+          fill: C.rungs ? rungColour(r.tier) : CK.K.ink, stroke: CK.K.card, "stroke-width": "1" }));
       });
       var last = pts[n];
-      CK.mark(s, last[0], last[1], CK.K.fund, 4);
+      CK.mark(s, last[0], last[1], CK.K.orange, 4);
 
       // the words on the price panel: where it ended, where it began, the low, the average
-      var endT = CK.text(s, W - R + 8, last[1] + 4, "$" + cents(B.end.p), { "font-size": "12", "font-weight": "600", fill: CK.txt(CK.K.fund) });
+      var endT = CK.text(s, W - R + 8, last[1] + 4, "$" + cents(B.end.p), { "font-size": "12", "font-weight": "600", fill: CK.txt(CK.K.orange) });
       var eb = CK.box(endT); if (eb) placed.push(eb);
       /* A label on the price panel, put at the first of its places that is
          inside the panel, clear of the labels already there and not crossed by
@@ -264,7 +264,7 @@
 
       // the month under a pointer or a finger
       var hair = el("line", { x1: 0, y1: T, x2: 0, y2: yB1, stroke: CK.K.ink, "stroke-opacity": ".45", "stroke-width": "1", visibility: "hidden" });
-      var dot = el("circle", { r: "4.5", fill: CK.K.fund, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
+      var dot = el("circle", { r: "4.5", fill: CK.K.orange, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
       s.appendChild(hair); s.appendChild(dot);
       var pad = el("rect", { x: L, y: T, width: W - L - R, height: yB1 - T, fill: "#fff", "fill-opacity": "0" });
       s.appendChild(pad);
