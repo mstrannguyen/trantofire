@@ -64,7 +64,7 @@
    CHART. A simple horizontal bar chart, drawn from numbers. Use it for a run
    of month-end prices, or for monthly returns. NUMBERS ONLY here, no quotes
    and no % or $ inside the value. Negative values are drawn to the left of a
-   zero line automatically and coloured red.
+   zero line automatically and coloured coral.
 
        chart: {
          title:    "TQQQ, month-end close",
@@ -328,11 +328,11 @@ window.TTF_JOURNAL = [
 
   {
     month: "2026-08",
-    title: "The first buy",
+    title: "The first month",
     mood:  "Starting a long way under the high",
 
     body: [
-      "Both funds went in on the baseline tier, which releases a fifth of the available cash and not a share more. QLD was about 11% under its record and SSO under 4%, and neither is far enough down for the ladder to open up. That came to one share of QLD and one of SSO. The $836 left across the two reserves waits, earning interest while it does nothing, ready for a month that is worse than this one."
+      "Both funds start on the baseline tier, which releases a fifth of the available cash and nothing more. QLD was about 11% under its record and SSO under 4%, and neither is far enough down for the ladder to open up. A fifth of the first $250 is $50, and one share of QLD was $90.21 and one of SSO $67.62, so there are no shares in the log for August. The $500 across the two reserves waits, earning interest while it does nothing, ready for a month that is worse than this one."
     ],
 
     macro: {
@@ -351,7 +351,7 @@ window.TTF_JOURNAL = [
 
         "So the month closes with the market selling the companies that make the chips while the companies that buy them post record demand and sign multi-year supply deals.",
 
-        "Aschenbrenner held ordinary shares with four times leverage borrowed on top, from three prime brokers who could ask for it back. They did, and he was sold out near the bottom on their schedule. I hold a leveraged fund bought outright with cash, so nobody can force me out of it. That is the only real edge I have over him. For all that noise, the drawdown left both funds on the baseline tier this month. The ladder never asked my opinion on lithography."
+        "Aschenbrenner held ordinary shares with four times leverage borrowed on top, from three prime brokers who could ask for it back. They did, and he was sold out near the bottom on their schedule. Both of my funds are bought outright with cash, so nobody can force me out of them. That is the only real edge I have over him. For all that noise, the drawdown left both funds on the baseline tier this month. The ladder never asked my opinion on lithography."
       ],
 
       table: {

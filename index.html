@@ -31,8 +31,10 @@
     --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
     --btn:#C4432F;        /* a button, a label */
     --btn-deep:#A93623;   /* a button under the pointer */
-    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
+    --step0:#DDF2FB;      /* the tiers, as on the charts: Baseline */
+    --step1:#FFE27A;      /* Dip */
     --step2:#EC9880;      /* Deep dip */
+    --step3:#A93623;      /* Crash */
     --glint:#F4B49D;      /* small words on a dark panel */
     --ink:#3B2326;        /* words, and the dark panels */
     --ink2:#5B4145;       /* longer text, labels */
@@ -41,15 +43,16 @@
     --wash:rgba(217,87,63,.12);
 
     /* Chart colours. The same block on every page with a chart; what each
-       one is for is in js/chartkit.js. -t is the step for words. */
-    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
-    --k-orange:#F2641A; --k-orange-t:#C2410C;
-    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
-    --k-up:#089981;     --k-up-t:#047857;
-    --k-h1:#D97706;     --k-h1-t:#B45309;
-    --k-h2:#D9480F;     --k-h2-t:#C2410C;
-    --k-h3:#B91C1C;     --k-h3-t:#B91C1C;
-    --k-red:#E11D48;    --k-red-t:#BE123C;
+       one is for is in js/chartkit.js. -t is the step for words, -l for a
+       thin line. */
+    --k-index:#D9573F;  --k-index-t:#B23D28;
+    --k-fund:#2F5FEE;   --k-fund-t:#2450D6;
+    --k-tri:#2B3975;    --k-tri-t:#2B3975;
+    --k-cash:#54C1E8;   --k-cash-t:#0A6A90;
+    --k-t0:#54C1E8;     --k-t0-t:#0A6A90;
+    --k-t1:#FFCC00;     --k-t1-t:#856000;   --k-t1-l:#E3AC00;
+    --k-t2:#EC9880;     --k-t2-t:#A8462F;
+    --k-t3:#A93623;     --k-t3-t:#A93623;
 
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
@@ -162,21 +165,23 @@
   .sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .sig-grid-2up{grid-template-columns:repeat(2,1fr)}
   /* A figure is a white card with coral along its top. The tier cards
-     step up as the fall deepens: pale blush, blush, coral, near-black. The
+     take the charts' tier colours: light blue, yellow, salmon, deep coral. The
      words on each are measured on their own ground, 4.5:1 or better. */
   .sig-card{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 30px;text-align:center;box-shadow:inset 0 5px 0 var(--coral)}
   .sig-card dt{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
   .sig-card dd{margin:0;font-family:var(--display);font-size:clamp(38px,4.6vw,52px);font-weight:300;line-height:1;letter-spacing:-.02em}
   .sig-card .sub{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}
   .sig-card.act{background:var(--blush);box-shadow:none}
+  .sig-card.act.t0{background:var(--step0);border-color:var(--k-t0)}
   .sig-card.act.t1{background:var(--step1);border-color:transparent}
   .sig-card.act.t2{background:var(--step2);border-color:transparent}
-  .sig-card.act.t3{background:var(--ink);border-color:var(--ink);color:#F7F6F3}
-  .sig-card.act.t3 dt{color:var(--glint)}
+  .sig-card.act.t3{background:var(--step3);border-color:transparent;color:#fff}
+  .sig-card.act.t3 dt{color:#FFE3DA}
   .sig-card.act.t3 dd{color:#fff}
-  .sig-card.act.t3 .sub{color:#D5D0C8}
+  .sig-card.act.t2 .sub,.sig-card.act.t2 dt{color:var(--ink)}
+  .sig-card.act.t3 .sub{color:#FFE3DA}
   .sig-card .hold{margin-top:14px;padding-top:14px;border-top:1px solid rgba(35,31,32,.16);font-size:13.5px}
-  .sig-card.act.t3 .hold{border-top-color:rgba(255,255,255,.16)}
+  .sig-card.act.t3 .hold{border-top-color:rgba(255,255,255,.3)}
   .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1D6F2C;margin-right:7px;vertical-align:middle}
   .sig-foot{text-align:center;font-size:13.5px;color:var(--muted);margin:26px 0 0}
   .sig-foot a{color:var(--ink2)}
@@ -314,7 +319,7 @@
   @media (max-width:560px){ .cmp-chart{padding:22px 14px 14px} }
   .cmp-legend{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:22px;font-size:13.5px;color:var(--ink2)}
   .cmp-legend i{display:inline-block;width:22px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
-  .cmp-legend i.dot{background:repeating-linear-gradient(90deg,var(--k-blue) 0 3px,transparent 3px 6.3px);border-radius:0}
+  .cmp-legend i.dot{background:repeating-linear-gradient(90deg,var(--k-index) 0 3px,transparent 3px 6.3px);border-radius:0}
   .cmp-legend i.dash{background:repeating-linear-gradient(90deg,#857C70 0 7px,transparent 7px 11px);width:25px;border-radius:0}
   /* Tables. The same look on every page of the site: a pale heading band with
      dark words and a coral rule under it, white rows on a rounded panel, and
@@ -336,8 +341,8 @@
   .annual th{padding:15px 18px 13px;vertical-align:bottom}
   .annual td{padding:13px 18px}
   .annual:not(.falls) td:first-child{font-weight:600}
-  .annual .q,.annual .qbal{color:var(--k-blue-t);font-weight:600}
-  .annual .t,.annual .tbal{color:var(--k-cyan-t);font-weight:600}
+  .annual .q,.annual .qbal{color:var(--k-index-t);font-weight:600}
+  .annual .t,.annual .tbal{color:var(--k-tri-t);font-weight:600}
   .annual .neg{color:#B42318;font-weight:600}
   .annual tr.crash td{background:rgba(180,35,24,.09)}
   .annual tr.crash td:first-child{box-shadow:inset 4px 0 0 #B42318}
@@ -370,7 +375,7 @@
   @media (max-width:560px){ .ix-chart{padding:18px 10px 10px} .ix-name{font-size:24px} }
   .ix-key{font-size:13.5px;line-height:1.7;color:var(--ink2);text-align:center;max-width:74ch;margin:22px auto 0}
   .ix-key i{display:inline-block;vertical-align:middle;margin-right:7px}
-  .ix-key i.ixk-fall{width:18px;height:12px;background:rgba(35,31,32,.14);border-radius:2px}
+  .ix-key i.ixk-fall{width:18px;height:12px;background:rgba(255,204,0,.36);border-radius:2px}
   .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:#B42318;margin-left:16px}
   .ix-key span{white-space:nowrap}
 
@@ -382,19 +387,19 @@
   .dp-grid .ix-fig figcaption{display:block}
   .dp-grid .ix-name,.dp-grid .ix-read{display:block}
   .dp-grid .ix-read{min-height:3em;margin-top:3px}
-  .dp-key i.dpk-line{width:20px;height:2px;background:var(--k-orange)}
+  .dp-key i.dpk-line{width:20px;height:2px;background:var(--k-fund)}
   .dp-key i.dpk-avg{width:20px;height:0;border-top:2px dashed var(--ink);margin-left:16px}
-  .dp-key i.dpk-high{width:20px;height:0;border-top:2px dashed var(--k-blue);margin-left:16px}
+  .dp-key i.dpk-high{width:20px;height:0;border-top:2px dashed var(--k-index);margin-left:16px}
   .dp-key i.dpk-t{width:11px;height:11px;border-radius:2px;margin-left:14px}
   .dp-key i.t0{margin-left:0}
   /* how it works: the ladder on both funds since they began (js/since.js) */
-  .sn-key i.snk-val{width:20px;height:2px;background:var(--k-orange)}
-  .sn-key i.snk-idx{width:22px;height:2px;background:repeating-linear-gradient(90deg,var(--k-blue) 0 5px,transparent 5px 8px);margin-left:16px}
+  .sn-key i.snk-val{width:20px;height:2px;background:var(--k-fund)}
+  .sn-key i.snk-idx{width:22px;height:2px;background:repeating-linear-gradient(90deg,var(--k-index) 0 5px,transparent 5px 8px);margin-left:16px}
   .sn-key i.snk-put{width:20px;height:2px;background:#857C70}
-  .sn-key i.snk-tri{width:20px;height:2px;background:var(--k-cyan)}
+  .sn-key i.snk-tri{width:20px;height:2px;background:var(--k-tri)}
   .sn-key i.snk-gap{margin-left:16px}
   .sn-state{font-size:14.5px;color:var(--ink2)}
-  .dp-key i.t0{background:var(--k-up)} .dp-key i.t1{background:var(--k-h1)} .dp-key i.t2{background:var(--k-h2)} .dp-key i.t3{background:var(--k-h3)}
+  .dp-key i.t0{background:var(--k-t0)} .dp-key i.t1{background:var(--k-t1)} .dp-key i.t2{background:var(--k-t2)} .dp-key i.t3{background:var(--k-t3)}
   .annual .pos{color:#1D6F2C;font-weight:600}
   .annual.dp-table th,.annual.dp-table td:first-child{white-space:normal}
   .annual.dp-table td:first-child{min-width:7.5em}
@@ -541,7 +546,7 @@
     <dl class="strip-grid">
       <div><dt>Holding</dt><dd>QLD · SSO<small>2× Nasdaq-100 and 2× S&amp;P 500</small></dd></div>
       <div><dt>Each month</dt><dd>US$250 each<small>US$500 in total, converted from AUD</small></dd></div>
-      <div><dt>First buy</dt><dd>Aug 2026<small>Running now</small></dd></div>
+      <div><dt>Started</dt><dd>Aug 2026<small>Running now</small></dd></div>
       <div><dt>Horizon</dt><dd>20 years<small>Aug 2026 – 2046</small></dd></div>
     </dl>
   </div>
@@ -741,7 +746,7 @@
 
   <div class="wrap narrow" id="since-2006">
     <h3 class="dp-h">And every month since the two funds began.</h3>
-    <p>2022 is one fall, chosen because it began at a high. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$250</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Orange is what SSO or QLD was worth at each month's end, shares and reserve together. Dashed blue is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Teal is the same ladder and the same monthly amount in UPRO or TQQQ, the 3× fund on the same index. It is there for comparison. UPRO only began in June 2009 and TQQQ in February 2010, so left of the dotted line each is rebuilt from its index. Grey is the money put in.</p>
+    <p>2022 is one fall, chosen because it began at a high. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$250</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Blue is what SSO or QLD was worth at each month's end, shares and reserve together. Dashed coral is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Navy is the same ladder and the same monthly amount in UPRO or TQQQ, the 3× fund on the same index. It is there for comparison. UPRO only began in June 2009 and TQQQ in February 2010, so left of the dotted line each is rebuilt from its index. Grey is the money put in.</p>
     <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
   </div>
 
@@ -761,7 +766,7 @@
 
   <div class="wrap narrow" id="sn-words" hidden>
     <div id="sn-out"></div>
-    <p class="cmp-note">Prices are Yahoo Finance's monthly history for the six funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures a fund's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days as SSO and QLD, with the same reserve beside them. UPRO and TQQQ run the ladder on their own prices and keep their own reserve. UPRO began on 25 June 2009 and TQQQ on 11 February 2010. Before that each is rebuilt from SPY's or QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.53% a year for UPRO, or 0.47% for TQQQ, for what the swaps cost. Each of those two figures is the one that makes the same sum, run from the fund's first day to the end of 2025, land on the real fund's result. The rebuilt months are my arithmetic and not prices anyone traded at. They are the only prices in these two charts that are not read from Yahoo. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started buying in August 2026, so everything before that is a rule applied to past prices. This is arithmetic on the past, not a forecast and not advice.</p>
+    <p class="cmp-note">Prices are Yahoo Finance's monthly history for the six funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures a fund's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days as SSO and QLD, with the same reserve beside them. UPRO and TQQQ run the ladder on their own prices and keep their own reserve. UPRO began on 25 June 2009 and TQQQ on 11 February 2010. Before that each is rebuilt from SPY's or QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.53% a year for UPRO, or 0.47% for TQQQ, for what the swaps cost. Each of those two figures is the one that makes the same sum, run from the fund's first day to the end of 2025, land on the real fund's result. The rebuilt months are my arithmetic and not prices anyone traded at. They are the only prices in these two charts that are not read from Yahoo. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started in August 2026, so everything before that is a rule applied to past prices. This is arithmetic on the past, not a forecast and not advice.</p>
   </div>
 </section>
 
@@ -778,8 +783,8 @@
     <div class="cmp-legend">
       <span><i class="dot"></i>QQQ · the plain index</span>
       <span><i class="dash"></i>3× QQQ · what "triple" sounds like</span>
-      <span><i style="background:var(--k-orange)"></i>QLD · 2×</span>
-      <span><i style="background:var(--k-cyan)"></i>TQQQ · 3×</span>
+      <span><i style="background:var(--k-fund)"></i>QLD · 2×</span>
+      <span><i style="background:var(--k-tri)"></i>TQQQ · 3×</span>
     </div>
   </div>
 
@@ -859,26 +864,26 @@
     <div class="foot-mark"><img class="mk" src="mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
     <p>The information here is general in nature and does not take into account your objectives, financial situation or needs. Before acting on anything you read, consider whether it is appropriate for you, read the relevant Product Disclosure Statement, and seek advice from a licensed financial adviser and a registered tax agent, particularly regarding the 2027 capital gains transitional rules.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month (US$500 to December 2026). They include $3 brokerage on every buy. The management fees, 0.89% for QLD and 0.84% for SSO, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD and 0.84% for SSO, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
     <p class="foot-links"><a href="privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
 </footer>
 
 
-<script src="js/config.js?v=21" defer></script>
-<script src="js/data.js?v=19" defer></script>
+<script src="js/config.js?v=22" defer></script>
+<script src="js/data.js?v=20" defer></script>
 <script src="js/engine.js?v=15" defer></script>
 <script src="js/live.js?v=22" defer></script>
 <script src="js/funds.js?v=2" defer></script>
 <script src="js/signal.js?v=15" defer></script>
 <script src="js/marks.js?v=4" defer></script>
 
-<script src="js/chartkit.js?v=5" defer></script>
-<script src="js/indexes.js?v=3" defer></script>
-<script src="js/dips.js?v=3" defer></script>
-<script src="js/since.js?v=9" defer></script>
-<script src="js/compare.js?v=18" defer></script>
+<script src="js/chartkit.js?v=6" defer></script>
+<script src="js/indexes.js?v=4" defer></script>
+<script src="js/dips.js?v=4" defer></script>
+<script src="js/since.js?v=10" defer></script>
+<script src="js/compare.js?v=19" defer></script>
 <script src="js/comments.js?v=4" defer></script>
 </body>
 </html>

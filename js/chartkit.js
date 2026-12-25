@@ -3,18 +3,23 @@
 
    COLOURS. Each one is a CSS variable, --k-*, set in the :root block of every
    page that has a chart (Home, Strategy, Progress, Journal). The four blocks
-   are the same. A colour has two steps: the mark (lines, markers, shading),
-   which clears 3:1 against the white card, and the text step, --k-*-t, for
-   words printed in that colour, which clears 4.5:1.
+   are the same. A colour is the mark (lines, bars, markers, shading), and
+   --k-*-t is its step for words, which clears 4.5:1 on the white card.
 
-     blue     the record high, and whatever a fund is measured against:
-              the unleveraged fund, the return on every dollar in
-     orange   the fund itself: what the rules bought, the return on the
-              money spent on shares
-     cyan     3x (TQQQ on the growth chart, 3x on the leverage chart)
-     up       Baseline, the first tier
-     h1 h2 h3 Dip, Deep dip, Crash, lighter to darker
-     red      a bar below zero in a Journal chart
+     index    coral. The record high, and whatever a fund is measured
+              against: the index, the unleveraged fund, the return on every
+              dollar in
+     fund     blue. The 2x fund itself: what the rules bought, the return on
+              the money spent on shares
+     tri      navy. 3x (TQQQ, UPRO, 3x on the leverage chart)
+     cash     light blue. Cash being put aside, on Strategy's drawing
+     t0       light blue. Baseline, the first tier
+     t1 t2 t3 yellow, salmon, deep coral. Dip, Deep dip, Crash
+
+   Coral, blue and navy clear 3:1 against white. Light blue, yellow and salmon
+   do not, so nothing depends on seeing one of them alone: a marker has an
+   edge in its word colour, a thin yellow line uses --k-t1-l, and every tier
+   line has its percentage printed at the end of it.
 
    Gains and losses printed as figures keep the site's own #1D6F2C and
    #B42318. The tier colours mean tiers only.
@@ -30,9 +35,8 @@
   var FONT = "EB Garamond,Georgia,serif";
 
   var K = {
-    blue: "var(--k-blue)", orange: "var(--k-orange)", cyan: "var(--k-cyan)",
-    up: "var(--k-up)", h1: "var(--k-h1)", h2: "var(--k-h2)", h3: "var(--k-h3)",
-    red: "var(--k-red)",
+    index: "var(--k-index)", fund: "var(--k-fund)", tri: "var(--k-tri)",
+    t0: "var(--k-t0)", t1: "var(--k-t1)", t2: "var(--k-t2)", t3: "var(--k-t3)",
     ink: "#3B2326", grey: "#857C70", greyText: "#765C5E", axis: "#765C5E", card: "#FFFFFF"
   };
 
@@ -41,6 +45,10 @@
     var m = /^var\(--k-([a-z0-9]+)\)$/.exec(c || "");
     return m ? "var(--k-" + m[1] + "-t)" : c;
   }
+
+  /* The step for a thin line. Only the yellow needs one: at a pixel and a
+     half it would not show on white. */
+  function line(c) { return c === K.t1 ? "var(--k-t1-l)" : c; }
 
   function el(tag, attrs) {
     var e = document.createElementNS(NS, tag);
@@ -318,7 +326,7 @@
     }
   }
 
-  window.TTF_CHART = { K: K, FONT: FONT, txt: txt, el: el, svg: svg, text: text, box: box,
+  window.TTF_CHART = { K: K, FONT: FONT, txt: txt, line: line, el: el, svg: svg, text: text, box: box,
                        bounds: bounds, plate: plate, keepIn: keepIn, spread: spread,
                        crosses: crosses, overlap: overlap, caption: caption, thin: thin,
                        wash: wash, area: area, mark: mark, band: band, fit: fit, clear: clear };

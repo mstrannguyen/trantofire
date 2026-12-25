@@ -31,8 +31,10 @@
     --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
     --btn:#C4432F;        /* a button, a label */
     --btn-deep:#A93623;   /* a button under the pointer */
-    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
+    --step0:#DDF2FB;      /* the tiers, as on the charts: Baseline */
+    --step1:#FFE27A;      /* Dip */
     --step2:#EC9880;      /* Deep dip */
+    --step3:#A93623;      /* Crash */
     --glint:#F4B49D;      /* small words on a dark panel */
     --ink:#3B2326;        /* words, and the dark panels */
     --ink2:#5B4145;       /* longer text, labels */
@@ -41,15 +43,16 @@
     --wash:rgba(217,87,63,.12);
 
     /* Chart colours. The same block on every page with a chart; what each
-       one is for is in js/chartkit.js. -t is the step for words. */
-    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
-    --k-orange:#F2641A; --k-orange-t:#C2410C;
-    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
-    --k-up:#089981;     --k-up-t:#047857;
-    --k-h1:#D97706;     --k-h1-t:#B45309;
-    --k-h2:#D9480F;     --k-h2-t:#C2410C;
-    --k-h3:#B91C1C;     --k-h3-t:#B91C1C;
-    --k-red:#E11D48;    --k-red-t:#BE123C;
+       one is for is in js/chartkit.js. -t is the step for words, -l for a
+       thin line. */
+    --k-index:#D9573F;  --k-index-t:#B23D28;
+    --k-fund:#2F5FEE;   --k-fund-t:#2450D6;
+    --k-tri:#2B3975;    --k-tri-t:#2B3975;
+    --k-cash:#54C1E8;   --k-cash-t:#0A6A90;
+    --k-t0:#54C1E8;     --k-t0-t:#0A6A90;
+    --k-t1:#FFCC00;     --k-t1-t:#856000;   --k-t1-l:#E3AC00;
+    --k-t2:#EC9880;     --k-t2-t:#A8462F;
+    --k-t3:#A93623;     --k-t3-t:#A93623;
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
   }
@@ -172,8 +175,8 @@
   .bar-track{position:relative;height:18px;background:var(--blush);border-radius:4px}
   .bars.has-zero .bar-track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;
     width:1px;background:rgba(35,31,32,.28)}
-  .bar{position:absolute;top:0;bottom:0;background:var(--k-blue);border-radius:3px;min-width:2px}
-  .bar.neg{background:var(--k-red)}
+  .bar{position:absolute;top:0;bottom:0;background:var(--k-fund);border-radius:3px;min-width:2px}
+  .bar.neg{background:var(--k-index)}
   .bar-val{font-size:14px;text-align:right}
 
   .card-comments{margin-top:34px;padding-top:26px;border-top:1px solid var(--hair)}
@@ -247,7 +250,7 @@
 <section class="band">
   <div class="wrap">
     <div id="empty" class="empty hidden">
-      <p>Nothing written yet. The first entry goes up in August, right after the first buy.</p>
+      <p>Nothing written yet. The first entry goes up in August.</p>
       <p>In the meantime, <a href="../strategy/index.html">the rules are already published</a>, written before there was any result to explain away.</p>
     </div>
 
@@ -266,12 +269,12 @@
   </div>
 </footer>
 
-<script src="../js/config.js?v=21" defer></script>
-<script src="../js/data.js?v=19" defer></script>
+<script src="../js/config.js?v=22" defer></script>
+<script src="../js/data.js?v=20" defer></script>
 <script src="../js/engine.js?v=15" defer></script>
 <script src="../js/live.js?v=22" defer></script>
 <script src="../js/comments.js?v=4" defer></script>
-<script src="../js/journal.js?v=18" defer></script>
-<script src="../js/journal-render.js?v=15" defer></script>
+<script src="../js/journal.js?v=19" defer></script>
+<script src="../js/journal-render.js?v=16" defer></script>
 </body>
 </html>

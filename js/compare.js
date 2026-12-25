@@ -2,8 +2,8 @@
    end of 2010. Compounded Yahoo Finance annual total returns for the three
    funds, held in this file, stopping at the last complete year.
 
-   Colour carries the multiple, the same way as on the rest of the site: blue
-   is the plain index, orange is 2x, cyan is 3x. The line that is not a fund
+   Colour carries the multiple, the same way as on the rest of the site: coral
+   is the plain index, blue is 2x, navy is 3x. The line that is not a fund
    stays grey. The colours themselves are in js/chartkit.js.
 
    Pure SVG, no library, log scale, defensive against a missing host. */
@@ -149,10 +149,10 @@
       ticks: [2010, 2014, 2018, 2022, 2025].map(function (y) { return { x: y, label: y }; }),
       startLabel: "end of 2010",
       series: [
-        { name: "QQQ",         pts: qqq,  colour: CK.K.blue,   labelColour: CK.txt(CK.K.blue),   w: "2.2", dash: "2 4" },
+        { name: "QQQ",         pts: qqq,  colour: CK.K.index,   labelColour: CK.txt(CK.K.index),   w: "2.2", dash: "2 4" },
         { name: "3\u00d7 QQQ", pts: trip, colour: CK.K.grey,   labelColour: CK.K.greyText,       w: "1.8", dash: "7 5" },
-        { name: "QLD",         pts: qld,  colour: CK.K.orange, labelColour: CK.txt(CK.K.orange), w: "2.2" },
-        { name: "TQQQ",        pts: tqqq, colour: CK.K.cyan, labelColour: CK.txt(CK.K.cyan), w: "3" }
+        { name: "QLD",         pts: qld,  colour: CK.K.fund, labelColour: CK.txt(CK.K.fund), w: "2.2" },
+        { name: "TQQQ",        pts: tqqq, colour: CK.K.tri, labelColour: CK.txt(CK.K.tri), w: "3" }
       ]
     });
   }

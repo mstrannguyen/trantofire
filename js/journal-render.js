@@ -154,7 +154,7 @@
     return rowsAt(month).filter(function (x) { return x.own; }).map(function (x) {
       var m = x.d;
       var cells = [
-        ["Price paid",  usd(m.fill, 2)],
+        [m.bought > 0 ? "Price paid" : "Last close", usd(m.bought > 0 ? m.fill : m.price, 2)],
         ["From high",   m.highKnown ? ddPct(m.drawdown) : "\u2014"],
         ["Tier",        m.highKnown ? m.tier.label + " \u00b7 " + pct(m.deployPct, 0) : "\u2014"],
         ["Bought",      m.bought + " share" + (m.bought === 1 ? "" : "s")],

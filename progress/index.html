@@ -31,8 +31,10 @@
     --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
     --btn:#C4432F;        /* a button, a label */
     --btn-deep:#A93623;   /* a button under the pointer */
-    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
+    --step0:#DDF2FB;      /* the tiers, as on the charts: Baseline */
+    --step1:#FFE27A;      /* Dip */
     --step2:#EC9880;      /* Deep dip */
+    --step3:#A93623;      /* Crash */
     --glint:#F4B49D;      /* small words on a dark panel */
     --ink:#3B2326;        /* words, and the dark panels */
     --ink2:#5B4145;       /* longer text, labels */
@@ -41,15 +43,16 @@
     --wash:rgba(217,87,63,.12);
 
     /* Chart colours. The same block on every page with a chart; what each
-       one is for is in js/chartkit.js. -t is the step for words. */
-    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
-    --k-orange:#F2641A; --k-orange-t:#C2410C;
-    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
-    --k-up:#089981;     --k-up-t:#047857;
-    --k-h1:#D97706;     --k-h1-t:#B45309;
-    --k-h2:#D9480F;     --k-h2-t:#C2410C;
-    --k-h3:#B91C1C;     --k-h3-t:#B91C1C;
-    --k-red:#E11D48;    --k-red-t:#BE123C;
+       one is for is in js/chartkit.js. -t is the step for words, -l for a
+       thin line. */
+    --k-index:#D9573F;  --k-index-t:#B23D28;
+    --k-fund:#2F5FEE;   --k-fund-t:#2450D6;
+    --k-tri:#2B3975;    --k-tri-t:#2B3975;
+    --k-cash:#54C1E8;   --k-cash-t:#0A6A90;
+    --k-t0:#54C1E8;     --k-t0-t:#0A6A90;
+    --k-t1:#FFCC00;     --k-t1-t:#856000;   --k-t1-l:#E3AC00;
+    --k-t2:#EC9880;     --k-t2-t:#A8462F;
+    --k-t3:#A93623;     --k-t3-t:#A93623;
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
   }
@@ -125,11 +128,11 @@
   .pos{color:#1D6F2C}
   .neg{color:#B42318}
 
-  .tierpill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;border-radius:100px;background:var(--step2);color:var(--ink)}
-  .tierpill.t0{background:var(--blush);color:var(--ink);border:1px solid var(--coral)}
+  .tierpill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;border-radius:100px;background:var(--blush);color:var(--ink)}
+  .tierpill.t0{background:var(--step0);color:var(--ink);border:1px solid var(--k-t0)}
   .tierpill.t1{background:var(--step1);color:var(--ink)}
   .tierpill.t2{background:var(--step2);color:var(--ink)}
-  .tierpill.t3{background:var(--ink);color:#fff}
+  .tierpill.t3{background:var(--step3);color:#fff}
 
 
   /* latest buy receipt */
@@ -160,12 +163,12 @@
   .chart svg{width:100%;height:auto;display:block;overflow:visible}
   .legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink2)}
   .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
-  .legend i.dash{background:repeating-linear-gradient(90deg,var(--k-blue) 0 6px,transparent 6px 10px);border-radius:0}
-  .legend i.tri{width:0;height:0;background:none;border-radius:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--k-up);vertical-align:baseline}
+  .legend i.dash{background:repeating-linear-gradient(90deg,var(--k-index) 0 6px,transparent 6px 10px);border-radius:0}
+  .legend i.tri{width:0;height:0;background:none;border-radius:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--k-t0);vertical-align:baseline}
   .legend i.d1,.legend i.d2,.legend i.d3{border-radius:0}
-  .legend i.d1{background:repeating-linear-gradient(90deg,var(--k-h1) 0 5px,transparent 5px 8.5px)}
-  .legend i.d2{background:repeating-linear-gradient(90deg,var(--k-h2) 0 5px,transparent 5px 8.5px)}
-  .legend i.d3{background:repeating-linear-gradient(90deg,var(--k-h3) 0 5px,transparent 5px 8.5px)}
+  .legend i.d1{background:repeating-linear-gradient(90deg,var(--k-t1) 0 5px,transparent 5px 8.5px)}
+  .legend i.d2{background:repeating-linear-gradient(90deg,var(--k-t2) 0 5px,transparent 5px 8.5px)}
+  .legend i.d3{background:repeating-linear-gradient(90deg,var(--k-t3) 0 5px,transparent 5px 8.5px)}
 
   /* Tables. The same look on every page of the site: a pale heading band with
      dark words and a coral rule under it, white rows on a rounded panel, and
@@ -209,13 +212,13 @@
   table.log .pos,table.log .neg{font-weight:600}
   .mth{font-family:var(--display);font-size:18.5px;font-weight:600;color:var(--ink)}
   .reb{display:block;font-family:var(--body);font-size:12px;color:#8E4A2C;letter-spacing:.02em;margin-top:3px}
-  /* The tier a month landed on. The four step darker as the fall deepens, in
-     the same four colours as the tier cards on Home and the tier named at the
-     top of this page. */
-  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--blush);color:var(--ink);box-shadow:inset 0 0 0 1px var(--coral)}
+  /* The tier a month landed on. The same four colours as the tiers on the
+     charts, the tier cards on Home and the tier named at the top of this
+     page. */
+  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--step0);color:var(--ink);box-shadow:inset 0 0 0 1px var(--k-t0)}
   .sig.s1{background:var(--step1);box-shadow:none}
   .sig.s2{background:var(--step2);box-shadow:none}
-  .sig.s3{background:var(--ink);color:#fff;box-shadow:none}
+  .sig.s3{background:var(--step3);color:#fff;box-shadow:none}
 
 
   .sheet-embed{border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff}
@@ -322,7 +325,7 @@
   <!-- EMPTY -->
   <div id="empty" class="state hidden">
     <h3>Nothing logged yet</h3>
-    <p>The first row lands after the August 2026 buy. Until then there is nothing to show, and I'd rather leave it blank than fill it with projections.</p>
+    <p>The first row lands in August 2026. Until then there is nothing to show, and I'd rather leave it blank than fill it with projections.</p>
   </div>
 
   <!-- DATA -->
@@ -375,10 +378,10 @@
       <div class="wrap">
         <div class="chart hidden" id="bench-chart-block">
           <h3 id="bench-chart-h">The same money, day by day</h3>
-          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what the rules spent, on the same days, with the same $3 brokerage, so the gap between them is the leverage. Each open circle is a buy. The shading shows which is ahead: orange where the leveraged fund leads, blue where the unleveraged one does. Both lines dip a little on a buy day, because new money starts down by its brokerage.</p>
+          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what the rules spent, on the same days, with the same $3 brokerage, so the gap between them is the leverage. Each open circle is a buy. The shading shows which is ahead: blue where the leveraged fund leads, coral where the unleveraged one does. Both lines dip a little on a buy day, because new money starts down by its brokerage.</p>
           <div id="bench-chart"></div>
           <div class="legend">
-            <span><i style="background:var(--k-orange)"></i><span id="bench-lg-own">What the rules bought</span></span>
+            <span><i style="background:var(--k-fund)"></i><span id="bench-lg-own">What the rules bought</span></span>
             <span><i class="dash"></i><span id="bench-lg-base">The same money in the unleveraged fund</span></span>
           </div>
           <p class="note" id="bench-chart-sum" style="margin-top:14px"></p>
@@ -387,15 +390,15 @@
 
         <div class="chart" id="block-price">
           <h3>The price, the high-water mark, and every buy</h3>
-          <p class="sub">The blue step is the record high, which only moves up. The dashed lines are the tier boundaries, and they rise with it. Each triangle is a buy: the deeper the tier, the bigger the marker.</p>
+          <p class="sub">The coral step is the record high, which only moves up. The dashed lines are the tier boundaries, and they rise with it. Each triangle is a buy: the deeper the tier, the bigger the marker.</p>
           <div id="chart0"></div>
           <div class="legend">
-            <span><i style="background:var(--k-blue)"></i>High-water mark</span>
+            <span><i style="background:var(--k-index)"></i>High-water mark</span>
             <span><i style="background:#3B2326"></i><span id="lg-price">Price</span></span>
-            <span><i class="tri" style="border-bottom-color:var(--k-up)"></i>Baseline &middot; deploy 20%</span>
-            <span><i class="tri" style="border-bottom-color:var(--k-h1)"></i>Dip &middot; 33%</span>
-            <span><i class="tri" style="border-bottom-color:var(--k-h2)"></i>Deep dip &middot; 67%</span>
-            <span><i class="tri" style="border-bottom-color:var(--k-h3)"></i>Crash &middot; 100%</span>
+            <span><i class="tri" style="border-bottom-color:var(--k-t0)"></i>Baseline &middot; deploy 20%</span>
+            <span><i class="tri" style="border-bottom-color:var(--k-t1)"></i>Dip &middot; 33%</span>
+            <span><i class="tri" style="border-bottom-color:var(--k-t2)"></i>Deep dip &middot; 67%</span>
+            <span><i class="tri" style="border-bottom-color:var(--k-t3)"></i>Crash &middot; 100%</span>
           </div>
         </div>
 
@@ -404,17 +407,17 @@
           <p class="sub">The shares only. The cash reserve is left out, because it is not the fund. Above the line is profit on the money spent on shares.</p>
           <div id="chart1"></div>
           <div class="legend">
-            <span><i style="background:var(--k-orange)"></i>Value of the shares, less what they cost</span>
+            <span><i style="background:var(--k-fund)"></i>Value of the shares, less what they cost</span>
           </div>
         </div>
 
         <div class="chart hidden" id="block-return">
           <h3>Both ways of reading the return</h3>
-          <p class="sub">The same gain, measured twice. The orange line divides it by the money spent on shares. The blue line divides it by every dollar contributed, including the cash still waiting for a dip. Early on the ladder leaves most of the money in cash, so the blue line sits close to flat while the orange one swings. They converge as the reserve gets spent.</p>
+          <p class="sub">The same gain, measured twice. The blue line divides it by the money spent on shares. The coral line divides it by every dollar contributed, including the cash still waiting for a dip. Early on the ladder leaves most of the money in cash, so the coral line sits close to flat while the blue one swings. They converge as the reserve gets spent.</p>
           <div id="chart3"></div>
           <div class="legend">
-            <span><i style="background:var(--k-orange)"></i>Return on money invested</span>
-            <span><i style="background:var(--k-blue)"></i>Return on money in, cash included</span>
+            <span><i style="background:var(--k-fund)"></i>Return on money invested</span>
+            <span><i style="background:var(--k-index)"></i>Return on money in, cash included</span>
           </div>
         </div>
 
@@ -462,7 +465,7 @@
           </table>
         </div>
 
-        <p class="note" id="srcnote">Every figure here is worked out from the monthly prices in the site's data file, by the rules on the Strategy page. A month marked ≠ is one where what I bought differed from what the rules called for, and both numbers are shown. Each fund was given US$500 a month from August to December 2026 and is given US$250 a month from January 2027. Figures are in US dollars and include the $3 brokerage on every buy, which comes out of the cash after the rules have set the share count. They leave out currency conversion costs and tax, which would make the return a little worse, and dividends, which would make it a little better. The funds' management fees are not subtracted, because they are already inside the prices. The estimate below shows roughly what they have cost, and <a href="../index.html#fees">the home page</a> explains why. The cash reserve is credited with interest at 4% a year, added monthly. The rate is fixed in the site's settings, and at the end of 2026 it is less than a high-interest saver or an offset account pays. Interest counts as return, not as money in, and the figure below shows how much of the gain came from it.</p>
+        <p class="note" id="srcnote">Every figure here is worked out from the monthly prices in the site's data file, by the rules on the Strategy page. A month marked ≠ is one where what I bought differed from what the rules called for, and both numbers are shown. Figures are in US dollars and include the $3 brokerage on every buy, which comes out of the cash after the rules have set the share count. They leave out currency conversion costs and tax, which would make the return a little worse, and dividends, which would make it a little better. The funds' management fees are not subtracted, because they are already inside the prices. The estimate below shows roughly what they have cost, and <a href="../index.html#fees">the home page</a> explains why. The cash reserve is credited with interest at 4% a year, added monthly. The rate is fixed in the site's settings, and at the end of 2026 it is less than a high-interest saver or an offset account pays. Interest counts as return, not as money in, and the figure below shows how much of the gain came from it.</p>
         <p class="note" id="srcnote-figs"></p>
       </div>
     </section>
@@ -505,21 +508,21 @@
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence and I am not a registered tax agent. Nothing here is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month (US$500 to December 2026); the AUD cost of that moves with the exchange rate.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month; the AUD cost of that moves with the exchange rate.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
 </footer>
 
-<script src="../js/config.js?v=21" defer></script>
-<script src="../js/data.js?v=19" defer></script>
+<script src="../js/config.js?v=22" defer></script>
+<script src="../js/data.js?v=20" defer></script>
 <script src="../js/engine.js?v=15" defer></script>
 <script src="../js/live.js?v=22" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
-<script src="../js/chartkit.js?v=5" defer></script>
-<script src="../js/benchmark.js?v=16" defer></script>
-<script src="../js/progress.js?v=32" defer></script>
+<script src="../js/chartkit.js?v=6" defer></script>
+<script src="../js/benchmark.js?v=17" defer></script>
+<script src="../js/progress.js?v=33" defer></script>
 
 <script src="../js/comments.js?v=4" defer></script>
 </body>

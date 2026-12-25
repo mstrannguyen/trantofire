@@ -306,15 +306,15 @@
   }
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-  /* Orange for the fund held, blue for the unleveraged one, the same two
-     colours as the return chart further down the page: orange is the money
-     in the fund, blue is what it is measured against. They stay apart for
-     red-green colour blindness (blue against orange is the axis it leaves
+  /* Blue for the fund held, coral for the unleveraged one, the same two
+     colours as the return chart further down the page: blue is the money
+     in the fund, coral is what it is measured against. They stay apart for
+     red-green colour blindness (blue against coral is the axis it leaves
      intact), and the benchmark stays dashed, so colour is never the only
      signal. Each has a darker step for the figures printed in it. The
      colours are in js/chartkit.js. */
   var CK = window.TTF_CHART;
-  var C_OWN = CK.K.orange, C_BASE = CK.K.blue;
+  var C_OWN = CK.K.fund, C_BASE = CK.K.index;
 
   function drawCompare(host, pts, ownSym, baseSym) {
     var E = window.TTF_ENGINE, n = pts.length;
