@@ -27,7 +27,8 @@
     --page:#FFF9F4;       /* the page, a warm ivory */
     --blush:#FCEAE2;      /* a section's band, a quiet panel */
     --head:#FFF3ED;       /* a table's heading row */
-    --band:#F8D3C6;       /* the band a page's title sits on */
+    --band:#D5E6F5;       /* the band a page's title sits on: a soft blue */
+    --title:#1D4E9E;      /* a heading's words, on the light grounds */
     --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
     --btn:#C4432F;        /* a button, a label */
     --btn-deep:#A93623;   /* a button under the pointer */
@@ -65,7 +66,7 @@
   .narrow{max-width:720px;margin-left:auto;margin-right:auto}
   .center{text-align:center}
 
-  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.005em}
+  h1,h2,h3{color:var(--title);font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.005em}
   h1{font-size:clamp(44px,7vw,86px);font-weight:300}
   h2{font-size:clamp(32px,4.6vw,52px);font-weight:300;margin-bottom:22px}
   h3{font-size:26px;margin-bottom:10px}
@@ -110,7 +111,7 @@
   .masthead{text-align:center;padding:18px 24px 44px;position:relative}
   .masthead-mark{width:min(300px,64vw);height:auto;display:block;margin:0 auto 6px}
   .masthead-name{font-family:var(--display);font-size:clamp(52px,11vw,104px);font-weight:300;
-    line-height:.98;letter-spacing:.01em;margin:0;color:var(--ink)}
+    line-height:.98;letter-spacing:.01em;margin:0;color:var(--title)}
   .masthead-tag{font-family:var(--body);font-size:clamp(11px,2.2vw,14px);font-weight:600;
     letter-spacing:.34em;text-transform:uppercase;color:var(--ink2);margin:18px 0 0}
   .masthead::after{content:"";display:block;width:78px;height:1px;background:var(--coral);opacity:.55;margin:32px auto 0}
@@ -445,7 +446,7 @@
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
 
-  /* the name sits on the blush band, edge to edge */
+  /* the name sits on the blue band, edge to edge */
   .hero{padding:0 0 24px}
   .masthead{background:var(--band)}
   .masthead-tag{color:var(--ink)}
@@ -532,7 +533,7 @@
         <p class="sub">For both funds, earning 4% a year until I spend it.</p>
       </div>
     </div>
-    <p class="sig-foot"><span id="sg-live"></span> Return on money invested counts only what has been spent on shares, brokerage included. Return on money in counts every dollar contributed, including the cash still waiting for a dip, and its gain has the interest and the dividends in it. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
+    <p class="sig-foot"><span id="sg-live"></span> Return on money invested only looks at what I've spent on shares, brokerage included. Return on money in looks at everything I've put in, including the cash I haven't spent yet, and it counts the interest and dividends too. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
   </div>
 </section>
 

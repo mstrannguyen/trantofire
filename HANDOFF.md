@@ -789,10 +789,15 @@ upload it to the chat, get the two files back, commit.
 - **The coral look (25 Dec 2026, the owner's pick of four: "Coral blush").**
   Red, but not too red: the first look (ivory, blush, plum, brass) made
   brighter. Every page has the same block of colours at the top of its
-  `<style>`: `--page`, `--blush`, `--head`, `--band`, `--coral`, `--btn`,
+  `<style>`: `--page`, `--blush`, `--head`, `--band`, `--title`, `--coral`, `--btn`,
   `--btn-deep`, `--step1`, `--step2`, `--glint`, `--ink`, `--ink2`, `--muted`,
   `--hair`, `--wash`. Change one and change all six pages.
-  - A page's title sits on a blush band, edge to edge (`.hero`; on Home the
+  - **The heading is blue** (30 Dec 2026, the owner: "too much red", then
+    "keep it mainly coral, maybe the heading is blue"): the band under a
+    page's title (`--band`) and the words of every heading (`--title`). The
+    rest stays coral. A sky, yellow and teal version was tried that night and
+    was too much
+  - A page's title sits on that blue band, edge to edge (`.hero`; on Home the
     band is `.masthead`, the horse and the name)
   - **Coral is never the colour of small words on a light ground.** There the
     words are ink and the coral is a line under or beside them. A loss is the
