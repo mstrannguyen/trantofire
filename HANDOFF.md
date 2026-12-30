@@ -78,8 +78,8 @@ TQQQ and UPRO are **not part of the plan**. The site is SSO and QLD only.
   with separate money. It was removed on that day, with every line that
   pointed to it (Home, Strategy, `js/config.js`). Do not bring it back
 - TQQQ and UPRO stay on the site as **comparisons only**: the fund family
-  table and growth chart on Home, the leverage chart and "What I didn't build
-  this on" on Strategy, and each fund's `bench` pair on Progress
+  table and growth chart on Home, the leverage chart and "What I decided
+  against" on Strategy, and each fund's `bench` pair on Progress
 - Site copy must not describe the plan's own funds as 3×. QLD and SSO are 2×
 
 ### What was tried and removed
@@ -251,8 +251,8 @@ Home, Strategy, Progress, Journal, My Story, Privacy.
 Home runs: the signal now, the overview, the four facts in a strip, The two
 indexes, The family of funds, How it works (the two ideas, the ladder, both
 of them in QLD's fall of 2022, then the ladder on both funds every month
-since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), The
-engine, Where to start, Comments.
+since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), Growth
+over time, Where to start, Comments.
 
 Two sections were taken off Home on 22 Nov 2026 at the owner's request. "What
 I'm trying" said the plan holds most of the money in cash near a high, and
@@ -267,12 +267,12 @@ because none are now. It still tells readers to see a tax agent about the
 
 The sections alternate the page's colour and blush from the strip down: the
 strip is blush, The two indexes page, The family of funds blush, How it works
-page, The engine blush, Where to start page. Take a section out or put one in and
+page, Growth over time blush, Where to start page. Take a section out or put one in and
 the classes after it (`band` or `band band-blush`) need to flip to keep that.
 
 Strategy runs: The intention, Optimal leverage (Cooper), The tier ladder,
 Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What I
-didn't build this on, How this goes wrong, The mechanics, Comments.
+decided against, How this could go wrong, The mechanics, Comments.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
 The home page once said none of these funds hold the shares in their index,
@@ -902,11 +902,19 @@ correction, dozens of times. Cut on sight:
 - Headings that are epigrams. A heading says what the section is: "What
   these funds are", "The risks", "The practical rules".
 
+- Stiff wording. Write "I'm", "it's", "don't". Write "spend", not "deploy",
+  and "record high", not "high-water mark".
+- "X, not Y" and "X rather than Y" more than once in a while, "Two things",
+  "That is what...", a tidy last line that sums up the paragraph, and a
+  colon that sets up a reveal.
+
 The whole site was read for these on 29 Nov 2026 (the owner: "Language less
-AI", "Remove things like any clumsiness is mine") and about a tenth of the
-words came out. No figure, source or rule changed. The Journal's entries
-were left as written, because they are dated records. New copy has to pass
-the same list.
+AI", "Remove things like any clumsiness is mine") and again on 30 Dec 2026
+("double check the website to make the language less AI"), when most of the
+sentences on Home, Strategy, My Story, Progress and Privacy were rewritten
+the way he would say them, and the most mechanical lines of the Journal's
+five entries with them. No figure, date, source or rule changed. New copy
+has to pass the same list.
 - Em-dashes in prose. Currently zero across all six pages. Keep it there.
 
 **Say the plain thing and stop.** "TQQQ has consistently outperformed it

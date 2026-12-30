@@ -476,7 +476,7 @@
     var others = FUNDS.filter(function (f) { return f.sym !== sleeve.sym; })
                       .map(function (f) { return f.sym; });
     var title = $("bench-title");
-    if (title) title.textContent = "What if it had gone into " + others.join(" or ") + " instead.";
+    if (title) title.textContent = "What if I'd bought " + others.join(" or ") + " instead?";
 
     var howEach = FUNDS.map(function (f) {
       return f.n === 1 ? f.sym + " tracks the " + f.index + " with no leverage"
@@ -486,10 +486,9 @@
 
     var lede = $("bench-lede");
     if (lede) {
-      lede.textContent = "The rules decide how much cash leaves the account each month. " +
-        "This spends that same amount on two other funds tracking the same index, at the price " +
-        "each closed at on the day of the buy, and prices the result at today's market. The money " +
-        "going in is the same in all three. Only the leverage changes. " + howEach + ".";
+      lede.textContent = "This takes what I spent each month and puts it into two other funds on the same index, " +
+        "at their closing price on the day I bought, valued at today's price. The same money goes " +
+        "into all three. The only difference is the leverage: " + howEach + ".";
     }
   }
 
@@ -518,7 +517,7 @@
     // Better to show nothing than a grid of dashes that looks like a result.
     var usable = history.some(function (h) { return isFinite(h.spent) && h.spent > 0; });
     if (!usable) {
-      return fail("Nothing deployed yet, so there is nothing to compare.");
+      return fail("Nothing spent yet, so there is nothing to compare.");
     }
 
     var rawByMonth = {};

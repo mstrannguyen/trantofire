@@ -6,12 +6,12 @@
 <title>Progress | Tran to Fire</title>
 <link rel="canonical" href="https://trantofire.au/progress/">
 <link rel="icon" href="../favicon.png">
-<meta name="description" content="Every month since August 2026: price paid, drawdown from the high, shares bought, dividends paid, cash reserve and running return.">
+<meta name="description" content="Every month since August 2026: the price I paid, how far it was below the high, what I bought, the dividends, the cash and the return so far.">
 <meta property="og:title" content="Progress | Tran to Fire">
-<meta property="og:description" content="Every month since August 2026: price paid, drawdown from the high, shares bought, dividends paid, cash reserve and running return.">
+<meta property="og:description" content="Every month since August 2026: the price I paid, how far it was below the high, what I bought, the dividends, the cash and the return so far.">
 <meta property="og:site_name" content="Tran to Fire">
 <meta name="twitter:title" content="Progress | Tran to Fire">
-<meta name="twitter:description" content="Every month since August 2026: price paid, drawdown from the high, shares bought, dividends paid, cash reserve and running return.">
+<meta name="twitter:description" content="Every month since August 2026: the price I paid, how far it was below the high, what I bought, the dividends, the cash and the return so far.">
 <meta property="og:image" content="https://trantofire.au/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -319,8 +319,8 @@
 <header class="hero">
   <div class="wrap hero-in center">
     <p class="eyebrow">Progress</p>
-    <h1>Every month, <em>whatever it says</em>.</h1>
-    <p class="lede">Each month I log one number per fund: its last close before I bought, which is the price the buy is sized on. If I paid something different, that goes in beside it. Everything else follows from the rules. Each fund has its own reserve and its own high-water mark, so neither affects the other. Figures in US dollars.</p>
+    <h1>How it's going <em>so far</em>.</h1>
+    <p class="lede">Each month I log the fund's last close before I bought, which is the price I size the buy on. If I paid something different, that goes in beside it. The rest is worked out from the rules. Each fund has its own cash and its own record high, so one doesn't affect the other. Figures are in US dollars.</p>
   </div>
 </header>
 
@@ -337,7 +337,7 @@
   <!-- EMPTY -->
   <div id="empty" class="state hidden">
     <h3>Nothing logged yet</h3>
-    <p>The first row lands in August 2026. Until then there is nothing to show, and I'd rather leave it blank than fill it with projections.</p>
+    <p>The first row goes up in August 2026.</p>
   </div>
 
   <!-- DATA -->
@@ -358,7 +358,7 @@
           <p class="receipt-line" id="r-line">—</p>
           <dl class="receipt-grid" id="r-grid">
             <div><dt>Price paid</dt><dd id="r-price">—</dd></div>
-            <div><dt>Deployed</dt><dd id="r-spend">—</dd></div>
+            <div><dt>Spent</dt><dd id="r-spend">—</dd></div>
             <div><dt>Shares bought</dt><dd id="r-shares">—</dd></div>
             <div><dt>Reserve carried</dt><dd id="r-reserve">—</dd></div>
           </dl>
@@ -380,7 +380,7 @@
           <div class="stat"><dt>Drawdown from high</dt><dd id="s-dd">—<small id="s-dd-sub">from the record high</small></dd></div>
           <div class="stat"><dt>Shares held</dt><dd id="s-sh">—<small id="s-sh-sub">whole shares only</small></dd></div>
           <div class="stat"><dt>Average cost</dt><dd id="s-avg">—<small id="s-avg-sub">per share</small></dd></div>
-          <div class="stat"><dt>Cash reserve</dt><dd id="s-cash">—<small id="s-cash-sub">waiting to deploy</small></dd></div>
+          <div class="stat"><dt>Cash reserve</dt><dd id="s-cash">—<small id="s-cash-sub">not spent yet</small></dd></div>
           <div class="stat"><dt>Allocation</dt><dd id="s-alloc">—<small id="s-alloc-sub">fund vs cash</small></dd></div>
         </dl>
       </div>
@@ -390,24 +390,24 @@
       <div class="wrap">
         <div class="chart hidden" id="bench-chart-block">
           <h3 id="bench-chart-h">The same money, day by day</h3>
-          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what the rules spent, on the same days, with the same $3 brokerage, so the gap between them is the leverage. Each open circle is a buy. The shading shows which is ahead: orange where the leveraged fund leads, blue where the unleveraged one does. Both lines dip a little on a buy day, because new money starts down by its brokerage.</p>
+          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what I spent, on the same days, with the same $3 brokerage, so the only difference between them is the leverage. Each open circle is a buy. The shading is orange where the leveraged fund is ahead and blue where the unleveraged one is. Both lines dip a little on a buy day because of the brokerage.</p>
           <div id="bench-chart"></div>
           <div class="legend">
             <span><i style="background:var(--k-orange)"></i><span id="bench-lg-own">What the rules bought</span></span>
             <span><i class="dash"></i><span id="bench-lg-base">The same money in the unleveraged fund</span></span>
           </div>
           <p class="note" id="bench-chart-sum" style="margin-top:14px"></p>
-          <p class="note" style="margin-top:6px">The dashed line is an estimate. It buys at the closing price on each buy day, in fractions of a share, with dividends left out, and when the log does not record the buy day it is worked out from the price I paid.</p>
+          <p class="note" style="margin-top:6px">The dashed line is an estimate. It buys at the closing price on each buy day, in fractions of a share, with dividends left out, and if the log doesn't have the buy day it's worked out from the price I paid.</p>
         </div>
 
         <div class="chart" id="block-price">
-          <h3>The price, the high-water mark, and every buy</h3>
-          <p class="sub">The blue step is the record high, which only moves up. The dashed lines are the tier boundaries, and they rise with it. Each triangle is a buy: the deeper the tier, the bigger the marker.</p>
+          <h3>The price, its record high and every buy</h3>
+          <p class="sub">The blue line is the record high, so it only ever goes up. The dashed lines are the tier levels, and they go up with it. Each triangle is a buy, and a bigger one means a deeper tier.</p>
           <div id="chart0"></div>
           <div class="legend">
-            <span><i style="background:var(--k-blue)"></i>High-water mark</span>
+            <span><i style="background:var(--k-blue)"></i>Record high</span>
             <span><i style="background:#3B2326"></i><span id="lg-price">Price</span></span>
-            <span><i class="tri" style="border-bottom-color:var(--k-up)"></i>Baseline &middot; deploy 20%</span>
+            <span><i class="tri" style="border-bottom-color:var(--k-up)"></i>Baseline &middot; spend 20%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h1)"></i>Dip &middot; 33%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h2)"></i>Deep dip &middot; 67%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h3)"></i>Crash &middot; 100%</span>
@@ -416,7 +416,7 @@
 
         <div class="chart" style="margin-top:28px">
           <h3 id="h-value">What the fund has done with the money in it</h3>
-          <p class="sub">The shares only. The cash reserve is left out, because it is not the fund. Above the line is profit on the money spent on shares.</p>
+          <p class="sub">This is only the shares, without the cash. Above the line, they're worth more than I paid.</p>
           <div id="chart1"></div>
           <div class="legend">
             <span><i style="background:var(--k-orange)"></i>Value of the shares, less what they cost</span>
@@ -424,8 +424,8 @@
         </div>
 
         <div class="chart hidden" id="block-return">
-          <h3>Both ways of reading the return</h3>
-          <p class="sub">The same gain, measured twice. The orange line divides it by the money spent on shares. The blue line divides it by every dollar contributed, including the cash still waiting for a dip. Early on the ladder leaves most of the money in cash, so the blue line sits close to flat while the orange one swings. They converge as the reserve gets spent.</p>
+          <h3>The return, worked out two ways</h3>
+          <p class="sub">The orange line compares the gain with what I've spent on shares. The blue line compares it with everything I've put in, including the cash. Early on most of the money is still in cash, so the blue line hardly moves while the orange one swings around. They'll get closer as the cash gets spent.</p>
           <div id="chart3"></div>
           <div class="legend">
             <span><i style="background:var(--k-orange)"></i>Return on money invested</span>
@@ -434,13 +434,13 @@
         </div>
 
         <div class="chart" id="block-drawdown">
-          <h3>Drawdown from the high-water mark</h3>
-          <p class="sub">The shaded bands are the tiers. The deeper the line, the more of the cash the rules spend.</p>
+          <h3>Drawdown from the record high</h3>
+          <p class="sub">The shaded bands are the tiers. The lower the line goes, the more of the cash I spend.</p>
           <div id="chart2"></div>
           <div class="legend">
-            <span><i class="d1"></i>−20% · deploy 33%</span>
-            <span><i class="d2"></i>−40% · deploy 67%</span>
-            <span><i class="d3"></i>−60% · deploy 100%</span>
+            <span><i class="d1"></i>−20% · spend 33%</span>
+            <span><i class="d2"></i>−40% · spend 67%</span>
+            <span><i class="d3"></i>−60% · spend 100%</span>
           </div>
         </div>
       </div>
@@ -451,7 +451,7 @@
         <div class="center">
           <span class="orn"></span>
           <p class="eyebrow">Dividends</p>
-          <h2>What the funds paid, and where it went.</h2>
+          <h2>What the funds have paid me.</h2>
           <p class="note" id="div-line" style="max-width:60ch;margin:0 auto;border-top:0;padding-top:0"></p>
         </div>
         <div class="tally">
@@ -463,7 +463,7 @@
             <tfoot id="div-total"></tfoot>
           </table>
         </div>
-        <p class="note" style="margin-top:18px">Both funds pay late in March, June, September and December. A dividend goes to whoever held the shares the day before the ex-dividend date, and lands about a week later. The US holds back 15% of it. The rest joins that fund's own cash and the next monthly buy counts it with everything else: the tier says how much of the cash is spent, and what isn't spent waits. That is how it is reinvested, and why a payment is never matched to a share of its own. Dividends count as return, not as money in.</p>
+        <p class="note" style="margin-top:18px">Both funds pay late in March, June, September and December. You get the dividend if you held the shares the day before the ex-dividend date, and the money arrives about a week later. The US takes 15% in tax. The rest goes into that fund's cash, so it's there for the next monthly buy along with everything else. That's how it gets reinvested. Dividends count as return and not as money I've put in.</p>
       </div>
     </section>
 
@@ -473,13 +473,13 @@
           <span class="orn"></span>
           <p class="eyebrow">The full log</p>
           <h2>Every month since August 2026.</h2>
-          <p class="note" style="max-width:60ch;margin:0 auto 30px">Each row is the position as it stood at the price I paid that month. The figures at the top of this page are today's live valuation, so the last row and the summary above will differ whenever the market has moved since the buy.</p>
+          <p class="note" style="max-width:60ch;margin:0 auto 30px">Each row shows where things stood at the price I paid that month. The figures at the top of this page use today's live price, so they won't match the last row if the market has moved since the buy.</p>
         </div>
         <div class="tally" id="tally-wrap">
           <h3 id="tally-h">Months at each tier</h3>
           <table class="tally-table">
             <thead>
-              <tr><th>Tier</th><th>Months</th><th>Share of cash deployed</th><th>Deepest fall while there</th></tr>
+              <tr><th>Tier</th><th>Months</th><th>Share of cash spent</th><th>Deepest fall while there</th></tr>
             </thead>
             <tbody id="tally-rows"></tbody>
           </table>
@@ -489,7 +489,7 @@
             <thead>
               <tr>
                 <th>Month</th><th>Price</th><th>From high</th><th>Tier</th>
-                <th>Deploy</th><th>Available</th><th>Spent</th><th>Bought</th>
+                <th>Spend</th><th>Available</th><th>Spent</th><th>Bought</th>
                 <th>Shares</th><th>Avg cost</th><th>Reserve</th>
                 <th>Portfolio</th><th>Money in</th><th>Return on money in</th>
               </tr>
@@ -498,7 +498,7 @@
           </table>
         </div>
 
-        <p class="note" id="srcnote">Every figure here is worked out from the monthly prices in the site's data file, by the rules on the Strategy page. A month marked ≠ is one where what I bought differed from what the rules called for, and both numbers are shown. Figures are in US dollars and include the $3 brokerage on every buy, which comes out of the cash after the rules have set the share count. They include the dividends the funds have paid, after the 15% the US holds back. They leave out currency conversion costs and Australian tax, which would make the return a little worse. The funds' management fees are not subtracted, because they are already inside the prices. The estimate below shows roughly what they have cost, and <a href="../index.html#fees">the home page</a> explains why. The cash reserve is credited with interest at 4% a year, added monthly. The rate is fixed in the site's settings, and at the end of 2026 it is less than a high-interest saver or an offset account pays. Interest counts as return, not as money in, and the figure below shows how much of the gain came from it.</p>
+        <p class="note" id="srcnote">These figures are all worked out from the prices I log each month and the rules on the Strategy page. If a month is marked ≠, I bought something different from what the rules said, and both numbers are shown. They're in US dollars and include the $3 brokerage on every buy, and the dividends after the 15% US tax. They leave out currency conversion costs and Australian tax, which would make the return a little worse. I don't take off the funds' management fees, because they're already in the prices. There's an estimate of what they've cost below, and <a href="../index.html#fees">the home page</a> explains it. I count interest on the cash at 4% a year, added monthly. That's a fixed rate, and at the end of 2026 it's less than a high-interest saver or an offset account pays. Interest counts as return and not as money I've put in. The line below shows how much there has been.</p>
         <p class="note" id="srcnote-figs"></p>
       </div>
     </section>
@@ -507,8 +507,8 @@
       <div class="wrap narrow center">
         <span class="orn"></span>
         <p class="eyebrow">The same money, three funds</p>
-        <h2 id="bench-title">What if it had gone into QQQ or QLD instead.</h2>
-        <p class="lede" id="bench-lede">The rules decide how much cash leaves the account each month. This spends that same amount on two other funds tracking the same index, at the price each closed at on the day of the buy, and prices the result at today's market. The money going in is the same in all three columns. Only the leverage changes.</p>
+        <h2 id="bench-title">What if I'd bought QQQ or QLD instead?</h2>
+        <p class="lede" id="bench-lede">This takes what I spent each month and puts it into two other funds on the same index, at their closing price on the day I bought, valued at today's price. The same money goes into all three. The only difference is the leverage.</p>
       </div>
 
       <div class="wrap">
@@ -516,7 +516,7 @@
 
         <p class="note" id="bench-state" style="margin-top:18px"></p>
 
-        <p class="note">The card for the fund I hold shows the shares I bought at the prices I paid, valued at today's price. The other two spend the same money on the same days at each fund's close, and are valued the same way. They buy fractions of a share, because a month's spending often would not buy one whole share of the unleveraged fund, while I buy whole shares and keep the rest as cash. That flatters the comparison slightly. Closes are corrected for splits but not for dividends, and the dividends my fund has paid are left out of its card too, so the unleveraged fund, which pays the most, is understated by the most. The tiers follow the fall of the fund I hold, so a portfolio built on one of the others would have bought in different months.</p>
+        <p class="note">My fund's card shows the shares I bought at the prices I paid, valued at today's price. The other two spend the same money on the same days at each fund's close, and are valued the same way. They buy fractions of a share, because a month's spending often wouldn't buy one whole share of the unleveraged fund, while I buy whole shares and keep the rest as cash. That helps the other two very slightly. Dividends are left out of all three cards, including mine. The unleveraged fund pays the most, so it's understated by the most. The tiers follow the fall of the fund I hold, so if I'd held one of the others I would have bought in different months.</p>
       </div>
     </section>
 
@@ -528,7 +528,7 @@
     <span class="orn"></span>
     <p class="eyebrow">Comments</p>
     <h2>How is yours going?</h2>
-    <p class="lede">If you are tracking something of your own, leveraged or not, I'd like to know how it is going. And if a figure here looks wrong, ask and I will check it.</p>
+    <p class="lede">If you're tracking something of your own, leveraged or not, I'd like to know how it's going. If a figure here looks wrong, tell me and I'll check it.</p>
   </div>
   <div class="wrap">
     <div class="fc-slot" data-comments="progress"
@@ -554,9 +554,9 @@
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
 <script src="../js/chartkit.js?v=7" defer></script>
-<script src="../js/benchmark.js?v=18" defer></script>
-<script src="../js/progress.js?v=35" defer></script>
+<script src="../js/benchmark.js?v=19" defer></script>
+<script src="../js/progress.js?v=36" defer></script>
 
-<script src="../js/comments.js?v=4" defer></script>
+<script src="../js/comments.js?v=5" defer></script>
 </body>
 </html>

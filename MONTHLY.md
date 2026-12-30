@@ -65,6 +65,10 @@ record of what happened and what it did to the position, not just a column of
 prices. The figures are pulled from `data.js` automatically, so never retype
 a number into the journal.
 
+Write it the way Tran talks: short, plain, "I'm" and "it's". No clever last
+lines, no "not this but that", no slogans. The list is in `HANDOFF.md`, under
+Working preferences.
+
 **5. Check the confirmation before you accept the zip**
 
 You should be told, before anything is written:

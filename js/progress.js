@@ -462,7 +462,7 @@
     var pill = $("tier");
     if (!pill) return;
     if (row.highKnown) {
-      pill.textContent = row.tier.label + " \u00b7 deploy " + pct(row.deployPct || row.tier.pct, 0) +
+      pill.textContent = row.tier.label + " \u00b7 spend " + pct(row.deployPct || row.tier.pct, 0) +
         (row.live ? " \u00b7 live" : "");
       pill.className = "tierpill t" + row.tier.n;
     } else {
@@ -546,10 +546,9 @@
       "</td><td>" + usd(net, 2) + "</td><td></td></tr>";
 
     var who = runs.length > 1 ? "The two funds have" : runs[0].sym + " has";
-    $("div-line").textContent = who + " paid " + usd(gross, 2) + " so far. The US kept " + usd(tax, 2) + " of it, and the other " + usd(net, 2) +
-      " went back into the plan" + (cents(wait) > 0
-        ? (cents(net - wait) > 0 ? ": " + usd(net - wait, 2) + " has been counted in a monthly buy and " + usd(wait, 2) + " is in the cash for the next one." : ", in the cash for the next buy.")
-        : ", all of it counted in a monthly buy.");
+    $("div-line").textContent = who + " paid " + usd(gross, 2) + " so far. The US took " + usd(tax, 2) + " in tax, which left " + usd(net, 2) + " to reinvest. " + (cents(wait) > 0
+        ? (cents(net - wait) > 0 ? usd(net - wait, 2) + " of that has gone towards a monthly buy and " + usd(wait, 2) + " is waiting for the next one." : "It's waiting for the next buy.")
+        : "It has all gone towards a monthly buy.");
   }
 
   /* The drawdown and tier columns depend on the record high, which arrives
@@ -597,9 +596,9 @@
     $("r-line").innerHTML = last.bought > 0
       ? "Bought <b>" + last.bought + " share" + (last.bought === 1 ? "" : "s") + "</b> at " + usd(last.fill, 2) +
         ", spending <b>" + usd(last.spent) + "</b>, " + pct(last.deployPct, 0) + " of the " + usd(last.available) +
-        " available" + why + ". " + usd(last.reserve) + " carried into next month." + deviationNote
-      : "No shares bought this month. " + usd(last.available) + " was available and the rules deployed " +
-        pct(last.deployPct, 0) + ", which wasn't enough for a whole share at " + usd(last.price, 2) + ". It all carried forward." + deviationNote;
+        " available" + why + ". " + usd(last.reserve) + " goes into next month." + deviationNote
+      : "No shares bought this month. " + usd(last.available) + " was available and the rules said to spend " +
+        pct(last.deployPct, 0) + ", which wasn't enough for a whole share at " + usd(last.price, 2) + ". It all goes into next month." + deviationNote;
   }
 
   function renderSleeve(sleeve) {
@@ -643,7 +642,7 @@
                                        last.etfValue, last.shares * last.avgCost, now.dividendTotal);
     $("s-dd").firstChild.nodeValue    = last.highKnown ? ddPct(last.drawdown) : "\u2014";
     $("s-dd-sub").textContent         = last.highKnown
-      ? "high-water mark " + usd(last.high, 2)
+      ? "record high " + usd(last.high, 2)
       : "waiting on the record high from Yahoo Finance";
     $("s-sh").firstChild.nodeValue    = last.shares.toLocaleString("en-US");
     $("s-avg").firstChild.nodeValue   = usd(last.avgCost, 2);
@@ -765,7 +764,7 @@
         if (r.highKnown) paintTier({ highKnown: true, tier: r.tier, live: true });
         $("s-dd").firstChild.nodeValue = r.highKnown ? ddPct(r.drawdown) : "\u2014";
         $("s-dd-sub").textContent = r.highKnown
-          ? "high-water mark " + usd(r.high, 2)
+          ? "record high " + usd(r.high, 2)
           : "waiting on the record high from Yahoo Finance";
         $("s-alloc").firstChild.nodeValue =
           Math.round(r.pctEtf * 100) + "% / " + Math.round(r.pctCash * 100) + "%";
@@ -963,7 +962,7 @@
     $("r-month").textContent = label;
     $("r-line").innerHTML =
       "Bought " + bought.join(" and ") + ", spending <b>" + usd(spent) + "</b> of the " +
-      usd(available) + " available across both. " + usd(reserve) + " carried into next month." +
+      usd(available) + " available across both. " + usd(reserve) + " goes into next month." +
       (notes.length ? " <b>" + notes.join(" ") + "</b>" : "");
 
     var grid = $("r-grid"); if (grid) grid.classList.add("hidden");

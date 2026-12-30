@@ -88,9 +88,9 @@
     p.className = "fc-note fc-privacy";
     p.style.marginBottom = "18px";
     p.appendChild(document.createTextNode(
-      "Comments run on FastComments rather than on this site. If you leave an " +
-      "email it is used to tell you about replies and to sign you back in. " +
-      "FastComments stores it, not me, and it is never shown publicly or sold. "));
+      "Comments run on FastComments. If you leave an email, it's used to tell you " +
+      "about replies and to sign you back in. FastComments stores it, and it's " +
+      "never shown publicly or sold. "));
 
     var a = document.createElement("a");
     a.href = "/privacy/";
