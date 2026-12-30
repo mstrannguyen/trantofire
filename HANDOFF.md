@@ -211,6 +211,17 @@ happened and what it did to the position, not just a column of prices.
   are rebuilt from SPY and QQQ before they existed, and those rebuilt months
   are the only prices typed into the file. Every other price is Yahoo's
   monthly history, read on every load. See "Every month since 2006" below
+- `js/years.js` — Home, "Year by year": the S&P 500, SSO, the Nasdaq-100 and
+  QLD in every calendar year since 2007, shaded green and red. Worked out from
+  Yahoo's monthly history on every load with the since-2006 charts' own checks
+  (`TTF_SINCE.monthsOf`). Nothing stored, nothing to update
+- `js/house.js` — My Story, "SSO, QLD and a Sydney house since 2010": a chart
+  and a table in Australian dollars. **One line a year is typed in**, late in
+  January when Domain's December report is out; the top of the file says how
+- `js/live.js` `aud()` and `js/progress.js` `paintAud()` — Progress, "In
+  Australian dollars". Each month's money at the rate on its buy day, today's
+  value at today's rate, and the difference split into the funds and the rate.
+  Without a rate for every buy the block stays hidden
 - `js/chartkit.js` — what every chart shares (`TTF_CHART`). The colours, read
   from the `--k-*` variables in each page's `:root`. `fit()` draws a chart at
   the width it is shown at and again when that changes. `plate()` puts a white
@@ -225,18 +236,20 @@ happened and what it did to the position, not just a column of prices.
   per fund
 - `js/funds.js` — fills the return columns in the home page fund table
 - `js/comments.js` — FastComments loader. Tenant ID lives here
-- `_redirects` — the `/api/price*` PROXY rules. Thirteen of them: monthly for
+- `_redirects` — the `/api/*` PROXY rules. Fourteen of them: monthly for
   TQQQ, QQQ, QLD, UPRO, SSO, VOO, SPY; daily for TQQQ, QQQ, QLD, SSO, VOO,
-  UPRO. SPY's is for the since-2006 charts on Home alone
+  UPRO, and for the Australian dollar (AUDUSD=X, from 25 July 2026). SPY's is
+  for Home alone
 - `_headers` — CSP `script-src 'self'`, so NO inline scripts. HSTS commented out
 
-**Nothing on the site is a typed-in figure that could go stale**, with four
+**Nothing on the site is a typed-in figure that could go stale**, with five
 deliberate exceptions: the home page growth chart's annual balances, the two
-index charts above it, the two dollar-cost averaging charts on Strategy, and
-two things from ProShares that are dated where they are printed: the fee and
+index charts above it, the two dollar-cost averaging charts on Strategy, the
+years on My Story (`js/house.js`), and two things from ProShares that are dated where they are printed: the fee and
 size columns of the fund table, and what each fund holds in "What is inside
-them". All three sets of charts stop at the end of 2025, the last complete
-year, and get their next year together each January. The two charts of the
+them". All four sets of charts stop at the end of 2025, the last complete
+year, and get their next year together each January (late January for My
+Story's, when Domain's December report is out). The two charts of the
 fall of 2022 in "How it works" are typed too, but they are a closed piece of
 history (31 Dec 2021 to 31 May 2024) and never need a new year.
 
@@ -792,12 +805,11 @@ upload it to the chat, get the two files back, commit.
   `<style>`: `--page`, `--blush`, `--head`, `--band`, `--title`, `--coral`, `--btn`,
   `--btn-deep`, `--step1`, `--step2`, `--glint`, `--ink`, `--ink2`, `--muted`,
   `--hair`, `--wash`. Change one and change all six pages.
-  - **The heading is blue** (30 Dec 2026, the owner: "too much red", then
-    "keep it mainly coral, maybe the heading is blue"): the band under a
-    page's title (`--band`) and the words of every heading (`--title`). The
-    rest stays coral. A sky, yellow and teal version was tried that night and
-    was too much
-  - A page's title sits on that blue band, edge to edge (`.hero`; on Home the
+  - **A heading's words are blue** (`--title`, 30 Dec 2026, the owner: "keep
+    it mainly coral, maybe the heading is blue"). Everything else is coral, the
+    band under a page's title included: it was blue for an hour that night and
+    he asked for coral back. A sky, yellow and teal version was too much
+  - A page's title sits on a coral band, edge to edge (`.hero`; on Home the
     band is `.masthead`, the horse and the name)
   - **Coral is never the colour of small words on a light ground.** There the
     words are ink and the coral is a line under or beside them. A loss is the

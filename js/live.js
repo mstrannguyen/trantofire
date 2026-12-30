@@ -547,7 +547,44 @@
     }).catch(function () { return (quoteCache[symbol] = null); });
   }
 
-  window.TTF_LIVE = { get: get, quoteFor: quoteFor, series: series,
+  /* ---------------------------------------------------------------------
+     The Australian dollar, in US dollars, day by day since July 2026.
+
+     { now, on(date) }: the latest rate, and the rate on a day or on the last
+     trading day before it. Resolves to null on any failure, and Progress then
+     leaves its Australian dollar figures out.
+
+     A day's bar is stamped at midnight in London, which in summer is 11pm UTC
+     the day before, so two hours are added before the date is read. A rate
+     outside 30 cents to $1.30 is not believed.
+     --------------------------------------------------------------------- */
+  var audAsk = null;
+  function aud() {
+    if (audAsk) return audAsk;
+    audAsk = withTimeout("/api/daily-aud").then(function (data) {
+      var r = data && data.chart && data.chart.result && data.chart.result[0];
+      var q = r && r.indicators && r.indicators.quote && r.indicators.quote[0];
+      var t = (r && r.timestamp) || [], c = (q && q.close) || [], days = [];
+      for (var i = 0; i < t.length; i++) if (typeof c[i] === "number" && c[i] > 0.3 && c[i] < 1.3) days.push([dayKey(t[i] + 7200), c[i]]);
+      if (!days.length) throw new Error("no usable rates");
+      return {
+        now: days[days.length - 1][1],
+        on: function (date) {
+          var v = null;
+          for (var k = 0; k < days.length && days[k][0] <= date; k++) v = days[k];
+          // nothing within ten days before it is a gap, not a weekend
+          return v && (new Date(date) - new Date(v[0])) / 864e5 <= 10 ? v[1] : null;
+        }
+      };
+    }).catch(function (e) {
+      if (window.console) console.info("[Tran to Fire] exchange rate unavailable:", e && e.message);
+      audAsk = null;
+      return null;
+    });
+    return audAsk;
+  }
+
+  window.TTF_LIVE = { get: get, quoteFor: quoteFor, series: series, aud: aud,
                       daily: daily, asOfLabel: asOfLabel,
                       storedHigh: storedHigh, rememberHigh: rememberHigh,
                       buyDate: buyDate, withHighs: withHighs };

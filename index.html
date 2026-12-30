@@ -27,7 +27,7 @@
     --page:#FFF9F4;       /* the page, a warm ivory */
     --blush:#FCEAE2;      /* a section's band, a quiet panel */
     --head:#FFF3ED;       /* a table's heading row */
-    --band:#D5E6F5;       /* the band a page's title sits on: a soft blue */
+    --band:#F8D3C6;       /* the band a page's title sits on */
     --title:#1D4E9E;      /* a heading's words, on the light grounds */
     --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
     --btn:#C4432F;        /* a button, a label */
@@ -358,6 +358,23 @@
     .annual th:last-child,.annual td:last-child{padding-right:8px}
     .annual tfoot td{font-size:15px}
   }
+  /* A year's return in its shade: four steps up, four down. The same on Home
+     and My Story. The figure and its sign are printed, so the shade is never
+     the only thing that says it. */
+  .heat{font-variant-numeric:tabular-nums}
+  .heat td,.heat th{text-align:center}
+  .heat td:first-child,.heat th:first-child{text-align:left}
+  .heat tbody td{padding-top:9px;padding-bottom:9px;vertical-align:middle;line-height:1.3}
+  .heat tbody td:first-child{font-weight:600;color:var(--ink)}
+  .heat .u1{background:#E6F2E8} .heat .u2{background:#C9E5CF} .heat .u3{background:#A3D2AE} .heat .u4{background:#79BC8A}
+  .heat .d1{background:#FBE4DD} .heat .d2{background:#F6C6BA} .heat .d3{background:#EFA694} .heat .d4{background:#E68A76}
+  .heat tfoot td{background:var(--head);font-family:var(--body);font-size:14.5px;font-weight:600;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--hair);white-space:nowrap}
+  .heat tfoot tr:first-child td{border-top:2px solid var(--coral)}
+  .heat tfoot tr:not(:first-child) td{border-top:0}
+  .heat tfoot tr:last-child td{border-bottom:0}
+  .heat .ix-sub{display:inline;margin-left:6px;font-size:12.5px;font-weight:400;color:var(--muted)}
+  @media (max-width:560px){ .heat tfoot td{font-size:12.5px} .heat tfoot td:first-child{white-space:normal;line-height:1.35} .heat .ix-sub{display:block;margin:0} }
+  .yr-h{margin:56px 0 14px}
   .cmp-note{font-size:13px;line-height:1.7;color:var(--muted);border-top:1px solid var(--hair);padding-top:18px;margin-top:8px}
   /* the two index charts */
   .ix-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
@@ -446,7 +463,7 @@
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
 
-  /* the name sits on the blue band, edge to edge */
+  /* the name sits on the coral band, edge to edge */
   .hero{padding:0 0 24px}
   .masthead{background:var(--band)}
   .masthead-tag{color:var(--ink)}
@@ -590,6 +607,11 @@
     <p style="margin-top:34px">The S&amp;P 500 more than halved once, in the financial crisis. The Nasdaq-100 more than halved twice, and it also fell more than 20% in late 2018 and early 2025, though both times it was back within a year. Some falls are much faster than others. In 2020 the S&amp;P 500 lost a third in 33 days and had it back in under six months. In the financial crisis it took 17 months to reach its low and almost five years to get back.</p>
     <p>My two funds move about twice as far as their index each day, so they fell a lot further. SSO and QLD both began in June 2006, so they've been through three of the four. In the financial crisis SSO lost about 85% and QLD 84%. In 2020 they lost 59% and 52% in about a month. In 2022 they lost 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to a loss of more than 98%.</p>
     <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
+
+    <h3 class="yr-h" id="years">Year by year, with my two funds beside them.</h3>
+    <p>Green years went up and red ones went down. The darker the colour, the bigger the move. SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
+    <p class="sn-state" id="yr-state">Reading each fund's price history from Yahoo Finance.</p>
+    <div id="yr-out"></div>
   </div>
 </section>
 
@@ -876,7 +898,7 @@
 <script src="js/config.js?v=24" defer></script>
 <script src="js/data.js?v=22" defer></script>
 <script src="js/engine.js?v=16" defer></script>
-<script src="js/live.js?v=22" defer></script>
+<script src="js/live.js?v=23" defer></script>
 <script src="js/funds.js?v=2" defer></script>
 <script src="js/signal.js?v=16" defer></script>
 <script src="js/marks.js?v=4" defer></script>
@@ -884,7 +906,8 @@
 <script src="js/chartkit.js?v=7" defer></script>
 <script src="js/indexes.js?v=5" defer></script>
 <script src="js/dips.js?v=5" defer></script>
-<script src="js/since.js?v=11" defer></script>
+<script src="js/since.js?v=12" defer></script>
+<script src="js/years.js?v=1" defer></script>
 <script src="js/compare.js?v=20" defer></script>
 <script src="js/comments.js?v=5" defer></script>
 </body>

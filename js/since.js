@@ -715,6 +715,8 @@
     }
   }
 
+  window.TTF_SINCE = { monthsOf: monthsOf };      // js/years.js checks the same four histories
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

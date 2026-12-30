@@ -42,6 +42,10 @@
 /api/daily-voo  https://query1.finance.yahoo.com/v8/finance/chart/VOO?interval=1d&range=5y  200
 /api/daily-upro https://query1.finance.yahoo.com/v8/finance/chart/UPRO?interval=1d&range=5y 200
 
+# The Australian dollar in US dollars, every day from the week before the
+# first buy (25 July 2026) on. For the Australian dollar figures on Progress.
+/api/daily-aud  https://query1.finance.yahoo.com/v8/finance/chart/AUDUSD=X?interval=1d&period1=1784937600&period2=9999999999 200
+
 # One canonical home: https://trantofire.au
 # The .com and both www forms redirect there, so there is only ever one live
 # version of the site and one address in search results. 301 = permanent.

@@ -551,6 +551,57 @@
         : "It has all gone towards a monthly buy.");
   }
 
+  /* ---------- in Australian dollars ----------
+
+     What went in, each month's money at the rate on the day of its buy, beside
+     what the holding is worth at today's rate. The difference is split in two:
+     what the funds, the interest and the dividends made, at today's rate, and
+     the rest, which is the exchange rate. Whole dollars, and the parts are
+     taken from the rounded figures so they add up as printed.
+
+     parts: [{ rows, each, v }], a fund each: its log, its monthly amount and
+     its value today. A month with no date uses the rate on the 1st, as its
+     dividends do, so both funds get the same rate. Hidden until every rate is
+     there. */
+  function audSum(parts, fx) {
+    var put = 0, usdIn = 0, worth = 0, ok = true;
+    parts.forEach(function (p) {
+      p.rows.forEach(function (r) {
+        var usd = isFinite(r.contribution) ? Number(r.contribution) : p.each;
+        var rate = fx.on(r.date || r.month + "-01");
+        if (!(rate > 0)) { ok = false; return; }
+        put += usd / rate; usdIn += usd;
+      });
+      worth += p.v.portfolio;
+      if (Math.abs(p.v.moneyIn - p.rows.reduce(function (t, r) { return t + (isFinite(r.contribution) ? Number(r.contribution) : p.each); }, 0)) > 0.005) ok = false;
+    });
+    if (!ok || !(put > 0)) return null;
+    var a = Math.round(put), b = Math.round(worth / fx.now), funds = Math.round((worth - usdIn) / fx.now);
+    return { put: a, worth: b, diff: b - a, funds: funds, rate: b - a - funds, now: fx.now };
+  }
+  function audHide() { var box = $("aud"); if (box) box.classList.add("hidden"); }
+  function paintAud(parts, token) {
+    var box = $("aud");
+    if (!box) return;
+    audHide();
+    if (!window.TTF_LIVE || !window.TTF_LIVE.aud) return;
+    window.TTF_LIVE.aud().then(function (fx) {
+      if (!fx || token !== renderToken) return;            // no rate, or a later tab click wins
+      var s = audSum(parts, fx);
+      if (!s) return;
+      var A = function (n) { return "A$" + Math.abs(n).toLocaleString("en-US"); };
+      var S = function (n) { return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + A(n); };
+      $("aud-in").textContent = A(s.put);
+      $("aud-now").textContent = A(s.worth);
+      $("aud-pl").textContent = S(s.diff);
+      $("aud-pl").className = s.diff > 0 ? "pos" : s.diff < 0 ? "neg" : "";
+      $("aud-note").textContent = "Each month's money is at the exchange rate on the day of the buy (August and September 2026 are at the rate on the 1st), and today's value is at US$" + fx.now.toFixed(4) +
+        " to the Australian dollar. " + (parts.length > 1 ? "The funds have " : "The fund has ") + (s.funds < 0 ? "lost " : "made ") + A(s.funds) +
+        ", with the interest and dividends counted, and the exchange rate has " + (s.rate < 0 ? "taken off " : "added ") + A(s.rate) + ". Conversion fees are left out.";
+      box.classList.remove("hidden");
+    });
+  }
+
   /* The drawdown and tier columns depend on the record high, which arrives
      from the network after the first paint. The table is rebuilt rather than
      patched in place so both layers go through the same code. */
@@ -612,6 +663,7 @@
     /* ---------- render ---------- */
     var history = E.run(sleeve.rows || [], sleeve);
     hide("loading");
+    audHide();
 
     if (!history.length) { show("empty"); hide("data"); return; }
 
@@ -723,6 +775,7 @@
 
         var r = E.revalue(hist, live.price, live.ath);
         if (!r) return;
+        paintAud([{ rows: (withH && withH.rows) || sleeve.rows || [], each: sleeve.CONTRIBUTION, v: r }], token);
 
         /* The first paint ran without a record high, so the tier pill and the
            drawdown and tier columns were left blank. Now there is one. */
@@ -993,6 +1046,7 @@
     if (!runs.length) { show("empty"); hide("data"); return; }
     document.getElementById("data").setAttribute("data-sym", "BOTH");
 
+    audHide();
     paintBoth(runs);
     receiptBoth(runs);
     sleeveRows(runs);
@@ -1019,6 +1073,7 @@
           r.hist = E.run(r.sl.rows || [], lifted);
         }
         r.live = E.revalue(r.hist, q.price, q.ath);
+        r.rows = (withH && withH.rows) || r.sl.rows || [];
         r.asOf = q.asOf;
         return r;
       }).catch(function () { return r; });
@@ -1028,6 +1083,8 @@
       receiptBoth(runs);
       sleeveRows(runs);
       stampBoth(runs, true);
+      if (runs.every(function (r) { return r.live; }))
+        paintAud(runs.map(function (r) { return { rows: r.rows, each: r.sl.CONTRIBUTION, v: r.live }; }), token);
     });
   }
 
