@@ -6,12 +6,12 @@
 <title>My Story | Tran to Fire</title>
 <link rel="canonical" href="https://trantofire.au/about/">
 <link rel="icon" href="../favicon.png">
-<meta name="description" content="Why I'm buying leveraged ETFs every month from Sydney and posting the results, and what changed my mind about them.">
+<meta name="description" content="Why I'm buying leveraged index funds every month from Sydney and posting the results, and what changed my mind about them.">
 <meta property="og:title" content="My Story | Tran to Fire">
-<meta property="og:description" content="Why I'm buying leveraged ETFs every month from Sydney and posting the results, and what changed my mind about them.">
+<meta property="og:description" content="Why I'm buying leveraged index funds every month from Sydney and posting the results, and what changed my mind about them.">
 <meta property="og:site_name" content="Tran to Fire">
 <meta name="twitter:title" content="My Story | Tran to Fire">
-<meta name="twitter:description" content="Why I'm buying leveraged ETFs every month from Sydney and posting the results, and what changed my mind about them.">
+<meta name="twitter:description" content="Why I'm buying leveraged index funds every month from Sydney and posting the results, and what changed my mind about them.">
 <meta property="og:image" content="https://trantofire.au/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -169,6 +169,13 @@
   .heat.compare tbody tr:last-child td:first-child{border-radius:0} .heat.compare tbody tr:last-child td:last-child{border-radius:8px}
   .heat.compare tfoot tr:last-child td:first-child{border-bottom-left-radius:15px} .heat.compare tfoot tr:last-child td:last-child{border-bottom-right-radius:15px}
   @media (max-width:560px){ .heat.compare{font-size:14.5px} .heat.compare th{font-size:12.5px;padding:12px 6px 10px} .heat.compare td{padding-left:6px;padding-right:6px} .heat.compare th:first-child,.heat.compare td:first-child{padding-left:12px} }
+  /* the two tables of house prices and the home loan */
+  .loan .ix-sub{display:block;margin:0;white-space:nowrap}
+  .loan .pos{color:var(--gain);font-weight:600} .loan .neg{color:var(--loss);font-weight:600}
+  .loan tbody td:first-child{white-space:nowrap}
+  .loan tfoot td{vertical-align:middle;line-height:1.4}
+  .heat.loan tbody td:not(:first-child),.heat.loan tbody tr:last-child td:last-child{border:0;border-bottom:1px solid var(--hair);border-radius:0}
+  @media (max-width:560px){ .loan tbody td:first-child,.loan tfoot td:first-child{white-space:normal} .loan .ix-sub{white-space:normal;font-size:12px} }
   /* the chart of the house and the two funds */
   .hs-h{margin:56px 0 14px}
   .cmp-chart{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px 22px 14px;box-shadow:0 1px 2px rgba(35,31,32,.05),0 18px 34px -26px rgba(35,31,32,.32);margin-top:28px}
@@ -281,7 +288,7 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">My Story</p>
     <h1>I love my job, <em>so why a FIRE blog?</em></h1>
-    <p class="lede">I'm Tran and I live in Sydney. I'm not counting down to a retirement date. I'd like to be financially free one day and have the choice, and I don't think an index fund will get me there on its own.</p>
+    <p class="lede">I'm Tran and I live in Sydney. I'm not counting down to a retirement date. I'd like to be financially free one day and have the choice. I don't think a plain index fund will get me there on its own, so I buy the same indexes with 2× leverage.</p>
   </div>
 </header>
 
@@ -297,14 +304,59 @@
 <section class="band band-cream">
   <div class="wrap narrow">
     <p class="eyebrow center">Chapter two</p>
-    <h2 class="center chapter">Two things changed in 2026.</h2>
-    <p>If you have a mortgage and shares, both of these affect you.</p>
-    <p><strong>Interest rates went up.</strong> After three cuts in 2025, the Reserve Bank started raising again in February, and by July it had lifted the cash rate three times to 4.35%, because of an energy shock and inflation well above target. It went up again in September and November, to 4.85%. The average owner-occupier variable home loan is now around 6.7%, about half a point more than it was in July, and higher again if you haven't refinanced in a while.</p>
-    <p><strong>Capital gains tax changed too.</strong> From 1 July 2027 the 50% discount goes. Instead you index your cost base to inflation and pay your marginal rate on the real gain, with a floor of 30%. It was announced in the 2026–27 Budget and became law on 26 June 2026. It applies to shares as well as property.</p>
-    <p>Neither is huge by itself. Together they make paying off the mortgage look better than it did, next to buying shares.</p>
+    <h2 class="center chapter">Pay off the house, or buy shares?</h2>
+    <p>Any spare money I have can go on the home loan or into shares. Which one works out better has a lot to do with the interest rate, so here are the last ten years in three parts.</p>
+
+    <h3 class="hs-h">What a 3-bedroom house cost.</h3>
+    <div class="table-scroll">
+      <table class="compare heat loan">
+        <caption>What sellers asked for a 3-bedroom house in Sydney, from the start to the end of each period, in Australian dollars. The rate is the average for a variable home loan.</caption>
+        <thead><tr><th>Period</th><th>Asking price</th><th>Change</th><th>Home loan rate</th></tr></thead>
+        <tbody>
+          <tr><td>2017 to 2019</td><td>$1.25m to $1.21m</td><td class="neg">−4%</td><td>4.5%</td></tr>
+          <tr><td>2020 to 2023</td><td>$1.21m to $1.69m</td><td class="pos">+40%</td><td>4.1%<span class="ix-sub">3% in 2021</span></td></tr>
+          <tr><td>2024 to 2026</td><td>$1.69m to $1.77m</td><td class="pos">+5%</td><td>6.1%<span class="ix-sub">about 6.7% now</span></td></tr>
+        </tbody>
+        <tfoot><tr><td>All ten years</td><td>$1.25m to $1.77m</td><td>+41%</td><td>4.8%</td></tr></tfoot>
+      </table>
+    </div>
+    <p style="margin-top:30px">These are asking prices. The median 3-bedroom sale was a lot lower, about A$1.2 million in 2025 on Domain's figures, but I couldn't find that one going back.</p>
+    <p>Cheap loans helped push prices up. At 3%, A$3,000 a month pays off about A$710,000 over 30 years. At 6.7% it pays off about A$465,000. Buyers could borrow a lot more in 2021 for the same repayment, and once they couldn't, prices slowed right down.</p>
+
+    <h3 class="hs-h">What paying extra off the loan gave up.</h3>
+    <p>Say I had A$500 a month spare. Off the loan, it saves me the interest and there's no tax on that. In shares it can grow faster, but it can also fall, and I'd pay tax when I sell.</p>
+    <div class="table-scroll">
+      <table class="compare heat loan">
+        <caption>What A$500 a month was worth at the end of each period, after tax, in Australian dollars. Off the loan means the A$500s plus the interest they saved.</caption>
+        <thead><tr><th>Period</th><th>Off the loan</th><th>Plain S&amp;P 500 fund</th><th>SSO</th><th>QLD</th></tr></thead>
+        <tbody>
+          <tr><td>2017 to 2019<span class="ix-sub">A$18,000 put in</span></td><td>$19,300</td><td>$22,100</td><td>$24,700</td><td>$27,500</td></tr>
+          <tr><td>2020 to 2023<span class="ix-sub">A$24,000 put in</span></td><td>$26,400</td><td>$29,400</td><td>$31,600</td><td>$34,000</td></tr>
+          <tr><td>2024 to 2026<span class="ix-sub">A$18,000 put in</span></td><td>$19,800</td><td>$21,200</td><td>$22,100</td><td>$22,900</td></tr>
+        </tbody>
+        <tfoot><tr><td>All ten years<span class="ix-sub">A$60,000 put in</span></td><td>$78,700</td><td>$119,700</td><td>$160,500</td><td>$223,400</td></tr></tfoot>
+      </table>
+    </div>
+    <p style="margin-top:30px">Over the ten years, putting it all on the loan gave up about A$41,000 against a plain S&amp;P 500 fund. SSO and QLD, with their 2× leverage, did better again, in ten good years for both indexes.</p>
+    <p>A lower rate makes that gap bigger. From 2024 to 2026 the plain fund finished about A$1,400 ahead of the loan. If the loan had still cost 3%, it would've been about A$2,300.</p>
   </div>
 
-  <div class="wrap narrow">
+  <div class="wrap narrow" id="house">
+    <h3 class="hs-h">SSO, QLD and a Sydney house since 2010.</h3>
+    <p>This one goes back further, year by year in Australian dollars. The house is the middle one of any size, because the 3-bedroom prices don't go back that far. SSO and QLD have their dividends put back in. The chart is A$10,000 in each at the end of 2009.</p>
+    <div class="cmp-chart" id="hs-chart"></div>
+    <p class="hs-key"><span><i class="c"></i>QLD</span> <span><i class="b"></i>SSO</span> <span><i class="a"></i>Sydney house price</span> <span>Each step up the side is ten times the one below.</span></p>
+    <div class="table-scroll" id="hs-table"></div>
+    <p style="margin-top:34px" id="hs-words"></p>
+    <p>The funds have a few things going for them here. The count starts right after the financial crisis, which was about the best time there was to buy shares. In 2008 SSO lost 68% and QLD lost 73%, in US dollars. The Australian dollar also went from 90 US cents to 67 over these years, and that added to what a US fund made here.</p>
+    <p>The house is only its price. It leaves out the rent you save by living there, and the stamp duty, rates and repairs you pay.</p>
+    <p>And the funds were much harder to hold. SSO fell by more than half in five weeks in 2020. QLD lost 61% from November 2021 to January 2023. The worst year for the house was a fall of 10.9%.</p>
+  </div>
+
+  <div class="wrap narrow" id="now">
+    <h3 class="hs-h">Where things are now.</h3>
+    <p><strong>Interest rates are high.</strong> The Reserve Bank put its cash rate up five times in 2026, from 3.60% to 4.85%, the highest since 2008. It held in December, and it expects inflation to stay above 3% for most of 2027. With the average variable home loan around 6.7%, a dollar off the loan saves more than twice what it did in 2021. House prices have come down too. The middle Sydney house was 7.9% cheaper in September than last December.</p>
+    <p><strong>Shares will be taxed more.</strong> From 1 July 2027 the 50% capital gains discount goes. Instead you index your cost base to inflation and pay your marginal rate on the real gain, with a floor of 30%. It became law on 26 June 2026, and it applies to property as well.</p>
     <div class="table-scroll">
       <table class="compare">
         <caption>What a spare dollar earns in each. Assumes the top marginal rate of 47%, 10% nominal returns, 3% inflation and a 6.7% mortgage. The two "keep" rows are the ones to compare. Putting off the tax for twenty years makes a big difference.</caption>
@@ -319,40 +371,21 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:30px">People often call paying down the mortgage risk-free, and that's not quite right. You do know what you're saving: a dollar off the balance saves the interest on that dollar, and there's no tax on it. But you only save whatever your rate is, so you save less if rates fall. It isn't fixed for the twenty years the right-hand columns assume.</p>
-    <p>A mortgage is also a big loan against one house, paid off from one income. Paying a dollar off makes it slightly smaller, but it's still a big loan. I have far more leverage in my home loan than I'll ever have in this experiment. It doesn't feel that way because I don't see the price of my house every day.</p>
-  </div>
-
-  <div class="wrap narrow" style="margin-top:40px">
-    <div class="quote"><p>Shares still win, but by less.</p></div>
-    <p>Over twenty years, 7.7% after tax beats the mortgage's 6.7%, and putting off the tax for that long is worth about a percentage point a year. If someone tells you the mortgage now beats the market, they've probably only done the sum for one year.</p>
-    <p>Under the old rules I was paid about 2.1 percentage points a year for taking market risk. Under the new ones it's about 1.0, so roughly half. Paying down a home loan is about as close to risk-free as an Australian can get, because a dollar paid off can't lose value and the saving isn't taxed.</p>
-    <p>Inflation changes this a bit. Indexation covers more of your gain when inflation is high, so right now it's not as bad as the table looks. If inflation drops, it gets worse again. Either way, taking risk pays less than it used to, and I didn't want my answer to be working a few more years.</p>
-    <p class="src-note">Cash rate: RBA, February to November 2026. Average variable home loan rate: Canstar, after November's rise. Tax treatment: Treasury Laws Amendment (Tax Reform No. 1) Act 2026. Twenty-year figures assume a single sale at the end and ignore dividends, franking credits and brokerage. I'm not a tax agent, so check your own position with one.</p>
-  </div>
-
-  <div class="wrap narrow" id="house">
-    <h3 class="hs-h">SSO, QLD and a Sydney house since 2010.</h3>
-    <p>I wanted to see them next to each other, so this is every year in Australian dollars. The house is the median price in Sydney, the one in the middle. SSO and QLD have their dividends put back in. The chart is A$10,000 in each at the end of 2009.</p>
-    <div class="cmp-chart" id="hs-chart"></div>
-    <p class="hs-key"><span><i class="c"></i>QLD</span> <span><i class="b"></i>SSO</span> <span><i class="a"></i>Sydney house price</span> <span>Each step up the side is ten times the one below.</span></p>
-    <div class="table-scroll" id="hs-table"></div>
-    <p style="margin-top:34px" id="hs-words"></p>
-    <p>The funds have a few things going for them here. The count starts right after the financial crisis, which was about the best time there was to buy shares. In 2008 SSO lost 68% and QLD lost 73%, in US dollars. The Australian dollar also went from 90 US cents to 67 over these years, and that added to what a US fund made here.</p>
-    <p>The house is only its price. It leaves out the rent you save by living there, and the stamp duty, rates and repairs you pay. Most people also buy with a loan, so their own money goes up and down a lot more than the price does.</p>
-    <p>And the funds were much harder to hold. SSO fell by more than half in five weeks in 2020. QLD lost 61% from November 2021 to January 2023. The worst year for the house was a fall of 10.9%.</p>
-    <p class="src-note">House prices are the change in Sydney's houses from one December quarter to the next: the ABS (6416.0, established houses) for 2010 to 2012, and the median in Domain's House Price Report from 2013, when Australian Property Monitors published it. SSO and QLD are Yahoo Finance's adjusted closes on each year's last trading day, in Australian dollars at that day's rate. The years stop at the end of 2025, the last complete one. Tax, brokerage and conversion fees are left out. This is a sum on past prices. It isn't a forecast or advice.</p>
+    <p style="margin-top:30px">So it's close now. Shares come out about a point a year ahead, and only if I hold them for twenty years. If I sold after a year it'd be a tie. Under the old rules I was paid about 2.1 points a year for taking the risk.</p>
+    <p>That can change again. If rates come down, the loan saves less. If inflation drops, less of the gain on shares is let off tax. Either way, taking risk pays less than it used to, and I didn't want my answer to be working a few more years.</p>
+    <p class="src-note">3-bedroom houses: SQM Research's asking prices for Sydney on 29 December 2026, with the earlier ones worked back from its 3, 7 and 10-year changes. Domain's median 3-bedroom sale was A$1,198,000 (May 2025). All houses: the change from one December quarter to the next, from the ABS (6416.0, established houses) for 2010 to 2012 and from Domain's House Price Report since 2013, when Australian Property Monitors published it. Home loan rates: the Reserve Bank's, for the banks' discounted variable loan to 2019 and for what people were paying after that. Today's is Canstar's, after November's rise.</p>
+    <p class="src-note" style="margin-top:14px;border-top:0;padding-top:0">The A$500 goes in on the first trading day of each month, up to 17 December 2026, at Yahoo Finance's adjusted closes and that day's exchange rate. Tax is 47% of the gain, halved on anything held for over a year. The plain S&amp;P 500 fund is SPY. The yearly figures for SSO and QLD stop at the end of 2025, before tax. Brokerage and conversion fees are left out. The new capital gains rules are in the Treasury Laws Amendment (Tax Reform No. 1) Act 2026, and the twenty-year figures assume one sale at the end, with no dividends or franking credits. These are sums on past prices. They aren't a forecast or advice, and I'm not a tax agent, so check your own position with one.</p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap narrow">
     <p class="eyebrow center">Chapter three</p>
-    <h2 class="center chapter">Why not just buy an index fund?</h2>
-    <p>Most people will disagree with me here, and they might be right. Buying a low-cost index fund every month and holding it for decades is an excellent plan. It has beaten most professionals and it takes almost no work. If a friend with no interest in this stuff asked me what to do, that's what I'd tell them.</p>
-    <p>But I'd like to do better than the market average, and I have enough years to get through a bad decade. I wanted to know what else was out there, and whether the reasons people avoid it are good ones.</p>
-    <p>I didn't know about leveraged ETFs. You don't come across them much in Australia. They're not in the super menus, the local brokers don't show them to you, and people here mostly talk about index funds and property. I only found out about them by reading what people overseas were doing.</p>
-    <p>They're still index funds. QLD tracks the Nasdaq-100, the same index QQQ tracks, and SSO tracks the S&amp;P 500. Nobody is picking stocks or forecasting anything. The difference is how much index each dollar buys. A dollar in QLD moves in a day like two dollars in QQQ would. The leverage is inside the fund, so there's no loan in my name.</p>
+    <h2 class="center chapter">Why buy the same index with leverage?</h2>
+    <p>SSO and QLD are index funds. SSO follows the S&amp;P 500, the same as SPY, and QLD follows the Nasdaq-100, the same as QQQ. Nobody is picking stocks or forecasting anything. The difference is the leverage. On any one day, a dollar in QLD moves about as much as two dollars in QQQ, up or down. The leverage is inside the fund, so there's no loan in my name.</p>
+    <p>Most people will tell me to buy the plain ones, and they might be right. Putting money into SPY or QQQ every month and holding for decades is an excellent plan. It has beaten most professionals and it takes almost no work. If a friend with no interest in this stuff asked me what to do, that's what I'd tell them.</p>
+    <p>But I'd like to do better than the index does by itself, and I have enough years to get through a bad decade. I wanted to know what twice the daily move does over a long time, and whether the reasons people avoid it are good ones.</p>
+    <p>I didn't know about leveraged ETFs. You don't come across them much in Australia. They're not in the super menus, the local brokers don't show them to you, and people here mostly talk about plain index funds and property. I only found out about them by reading what people overseas were doing.</p>
     <p>I read what I could find, then built my own backtests in a spreadsheet, because I wanted to check the numbers myself.</p>
     <div class="quote"><p>The warnings are always the same: you'll get margin-called, you can't hold one for more than a day, decay takes them to zero.</p></div>
     <p>Here are the four I went through first.</p>
@@ -424,7 +457,7 @@
     <h2 class="center chapter">Where I am right now.</h2>
     <p>I'm still testing this. There's no track record yet, only a few months.</p>
     <p>This is one part of my finances, and every figure here is only that part. It's two funds: US$250 a month into QLD and US$250 into SSO, the 2&#215; Nasdaq-100 and 2&#215; S&amp;P 500 funds, each with its own cash.</p>
-    <p>I started in August 2026 and follow Henrique's rules: 20% of the available cash near the high, a third at −20%, two thirds at −40%, all of it at −60%. I chose two 2× funds over a 3× one because I want about twice the index and I want to leave it alone. Every month I post the price, how far it is below the high, what I bought, any dividend and where it went, what's left in cash, and how it compares with the same money in the unleveraged fund.</p>
+    <p>I started in August 2026 and follow Henrique's rules: 20% of the available cash near the high, a third at −20%, two thirds at −40%, all of it at −60%. I chose two 2× funds for this because I want about twice the index and I want to leave it alone. Every month I post the price, how far it is below the high, what I bought, any dividend and where it went, what's left in cash, and how it compares with the same money in the unleveraged fund.</p>
     <p>I post it mostly so I stick to it. If the plan was only in a spreadsheet, it would be easy to drop when the market is down and the rules say to spend the reserve. It's harder when other people can see it.</p>
     <div class="quote"><p>I'm not planning to retire early, but I'd like to be able to.</p></div>
     <p>I like my work and I want to keep doing it, in an expensive city, without needing it to get by. If leverage helps, good. If it doesn't, you'll be able to see why here.</p>
@@ -448,9 +481,9 @@
       <div class="ledger-row no"><span class="g">✕</span><span class="item">Courses, coaching, paid community</span><span class="val">None</span></div>
       <div class="ledger-row no"><span class="g">✕</span><span class="item">Paid newsletter tier</span><span class="val">None</span></div>
       <div class="ledger-row yes"><span class="g">→</span><span class="item">Running costs for the site</span><span class="val">Paid by me</span></div>
-      <div class="ledger-row yes"><span class="g">→</span><span class="item">Positions I hold in anything I write about</span><span class="val">Disclosed</span></div>
+      <div class="ledger-row yes"><span class="g">→</span><span class="item">What I hold in the two funds here</span><span class="val">Disclosed</span></div>
     </div>
-    <p class="ledger-note">On this site I hold the two funds and cash, and you can see both, in dollars, every month. The links to Collins and Centieiro above are ordinary links and I earn nothing if you click them. If any of this changes, I'll update it here with the date and the reason.</p>
+    <p class="ledger-note">This site follows the two funds and their cash, and you can see both, in dollars, every month. The rest of my money isn't shown here, and it can include other funds I write about. The links to Collins and Centieiro above are ordinary links and I earn nothing if you click them. If any of this changes, I'll update it here with the date and the reason.</p>
   </div>
 </section>
 

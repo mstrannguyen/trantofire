@@ -78,8 +78,8 @@ TQQQ and UPRO are **not part of the plan**. The site is SSO and QLD only.
   with separate money. It was removed on that day, with every line that
   pointed to it (Home, Strategy, `js/config.js`). Do not bring it back
 - TQQQ and UPRO stay on the site as **comparisons only**: the fund family
-  table and growth chart on Home, the leverage chart and "What I decided
-  against" on Strategy, and each fund's `bench` pair on Progress
+  table and growth chart on Home, the leverage chart and "What this
+  experiment leaves out" on Strategy, and each fund's `bench` pair on Progress
 - Site copy must not describe the plan's own funds as 3×. QLD and SSO are 2×
 
 ### What was tried and removed
@@ -215,6 +215,10 @@ happened and what it did to the position, not just a column of prices.
   QLD in every calendar year since 2007, in the heat map colours. Worked out from
   Yahoo's monthly history on every load with the since-2006 charts' own checks
   (`TTF_SINCE.monthsOf`). Nothing stored, nothing to update
+- My Story, chapter two (31 Dec 2026, the owner: 3-bedroom prices over each
+  period, then what paying the loan gave up, then rates today, and no message
+  twice). Its two small tables are typed in and finished, 2017 to 2026. See
+  "Chapter two of My Story" below
 - `js/house.js` — My Story, "SSO, QLD and a Sydney house since 2010": a chart
   and a table in Australian dollars. **One line a year is typed in**, late in
   January when Domain's December report is out; the top of the file says how
@@ -284,8 +288,8 @@ page, Growth over time cream, Where to start page. Take a section out or put one
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
 Strategy runs: The intention, Optimal leverage (Cooper), The tier ladder,
-Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What I
-decided against, How this could go wrong, The mechanics, Comments.
+Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What
+this experiment leaves out, How this could go wrong, The mechanics, Comments.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
 The home page once said none of these funds hold the shares in their index,
@@ -311,13 +315,28 @@ it. Treasury bills and a money market fund hold the rest of the money. "The
 borrowing sits inside the fund" on My Story and Strategy reads "the leverage":
 the funds don't take a loan. Don't write that they hold no shares.
 
-My Story's "Rates went up" paragraph is dated to 21 Nov 2026: the cash rate at
-4.85% after the rises of 29 September and 3 November, and the average
-owner-occupier variable home loan at about 6.7% (Canstar's estimate after
-November's rise, 6.74%). The table under it uses the same 6.7%. When the
-Reserve Bank moves again, change the paragraph, the table's caption and its
-mortgage column (6.7% in three rows), the "7.7% after tax beats 6.7%
-guaranteed" line and the source note together.
+**Chapter two of My Story** (31 Dec 2026). The order is the owner's: what a
+3-bedroom house cost, what paying extra off the loan gave up, SSO and QLD beside
+a house since 2010, and where things are now. Each point is made once. The risk
+of the loan is in the last table's two bottom rows and nowhere else.
+
+- 3-bedroom prices are SQM Research's asking prices for Sydney on 29 Dec 2026
+  ($1,770,085; +1.5% a year over 3 years, +5.6% over 7, +3.5% over 10), worked
+  back to $1.69m, $1.21m and $1.25m. No free yearly series of 3-bedroom sales
+  exists. Domain's one-off median was $1,198,000 in May 2025, and the text says so
+- Home loan rates by year: 4.51, 4.56, 4.45 (the banks' discounted variable, RBA
+  F5), then 3.35, 3.05, 3.95, 6.06, 6.37, 5.81, 6.03 (what people paid, RBA F6)
+- A$500 on each month's first trading day at adjusted closes and that day's
+  rate, to 17 Dec 2026. Tax at 47%, halved on lots held over a year. The loan
+  column is the A$500s compounding at the loan's rate. The line about a 3% loan
+  is the same sum with the rate changed and nothing else
+- **"Where things are now" is dated to December 2026**: the cash rate at 4.85%
+  after five rises, held on 8 December, and the average variable home loan at
+  about 6.7% (Canstar's estimate, 6.74%). The table under it uses the same 6.7%.
+  When the Reserve Bank moves (the next decision is 9 February 2027), change that
+  paragraph, "about 6.7% now" in the first table, the table's caption and its
+  mortgage column (6.7% in three rows), "about a point a year ahead", "it'd be a
+  tie" and the source note together
 
 ## Corrections of 22 Nov 2026: what was checked, and what moves together
 
@@ -832,6 +851,17 @@ upload it to the chat, get the two files back, commit.
   - He turned down: a sky, yellow, teal and coral version ("too much"), a
     pale blue band, the coral, a dark red heading, pale gold, and the
     deeper orange
+- **The site speaks for this experiment only** (31 Dec 2026, the owner). It
+  says what the experiment covers and what it leaves out. It never says or
+  hints what else is or isn't held, so no "I decided against", "I changed my
+  mind" or "I don't buy". TQQQ and UPRO are described as funds for a big crash
+  that could be a great way to build wealth, with rules this experiment doesn't
+  cover. My Story's note under "How this site makes money" says the rest of the
+  money isn't shown and can include other funds the site writes about
+- **SSO and QLD are index funds** (31 Dec 2026, the owner: "this is an index
+  fund. Make it clearer that its about leveraged of the same index funds").
+  Never set them against "an index fund". The other kind is a "plain" index
+  fund, SPY or QQQ, and the question is leverage on the same index
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
