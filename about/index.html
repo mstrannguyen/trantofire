@@ -20,26 +20,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* The site's colours. The same block on every page. Gold is for rules,
+    /* The site's colours. The same block on every page. --line is for rules,
        marks and buttons, never for small words on a light ground: those are
        --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
        sits on. White words sit on --btn. */
     --page:#FFFEFB;       /* the page, a warm white */
-    --cream:#FEF6E2;      /* a section's band, a quiet panel */
-    --head:#FEF6E2;       /* a table's heading row */
-    --band:#FCE4AC;       /* the band a page's title sits on */
+    --cream:#FFF1DE;      /* a section's band, a quiet panel */
+    --head:#FFF1DE;       /* a table's heading row */
+    --band:#FFCB85;       /* the band a page's title sits on */
     --title:#E11D48;      /* a heading's words, on the light grounds */
-    --gold:#F0A23A;      /* rules, a tile's top edge, the line under a link */
+    --line:#EE7D1A;      /* rules, a tile's top edge, the line under a link */
     --btn:#E11D48;        /* a button, a label */
     --btn-deep:#BE123C;   /* a button under the pointer */
-    --step1:#FCE4AC;      /* the tiers after Baseline: Dip */
-    --step2:#F7CF82;      /* Deep dip */
-    --glint:#F6C27A;      /* small words on a dark panel */
+    --step1:#FFCB85;      /* the tiers after Baseline: Dip */
+    --step2:#FFB35C;      /* Deep dip */
+    --glint:#FFBE7A;      /* small words on a dark panel */
     --ink:#33211A;        /* words, and the dark panels */
     --ink2:#574238;       /* longer text, labels */
     --muted:#735D51;      /* notes */
     --hair:rgba(124,60,22,.18);
-    --wash:rgba(240,162,58,.14);
+    --wash:rgba(238,125,26,.10);
     --gain:#047857;       /* a gain, wherever one is printed or drawn */
     --loss:#E11D48;       /* a loss, the same */
 
@@ -71,15 +71,15 @@
   p{margin:0 0 24px}
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
-  a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+  a{color:var(--ink);text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
   .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
   :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
-  .fill{background:var(--wash);border-bottom:1.5px dashed var(--gold);padding:1px 5px;border-radius:3px;color:var(--ink2);font-size:.94em}
+  .fill{background:var(--wash);border-bottom:1.5px dashed var(--line);padding:1px 5px;border-radius:3px;color:var(--ink2);font-size:.94em}
 
-  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--gold)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--line)}
 
   .nav{border-bottom:1px solid var(--hair)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
@@ -90,7 +90,7 @@
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--gold)}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--line)}
 
   .hero{padding:88px 0 72px;position:relative}
   .hero-in{position:relative}
@@ -112,7 +112,7 @@
 
   /* pull quote */
   .quote{
-    margin:44px 0;padding:0 0 0 30px;border-left:3px solid var(--gold);
+    margin:44px 0;padding:0 0 0 30px;border-left:3px solid var(--line);
     font-family:var(--display);font-size:clamp(23px,2.9vw,31px);font-weight:300;
     line-height:1.32;color:var(--ink);
   }
@@ -125,16 +125,16 @@
   .src h3{font-size:23px;line-height:1.2;margin-bottom:10px}
   .src .by{font-size:14px;color:var(--muted);margin:0 0 14px}
   .src p{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink2)}
-  .src a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--gold)}
+  .src a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--line)}
 
   /* comparison table */
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   /* Tables. The same look on every page of the site: a pale heading band with
-     dark words and a gold rule under it, white rows on a rounded panel, and
+     dark words and a coloured rule under it, white rows on a rounded panel, and
      the first column in the darker ink. */
   .compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px;font-size:16px;margin-top:40px}
   .compare caption{caption-side:top;text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink2);margin-bottom:24px}
-  .compare th{background:var(--head);color:var(--ink);text-align:left;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 16px 13px;border-bottom:3px solid var(--gold)}
+  .compare th{background:var(--head);color:var(--ink);text-align:left;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 16px 13px;border-bottom:3px solid var(--line)}
   .compare td{padding:17px 16px;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.5}
   .compare th:first-child{border-top-left-radius:15px}
   .compare th:last-child{border-top-right-radius:15px}
@@ -160,7 +160,7 @@
   .heat-key span{white-space:nowrap}
   .heat-key i{display:inline-block;width:15px;height:15px;border-radius:4px;margin-right:7px;vertical-align:-2px}
   .heat tfoot td{background:var(--head);font-family:var(--body);font-size:14.5px;font-weight:600;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--hair);white-space:nowrap}
-  .heat tfoot tr:first-child td{border-top:2px solid var(--gold)}
+  .heat tfoot tr:first-child td{border-top:2px solid var(--line)}
   .heat tfoot tr:not(:first-child) td{border-top:0}
   .heat tfoot tr:last-child td{border-bottom:0}
   .heat .ix-sub{display:inline;margin-left:6px;font-size:12.5px;font-weight:400;color:var(--muted)}
@@ -196,7 +196,7 @@
   .ledger-band h2{color:#fff}
   .ledger-band .eyebrow{color:var(--glint)}
   .ledger-band .lede{color:#CFCAC2}
-  .ledger-band .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--gold)}
+  .ledger-band .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--line)}
   .ledger{margin:48px auto 0;max-width:780px;border-top:1px solid rgba(255,255,255,.2)}
   .ledger-row{display:grid;grid-template-columns:36px 1fr 130px;gap:22px;align-items:baseline;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.13)}
   .ledger-row .g{font-size:18px;line-height:1;font-weight:600}
@@ -218,7 +218,7 @@
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:26px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
 
   @media (max-width:1000px){
     .sources,.myths{grid-template-columns:1fr;gap:20px}
@@ -254,7 +254,7 @@
   .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
   .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
 
-  /* the title sits on the gold band, edge to edge */
+  /* the title sits on the band, edge to edge */
   .hero{background:var(--band);color:var(--ink)}
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}

@@ -20,26 +20,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* The site's colours. The same block on every page. Gold is for rules,
+    /* The site's colours. The same block on every page. --line is for rules,
        marks and buttons, never for small words on a light ground: those are
        --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
        sits on. White words sit on --btn. */
     --page:#FFFEFB;       /* the page, a warm white */
-    --cream:#FEF6E2;      /* a section's band, a quiet panel */
-    --head:#FEF6E2;       /* a table's heading row */
-    --band:#FCE4AC;       /* the band a page's title sits on */
+    --cream:#FFF1DE;      /* a section's band, a quiet panel */
+    --head:#FFF1DE;       /* a table's heading row */
+    --band:#FFCB85;       /* the band a page's title sits on */
     --title:#E11D48;      /* a heading's words, on the light grounds */
-    --gold:#F0A23A;      /* rules, a tile's top edge, the line under a link */
+    --line:#EE7D1A;      /* rules, a tile's top edge, the line under a link */
     --btn:#E11D48;        /* a button, a label */
     --btn-deep:#BE123C;   /* a button under the pointer */
-    --step1:#FCE4AC;      /* the tiers after Baseline: Dip */
-    --step2:#F7CF82;      /* Deep dip */
-    --glint:#F6C27A;      /* small words on a dark panel */
+    --step1:#FFCB85;      /* the tiers after Baseline: Dip */
+    --step2:#FFB35C;      /* Deep dip */
+    --glint:#FFBE7A;      /* small words on a dark panel */
     --ink:#33211A;        /* words, and the dark panels */
     --ink2:#574238;       /* longer text, labels */
     --muted:#735D51;      /* notes */
     --hair:rgba(124,60,22,.18);
-    --wash:rgba(240,162,58,.14);
+    --wash:rgba(238,125,26,.10);
     --gain:#047857;       /* a gain, wherever one is printed or drawn */
     --loss:#E11D48;       /* a loss, the same */
 
@@ -64,14 +64,14 @@
   h1,h2,h3{color:var(--title);font-family:var(--display);font-weight:400;line-height:1.14;margin:0}
   h1{font-size:clamp(42px,6.6vw,78px);font-weight:300}
   p{margin:0 0 24px}
-  a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+  a{color:var(--ink);text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
   em{font-family:var(--display);font-style:italic;font-size:1.06em}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
   .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.7;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
   :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
-  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--gold)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--line)}
   .hidden{display:none!important}
 
   .nav{border-bottom:1px solid var(--hair)}
@@ -81,7 +81,7 @@
   .mk{width:56px;height:42px;flex:0 0 56px;display:block}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--gold)}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--line)}
 
   .hero{padding:78px 0 64px;position:relative}
   .hero-in{position:relative}
@@ -101,8 +101,8 @@
 
   /* journal cards */
   .card{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:34px 36px;margin:0 auto 22px;max-width:760px;transition:border-color .2s}
-  .card:hover{border-color:var(--gold)}
-  .card.open{border-color:var(--gold)}
+  .card:hover{border-color:var(--line)}
+  .card.open{border-color:var(--line)}
   .card-figs{font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0 0 12px}
   .card-head h2{font-size:clamp(24px,3.2vw,32px);font-weight:300;line-height:1.2;margin:0}
   .card-mood{font-size:15px;color:var(--muted);margin:10px 0 0}
@@ -113,8 +113,8 @@
   .card-full p{color:var(--ink2);line-height:1.7}
   .card-more{display:inline-flex;align-items:center;gap:7px;margin-top:20px;padding:0;border:0;background:none;
     font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--ink2);cursor:pointer;border-bottom:2px solid var(--gold);padding-bottom:3px}
-  .card-more:hover{border-bottom-color:var(--gold)}
+    color:var(--ink2);cursor:pointer;border-bottom:2px solid var(--line);padding-bottom:3px}
+  .card-more:hover{border-bottom-color:var(--line)}
   .card-more::after{content:"\2193";font-size:13px;letter-spacing:0}
   .card.open .card-more::after{content:"\2191"}
 
@@ -142,12 +142,12 @@
   .entry-table{margin:24px 0}
   .entry-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   /* Tables. The same look on every page of the site: a pale heading band with
-     dark words and a gold rule under it, white rows on a rounded panel, and
+     dark words and a coloured rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
      is --gain or --loss, as everywhere else, and a weight heavier here. */
   .entry-table table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:14px;font-size:15.5px}
   .entry-table th{background:var(--head);color:var(--ink);text-align:right;font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1.35;
-    padding:12px 14px 10px;border-bottom:3px solid var(--gold);white-space:nowrap}
+    padding:12px 14px 10px;border-bottom:3px solid var(--line);white-space:nowrap}
   .entry-table td{text-align:right;padding:12px 14px;line-height:1.45;border-bottom:1px solid var(--hair);white-space:nowrap}
   .entry-table th:first-child,.entry-table td:first-child{text-align:left}
   .entry-table th:first-child{border-top-left-radius:13px}
@@ -197,7 +197,7 @@
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
 
   @media (max-width:820px){ .entry-figs{grid-template-columns:repeat(3,1fr)}
     .entry-figs div:nth-child(4){border-left:0}
@@ -216,7 +216,7 @@
     .entry-figs div:nth-child(n+3){border-top:1px solid var(--hair)}
     .nav-links{gap:18px;font-size:10.5px} }
 
-  /* the title sits on the gold band, edge to edge */
+  /* the title sits on the band, edge to edge */
   .hero{background:var(--band);color:var(--ink)}
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}

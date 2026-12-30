@@ -705,7 +705,7 @@ block is a change to make on all five (Home, Strategy, My Story, Progress,
 Journal).
 
 - **Heading row**: pale (`--head`) with dark words in sentence case, 13.5px at
-  weight 600 (12.5px on a phone), and a 3px gold rule under it.
+  weight 600 (12.5px on a phone), and a 3px `--line` rule under it.
   The old headings were 10px grey capitals with wide letter-spacing. Sentence
   case is also narrower, which is why the monthly log now fits a 1200px
   window and the smaller tables fit a phone
@@ -731,7 +731,7 @@ Journal).
   size a phone shows them
 - **Tier pills on Progress**, in the two tables (`.sig`) and at the top of the
   page (`.tierpill`), take the four colours of Home's tier cards: cream
-  with a gold ring, pale gold, gold, near-black
+  with a `--line` ring, light orange, orange, near-black
 - **On a phone** every table fits the page from 360px up, except the fund
   table on Home (eight columns) and the monthly log on Progress (fourteen),
   which slide sideways inside their own box. The fund table's caption is held
@@ -802,30 +802,34 @@ upload it to the chat, get the two files back, commit.
   the "(rebuilt)" in the read-out and the cautions in the third paragraph,
   and keep the rebuild's formula the same as `js/dca.js`. A problem with
   UPRO's or TQQQ's history may only ever cost a teal line, never the charts
-- **The gold look (31 Dec 2026, the owner's pick of six: "5", pale gold with
-  red headings).** It took the place of the coral look of 25 Dec. Every page has the
-  same block at the top of its `<style>`: `--page`, `--cream`, `--head`,
-  `--band`, `--title`, `--gold`, `--btn`, `--btn-deep`, `--step1`, `--step2`,
-  `--glint`, `--ink`, `--ink2`, `--muted`, `--hair`, `--wash`. Change one and
-  change all six pages. The words on the charts are in `js/chartkit.js`
-  (`CK.K.ink`, `greyText`, `axis`), the two drawings on Strategy have theirs
-  written in, and `og-image.png` has the horse on `--cream`.
+- **The orange look (31 Dec 2026, the owner's pick: "F", an orange like the
+  horse's).** Before it that night: pale gold, and the coral look of 25 Dec.
+  Every page has the same block at the top of its `<style>`: `--page`,
+  `--cream`, `--head`, `--band`, `--title`, `--line`, `--btn`, `--btn-deep`,
+  `--step1`, `--step2`, `--glint`, `--ink`, `--ink2`, `--muted`, `--hair`,
+  `--wash`. Change one and change all six pages. The words on the charts are
+  in `js/chartkit.js` (`CK.K.ink`, `greyText`, `axis`), the two drawings on
+  Strategy have their words' colours written in, and `og-image.png` has the
+  horse on `--cream`.
   - **There is one red, `#E11D48`**: a heading's words (`--title`), the buttons
     (`--btn`) and a loss (`--loss`). The owner, the same night: "the red texts
-    across the website should be that same red". It was a dark red for an hour
-  - A page's title sits on a pale gold band, edge to edge (`.hero`; on Home
-    the band is `.masthead`, the horse and the name). The page is a warm white
-  - **Gold is never the colour of words on a light ground.** There the words
-    are ink and the gold is a line under or beside them. A loss
-    always has its minus sign, because a heading is the same red
-  - A figure's card is white with gold along its top. The tier cards go cream,
-    pale gold, gold, near-black as the fall deepens
-  - Links are ink on a gold line. The small rule over a section's name is a
-    plain bar
+    across the website should be that same red"
+  - A page's title sits on an orange band, edge to edge (`.hero`; on Home the
+    band is `.masthead`, the horse and the name). The page is a warm white
+  - **The band can't go darker than `#FFCB85`.** The red title is 3.16:1 on it,
+    and the horse's sun starts to fade into it. On the two orange rungs of the
+    ladder the heading is `--ink`, because the red is under 3:1 on the deeper one
+  - **Orange is never the colour of words on a light ground.** There the words
+    are ink and the orange is a line under or beside them. A loss always has
+    its minus sign, because a heading is the same red
+  - A figure's card is white with `--line` along its top. The tier cards go
+    cream, light orange, orange, near-black as the fall deepens
+  - Links are ink on a `--line` line. The small rule over a section's name is
+    a plain bar
   - Every word on every page was measured at 4.5:1 or better on its own ground
     (3:1 from 24px up). The charts' `--k-*` colours did not change
   - He turned down: a sky, yellow, teal and coral version ("too much"), a
-    pale blue band, and then the coral itself
+    pale blue band, the coral, a dark red heading, and pale gold
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
@@ -860,7 +864,7 @@ upload it to the chat, get the two files back, commit.
   - Chosen with a colour-blind simulation and a contrast check, not by eye:
     every mark is 3:1 or better against the white card and every coloured
     word 4.5:1 or better. The tier cards and rungs keep the page's own
-    cream, two golds and near-black, and the pills on Progress take the tier cards' four
+    cream, two oranges and near-black, and the pills on Progress take the tier cards' four
     colours (see Tables)
 - **Charts are drawn at the width they are shown at** (20 Nov 2026). Each used
   to be drawn 880 wide and scaled down, and on a phone its labels came out at
