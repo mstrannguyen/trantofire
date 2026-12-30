@@ -223,17 +223,17 @@
       // the average price paid, the price, and each purchase on it
       var ay = yf(C.avg);
       s.appendChild(el("line", { x1: L, y1: ay.toFixed(1), x2: W - R, y2: ay.toFixed(1), stroke: CK.K.ink, "stroke-width": "1.5", "stroke-dasharray": "5 4", "stroke-opacity": ".8" }));
-      CK.area(s, pts, yT1, CK.K.orange, 0.12);
-      s.appendChild(el("path", { d: d2(pts), fill: "none", stroke: CK.K.orange, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      CK.area(s, pts, yT1, CK.K.cyan, 0.12);
+      s.appendChild(el("path", { d: d2(pts), fill: "none", stroke: CK.K.cyan, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
       rows.forEach(function (r, k) {
         s.appendChild(el("circle", { cx: pts[k][0].toFixed(1), cy: pts[k][1].toFixed(1), r: W < 420 ? "2.2" : "2.8",
           fill: C.rungs ? rungColour(r.tier) : CK.K.ink, stroke: CK.K.card, "stroke-width": "1" }));
       });
       var last = pts[n];
-      CK.mark(s, last[0], last[1], CK.K.orange, 4);
+      CK.mark(s, last[0], last[1], CK.K.cyan, 4);
 
       // the words on the price panel: where it ended, where it began, the low, the average
-      var endT = CK.text(s, W - R + 8, last[1] + 4, "$" + cents(B.end.p), { "font-size": "12", "font-weight": "600", fill: CK.txt(CK.K.orange) });
+      var endT = CK.text(s, W - R + 8, last[1] + 4, "$" + cents(B.end.p), { "font-size": "12", "font-weight": "600", fill: CK.txt(CK.K.cyan) });
       var eb = CK.box(endT); if (eb) placed.push(eb);
       /* A label on the price panel, put at the first of its places that is
          inside the panel, clear of the labels already there and not crossed by
@@ -264,7 +264,7 @@
 
       // the month under a pointer or a finger
       var hair = el("line", { x1: 0, y1: T, x2: 0, y2: yB1, stroke: CK.K.ink, "stroke-opacity": ".45", "stroke-width": "1", visibility: "hidden" });
-      var dot = el("circle", { r: "4.5", fill: CK.K.orange, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
+      var dot = el("circle", { r: "4.5", fill: CK.K.cyan, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
       s.appendChild(hair); s.appendChild(dot);
       var pad = el("rect", { x: L, y: T, width: W - L - R, height: yB1 - T, fill: "#fff", "fill-opacity": "0" });
       s.appendChild(pad);

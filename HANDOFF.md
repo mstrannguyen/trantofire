@@ -385,8 +385,8 @@ paragraphs that end on what SSO and QLD did in the same falls.
   (ChartRow, PortfoliosLab): about 85% and 84% in 2007 to 2009, 59% and 52%
   in 2020, 47% and 64% in 2022. The 98% for 2000 is arithmetic on QQQ's daily
   moves, since neither fund existed
-- **Blue for both lines**, the colour of the plain index on this page (QQQ on
-  the growth chart). Both charts share one log scale so they can be compared.
+- **Teal for both lines** (31 Dec 2026, the owner: "change these into teal
+  lines"; they were blue). Here teal is only the line. Both charts share one log scale so they can be compared.
   Shading runs from each high to its low. The fall is named at the low, and
   the script tries a list of places for each name until one clears the line,
   the other names and the edges. Checked at eleven widths from 300 to 1200
@@ -500,8 +500,9 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
   three paragraphs after it, and one paragraph in Strategy's "Why not just buy
   every month", which quotes the $290 and the 4.7% and links here. Home links
   the other way to `strategy/index.html#why`
-- **Colours**: orange is the fund, blue the record high, and the rung colours
-  are the tier colours. The bars under "Dollar-cost averaging" are ink
+- **Colours**: teal is the fund here (31 Dec 2026, the owner's choice; it was
+  orange, and still is on the charts that set it beside other funds), blue the
+  record high, and the rung colours are the tier colours. The bars under "Dollar-cost averaging" are ink
 
 ## Every month since 2006 (Home, "How it works", added 29 Nov 2026, 3x funds added 6 Dec 2026)
 
