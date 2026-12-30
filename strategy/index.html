@@ -28,29 +28,31 @@
     --cream:#FEF6E2;      /* a section's band, a quiet panel */
     --head:#FEF6E2;       /* a table's heading row */
     --band:#FCE4AC;       /* the band a page's title sits on */
-    --title:#7C1D16;      /* a heading's words, on the light grounds */
+    --title:#E11D48;      /* a heading's words, on the light grounds */
     --gold:#F0A23A;      /* rules, a tile's top edge, the line under a link */
-    --btn:#7C1D16;        /* a button, a label */
-    --btn-deep:#5E130E;   /* a button under the pointer */
+    --btn:#E11D48;        /* a button, a label */
+    --btn-deep:#BE123C;   /* a button under the pointer */
     --step1:#FCE4AC;      /* the tiers after Baseline: Dip */
-    --step2:#F3C26B;      /* Deep dip */
+    --step2:#F7CF82;      /* Deep dip */
     --glint:#F6C27A;      /* small words on a dark panel */
     --ink:#33211A;        /* words, and the dark panels */
     --ink2:#574238;       /* longer text, labels */
     --muted:#735D51;      /* notes */
     --hair:rgba(124,60,22,.18);
     --wash:rgba(240,162,58,.14);
+    --gain:#047857;       /* a gain, wherever one is printed or drawn */
+    --loss:#E11D48;       /* a loss, the same */
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
     --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
     --k-orange:#F2641A; --k-orange-t:#C2410C;
     --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
-    --k-up:#089981;     --k-up-t:#047857;
-    --k-h1:#D97706;     --k-h1-t:#B45309;
-    --k-h2:#D9480F;     --k-h2-t:#C2410C;
-    --k-h3:#B91C1C;     --k-h3-t:#B91C1C;
-    --k-red:#E11D48;    --k-red-t:#BE123C;
+    --k-up:#047857;     --k-up-t:#047857;
+    --k-h1:#CD8200;     --k-h1-t:#B45309;
+    --k-h2:#D75500;     --k-h2-t:#C2410C;
+    --k-h3:#E11D48;     --k-h3-t:#E11D48;
+    --k-red:#E11D48;    --k-red-t:#E11D48;
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
   }
@@ -159,7 +161,7 @@
   /* Tables. The same look on every page of the site: a pale heading band with
      dark words and a gold rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
-     is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
+     is --gain or --loss, as everywhere else, and a weight heavier here. */
   .money,.methods{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px;font-size:16px}
   .money caption,.methods caption{caption-side:top;text-align:center;line-height:1.6;color:var(--ink2)}
   .money th,.methods th{background:var(--head);color:var(--ink);font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:15px 18px 13px;border-bottom:3px solid var(--gold)}
@@ -236,8 +238,8 @@
   .methods td{text-align:right;padding:18px;vertical-align:top}
   .methods th:first-child,.methods td:first-child{text-align:left}
   .methods .band-name{font-size:21px;white-space:nowrap}
-  .methods .ok{color:#1D6F2C;font-weight:600}
-  .methods .bad{color:#B42318;font-weight:600}
+  .methods .ok{color:var(--gain);font-weight:600}
+  .methods .bad{color:var(--loss);font-weight:600}
   @media (max-width:560px){
     .money,.methods{font-size:14.5px}
     .money th,.methods th{font-size:12.5px;padding:12px 6px 10px}
@@ -282,7 +284,7 @@
   .dca-key span{white-space:nowrap;margin:0 9px}
   .dca-key i.k-line{width:22px;height:3px;border-radius:2px;background:var(--k-cyan)}
   .dca-key i.k-dash{width:26px;height:0;border-top:2px dashed var(--ink)}
-  .dca-key i.k-under{width:18px;height:12px;border-radius:2px;background:rgba(180,35,24,.16)}
+  .dca-key i.k-under{width:18px;height:12px;border-radius:2px;background:rgba(225,29,72,.14)}
   .dca-table{margin-top:34px}
   .dca-table td{white-space:nowrap}
   .dca-table th{white-space:normal}
@@ -900,8 +902,8 @@
   </div>
 </footer>
 
-<script src="../js/chartkit.js?v=8" defer></script>
-<script src="../js/dca.js?v=5" defer></script>
+<script src="../js/chartkit.js?v=9" defer></script>
+<script src="../js/dca.js?v=6" defer></script>
 <script src="../js/config.js?v=24" defer></script>
 <script src="../js/live.js?v=23" defer></script>
 <script src="../js/marks.js?v=4" defer></script>

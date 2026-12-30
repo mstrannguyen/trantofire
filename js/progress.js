@@ -256,7 +256,7 @@
         /* The site's gain and loss colours. This used the Baseline and Crash
            tier colours, which mean something else on the price chart above. */
         var sc  = E.signClass(pl[i], 2);
-        var col = sc === "pos" ? "#1D6F2C" : sc === "neg" ? "#B42318" : K.grey;
+        var col = sc === "pos" ? K.gain : sc === "neg" ? K.loss : K.grey;
         s.appendChild(el("circle", { cx: cx, cy: cy, r: "4.5", fill: col, stroke: K.card, "stroke-width": "1.5" }));
         var anchor = n === 1 ? "middle" : (i === 0 ? "start" : (i === n - 1 ? "end" : "middle"));
 

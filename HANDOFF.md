@@ -212,7 +212,7 @@ happened and what it did to the position, not just a column of prices.
   are the only prices typed into the file. Every other price is Yahoo's
   monthly history, read on every load. See "Every month since 2006" below
 - `js/years.js` — Home, "Year by year": the S&P 500, SSO, the Nasdaq-100 and
-  QLD in every calendar year since 2007, shaded green and red. Worked out from
+  QLD in every calendar year since 2007, in the heat map colours. Worked out from
   Yahoo's monthly history on every load with the since-2006 charts' own checks
   (`TTF_SINCE.monthsOf`). Nothing stored, nothing to update
 - `js/house.js` — My Story, "SSO, QLD and a Sydney house since 2010": a chart
@@ -716,13 +716,16 @@ Journal).
   is the display face at weight 600
 - **Captions and small labels** are `--ink2` and `--muted`, both 4.5:1 or
   better on every ground on the site
-- **Gains and losses** are `#1D6F2C` / `#B42318`, at weight 600. In
+- **Gains and losses** are `--gain` `#047857` / `--loss` `#E11D48`, at weight
+  600: the heat maps' green and red (31 Dec 2026, the owner: the red for
+  a negative and the green for a positive are the same across the site). In
   the Journal, a table cell that is only a signed percentage ("+2.7%",
   "-3.3%") is given the colour by `tone()` in `js/journal-render.js`; a
   figure that is not a gain or a loss, such as an inflation rate, is written
   without a sign
-- **The growth table on Home**: QQQ's two columns are `--k-blue-t` and TQQQ's
-  two are `--k-cyan-t` (the "$10k in TQQQ" column used to be plain ink).
+- **The growth table on Home**: a year's gain is green and a loss red, as
+  everywhere. The two money columns keep their fund's colour, `--k-blue-t` for
+  QQQ and `--k-cyan-t` for TQQQ.
   2022 has a loss-coloured bar down its left edge, and the totals row is on
   cream, a tint that keeps the teal figures at 4.5:1 at the
   size a phone shows them
@@ -800,21 +803,21 @@ upload it to the chat, get the two files back, commit.
   and keep the rebuild's formula the same as `js/dca.js`. A problem with
   UPRO's or TQQQ's history may only ever cost a teal line, never the charts
 - **The gold look (31 Dec 2026, the owner's pick of six: "5", pale gold with
-  dark red headings).** It took the place of the coral look of 25 Dec. The
-  colours are the horse's own: its sun and its dark red. Every page has the
+  red headings).** It took the place of the coral look of 25 Dec. Every page has the
   same block at the top of its `<style>`: `--page`, `--cream`, `--head`,
   `--band`, `--title`, `--gold`, `--btn`, `--btn-deep`, `--step1`, `--step2`,
   `--glint`, `--ink`, `--ink2`, `--muted`, `--hair`, `--wash`. Change one and
   change all six pages. The words on the charts are in `js/chartkit.js`
   (`CK.K.ink`, `greyText`, `axis`), the two drawings on Strategy have theirs
   written in, and `og-image.png` has the horse on `--cream`.
-  - **A heading's words and the buttons are dark red** (`--title`, `--btn`,
-    `#7C1D16`)
+  - **There is one red, `#E11D48`**: a heading's words (`--title`), the buttons
+    (`--btn`) and a loss (`--loss`). The owner, the same night: "the red texts
+    across the website should be that same red". It was a dark red for an hour
   - A page's title sits on a pale gold band, edge to edge (`.hero`; on Home
     the band is `.masthead`, the horse and the name). The page is a warm white
   - **Gold is never the colour of words on a light ground.** There the words
-    are ink and the gold is a line under or beside them. A loss is the one
-    bright red word, `#B42318`, and always has its minus sign
+    are ink and the gold is a line under or beside them. A loss
+    always has its minus sign, because a heading is the same red
   - A figure's card is white with gold along its top. The tier cards go cream,
     pale gold, gold, near-black as the fall deepens
   - Links are ink on a gold line. The small rule over a section's name is a
@@ -843,12 +846,17 @@ upload it to the chat, get the two files back, commit.
     left that is not already a tier, a gain, a loss or another line: 16 from
     blue and 31 from orange in OKLab x 100 with full colour vision, and 14.7
     at worst with red-green colour blindness (the purple managed 9.7)
-  - **green** `#089981`, **amber** `#D97706`, **deep orange** `#D9480F`,
-    **red** `#B91C1C`: Baseline, Dip, Deep dip, Crash, on the price chart's
+  - **green** `#047857`, **amber** `#CD8200`, **orange** `#D75500`,
+    **red** `#E11D48`: Baseline, Dip, Deep dip, Crash, on the price chart's
     markers and boundaries and the drawdown chart's bands
-  - `#2563EB` and `#E11D48`: a Journal bar above and below zero
-  - Gains and losses printed as figures are `#1D6F2C` / `#B42318`, on the
-    value chart's callouts too
+    (the green and red are `--gain` and `--loss`; the amber and orange moved a
+    step on 31 Dec 2026 to stay as far from the new red as they were)
+  - `--gain` and `--loss`: a Journal bar above and below zero, the low of a
+    fall, and the value chart's callouts
+  - **The heat maps** (Home, "Year by year"; My Story, the house): dark green
+    `--gain` for 20% or more, `#A7E3D3` for 5% to 20%, grey `#F1F1EE` for under
+    5% either way, `#FBC0CB` and `--loss` for the same two steps down. One
+    rule and one key for both, `CK.heat` and `CK.heatKey` in `js/chartkit.js`
   - Chosen with a colour-blind simulation and a contrast check, not by eye:
     every mark is 3:1 or better against the white card and every coloured
     word 4.5:1 or better. The tier cards and rungs keep the page's own
@@ -868,7 +876,7 @@ upload it to the chat, get the two files back, commit.
   `E.signClass`. Gains show +, losses −, anything rounding to zero neither.
   Profits and interest are shown **to the cent**, and a total is built from
   its rounded parts, so "profit on shares + interest = profit" adds up as
-  printed. Gain and loss colours are `#1D6F2C` / `#B42318` everywhere; the
+  printed. Gain and loss colours are `--gain` / `--loss` everywhere; the
   tier colours mean tiers only
 - **One name per measure**: "on money invested" (shares only, against what
   was spent on them) and "on money in" (cash and interest included, against

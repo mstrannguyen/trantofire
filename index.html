@@ -28,29 +28,31 @@
     --cream:#FEF6E2;      /* a section's band, a quiet panel */
     --head:#FEF6E2;       /* a table's heading row */
     --band:#FCE4AC;       /* the band a page's title sits on */
-    --title:#7C1D16;      /* a heading's words, on the light grounds */
+    --title:#E11D48;      /* a heading's words, on the light grounds */
     --gold:#F0A23A;      /* rules, a tile's top edge, the line under a link */
-    --btn:#7C1D16;        /* a button, a label */
-    --btn-deep:#5E130E;   /* a button under the pointer */
+    --btn:#E11D48;        /* a button, a label */
+    --btn-deep:#BE123C;   /* a button under the pointer */
     --step1:#FCE4AC;      /* the tiers after Baseline: Dip */
-    --step2:#F3C26B;      /* Deep dip */
+    --step2:#F7CF82;      /* Deep dip */
     --glint:#F6C27A;      /* small words on a dark panel */
     --ink:#33211A;        /* words, and the dark panels */
     --ink2:#574238;       /* longer text, labels */
     --muted:#735D51;      /* notes */
     --hair:rgba(124,60,22,.18);
     --wash:rgba(240,162,58,.14);
+    --gain:#047857;       /* a gain, wherever one is printed or drawn */
+    --loss:#E11D48;       /* a loss, the same */
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
     --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
     --k-orange:#F2641A; --k-orange-t:#C2410C;
     --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
-    --k-up:#089981;     --k-up-t:#047857;
-    --k-h1:#D97706;     --k-h1-t:#B45309;
-    --k-h2:#D9480F;     --k-h2-t:#C2410C;
-    --k-h3:#B91C1C;     --k-h3-t:#B91C1C;
-    --k-red:#E11D48;    --k-red-t:#BE123C;
+    --k-up:#047857;     --k-up-t:#047857;
+    --k-h1:#CD8200;     --k-h1-t:#B45309;
+    --k-h2:#D75500;     --k-h2-t:#C2410C;
+    --k-h3:#E11D48;     --k-h3-t:#E11D48;
+    --k-red:#E11D48;    --k-red-t:#E11D48;
 
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
@@ -154,8 +156,8 @@
      against 78 for the pair this replaced. Colour is never the only signal,
      since the figure always carries its own + or minus. */
   .sig-card-return dd{font-size:clamp(46px,5.8vw,66px);font-weight:400}
-  .sg-return.pos{color:#1D6F2C}
-  .sg-return.neg{color:#B42318}
+  .sg-return.pos{color:var(--gain)}
+  .sg-return.neg{color:var(--loss)}
   .sg-return.flat{color:var(--muted)}
 
   /* live signal band */
@@ -178,7 +180,7 @@
   .sig-card.act.t3 .sub{color:#D5D0C8}
   .sig-card .hold{margin-top:14px;padding-top:14px;border-top:1px solid rgba(35,31,32,.16);font-size:13.5px}
   .sig-card.act.t3 .hold{border-top-color:rgba(255,255,255,.16)}
-  .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1D6F2C;margin-right:7px;vertical-align:middle}
+  .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gain);margin-right:7px;vertical-align:middle}
   .sig-foot{text-align:center;font-size:13.5px;color:var(--muted);margin:26px 0 0}
   .sig-foot a{color:var(--ink2)}
   @media (max-width:860px){
@@ -320,7 +322,7 @@
   /* Tables. The same look on every page of the site: a pale heading band with
      dark words and a gold rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
-     is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
+     is --gain or --loss, as everywhere else, and a weight heavier here. */
   .annual,.funds{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:16px}
   .annual caption,.funds caption{caption-side:top;text-align:center;font-size:13.5px;line-height:1.6;color:var(--ink2);margin-bottom:22px}
   .annual th,.funds th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;border-bottom:3px solid var(--gold)}
@@ -337,11 +339,11 @@
   .annual th{padding:15px 18px 13px;vertical-align:bottom}
   .annual td{padding:13px 18px}
   .annual:not(.falls) td:first-child{font-weight:600}
-  .annual .q,.annual .qbal{color:var(--k-blue-t);font-weight:600}
-  .annual .t,.annual .tbal{color:var(--k-cyan-t);font-weight:600}
-  .annual .neg{color:#B42318;font-weight:600}
-  .annual tr.crash td{background:rgba(180,35,24,.09)}
-  .annual tr.crash td:first-child{box-shadow:inset 4px 0 0 #B42318}
+  .annual .qbal{color:var(--k-blue-t);font-weight:600}
+  .annual .tbal{color:var(--k-cyan-t);font-weight:600}
+  .annual .neg{color:var(--loss);font-weight:600}
+  .annual tr.crash td{background:rgba(225,29,72,.02)}
+  .annual tr.crash td:first-child{box-shadow:inset 4px 0 0 var(--loss)}
   .annual tfoot td{background:var(--cream);border-top:2px solid var(--gold);padding-top:15px;padding-bottom:15px;font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap}
   @media (max-width:560px){
     .annual{font-size:14px}
@@ -358,16 +360,22 @@
     .annual th:last-child,.annual td:last-child{padding-right:8px}
     .annual tfoot td{font-size:15px}
   }
-  /* A year's return in its shade: four steps up, four down. The same on Home
-     and My Story. The figure and its sign are printed, so the shade is never
-     the only thing that says it. */
+  /* A year's return in its colour: 20% or more, 5% to 20%, under 5%, and the same
+     two steps down (CK.heat in js/chartkit.js). The same on Home and My Story. The figure and its sign are printed, so the colour is
+     never the only thing that says it. */
   .heat{font-variant-numeric:tabular-nums}
   .heat td,.heat th{text-align:center}
   .heat td:first-child,.heat th:first-child{text-align:left}
   .heat tbody td{padding-top:9px;padding-bottom:9px;vertical-align:middle;line-height:1.3}
   .heat tbody td:first-child{font-weight:600;color:var(--ink)}
-  .heat .u1{background:#E6F2E8} .heat .u2{background:#C9E5CF} .heat .u3{background:#A3D2AE} .heat .u4{background:#79BC8A}
-  .heat .d1{background:#FBE4DD} .heat .d2{background:#F6C6BA} .heat .d3{background:#EFA694} .heat .d4{background:#E68A76}
+  .heat .u2,.heat-key .u2{background:var(--gain);color:#fff} .heat .u1,.heat-key .u1{background:#A7E3D3;color:#0B3F35}
+  .heat .z0,.heat-key .z0{background:#F1F1EE;color:#47423F}
+  .heat .d1,.heat-key .d1{background:#FBC0CB;color:#6B0F25} .heat .d2,.heat-key .d2{background:var(--loss);color:#fff}
+  .heat tbody td:not(:first-child){border:1.5px solid #fff;border-radius:8px}
+  .heat tbody .u2,.heat tbody .d2{font-weight:600}
+  .heat-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:16px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+  .heat-key span{white-space:nowrap}
+  .heat-key i{display:inline-block;width:15px;height:15px;border-radius:4px;margin-right:7px;vertical-align:-2px}
   .heat tfoot td{background:var(--head);font-family:var(--body);font-size:14.5px;font-weight:600;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--hair);white-space:nowrap}
   .heat tfoot tr:first-child td{border-top:2px solid var(--gold)}
   .heat tfoot tr:not(:first-child) td{border-top:0}
@@ -389,7 +397,7 @@
   .ix-key{font-size:13.5px;line-height:1.7;color:var(--ink2);text-align:center;max-width:74ch;margin:22px auto 0}
   .ix-key i{display:inline-block;vertical-align:middle;margin-right:7px}
   .ix-key i.ixk-fall{width:18px;height:12px;background:rgba(35,31,32,.14);border-radius:2px}
-  .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:#B42318;margin-left:16px}
+  .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:var(--loss);margin-left:16px}
   .ix-key span{white-space:nowrap}
 
   /* How it works: the two charts of QLD's fall of 2022, and the table under them.
@@ -413,7 +421,7 @@
   .sn-key i.snk-gap{margin-left:16px}
   .sn-state{font-size:14.5px;color:var(--ink2)}
   .dp-key i.t0{background:var(--k-up)} .dp-key i.t1{background:var(--k-h1)} .dp-key i.t2{background:var(--k-h2)} .dp-key i.t3{background:var(--k-h3)}
-  .annual .pos{color:#1D6F2C;font-weight:600}
+  .annual .pos{color:var(--gain);font-weight:600}
   .annual.dp-table th,.annual.dp-table td:first-child{white-space:normal}
   .annual.dp-table td:first-child{min-width:7.5em}
   .annual.dp-table .ix-sub{white-space:normal}
@@ -437,8 +445,8 @@
   .funds td{padding:15px 14px;white-space:nowrap}
   .fsub{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:3px}
   .hsub{display:block;font-size:11.5px;font-weight:400;letter-spacing:.02em;color:var(--muted);margin-top:2px}
-  .funds td.pos{color:#1D6F2C;font-weight:600}
-  .funds td.neg{color:#B42318;font-weight:600}
+  .funds td.pos{color:var(--gain);font-weight:600}
+  .funds td.neg{color:var(--loss);font-weight:600}
   .funds .band-name{font-family:var(--display);font-size:23px;font-weight:600}
   @media (max-width:900px){ .funds{font-size:14px} .funds th{font-size:12.5px} .funds th,.funds td{padding-left:9px;padding-right:9px} .funds .band-name{font-size:19px} }
   /* On a phone this table is wider than the page and slides sideways. Its caption stays the width of the page, so it can be read without sliding. */
@@ -609,7 +617,7 @@
     <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
 
     <h3 class="yr-h" id="years">Year by year, with my two funds beside them.</h3>
-    <p>Green years went up and red ones went down. The darker the colour, the bigger the move. SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
+    <p>Green years went up, red ones went down and grey ones didn't move much. SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
     <p class="sn-state" id="yr-state">Reading each fund's price history from Yahoo Finance.</p>
     <div id="yr-out"></div>
   </div>
@@ -818,17 +826,17 @@
         <caption>Annual total return, dividends reinvested. The last column follows a single $10,000 invested once at the start of 2011 and never touched again, with no monthly buying and nothing added. Source: Yahoo Finance. "3× QQQ" is QQQ tripled, shown for scale, not a real fund.</caption>
         <thead><tr><th>Year</th><th>QQQ</th><th>TQQQ</th><th>$10k in QQQ</th><th>$10k in TQQQ</th></tr></thead>
         <tbody>
-          <tr><td>2011</td><td class="q">+3%</td><td class="t neg">−8%</td><td class="qbal">$10,340</td><td class="tbal">$9,195</td></tr>
-          <tr><td>2013</td><td class="q">+37%</td><td class="t">+140%</td><td class="qbal">$16,681</td><td class="tbal">$33,570</td></tr>
-          <tr><td>2017</td><td class="q">+33%</td><td class="t">+118%</td><td class="qbal">$30,944</td><td class="tbal">$150,147</td></tr>
-          <tr><td>2020</td><td class="q">+49%</td><td class="t">+110%</td><td class="qbal">$63,851</td><td class="tbal">$591,370</td></tr>
-          <tr><td>2021</td><td class="q">+27%</td><td class="t">+83%</td><td class="qbal">$81,347</td><td class="tbal">$1,082,089</td></tr>
-          <tr class="crash"><td>2022</td><td class="q neg">−33%</td><td class="t neg">−79%</td><td class="qbal">$54,828</td><td class="tbal">$226,373</td></tr>
-          <tr><td>2023</td><td class="q">+55%</td><td class="t">+198%</td><td class="qbal">$84,928</td><td class="tbal">$675,180</td></tr>
-          <tr><td>2025</td><td class="q">+21%</td><td class="t">+34%</td><td class="qbal">$128,804</td><td class="tbal">$1,435,525</td></tr>
+          <tr><td>2011</td><td class="pos">+3%</td><td class="neg">−8%</td><td class="qbal">$10,340</td><td class="tbal">$9,195</td></tr>
+          <tr><td>2013</td><td class="pos">+37%</td><td class="pos">+140%</td><td class="qbal">$16,681</td><td class="tbal">$33,570</td></tr>
+          <tr><td>2017</td><td class="pos">+33%</td><td class="pos">+118%</td><td class="qbal">$30,944</td><td class="tbal">$150,147</td></tr>
+          <tr><td>2020</td><td class="pos">+49%</td><td class="pos">+110%</td><td class="qbal">$63,851</td><td class="tbal">$591,370</td></tr>
+          <tr><td>2021</td><td class="pos">+27%</td><td class="pos">+83%</td><td class="qbal">$81,347</td><td class="tbal">$1,082,089</td></tr>
+          <tr class="crash"><td>2022</td><td class="neg">−33%</td><td class="neg">−79%</td><td class="qbal">$54,828</td><td class="tbal">$226,373</td></tr>
+          <tr><td>2023</td><td class="pos">+55%</td><td class="pos">+198%</td><td class="qbal">$84,928</td><td class="tbal">$675,180</td></tr>
+          <tr><td>2025</td><td class="pos">+21%</td><td class="pos">+34%</td><td class="qbal">$128,804</td><td class="tbal">$1,435,525</td></tr>
         </tbody>
         <tfoot>
-          <tr><td>2011–25</td><td class="q">+1,188%</td><td class="t">+14,255%</td><td class="qbal">$129k</td><td class="tbal">$1.44M</td></tr>
+          <tr><td>2011–25</td><td class="pos">+1,188%</td><td class="pos">+14,255%</td><td class="qbal">$129k</td><td class="tbal">$1.44M</td></tr>
         </tfoot>
       </table>
     </div>
@@ -903,11 +911,11 @@
 <script src="js/signal.js?v=16" defer></script>
 <script src="js/marks.js?v=4" defer></script>
 
-<script src="js/chartkit.js?v=8" defer></script>
-<script src="js/indexes.js?v=6" defer></script>
+<script src="js/chartkit.js?v=9" defer></script>
+<script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=6" defer></script>
-<script src="js/since.js?v=12" defer></script>
-<script src="js/years.js?v=1" defer></script>
+<script src="js/since.js?v=13" defer></script>
+<script src="js/years.js?v=2" defer></script>
 <script src="js/compare.js?v=20" defer></script>
 <script src="js/comments.js?v=5" defer></script>
 </body>

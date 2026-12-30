@@ -13,11 +13,11 @@
               money spent on shares
      cyan     3x (TQQQ on the growth chart, 3x on the leverage chart)
      up       Baseline, the first tier
-     h1 h2 h3 Dip, Deep dip, Crash, lighter to darker
-     red      a bar below zero in a Journal chart
+     h1 h2 h3 Dip, Deep dip, Crash: amber, orange, red
+     red      the same red as a loss
 
-   Gains and losses printed as figures keep the site's own #1D6F2C and
-   #B42318. The tier colours mean tiers only.
+   gain and loss are the one green and the one red of the whole site, for a
+   figure, a dot or a bar. They are --gain and --loss on every page.
 
    WIDTH. A chart is drawn at the width it is shown at, so its words stay
    the size they are set in. Before, every chart was drawn 880 wide and
@@ -32,7 +32,7 @@
   var K = {
     blue: "var(--k-blue)", orange: "var(--k-orange)", cyan: "var(--k-cyan)",
     up: "var(--k-up)", h1: "var(--k-h1)", h2: "var(--k-h2)", h3: "var(--k-h3)",
-    red: "var(--k-red)",
+    red: "var(--k-red)", gain: "var(--gain)", loss: "var(--loss)",
     ink: "#33211A", grey: "#857C70", greyText: "#735D51", axis: "#735D51", card: "#FFFFFF"
   };
 
@@ -318,7 +318,16 @@
     }
   }
 
-  window.TTF_CHART = { K: K, FONT: FONT, txt: txt, el: el, svg: svg, text: text, box: box,
+  /* A return's colour in a year-by-year table, from the figure as it is
+     printed (12.3 for +12.3%), and the key that goes under the table. */
+  function heat(p) {
+    var a = Math.round(Math.abs(p) * 10) / 10;
+    return a < 5 ? "z0" : (p > 0 ? "u" : "d") + (a < 20 ? 1 : 2);
+  }
+  var heatKey = '<p class="heat-key">' + [["u2", "up 20% or more"], ["u1", "up 5% to 20%"], ["z0", "under 5% either way"],
+    ["d1", "down 5% to 20%"], ["d2", "down 20% or more"]].map(function (k) { return '<span><i class="' + k[0] + '"></i>' + k[1] + "</span>"; }).join("") + "</p>";
+
+  window.TTF_CHART = { heat: heat, heatKey: heatKey, K: K, FONT: FONT, txt: txt, el: el, svg: svg, text: text, box: box,
                        bounds: bounds, plate: plate, keepIn: keepIn, spread: spread,
                        crosses: crosses, overlap: overlap, caption: caption, thin: thin,
                        wash: wash, area: area, mark: mark, band: band, fit: fit, clear: clear };

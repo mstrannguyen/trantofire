@@ -45,10 +45,7 @@
     var n = Math.round(v * 10 + (v > 0 ? 1e-7 : -1e-7)) / 10;
     return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(n).toFixed(1) + "%";
   }
-  function shade(v) {
-    var a = Math.abs(v), step = a < 10 ? 1 : a < 25 ? 2 : a < 50 ? 3 : 4;
-    return Math.round(v * 10) === 0 ? "" : (v > 0 ? "u" : "d") + step;
-  }
+  function shade(v) { return CK ? CK.heat(parseFloat(pct(v).replace("\u2212", "-"))) : ""; }
   function commas(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function near(v) {                                      // in the words: to the nearest thousand, or 1.04 million
     return v >= 999500 ? "A$" + (v / 1e6).toFixed(2) + " million" : "A$" + commas(Math.round(v / 1000) * 1000);
@@ -113,6 +110,7 @@
     if (!host || !out || !say) return;
     var ahead = [2, 3].map(function (c) { return YEARS.filter(function (r) { return r[c] > r[1]; }).length; });
     out.innerHTML = table();
+    if (CK) out.insertAdjacentHTML("afterend", CK.heatKey);
     say.textContent = "SSO did better than the house in " + ahead[0] + " of the " + YEARS.length + " years and QLD in " + ahead[1] + ". A$10,000 at the end of " + first +
       " would have become about " + near(end[0]) + " if it moved with Sydney house prices, " + near(end[1]) + " in SSO and " + near(end[2]) + " in QLD.";
     if (CK) paint(host);

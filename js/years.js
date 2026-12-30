@@ -21,11 +21,7 @@
   }
   function size(v) { return (Math.round(Math.abs(v) * 1000) / 10).toFixed(1) + "%"; }
 
-  /* The shade. Four steps up and four down, the same as on My Story. */
-  function shade(v) {
-    var a = Math.abs(v), step = a < 0.1 ? 1 : a < 0.25 ? 2 : a < 0.5 ? 3 : 4;
-    return Math.round(v * 1000) === 0 ? "" : (v > 0 ? "u" : "d") + step;
-  }
+  function shade(v) { return window.TTF_CHART.heat(v * 100); }
   function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 
   /* { rows: [{ y, part, v: { SPY, SSO, QQQ, QLD } }] }, oldest first */
@@ -91,7 +87,7 @@
       state.hidden = false;
     };
     var LIVE = window.TTF_LIVE, S = window.TTF_SINCE;
-    if (!LIVE || !LIVE.series || !S || !S.monthsOf) return fail();
+    if (!LIVE || !LIVE.series || !S || !S.monthsOf || !window.TTF_CHART) return fail();
     Promise.all(COLS.map(function (c) { return LIVE.series(c[0]); })).then(function (got) {
       var keys = got.every(function (g) { return !!g; }) ? S.monthsOf(got) : null;
       if (!keys) return fail();
@@ -99,7 +95,7 @@
       COLS.forEach(function (c, i) { by[c[0]] = got[i]; });
       var rows = work(by, keys);
       if (!rows || rows.length < 3) return fail();
-      out.innerHTML = '<div class="table-scroll">' + table(rows) + "</div>" + words(rows);
+      out.innerHTML = '<div class="table-scroll">' + table(rows) + "</div>" + window.TTF_CHART.heatKey + words(rows);
       state.hidden = true;
     }).catch(fail);
   }

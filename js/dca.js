@@ -41,7 +41,7 @@
 
   var DAY0 = Date.UTC(1999, 11, 31), MS = 86400000;
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var LOSS = "#B42318";
+  var LOSS = "var(--loss)";
   var FIRST = 10000, MONTHLY = 500;
   var REAL_FROM = 3695;      // 11 Feb 2010, TQQQ's first close
 

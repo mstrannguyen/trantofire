@@ -153,7 +153,7 @@
   };
   var GAP3 = 1.75;     // how far a 3x fund's month-end may sit from both its neighbours and still be believed
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var LOSS = "#B42318";
+  var LOSS = "var(--loss)";
   var RUNGS = ["Near the high", "−20%", "−40%", "−60%"];
   var strips = 0;      // one clip path for each strip drawn, each with its own name
 

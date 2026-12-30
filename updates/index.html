@@ -28,29 +28,31 @@
     --cream:#FEF6E2;      /* a section's band, a quiet panel */
     --head:#FEF6E2;       /* a table's heading row */
     --band:#FCE4AC;       /* the band a page's title sits on */
-    --title:#7C1D16;      /* a heading's words, on the light grounds */
+    --title:#E11D48;      /* a heading's words, on the light grounds */
     --gold:#F0A23A;      /* rules, a tile's top edge, the line under a link */
-    --btn:#7C1D16;        /* a button, a label */
-    --btn-deep:#5E130E;   /* a button under the pointer */
+    --btn:#E11D48;        /* a button, a label */
+    --btn-deep:#BE123C;   /* a button under the pointer */
     --step1:#FCE4AC;      /* the tiers after Baseline: Dip */
-    --step2:#F3C26B;      /* Deep dip */
+    --step2:#F7CF82;      /* Deep dip */
     --glint:#F6C27A;      /* small words on a dark panel */
     --ink:#33211A;        /* words, and the dark panels */
     --ink2:#574238;       /* longer text, labels */
     --muted:#735D51;      /* notes */
     --hair:rgba(124,60,22,.18);
     --wash:rgba(240,162,58,.14);
+    --gain:#047857;       /* a gain, wherever one is printed or drawn */
+    --loss:#E11D48;       /* a loss, the same */
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
     --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
     --k-orange:#F2641A; --k-orange-t:#C2410C;
     --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
-    --k-up:#089981;     --k-up-t:#047857;
-    --k-h1:#D97706;     --k-h1-t:#B45309;
-    --k-h2:#D9480F;     --k-h2-t:#C2410C;
-    --k-h3:#B91C1C;     --k-h3-t:#B91C1C;
-    --k-red:#E11D48;    --k-red-t:#BE123C;
+    --k-up:#047857;     --k-up-t:#047857;
+    --k-h1:#CD8200;     --k-h1-t:#B45309;
+    --k-h2:#D75500;     --k-h2-t:#C2410C;
+    --k-h3:#E11D48;     --k-h3-t:#E11D48;
+    --k-red:#E11D48;    --k-red-t:#E11D48;
     --display:"Cormorant Garamond",Georgia,serif;
     --body:"EB Garamond",Georgia,serif;
   }
@@ -142,7 +144,7 @@
   /* Tables. The same look on every page of the site: a pale heading band with
      dark words and a gold rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
-     is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
+     is --gain or --loss, as everywhere else, and a weight heavier here. */
   .entry-table table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--hair);border-radius:14px;font-size:15.5px}
   .entry-table th{background:var(--head);color:var(--ink);text-align:right;font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1.35;
     padding:12px 14px 10px;border-bottom:3px solid var(--gold);white-space:nowrap}
@@ -151,8 +153,8 @@
   .entry-table th:first-child{border-top-left-radius:13px}
   .entry-table th:last-child{border-top-right-radius:13px}
   .entry-table td.k{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;color:var(--ink)}
-  .entry-table td.pos{color:#1D6F2C;font-weight:600}
-  .entry-table td.neg{color:#B42318;font-weight:600}
+  .entry-table td.pos{color:var(--gain);font-weight:600}
+  .entry-table td.neg{color:var(--loss);font-weight:600}
   .entry-table tr:last-child td{border-bottom:0}
   .entry-table tr:last-child td:first-child{border-bottom-left-radius:13px}
   .entry-table tr:last-child td:last-child{border-bottom-right-radius:13px}
@@ -173,8 +175,8 @@
   .bar-track{position:relative;height:18px;background:var(--cream);border-radius:4px}
   .bars.has-zero .bar-track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;
     width:1px;background:rgba(35,31,32,.28)}
-  .bar{position:absolute;top:0;bottom:0;background:var(--k-blue);border-radius:3px;min-width:2px}
-  .bar.neg{background:var(--k-red)}
+  .bar{position:absolute;top:0;bottom:0;background:var(--gain);border-radius:3px;min-width:2px}
+  .bar.neg{background:var(--loss)}
   .bar-val{font-size:14px;text-align:right}
 
   .card-comments{margin-top:34px;padding-top:26px;border-top:1px solid var(--hair)}
