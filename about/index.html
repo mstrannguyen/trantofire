@@ -297,7 +297,7 @@
     <p class="eyebrow center">Chapter one</p>
     <h2 class="center chapter">What Sydney costs.</h2>
     <p>If you've looked at rent or mortgage repayments in Sydney, you know what it costs to live here. Even a good income doesn't go far.</p>
-    <p>One afternoon I had a spreadsheet open with my mortgage on one side and a rough guess at index returns on the other. For years I'd thought of them as separate things: a debt to pay off, and money to grow. But they both use the same spare dollar, and the gap between them was smaller than I expected.</p>
+    <p>One afternoon I had a spreadsheet open with my mortgage on one side and a rough guess at index returns on the other. For years I'd thought of them as separate things: a debt to pay off, and money to grow. But they both use the same spare dollar, so I wanted to know which one it should go to.</p>
   </div>
 </section>
 
@@ -305,7 +305,7 @@
   <div class="wrap narrow">
     <p class="eyebrow center">Chapter two</p>
     <h2 class="center chapter">Pay off the house, or buy shares?</h2>
-    <p>Any spare money I have can go on the home loan or into shares. Which one works out better has a lot to do with the interest rate, so here are the last ten years in three parts.</p>
+    <p>It depends a lot on the interest rate, so here are the last ten years in three parts.</p>
 
     <h3 class="hs-h">What a 3-bedroom house cost.</h3>
     <div class="table-scroll">
@@ -382,13 +382,12 @@
   <div class="wrap narrow">
     <p class="eyebrow center">Chapter three</p>
     <h2 class="center chapter">Why buy the same index with leverage?</h2>
-    <p>SSO and QLD are index funds. SSO follows the S&amp;P 500, the same as SPY, and QLD follows the Nasdaq-100, the same as QQQ. Nobody is picking stocks or forecasting anything. The difference is the leverage. On any one day, a dollar in QLD moves about as much as two dollars in QQQ, up or down. The leverage is inside the fund, so there's no loan in my name.</p>
-    <p>Most people will tell me to buy the plain ones, and they might be right. Putting money into SPY or QQQ every month and holding for decades is an excellent plan. It has beaten most professionals and it takes almost no work. If a friend with no interest in this stuff asked me what to do, that's what I'd tell them.</p>
-    <p>But I'd like to do better than the index does by itself, and I have enough years to get through a bad decade. I wanted to know what twice the daily move does over a long time, and whether the reasons people avoid it are good ones.</p>
-    <p>I didn't know about leveraged ETFs. You don't come across them much in Australia. They're not in the super menus, the local brokers don't show them to you, and people here mostly talk about plain index funds and property. I only found out about them by reading what people overseas were doing.</p>
-    <p>I read what I could find, then built my own backtests in a spreadsheet, because I wanted to check the numbers myself.</p>
-    <div class="quote"><p>The warnings are always the same: you'll get margin-called, you can't hold one for more than a day, decay takes them to zero.</p></div>
-    <p>Here are the four I went through first.</p>
+    <p>All of those changes point the same way. With the loan at 6.7% and shares taxed more, the sensible thing to do with spare money is pay down the mortgage and put as much as I'm allowed into super. Super is taxed at 15% going in, instead of up to 47% if I take it as pay. The new capital gains rules don't touch it either, so a gain in there is still taxed at about 10%.</p>
+    <p>That makes it hard for a plain index fund outside super. On the same sums as the last table, the same fund inside super makes about 9.5% a year after tax, against 7.7% outside. To match super, a fund outside it would have to make about 12% a year before tax.</p>
+    <p>So if I'm putting money anywhere else, I want a higher return from the same index, enough to make it worth doing instead of just paying off the loan and filling up super. I also can't touch super until I'm 60, and I'd like to have the choice before then.</p>
+    <p>I didn't know there was a way to do that. Leveraged ETFs aren't in the super menus, the local brokers don't show them to you, and people here mostly talk about plain index funds and property. I only found out about them by reading what people overseas were doing.</p>
+    <p>SSO and QLD are index funds. SSO follows the S&amp;P 500, the same as SPY, and QLD follows the Nasdaq-100, the same as QQQ. Nobody is picking stocks or forecasting anything. The difference is the leverage. On any one day, a dollar in QLD moves about as much as two dollars in QQQ, up or down. The leverage is inside the fund, so there's no loan in my name. It might get me the higher return and it might not. The plain ones are still the better choice for most people, because they're a lot easier to hold.</p>
+    <p>I read what I could find, then built my own backtests in a spreadsheet to check the numbers myself. People give the same four warnings every time, so I went through each one.</p>
   </div>
 
   <div class="wrap">
@@ -407,10 +406,11 @@
       </li>
       <li>
         <div class="myth-h"><span class="myth-n">What people say</span><h3>"Volatility drag is the problem."</h3></div>
-        <p><strong>Every fund has it.</strong> If a price falls 10% and then rises 10%, you're still 1% down. A plain index fund has the same problem, only smaller. So if it's fine to hold a 1× fund for decades with some drag in it, drag by itself can't be the reason to rule out 3×. I haven't seen anyone explain why the line should be at 1×.</p>
+        <p><strong>Every fund has it.</strong> If a price falls 10% and then rises 10%, you're still 1% down. A plain index fund has the same problem, only smaller. So if it's fine to hold a 1× fund for decades with some drag in it, drag by itself can't be the reason to rule out a 2× one.</p>
       </li>
     </ul>
     <p class="src-note">Sources: ProShares, <a href="https://www.proshares.com/resources/geared-faqs" rel="noopener">About Geared Funds</a>, for the exposure and maximum-loss comparison. The 50% figure is the Leverage Risk paragraph in the ProShares Ultra S&amp;P500 prospectus. Margin requirements are FINRA's <a href="https://www.finra.org/rules-guidance/guidance/interps-4210" rel="noopener">interpretations of Rule 4210</a>, which raise the requirement on a leveraged fund in line with its multiple, capped at 100% on a long position. The decay example and the two timing runs are from Collins. I worked the decay percentages exactly, so the multiples sit a little under the 2.88 and 1.48 he prints, and the yearly rates are my arithmetic on his totals.</p>
+    <p class="src-note" style="margin-top:14px;border-top:0;padding-top:0">Super: the ATO's 15% on money going in under the yearly cap, which is A$32,500 for 2026–27 with your employer's part counted. It's 30% for people on more than A$250,000. Super funds keep their one-third discount on capital gains after 1 July 2027, which makes 15% into 10%. The 9.5% uses chapter two's figures: 10% a year for twenty years and one sale at the end. It leaves out the tax saved going in, dividends and the super fund's fees.</p>
   </div>
 </section>
 
@@ -446,8 +446,7 @@
     </div>
   </div>
   <div class="wrap narrow" style="margin-top:44px">
-    <p>I found them both convincing, but that doesn't mean they're right. So I'm testing it with my own money.</p>
-    <p>That's what this site is for. I'm doing it with real money from Australia and posting what happens every month.</p>
+    <p>I found them both convincing, but that doesn't mean they're right. So I'm testing it with my own money and posting what happens every month.</p>
   </div>
 </section>
 
@@ -455,7 +454,7 @@
   <div class="wrap narrow">
     <p class="eyebrow center">Chapter five</p>
     <h2 class="center chapter">Where I am right now.</h2>
-    <p>I'm still testing this. There's no track record yet, only a few months.</p>
+    <p>There's no track record yet, only a few months.</p>
     <p>This is one part of my finances, and every figure here is only that part. It's two funds: US$250 a month into QLD and US$250 into SSO, the 2&#215; Nasdaq-100 and 2&#215; S&amp;P 500 funds, each with its own cash.</p>
     <p>I started in August 2026 and follow Henrique's rules: 20% of the available cash near the high, a third at −20%, two thirds at −40%, all of it at −60%. I chose two 2× funds for this because I want about twice the index and I want to leave it alone. Every month I post the price, how far it is below the high, what I bought, any dividend and where it went, what's left in cash, and how it compares with the same money in the unleveraged fund.</p>
     <p>I post it mostly so I stick to it. If the plan was only in a spreadsheet, it would be easy to drop when the market is down and the rules say to spend the reserve. It's harder when other people can see it.</p>

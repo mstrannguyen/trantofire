@@ -2,6 +2,9 @@
 
 Everything below edits one file: `js/journal.js`.
 
+Write about the month: what happened, how it felt and what the markets did.
+Don't explain how a buy is sized or how an order filled. The Strategy does that.
+
 You never type numbers into it. The price, tier, shares, spend and reserve
 are pulled from `js/data.js` and appear in the card headline automatically.
 You only write words.

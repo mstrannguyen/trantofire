@@ -102,9 +102,7 @@ window.TTF_JOURNAL = [
     mood:  "QLD on the first rung, SSO on baseline",
 
     body: [
-      "QLD is on the first rung for the first time since the log began. Its last close of November was more than 20% under its record, so the ladder released a third of the QLD cash instead of a fifth. Last month's entry said another bad stretch for tech would do that, and November was one. SSO fell as well but is still inside the baseline band, for a fifth month, and a fifth of its cash went in.",
-
-      "Both orders went in on 1 December and both filled above the last close. The market opened the month with a rally, the Nasdaq Composite up 1.3% on the day and the S&P 500 up 0.8%, so the shares cost more than the price the buys were sized at. The rules size a buy at the last close and the fill only decides what the shares cost. Both share counts are the ones the rules called for, and the difference came out of each reserve."
+      "QLD is on the first rung for the first time since the log began. Its last close of November was more than 20% under its record, so a third of its cash went in instead of a fifth. Last month's entry said another bad stretch for tech would do that, and November was one. SSO fell as well but is still inside the baseline band, for a fifth month."
     ],
 
     macro: {
@@ -125,9 +123,7 @@ window.TTF_JOURNAL = [
 
         "At home the RBA raised the cash rate to 4.85% on 3 November, its fifth rise this year and the highest rate since 2008. The vote was 6 to 3, with three members wanting to hold. The bank now expects inflation to stay above 3% until late 2027, about three quarters later than it forecast in August. On 25 November the ABS reported that consumer prices rose 4.9% in the year to October, up from 4.3%. Electricity was up 25.2% now that last year's rebates have ended, and transport 10.6% on the price of fuel. The trimmed mean, which left fuel out this month, rose to 3.8% from 3.6%. The board meets again on 8 December, and 35 of the 37 forecasters in Finder's survey expect it to hold.",
 
-        "For my two funds, the main thing is that QLD dropped to the first rung. Nvidia and the other chipmakers are a much bigger share of the Nasdaq-100 than of the S&P 500, so the same month cost that index more, and QLD about twice that again. A month like this also costs a 2x fund a bit more than twice the index's fall. It resets its leverage every day, so it loses a little extra when the index swings hard in both directions, and November had a 6% fall in a day, a 10% fall in a week and a 6% rise in a day. QLD's last close of November was about 11% under its last close of October, where twice the Nasdaq-100's fall is about 9%. SSO's was about 7% under, against about 6%.",
-
-        "QLD moved to the first rung. SSO stayed on the baseline tier."
+        "For my two funds, the main thing is that QLD dropped to the first rung. Nvidia and the other chipmakers are a much bigger share of the Nasdaq-100 than of the S&P 500, so the same month cost that index more, and QLD about twice that again. A month like this also costs a 2x fund a bit more than twice the index's fall. It resets its leverage every day, so it loses a little extra when the index swings hard in both directions, and November had a 6% fall in a day, a 10% fall in a week and a 6% rise in a day. QLD's last close of November was about 11% under its last close of October, where twice the Nasdaq-100's fall is about 9%. SSO's was about 7% under, against about 6%."
       ],
 
       table: {
@@ -154,10 +150,10 @@ window.TTF_JOURNAL = [
         suffix: "%",
         decimals: 1,
         plus: true,
-        note: "Calendar November. The Nasdaq-100 figure is rounded, since sources put it between -4.5% and -4.7%. The buys happen on their own day, so the fund prices logged here will not line up with these figures."
+        note: "Calendar November. The Nasdaq-100 figure is rounded, since sources put it between -4.5% and -4.7%."
       },
 
-      note: "Sources: Chase, TheStreet and The Boston Report on the month's index figures, The Weekend Spread, Yahoo Finance and 24/7 Wall St. on the Nasdaq-100 and the ten-year yield, Yahoo Finance on 4 and 5 November, Reuters on the Nasdaq's month, Nvidia and Anthropic, CBS News on Nvidia's board, The Motley Fool on the jobs report, the odds of a hike, Governor Waller and 1 December, the Bureau of Labor Statistics via Wichita Liberty on October's CPI, Reuters on oil at the end of the month, Hormuz Now on Brent in October and the war, the ABC and SBS on the RBA, the ABS on Australian inflation, and Finder on the December forecasts."
+      note: "Sources: Chase, TheStreet and The Boston Report on the month's index figures, The Weekend Spread, Yahoo Finance and 24/7 Wall St. on the Nasdaq-100 and the ten-year yield, Yahoo Finance on 4 and 5 November, Reuters on the Nasdaq's month, Nvidia and Anthropic, CBS News on Nvidia's board, The Motley Fool on the jobs report, the odds of a hike and Governor Waller, the Bureau of Labor Statistics via Wichita Liberty on October's CPI, Reuters on oil at the end of the month, Hormuz Now on Brent in October and the war, the ABC and SBS on the RBA, the ABS on Australian inflation, and Finder on the December forecasts."
     }
   },
 
@@ -184,9 +180,7 @@ window.TTF_JOURNAL = [
 
         "At home, the ABS reported on 28 October that consumer prices rose 4.3% in the year to September, up from 4.0% in August. Housing was the largest contributor, and fuel pushed transport up 8.7%. The RBA lifted the cash rate to 4.60% on 29 September, its fourth rise this year, and all four major banks expect a fifth at the 3 November meeting.",
 
-        "The companies that fell hardest in October are a far bigger share of the Nasdaq-100 than of the S&P 500, which also holds the energy companies and the consumer staples. That's why the same month left QLD a long way under its record and SSO only a little under its own. My rules only look at how far a fund is below its high, and QLD is now close to the first rung.",
-
-        "Both funds stayed on the baseline tier."
+        "The companies that fell hardest in October are a far bigger share of the Nasdaq-100 than of the S&P 500, which also holds the energy companies and the consumer staples. That's why the same month left QLD a long way under its record and SSO only a little under its own."
       ],
 
       table: {
@@ -212,7 +206,7 @@ window.TTF_JOURNAL = [
         suffix: "%",
         decimals: 1,
         plus: true,
-        note: "Calendar October. The S&P 500 figure is rounded, since sources put it between -0.9% and -1.2%. The buys happen on their own day, so the fund prices logged here will not line up with these figures."
+        note: "Calendar October. The S&P 500 figure is rounded, since sources put it between -0.9% and -1.2%."
       },
 
       note: "Sources: Bloomberg via KuCoin on the Nasdaq-100's month, Yahoo Finance on the Dow and the 30 October session, Fortune on Alphabet's results and its fall, Wealth Professional on Amazon, CoreWeave and Nebius, TheStreet on Intel, Reddit, the chipmakers and the Strait of Hormuz, Yahoo Finance and Charles Schwab on the Fed decision and the US data, Forbes on Treasury yields, the ABS on Australian inflation, and Aussie on the RBA."
@@ -225,7 +219,7 @@ window.TTF_JOURNAL = [
     mood:  "Baseline, third month running",
 
     body: [
-      "Baseline on both funds for the third month in a row. QLD has closed some of the distance to its record since the last buy and SSO has slipped a little further from its own, but both are a long way above the first rung. A fifth of the cash goes in, whole shares only, and the rest waits."
+      "Baseline on both funds for the third month in a row. QLD has closed some of the distance to its record since the last buy and SSO has slipped a little further from its own, but both are a long way above the first rung."
     ],
 
     macro: {
@@ -240,9 +234,7 @@ window.TTF_JOURNAL = [
 
         "The other big story was about AI. On 12 September Anthropic's chief executive Dario Amodei published an essay proposing that frontier labs slow how quickly they improve their most capable models, with a three-step plan meant to do it without giving up commercial ground or America's lead. Sam Altman and Elon Musk both backed it the same day, Musk in three words: Dario is right. AI stocks fell the following Monday. Trump dismissed the idea, saying a slowdown would hand ground to China. Altman ruled out an OpenAI listing this year, and a lawsuit has since been filed arguing that rival labs agreeing to slow down together is an illegal agreement. Ten days after the essay, OpenAI and Anthropic both released new models and cut prices rather than claiming a jump in capability. Morgan Stanley, one of the banks lined up for Anthropic's listing, said none of it changes how much the industry spends.",
 
-        "The spending matters for the Nasdaq-100, because chipmakers and cloud companies make up so much of it, and Morgan Stanley doesn't think it has changed. The rate rise affects my funds too. A 2x fund gets its second dollar of exposure through swaps priced off short-term rates, so each hike adds a little to what the leverage costs for as long as rates stay there. You don't see it as a fee, because it comes out of the price a little at a time.",
-
-        "Both funds stayed on the baseline tier."
+        "The spending matters for the Nasdaq-100, because chipmakers and cloud companies make up so much of it, and Morgan Stanley doesn't think it has changed. The rate rise affects my funds too. A 2x fund gets its second dollar of exposure through swaps priced off short-term rates, so each hike adds a little to what the leverage costs for as long as rates stay there. You don't see it as a fee, because it comes out of the price a little at a time."
       ],
 
       table: {
@@ -279,7 +271,7 @@ window.TTF_JOURNAL = [
     mood:  "Baseline on both, for a second month",
 
     body: [
-      "Baseline again on both funds, so a fifth of the available cash goes in. QLD is a good deal further under its record than SSO, and neither is close to the first rung. I only buy whole shares, so what's left over stays as cash.",
+      "Baseline again on both funds. QLD is a good deal further under its record than SSO, and neither is close to the first rung.",
 
       "The reserve earned its first interest this month. It's tiny for now."
     ],
@@ -296,7 +288,7 @@ window.TTF_JOURNAL = [
 
         "Money kept moving out of chips and into software. Since 22 June the equal-weight S&P Software and Services ETF has gained around 24% while the equal-weight S&P Semiconductor ETF has lost around 24%. That is software's biggest two-month run against chips since at least 2001, and it is a straight reversal of early 2026, when chips led by the widest margin on record. The Philadelphia Semiconductor Index fell 2.3% in the week to 28 August even though Nvidia and Marvell both beat expectations, and fibre optics and power names went with it. Over the full month the chip index managed a 2.2% bounce after falling nearly 19% in July, and Nvidia rose 8.6%.",
 
-        "The Nasdaq-100 holds both software and chips, so a lot of that cancels out inside the index. The two have been pulling apart for ten months, which is why the Nasdaq-100 hasn't got its record back while the S&P has. My rules don't look at any of that, only at how far each fund is below its high."
+        "The Nasdaq-100 holds both software and chips, so a lot of that cancels out inside the index. The two have been pulling apart for ten months, which is why the Nasdaq-100 hasn't got its record back while the S&P has."
       ],
 
       table: {
@@ -308,7 +300,7 @@ window.TTF_JOURNAL = [
           [ "Gold",           "+9.8%",  "+28%" ],
           [ "Bitcoin",        "",       "about $35,800 lower" ]
         ],
-        note: "Index moves are calendar August. The buys happen on their own day, so the fund prices logged here will not line up with these figures."
+        note: "Index moves are calendar August."
       },
 
       chart: {
@@ -332,7 +324,7 @@ window.TTF_JOURNAL = [
     mood:  "Starting a long way under the high",
 
     body: [
-      "Both funds start on the baseline tier, so a fifth of the available cash can go in. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the first $250 is $50, and one share of QLD was $90.21 and one of SSO $67.62, so there are no shares in the log for August. The $500 stays in the two reserves and earns interest."
+      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the first US$250 is US$50, which isn't enough for one share of either, so I didn't buy anything this month. The cash stays put and earns interest."
     ],
 
     macro: {
@@ -351,7 +343,7 @@ window.TTF_JOURNAL = [
 
         "So the month ended with chip makers' shares falling, while the companies that buy the chips reported record demand and signed multi-year supply deals.",
 
-        "Aschenbrenner held ordinary shares with four times leverage borrowed on top, from three prime brokers who could ask for it back. They did, and he was sold out near the bottom. I buy both of my funds outright with cash, so nobody can make me sell. Both funds stayed on the baseline tier this month."
+        "Aschenbrenner held ordinary shares with four times leverage borrowed on top, from three prime brokers who could ask for it back. They did, and he was sold out near the bottom. I buy both of my funds outright with cash, so nobody can make me sell."
       ],
 
       table: {

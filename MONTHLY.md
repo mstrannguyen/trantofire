@@ -66,7 +66,9 @@ prices. The figures are pulled from `data.js` automatically, so never retype
 a number into the journal.
 
 Write it the way Tran talks: short, plain, "I'm" and "it's". No clever last
-lines, no "not this but that", no slogans. The list is in `HANDOFF.md`, under
+lines, no "not this but that", no slogans. Leave out how the rules size a buy,
+how an order filled, whole shares and what was left over: the figures and The
+Strategy cover that. Say which tier a fund is on once. The list is in `HANDOFF.md`, under
 Working preferences.
 
 **5. Check the confirmation before you accept the zip**

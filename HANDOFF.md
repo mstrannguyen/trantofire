@@ -336,7 +336,19 @@ of the loan is in the last table's two bottom rows and nowhere else.
   When the Reserve Bank moves (the next decision is 9 February 2027), change that
   paragraph, "about 6.7% now" in the first table, the table's caption and its
   mortgage column (6.7% in three rows), "about a point a year ahead", "it'd be a
-  tie" and the source note together
+  tie" and the source note together. Chapter three's opening uses 6.7% once too
+- **Chapter three starts from chapter two** (31 Dec 2026, the owner: he wants a
+  higher return from the same index, worth doing over paying off the mortgage
+  and filling up super, because that is where the rate and tax changes lead).
+  The sums are the last table's: 7.7% a year for a plain fund outside super,
+  9.5% inside it (the gain taxed at 10%), and 12.2% before tax for a fund
+  outside to match super. Say "might", never that leverage gets there
+- **How My Story runs** (31 Dec 2026, the owner: "see if that story flows"):
+  what Sydney costs, so which should a spare dollar go to; house, loan and
+  shares, ending with rates and tax today; so money outside the loan and super
+  has to earn more, how he found leveraged funds, what they are, the four
+  warnings; who he learned it from; where he is now. A point is made in one
+  chapter only. The one line saying the plain funds suit most people stays
 
 ## Corrections of 22 Nov 2026: what was checked, and what moves together
 
@@ -854,7 +866,9 @@ upload it to the chat, get the two files back, commit.
 - **The site speaks for this experiment only** (31 Dec 2026, the owner). It
   says what the experiment covers and what it leaves out. It never says or
   hints what else is or isn't held, so no "I decided against", "I changed my
-  mind" or "I don't buy". TQQQ and UPRO are described as funds for a big crash
+  mind" or "I don't buy". The reason something is left out is about this
+  experiment (it only buys and holds, tax, whipsaws), never about not wanting
+  to watch a chart, trade or time a buy. TQQQ and UPRO are described as funds for a big crash
   that could be a great way to build wealth, with rules this experiment doesn't
   cover. My Story's note under "How this site makes money" says the rest of the
   money isn't shown and can include other funds the site writes about
