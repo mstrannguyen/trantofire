@@ -278,10 +278,10 @@ Home's footer lost the line that dated the tax settings "described here",
 because none are now. It still tells readers to see a tax agent about the
 2027 rules.
 
-The sections alternate the page's colour and blush from the strip down: the
-strip is blush, The two indexes page, The family of funds blush, How it works
-page, Growth over time blush, Where to start page. Take a section out or put one in and
-the classes after it (`band` or `band band-blush`) need to flip to keep that.
+The sections alternate the page's colour and cream from the strip down: the
+strip is cream, The two indexes page, The family of funds cream, How it works
+page, Growth over time cream, Where to start page. Take a section out or put one in and
+the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
 Strategy runs: The intention, Optimal leverage (Cooper), The tier ladder,
 Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What I
@@ -705,8 +705,7 @@ block is a change to make on all five (Home, Strategy, My Story, Progress,
 Journal).
 
 - **Heading row**: pale (`--head`) with dark words in sentence case, 13.5px at
-  weight 600 (12.5px on a phone), and a 3px coral rule under it (25 Dec 2026;
-  it was solid plum with ivory words and a brass rule).
+  weight 600 (12.5px on a phone), and a 3px gold rule under it.
   The old headings were 10px grey capitals with wide letter-spacing. Sentence
   case is also narrower, which is why the monthly log now fits a 1200px
   window and the smaller tables fit a phone
@@ -725,11 +724,11 @@ Journal).
 - **The growth table on Home**: QQQ's two columns are `--k-blue-t` and TQQQ's
   two are `--k-cyan-t` (the "$10k in TQQQ" column used to be plain ink).
   2022 has a loss-coloured bar down its left edge, and the totals row is on
-  blush, a tint that keeps the teal figures at 4.5:1 at the
+  cream, a tint that keeps the teal figures at 4.5:1 at the
   size a phone shows them
 - **Tier pills on Progress**, in the two tables (`.sig`) and at the top of the
-  page (`.tierpill`), take the four colours of Home's tier cards: pale blush
-  with a coral ring, blush, coral, near-black
+  page (`.tierpill`), take the four colours of Home's tier cards: cream
+  with a gold ring, pale gold, gold, near-black
 - **On a phone** every table fits the page from 360px up, except the fund
   table on Home (eight columns) and the monthly log on Progress (fourteen),
   which slide sideways inside their own box. The fund table's caption is held
@@ -800,27 +799,30 @@ upload it to the chat, get the two files back, commit.
   the "(rebuilt)" in the read-out and the cautions in the third paragraph,
   and keep the rebuild's formula the same as `js/dca.js`. A problem with
   UPRO's or TQQQ's history may only ever cost a teal line, never the charts
-- **The coral look (25 Dec 2026, the owner's pick of four: "Coral blush").**
-  Red, but not too red: the first look (ivory, blush, plum, brass) made
-  brighter. Every page has the same block of colours at the top of its
-  `<style>`: `--page`, `--blush`, `--head`, `--band`, `--title`, `--coral`, `--btn`,
-  `--btn-deep`, `--step1`, `--step2`, `--glint`, `--ink`, `--ink2`, `--muted`,
-  `--hair`, `--wash`. Change one and change all six pages.
-  - **A heading's words are blue** (`--title`, 30 Dec 2026, the owner: "keep
-    it mainly coral, maybe the heading is blue"). Everything else is coral, the
-    band under a page's title included: it was blue for an hour that night and
-    he asked for coral back. A sky, yellow and teal version was too much
-  - A page's title sits on a coral band, edge to edge (`.hero`; on Home the
-    band is `.masthead`, the horse and the name)
-  - **Coral is never the colour of small words on a light ground.** There the
-    words are ink and the coral is a line under or beside them. A loss is the
-    one red word, `#B42318`, and always has its minus sign
-  - A figure's card is white with coral along its top. The tier cards go pale
-    blush, blush, coral, near-black as the fall deepens
-  - Links are ink on a coral line. The small rule over a section's name is a
+- **The gold look (31 Dec 2026, the owner's pick of six: "5", pale gold with
+  dark red headings).** It took the place of the coral look of 25 Dec. The
+  colours are the horse's own: its sun and its dark red. Every page has the
+  same block at the top of its `<style>`: `--page`, `--cream`, `--head`,
+  `--band`, `--title`, `--gold`, `--btn`, `--btn-deep`, `--step1`, `--step2`,
+  `--glint`, `--ink`, `--ink2`, `--muted`, `--hair`, `--wash`. Change one and
+  change all six pages. The words on the charts are in `js/chartkit.js`
+  (`CK.K.ink`, `greyText`, `axis`), the two drawings on Strategy have theirs
+  written in, and `og-image.png` has the horse on `--cream`.
+  - **A heading's words and the buttons are dark red** (`--title`, `--btn`,
+    `#7C1D16`)
+  - A page's title sits on a pale gold band, edge to edge (`.hero`; on Home
+    the band is `.masthead`, the horse and the name). The page is a warm white
+  - **Gold is never the colour of words on a light ground.** There the words
+    are ink and the gold is a line under or beside them. A loss is the one
+    bright red word, `#B42318`, and always has its minus sign
+  - A figure's card is white with gold along its top. The tier cards go cream,
+    pale gold, gold, near-black as the fall deepens
+  - Links are ink on a gold line. The small rule over a section's name is a
     plain bar
   - Every word on every page was measured at 4.5:1 or better on its own ground
     (3:1 from 24px up). The charts' `--k-*` colours did not change
+  - He turned down: a sky, yellow, teal and coral version ("too much"), a
+    pale blue band, and then the coral itself
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
@@ -850,7 +852,7 @@ upload it to the chat, get the two files back, commit.
   - Chosen with a colour-blind simulation and a contrast check, not by eye:
     every mark is 3:1 or better against the white card and every coloured
     word 4.5:1 or better. The tier cards and rungs keep the page's own
-    three blushes and near-black, and the pills on Progress take the tier cards' four
+    cream, two golds and near-black, and the pills on Progress take the tier cards' four
     colours (see Tables)
 - **Charts are drawn at the width they are shown at** (20 Nov 2026). Each used
   to be drawn 880 wide and scaled down, and on a phone its labels came out at

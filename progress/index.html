@@ -20,26 +20,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* The site's colours. The same block on every page. Coral is for rules,
+    /* The site's colours. The same block on every page. Gold is for rules,
        marks and buttons, never for small words on a light ground: those are
        --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
        sits on. White words sit on --btn. */
-    --page:#FFF9F4;       /* the page, a warm ivory */
-    --blush:#FCEAE2;      /* a section's band, a quiet panel */
-    --head:#FFF3ED;       /* a table's heading row */
-    --band:#F8D3C6;       /* the band a page's title sits on */
-    --title:#1D4E9E;      /* a heading's words, on the light grounds */
-    --coral:#D9573F;      /* rules, a tile's top edge, the line under a link */
-    --btn:#C4432F;        /* a button, a label */
-    --btn-deep:#A93623;   /* a button under the pointer */
-    --step1:#F7C9BA;      /* the tiers after Baseline: Dip */
-    --step2:#EC9880;      /* Deep dip */
-    --glint:#F4B49D;      /* small words on a dark panel */
-    --ink:#3B2326;        /* words, and the dark panels */
-    --ink2:#5B4145;       /* longer text, labels */
-    --muted:#765C5E;      /* notes */
-    --hair:rgba(122,42,30,.2);
-    --wash:rgba(217,87,63,.12);
+    --page:#FFFEFB;       /* the page, a warm white */
+    --cream:#FEF6E2;      /* a section's band, a quiet panel */
+    --head:#FEF6E2;       /* a table's heading row */
+    --band:#FCE4AC;       /* the band a page's title sits on */
+    --title:#7C1D16;      /* a heading's words, on the light grounds */
+    --gold:#F0A23A;      /* rules, a tile's top edge, the line under a link */
+    --btn:#7C1D16;        /* a button, a label */
+    --btn-deep:#5E130E;   /* a button under the pointer */
+    --step1:#FCE4AC;      /* the tiers after Baseline: Dip */
+    --step2:#F3C26B;      /* Deep dip */
+    --glint:#F6C27A;      /* small words on a dark panel */
+    --ink:#33211A;        /* words, and the dark panels */
+    --ink2:#574238;       /* longer text, labels */
+    --muted:#735D51;      /* notes */
+    --hair:rgba(124,60,22,.18);
+    --wash:rgba(240,162,58,.14);
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
@@ -71,13 +71,13 @@
   p{margin:0 0 22px}
   em{font-family:var(--display);font-style:italic;font-size:1.08em}
   strong{font-weight:600}
-  a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+  a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
   .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
   .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
   .center .lede{text-align:left}
   .hero .lede,.comments .lede{text-align:center}
   :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
-  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--coral)}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--gold)}
 
   .nav{border-bottom:1px solid var(--hair)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
@@ -88,7 +88,7 @@
   .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
   .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
   .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
-  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--coral)}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--gold)}
 
   .hero{padding:80px 0 64px;position:relative}
   .hero-in{position:relative}
@@ -102,29 +102,29 @@
      it, so the second one drops most of its top padding. Sections that change
      background keep the full pair, because the colour edge is what the space
      is separating. */
-  .band:not(.band-blush) + .band:not(.band-blush),
-  .band-blush + .band-blush{padding-top:32px}
+  .band:not(.band-cream) + .band:not(.band-cream),
+  .band-cream + .band-cream{padding-top:32px}
 
-  .band-blush{background:var(--blush)}
+  .band-cream{background:var(--cream)}
 
   /* status states */
   .state{max-width:640px;margin:64px auto;text-align:center;padding:44px 36px;border:1px solid var(--hair);border-radius:18px;background:#fff}
   .state h3{margin-bottom:12px}
   .state p{margin:0;color:var(--ink2);font-size:16px}
-  .state code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--blush);padding:2px 7px;border-radius:4px;word-break:break-all}
-  .state.err{border-color:var(--coral)}
-  .spin{width:26px;height:26px;border:2px solid rgba(35,31,32,.15);border-top-color:var(--coral);border-radius:50%;margin:0 auto 20px;animation:sp .9s linear infinite}
+  .state code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--cream);padding:2px 7px;border-radius:4px;word-break:break-all}
+  .state.err{border-color:var(--gold)}
+  .spin{width:26px;height:26px;border:2px solid rgba(35,31,32,.15);border-top-color:var(--gold);border-radius:50%;margin:0 auto 20px;animation:sp .9s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
 
   /* headline stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
-  .stat{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:28px 26px;box-shadow:inset 0 5px 0 var(--coral)}
+  .stat{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:28px 26px;box-shadow:inset 0 5px 0 var(--gold)}
   .stat dt{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
   .stat dd{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1}
   .stat dd small{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted);margin-top:9px;letter-spacing:.01em;line-height:1.5}
   /* the same position in Australian dollars */
-  .aud{background:var(--blush);border:1px solid var(--hair);border-radius:18px;padding:26px 28px 24px;margin-top:20px}
+  .aud{background:var(--cream);border:1px solid var(--hair);border-radius:18px;padding:26px 28px 24px;margin-top:20px}
   .aud-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px}
   .aud-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0}
   .aud-figs dt{font-size:13.5px;color:var(--ink2);margin-bottom:4px}
@@ -135,7 +135,7 @@
   .neg{color:#B42318}
 
   .tierpill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;border-radius:100px;background:var(--step2);color:var(--ink)}
-  .tierpill.t0{background:var(--blush);color:var(--ink);border:1px solid var(--coral)}
+  .tierpill.t0{background:var(--cream);color:var(--ink);border:1px solid var(--gold)}
   .tierpill.t1{background:var(--step1);color:var(--ink)}
   .tierpill.t2{background:var(--step2);color:var(--ink)}
   .tierpill.t3{background:var(--ink);color:#fff}
@@ -177,7 +177,7 @@
   .legend i.d3{background:repeating-linear-gradient(90deg,var(--k-h3) 0 5px,transparent 5px 8.5px)}
 
   /* Tables. The same look on every page of the site: a pale heading band with
-     dark words and a coral rule under it, white rows on a rounded panel, and
+     dark words and a gold rule under it, white rows on a rounded panel, and
      the first column in the darker ink. A gain or a loss printed as a figure
      is #1D6F2C or #B42318, as everywhere else, and a weight heavier here. */
 
@@ -187,7 +187,7 @@
   .tally{max-width:760px;margin:30px auto 0;border:1px solid var(--hair);border-radius:18px;background:#fff;overflow:hidden}
   .tally h3{font-family:var(--display);font-size:25px;font-weight:400;margin:0;padding:26px 30px 20px}
   table.tally-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
-  table.tally-table th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:14px 14px 12px;border-bottom:3px solid var(--coral)}
+  table.tally-table th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:14px 14px 12px;border-bottom:3px solid var(--gold)}
   table.tally-table td{text-align:right;padding:15px 14px;border-bottom:1px solid var(--hair)}
   table.tally-table th:first-child,table.tally-table td:first-child{text-align:left;padding-left:30px}
   table.tally-table th:last-child,table.tally-table td:last-child{padding-right:30px}
@@ -205,7 +205,7 @@
   /* the dividends: the same table, six columns, every one kept on a phone */
   table.divs td{white-space:nowrap}
   table.divs td.mth{font-family:var(--display);font-size:19px;line-height:1.25}
-  table.divs tfoot td{background:var(--wash);font-weight:600;border-bottom:0;border-top:2px solid var(--coral)}
+  table.divs tfoot td{background:var(--wash);font-weight:600;border-bottom:0;border-top:2px solid var(--gold)}
   table.divs tbody tr:last-child td{border-bottom:0}
   @media (max-width:620px){
     table.tally-table.divs{font-size:12.5px}
@@ -219,24 +219,24 @@
   }
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:30px;border:1px solid var(--hair);border-radius:18px;background:#fff}
   table.log{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:0;table-layout:auto}
-  table.log th{background:var(--head);color:var(--ink);text-align:right;font-size:13px;font-weight:600;letter-spacing:.03em;padding:16px 11px 14px;border-bottom:3px solid var(--coral);white-space:nowrap;position:sticky;top:0}
+  table.log th{background:var(--head);color:var(--ink);text-align:right;font-size:13px;font-weight:600;letter-spacing:.03em;padding:16px 11px 14px;border-bottom:3px solid var(--gold);white-space:nowrap;position:sticky;top:0}
   table.log th:first-child,table.log td:first-child{text-align:left;padding-left:20px}
   table.log th:last-child,table.log td:last-child{padding-right:20px}
 
-  table.log tr.today td{background:var(--wash);border-bottom:2px solid var(--coral);font-weight:500}
-  table.log tr.today td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
+  table.log tr.today td{background:var(--wash);border-bottom:2px solid var(--gold);font-weight:500}
+  table.log tr.today td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
   table.log tr.today .mth{font-size:17px;font-weight:600}
   .sub-note{font-family:var(--body);font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.04em}
   table.log td{text-align:right;padding:14px 11px;border-bottom:1px solid var(--hair);white-space:nowrap}
   table.log tr:last-child td{border-bottom:0}
-  table.log tbody tr:hover{background:var(--blush)}
+  table.log tbody tr:hover{background:var(--cream)}
   table.log .pos,table.log .neg{font-weight:600}
   .mth{font-family:var(--display);font-size:18.5px;font-weight:600;color:var(--ink)}
   .reb{display:block;font-family:var(--body);font-size:12px;color:#8E4A2C;letter-spacing:.02em;margin-top:3px}
   /* The tier a month landed on. The four step darker as the fall deepens, in
      the same four colours as the tier cards on Home and the tier named at the
      top of this page. */
-  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--blush);color:var(--ink);box-shadow:inset 0 0 0 1px var(--coral)}
+  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
   .sig.s1{background:var(--step1);box-shadow:none}
   .sig.s2{background:var(--step2);box-shadow:none}
   .sig.s3{background:var(--ink);color:#fff;box-shadow:none}
@@ -252,23 +252,23 @@
     background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px 20px;cursor:pointer;
     text-align:center;transition:border-color .15s,color .15s}
   .sleeve-tabs button span{display:block;font-family:inherit;font-size:12px;color:var(--muted);margin-top:3px}
-  .sleeve-tabs button:hover{border-color:var(--coral);color:var(--ink)}
-  .sleeve-tabs button.on{border-color:var(--coral);color:var(--ink);box-shadow:inset 0 -2px 0 var(--coral)}
+  .sleeve-tabs button:hover{border-color:var(--gold);color:var(--ink)}
+  .sleeve-tabs button.on{border-color:var(--gold);color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
   .note{font-size:13.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--hair);padding-top:20px;margin-top:32px}
 
   .foot{padding:60px 0 78px;border-top:1px solid var(--hair)}
   .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:24px}
   .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
   .foot-links{margin-top:26px}
-  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:2px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
 
   @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){
     .wrap{padding:0 22px}
     .hero{padding:48px 0 40px}
     .band{padding:64px 0}
-    .band:not(.band-blush) + .band:not(.band-blush),
-    .band-blush + .band-blush{padding-top:24px}
+    .band:not(.band-cream) + .band:not(.band-cream),
+    .band-cream + .band-cream{padding-top:24px}
     .nav-links{gap:18px;font-size:10.5px}
     .stats{grid-template-columns:1fr}
     .chart{padding:26px 20px 20px}
@@ -285,7 +285,7 @@
   /* benchmark: same money, three funds (js/benchmark.js) */
   .bench-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 40px}
   .bcard{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:24px 22px}
-  .bcard.lead{border-color:var(--coral);border-width:1.5px;background:var(--blush);box-shadow:none}
+  .bcard.lead{border-color:var(--gold);border-width:1.5px;background:var(--cream);box-shadow:none}
   .bsym{font-family:var(--display);font-size:22px;margin:0 0 2px}
   .bsym span{font-family:var(--body);font-size:12px;letter-spacing:.1em;color:var(--ink2);vertical-align:middle}
   .bnote{font-size:12.5px;color:var(--muted);margin:0 0 16px}
@@ -302,7 +302,7 @@
   .bval.down{color:#B42318}
   @media (max-width:720px){ .bench-cards{grid-template-columns:1fr} }
 
-  /* the title sits on the coral band, edge to edge */
+  /* the title sits on the gold band, edge to edge */
   .hero{background:var(--band);color:var(--ink)}
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}
@@ -404,7 +404,7 @@
       </div>
     </section>
 
-    <section class="band band-blush" style="padding-top:0;background:transparent">
+    <section class="band band-cream" style="padding-top:0;background:transparent">
       <div class="wrap">
         <div class="chart hidden" id="bench-chart-block">
           <h3 id="bench-chart-h">The same money, day by day</h3>
@@ -424,7 +424,7 @@
           <div id="chart0"></div>
           <div class="legend">
             <span><i style="background:var(--k-blue)"></i>Record high</span>
-            <span><i style="background:#3B2326"></i><span id="lg-price">Price</span></span>
+            <span><i style="background:#33211A"></i><span id="lg-price">Price</span></span>
             <span><i class="tri" style="border-bottom-color:var(--k-up)"></i>Baseline &middot; spend 20%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h1)"></i>Dip &middot; 33%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h2)"></i>Deep dip &middot; 67%</span>
@@ -571,7 +571,7 @@
 <script src="../js/live.js?v=23" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
-<script src="../js/chartkit.js?v=7" defer></script>
+<script src="../js/chartkit.js?v=8" defer></script>
 <script src="../js/benchmark.js?v=19" defer></script>
 <script src="../js/progress.js?v=37" defer></script>
 
