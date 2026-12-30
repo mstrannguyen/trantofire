@@ -34,6 +34,26 @@
     return d.toLocaleDateString("en-AU", { month: "short", year: "numeric" });
   }
 
+  /* ---------- dividends ----------
+
+     A dividend belongs to whoever held the shares the day before the
+     ex-dividend date. The US holds back its tax, and the rest joins the fund's
+     own cash on the day it is paid, for the next buy to count with everything
+     else. Like interest it is a RETURN, not a contribution. The broker pays in
+     whole cents, so each figure is rounded to the cent here too. */
+  function cent(v) { return Math.round((v + 1e-9) * 100) / 100; }
+  function today(cfg) {
+    if (cfg.TODAY) return cfg.TODAY;
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function payment(x, held, cfg) {
+    var n = 0;
+    held.forEach(function (h) { if (h.on < x.ex) n = h.shares; });
+    var gross = cent(n * x.per), tax = cent(gross * (isFinite(cfg.DIV_TAX) ? Number(cfg.DIV_TAX) : 0));
+    return { ex: x.ex, paid: x.paid, per: x.per, shares: n, gross: gross, tax: tax, net: cent(gross - tax), into: null };
+  }
+
   /* Walks the months in order, applying the rules month by month. */
   function run(rows, cfg) {
     /* The record high is not stored anywhere. It comes from Yahoo on every
@@ -56,6 +76,13 @@
     var feesPaid = 0;    // cumulative brokerage actually paid
     var mgmtDrag = 0;    // ESTIMATE of the fund's expense ratio, not deducted
     var out      = [];
+
+    var divs     = 0;    // cumulative dividends, after the US tax
+    var held     = [];   // the share count after each buy, with its day
+    var paid     = [];   // every payment so far
+    var asOf     = today(cfg);
+    var due      = (cfg.DIVIDENDS || []).filter(function (x) { return x.paid <= asOf; })
+      .sort(function (a, b) { return a.paid < b.paid ? -1 : 1; });
 
     // Interest on the idle reserve. An Australian saver or offset account
     // accrues daily and pays monthly, so a twelfth of the annual rate each
@@ -83,6 +110,17 @@
       }
       firstMonth = false;
 
+      // the dividends paid since the last buy, up to the day of this one
+      var on = r.date || r.month + "-01", monthDivs = 0, joined = [];
+      while (due.length && due[0].paid <= on) {
+        var got = payment(due.shift(), held, cfg);
+        if (!(got.net > 0)) continue;
+        got.into = r.month;
+        monthDivs += got.net;
+        joined.push(got); paid.push(got);
+      }
+      divs += monthDivs;
+
       // The high-water mark only ever ratchets upward. It normally rises from
       // the prices logged here, but the site only ever sees one price a month
       // and that is the day you bought. If the fund set a record BETWEEN buy
@@ -93,7 +131,7 @@
 
       var drawdown  = (price - high) / high;          // 0 or negative
       var tier      = tierFor(drawdown);
-      var available = reserve + contribution;
+      var available = reserve + contribution + monthDivs;
       var target    = available * tier.pct;
 
       // The rules decide the share count on the tier amount alone, at the same
@@ -174,6 +212,8 @@
         }
       }
 
+      held.push({ on: on, shares: shares });
+
       // A month's row values the shares at the price paid, the same price the
       // cost was worked out from. The logged price, the last close before the
       // order, decides the tier and the share count and nothing else. Valuing
@@ -212,6 +252,9 @@
         rebalance:      reb,             // null in every month but the one
         interest:       monthInterest,   // earned this month
         interestTotal:  interest,        // earned to date
+        dividends:      monthDivs,       // paid since the last buy, after the US tax
+        dividendList:   joined,
+        dividendTotal:  divs,            // the same, to date
         brokerage:      fee + (reb ? reb.fee : 0),   // buy and rebalance both
         brokerageTotal: feesPaid,        // paid to date
         mgmtMonth:      monthMgmt,       // estimated fund fee this month
@@ -228,6 +271,37 @@
       });
     });
 
+    /* What has been paid since the last buy is in the cash today, though no
+       month's row has it yet. It rides on the last row as `late`, for
+       standing(), revalue() and next() to add. The row itself stays as it was
+       on the day of the buy. */
+    var last = out[out.length - 1], late = 0, lateList = [];
+    if (last) {
+      due.forEach(function (x) {
+        var p = payment(x, held, cfg);
+        if (p.net > 0) { late += p.net; lateList.push(p); paid.push(p); }
+      });
+      last.late = late;
+      last.lateList = lateList;
+    }
+    out.payments = paid;
+    return out;
+  }
+
+  /* Where a fund stands today at the last logged price: the last row, with
+     any dividend paid since it in the cash. The pages show this until the live
+     price arrives and revalue() takes over. */
+  function standing(history) {
+    if (!history || !history.length) return null;
+    var last = history[history.length - 1], late = last.late || 0, out = {};
+    for (var k in last) out[k] = last[k];
+    out.reserve   = last.reserve + late;
+    out.portfolio = last.portfolio + late;
+    out.pl        = out.portfolio - last.moneyIn;
+    out.ret       = last.moneyIn ? out.pl / last.moneyIn : 0;
+    out.dividendTotal = last.dividendTotal + late;
+    out.pctEtf    = out.portfolio ? last.etfValue / out.portfolio : 0;
+    out.pctCash   = out.portfolio ? out.reserve / out.portfolio : 0;
     return out;
   }
 
@@ -253,13 +327,14 @@
     // call for at this price
     var monthlyRate = (isFinite(cfg.CASH_RATE) ? Number(cfg.CASH_RATE) : 0) / 12;
     var interest  = last && reserve > 0 ? reserve * monthlyRate : 0;
-    var available = reserve + interest + cfg.CONTRIBUTION;
+    var late      = last ? last.late || 0 : 0;        // dividends paid since the last buy
+    var available = reserve + interest + cfg.CONTRIBUTION + late;
     var target    = available * tier.pct;
     var bought    = Math.floor(target / price);
 
     return {
       price: price, high: high, highKnown: haveHigh, drawdown: drawdown, tier: tier,
-      available: available, interest: interest, target: target, bought: bought,
+      available: available, interest: interest, dividends: late, target: target, bought: bought,
       spend: bought * price
     };
   }
@@ -277,7 +352,7 @@
 
     var last     = history[history.length - 1];
     var shares   = last.shares;
-    var reserve  = last.reserve;          // already includes interest accrued to date
+    var reserve  = last.reserve + (last.late || 0);   // interest to date, and any dividend since the last buy
     var moneyIn  = last.moneyIn;
     var interest = last.interestTotal || 0;
     var feesPaid = last.brokerageTotal || 0;
@@ -308,7 +383,8 @@
       pl:         pl,
       ret:        moneyIn ? pl / moneyIn : 0,
       interestTotal:  interest,
-      plExInterest:   pl - interest,      // gain excluding the cash interest
+      dividendTotal:  (last.dividendTotal || 0) + (last.late || 0),
+      late:           last.late || 0,
       brokerageTotal: feesPaid,
       mgmtTotal:      mgmtDrag,
       costsTotal:     feesPaid + mgmtDrag,
@@ -410,7 +486,7 @@
   }
 
   window.TTF_ENGINE = {
-    run: run, next: next, revalue: revalue, tierFor: tierFor, monthLabel: monthLabel,
+    run: run, next: next, revalue: revalue, standing: standing, tierFor: tierFor, monthLabel: monthLabel,
     TIERS: TIERS, ticks: ticks,
     signedPct: signedPct, signedUsd: signedUsd, signClass: signClass,
     usd: usd, pct: pct, ddPct: ddPct

@@ -164,7 +164,8 @@
       return '<p class="entry-figs-sym">' + esc(x.sym) + "</p>" +
         '<dl class="entry-figs">' + cells.map(function (c) {
           return "<div><dt>" + c[0] + "</dt><dd>" + c[1] + "</dd></div>";
-        }).join("") + "</dl>";
+        }).join("") + "</dl>" +
+        (m.dividends > 0 ? '<p class="entry-note">The cash for this buy had ' + usd(m.dividends, 2) + " of " + esc(x.sym) + " dividends in it, paid since the buy before.</p>" : "");
     }).join("");
   }
 

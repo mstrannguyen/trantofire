@@ -39,6 +39,10 @@
          shares: 6, note: "Order only partly filled" },
 
    ---------------------------------------------------------------------------
+   DIVIDENDS go in their own short list at the very bottom of this file, one
+   line a quarter for both funds.
+
+   ---------------------------------------------------------------------------
    RULES OF THE FILE
 
    - keep the comma at the end of every line
@@ -640,5 +644,32 @@ window.TTF_DATA_SSO = [
   // { month: "2046-05", price: 0.00 },
   // { month: "2046-06", price: 0.00 },
   // { month: "2046-07", price: 0.00 },
+
+];
+
+
+/* ---------------------------------------------------------------------------
+   THE DIVIDENDS.
+
+   One line for each time the funds pay, which is four times a year: late in
+   March, June, September and December. Both funds pay on the same day.
+
+       ex:    the ex-dividend date. The dividend goes to whoever held the
+              shares the day before it
+       paid:  the day it was paid
+       QLD:   dollars a share, before tax, all the decimals
+       SSO:   the same for SSO
+
+   That is all. The site works out how many shares were held, what they were
+   paid, the US tax held back (DIV_TAX in js/config.js), and which month's buy
+   the rest went into. A payment counts from the day it was paid, so a line
+   added early does nothing until then.
+   --------------------------------------------------------------------------- */
+
+window.TTF_DIVIDENDS = [
+
+  { ex: "2026-09-23", paid: "2026-09-29", QLD: 0.02709, SSO: 0.11787 },
+  { ex: "2026-12-23", paid: "2026-12-30", QLD: 0.14029, SSO: 0.21864 },
+  // { ex: "2027-03-00", paid: "2027-03-00", QLD: 0.00000, SSO: 0.00000 },
 
 ];

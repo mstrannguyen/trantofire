@@ -624,7 +624,7 @@
     <span class="orn"></span>
     <p class="eyebrow">The tier ladder</p>
     <h2>How much I deploy, by depth.</h2>
-    <p class="lede">One number decides it: how far the fund has fallen from its record high, the highest price it has traded. That sets the percentage. Each fund is measured against its own high and has its own ladder, so a crash in one does not touch the other's cash. The percentage applies to <strong>all the cash I have available</strong>: last month's reserve, the interest it earned, and this month's US$250. <strong>The price that decides it is the fund's last close before I place the order</strong>, not a month-end figure or an average. That close is in my log, with the price I paid beside it when the two differ, so anyone can check the tier.</p>
+    <p class="lede">One number decides it: how far the fund has fallen from its record high, the highest price it has traded. That sets the percentage. Each fund is measured against its own high and has its own ladder, so a crash in one does not touch the other's cash. The percentage applies to <strong>all the cash I have available</strong>: last month's reserve, the interest it earned, any dividend the fund has paid since, and this month's US$250. <strong>The price that decides it is the fund's last close before I place the order</strong>, not a month-end figure or an average. That close is in my log, with the price I paid beside it when the two differ, so anyone can check the tier.</p>
     <div class="hwm-pair">
       <dl class="hwm"><dt>QLD high-water mark</dt><dd><span data-hwm="QLD">loading</span><small>record high, live from Yahoo Finance</small></dd></dl>
       <dl class="hwm"><dt>SSO high-water mark</dt><dd><span data-hwm="SSO">loading</span><small>record high, live from Yahoo Finance</small></dd></dl>
@@ -693,7 +693,7 @@
 
     <p style="margin-top:34px">In the first three months each buy is small and four fifths of the cash is kept, so by month four there is $488 waiting.</p>
     <p>Then the market falls, and month four spends <strong>$494</strong> in one buy, nearly ten times month one's, at prices 43% below the high. That money was there because the three months before it spent little.</p>
-    <p>Two things this table leaves out, both of which the real log on the Progress page includes: the reserve earns 4% a year while it waits, and every buy costs $3 in brokerage and gets rounded down to whole shares.</p>
+    <p>Three things this table leaves out, all of which the real log on the Progress page includes: the reserve earns 4% a year while it waits, the funds pay a small dividend each quarter, and every buy costs $3 in brokerage and gets rounded down to whole shares.</p>
   </div>
 </section>
 
@@ -870,6 +870,7 @@
       <li><h3>Every trade costs $3</h3><p>That is what my broking app charges to place the trade, not anything the fund charges. The tier decides the share count on its own, and brokerage comes out of the cash afterwards, so the fee never makes the buy smaller. It leaves a little less in the reserve. Over twenty years that is 480 monthly buys across the two funds, $1,440, which the site reports.</p></li>
       <li><h3>Whole shares only</h3><p>Multiply the pile by the tier percentage, then round the purchase down to full shares. Take a baseline month with $500 of cash on hand and a last close of $90: 20% of it is $100, which buys one share at $90. Brokerage of $3 comes out of the cash as well, and the other $407 waits in the reserve.</p></li>
       <li><h3>Fixed in USD, not AUD</h3><p>I contribute US$250 a month to each fund. The amount is steady in the currency the funds trade in, and what it costs me in Australian dollars changes with the exchange rate.</p></li>
+      <li style="grid-column:1/-1"><h3>Dividends go back in</h3><p>QLD and SSO each pay a small dividend in March, June, September and December. The US holds back 15%, and the rest joins that fund's cash on the day it is paid. It gets no purchase of its own, because the $3 brokerage would be more than the dividend while the payments are this small. The next monthly buy counts it with the rest of the cash and spends the tier's share. SSO's dividend stays with SSO and QLD's with QLD. It counts as return, not as a contribution, the same as interest. <a href="../progress/index.html">Every payment is on the Progress page.</a></p></li>
     </ul>
   </div>
 </section>
@@ -892,7 +893,7 @@
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio, including the parts that don't work.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month; the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage and interest, and every figure ignores FX conversion costs, tax and dividends.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month; the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage, interest and dividends, and every figure ignores FX conversion costs and Australian tax.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
@@ -900,7 +901,7 @@
 
 <script src="../js/chartkit.js?v=7" defer></script>
 <script src="../js/dca.js?v=5" defer></script>
-<script src="../js/config.js?v=23" defer></script>
+<script src="../js/config.js?v=24" defer></script>
 <script src="../js/live.js?v=22" defer></script>
 <script src="../js/marks.js?v=4" defer></script>
 <script src="../js/comments.js?v=4" defer></script>

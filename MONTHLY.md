@@ -39,11 +39,22 @@ same file, `TTF_DATA` and `TTF_DATA_SSO`. For each one:
 - the price the tier was measured against
 - the price you were actually filled at, if it differed
 - the date you placed the order
-- the number of shares, only if it differed from what the rules said
+- the number of shares you bought, always. It is checked against the count the
+  site works out, and goes into the line as `shares:` only if the two differ
 - the brokerage, only if it was not $3
 
 If you only bought one of them, say so. A missing month in one fund is fine;
 the two are independent and neither waits for the other.
+
+**In January, April, July and October: the dividends too**
+
+Both funds pay late in March, June, September and December. The line goes in
+`TTF_DIVIDENDS`, at the very bottom of `js/data.js`: the ex-dividend date, the
+day it was paid, and the dollars a share for each fund with all their
+decimals. The broker's app has them, and so does each fund's page on
+stockanalysis.com. Everything else is worked out: the shares held, the US tax,
+what went into the cash and which buy counted it. Check that against what the
+broker paid.
 
 **4. Send the words for the journal**
 

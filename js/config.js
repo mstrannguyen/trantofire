@@ -8,6 +8,10 @@ window.TTF = {
   // 0.04 = 4% a year, accrued monthly. Set to 0 to ignore interest.
   CASH_RATE:  0.04,
 
+  // US tax held back from each dividend before it is paid. 15% is the rate for
+  // an Australian who has filed a W-8BEN. The payments are in js/data.js.
+  DIV_TAX:    0.15,
+
   // Brokerage on each trade, in US dollars. Real money leaving the account, so
   // it comes out of the cash after the tier has set the share count, and it
   // reduces the reserve. Repeated on each fund below so a change there is all
@@ -102,6 +106,10 @@ window.TTF.sleeve = function (sym) {
   var cfg = { CASH_RATE: base.CASH_RATE, BROKERAGE: base.BROKERAGE };
   for (var k in out) cfg[k] = out[k];
   cfg.rows = window[out.data] || [];
+  // this fund's dividends, a share: [{ ex, paid, per }]
+  cfg.DIV_TAX   = base.DIV_TAX;
+  cfg.DIVIDENDS = (window.TTF_DIVIDENDS || []).filter(function (x) { return x && Number(x[sym]) > 0; })
+    .map(function (x) { return { ex: x.ex, paid: x.paid, per: Number(x[sym]) }; });
 
   if (!(cfg.HIGH_WATER_MARK > 0) && window.TTF_LIVE && window.TTF_LIVE.storedHigh) {
     var kept = window.TTF_LIVE.storedHigh(sym);

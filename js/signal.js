@@ -67,7 +67,7 @@
   /* The totals are re-rendered every time a sleeve reports, so the row is
      right after the first one lands and right again after the second. */
   function totals() {
-    var reserve = 0, position = 0, portfolio = 0, moneyIn = 0, cost = 0, interest = 0, any = false;
+    var reserve = 0, position = 0, portfolio = 0, moneyIn = 0, cost = 0, interest = 0, divs = 0, any = false;
     sleeves.forEach(function (sl) {
       var v = state[sl.sym];
       if (!v) return;
@@ -78,6 +78,7 @@
       moneyIn   += v.moneyIn;
       cost      += v.shares * v.avgCost;   // avgCost already carries the brokerage
       interest  += v.interest || 0;
+      divs      += v.dividends || 0;
       // "average cost", as on the Progress page: the $3 is in it, so it is not a price paid
       setText("sg-hold-" + sl.sym, v.shares + " share" + (v.shares === 1 ? "" : "s") +
         ", average cost " + usd(v.avgCost, 2) + " \u00b7 " + usd(v.reserve) + " in reserve");
@@ -97,19 +98,21 @@
        Money invested is what has actually been spent on shares. Money in is
        every dollar contributed, most of which is still cash while the ladder
        sits on baseline. The gains differ only by the interest the reserve has
-       earned, which counts as return rather than as money in, so the two
-       figures are equal until the first month of interest lands.
+       earned and the dividends the funds have paid, which count as return
+       rather than as money in.
 
        A percentage with no denominator on the page cannot be checked, so each
        card prints its own underneath. */
     /* Both gains to the cent, and the second built from the first plus the
-       interest, so "+$34.90 on shares" and "+$47.87, including $12.97 interest"
-       add up exactly as printed. */
+       interest and the dividends, so they add up exactly as printed. */
     var c2 = function (v) { return Math.round((v || 0) * 100) / 100; };
-    var gainShares = c2(position - cost), gainAll = gainShares + c2(interest);
+    var gainShares = c2(position - cost), gainAll = gainShares + c2(interest) + c2(divs);
+    var extra = [];
+    if (c2(interest) > 0) extra.push(usd(interest, 2) + " interest");
+    if (c2(divs) > 0) extra.push(usd(divs, 2) + " in dividends");
     paintReturn(retFunds, "sg-return-funds-sub", gainShares, cost, "spent on shares.");
     paintReturn(ret,      "sg-return-sub",       gainAll, moneyIn,
-      "in" + (c2(interest) > 0 ? ", including " + usd(interest, 2) + " interest" : "") +
+      "in" + (extra.length ? ", including " + extra.join(" and ") : "") +
       ", with " + usd(reserve) + " still in cash.");
   }
 
@@ -129,10 +132,12 @@
       setText("sg-deploy-" + sl.sym, "\u2014");
       setText("sg-deploy-sub-" + sl.sym, "Waiting on the record high from Yahoo Finance.");
     }
+    var now = E.standing(sl.hist);          // with any dividend paid since the last buy
     state[sl.sym] = {
-      reserve: last.reserve, etfValue: last.portfolio - last.reserve,
-      portfolio: last.portfolio, moneyIn: last.moneyIn,
-      shares: last.shares, avgCost: last.avgCost, interest: last.interestTotal || 0
+      reserve: now.reserve, etfValue: now.etfValue,
+      portfolio: now.portfolio, moneyIn: now.moneyIn,
+      shares: now.shares, avgCost: now.avgCost, interest: now.interestTotal || 0,
+      dividends: now.dividendTotal || 0
     };
   });
   totals();
@@ -178,7 +183,7 @@
           state[sl.sym] = {
             reserve: r.reserve, etfValue: r.etfValue, portfolio: r.portfolio,
             moneyIn: r.moneyIn, shares: r.shares, avgCost: r.avgCost,
-            interest: r.interestTotal || 0
+            interest: r.interestTotal || 0, dividends: r.dividendTotal || 0
           };
           totals();
         }

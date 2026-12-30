@@ -426,25 +426,34 @@
      on them. Without both on the same line the page shows two profits for one
      fund and says nothing about why. Percentages are rounded once and the sign
      taken from the rounded figure, so nothing prints as minus zero. */
-  /* Profit to the cent, built from its two parts: the gain on the shares and
-     the interest on the cash, each rounded to the cent and then added. Rounded
+  /* Profit to the cent, built from its parts: the gain on the shares, the
+     interest on the cash and the dividends, each rounded to the cent and then added. Rounded
      to whole dollars, a $26.43 gain and $6.47 of interest showed as $26 and $6
      beside a total of $33, which a reader adding them up would not get. */
   function cents(v) { return Math.round((v || 0) * 100) / 100; }
-  function plShown(etfValue, cost, interest) { return cents(etfValue - cost) + cents(interest); }
+  function plShown(etfValue, cost, interest, divs) { return cents(etfValue - cost) + cents(interest) + cents(divs); }
 
   /* What the note under the log promises: the fund-fee estimate and the
      interest, for whichever fund or funds are on screen. */
-  function paintCosts(mgmt, interest) {
+  function paintCosts(mgmt, interest, divs) {
     var el = $("srcnote-figs");
     if (!el) return;
     el.textContent = "So far: fund management fees, already inside the prices above, have cost an estimated " +
-      usd(mgmt || 0, 2) + ", and interest on the cash reserve has added " + usd(interest || 0, 2) + ".";
+      usd(mgmt || 0, 2) + ", interest on the cash reserve has added " + usd(interest || 0, 2) +
+      ", and dividends have added " + usd(divs || 0, 2) + " after the US tax.";
   }
 
-  function plLine(moneyIn, pl, interest, etfValue, cost) {
+  /* "including $12.97 interest and $0.86 in dividends", or whichever there is. */
+  function extras(interest, divs) {
+    var l = [];
+    if (cents(interest) > 0) l.push(usd(interest, 2) + " interest");
+    if (cents(divs) > 0) l.push(usd(divs, 2) + " in dividends");
+    return l.length ? ", including " + l.join(" and ") : "";
+  }
+
+  function plLine(moneyIn, pl, interest, etfValue, cost, divs) {
     var first = E.signedPct(moneyIn ? pl / moneyIn : 0) + " on money in";
-    if (cents(interest) > 0) first += ", including " + usd(interest, 2) + " interest";
+    first += extras(interest, divs);
     if (!(cost > 0)) return first;
     return first + " \u00b7 " + E.signedPct((etfValue - cost) / cost) + " on money invested";
   }
@@ -499,6 +508,50 @@
     if (wrap) wrap.classList.toggle("hidden", known.length === 0);
   }
 
+  /* ---------- the dividends ----------
+
+     One line per payment, newest first: what the shares held were paid, what
+     the US kept, what went into the cash and which buy counted it. */
+  function divNote(d) {
+    return d.dividends > 0 ? '<br><span class="sub-note">' + usd(d.dividends, 2) + " of it dividends</span>" : "";
+  }
+  function day(iso) {
+    var p = String(iso).split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function paintDivs(runs) {
+    var box = $("divs"), body = $("div-rows");
+    if (!box || !body) return;
+    var list = [];
+    runs.forEach(function (r) {
+      (r.hist.payments || []).forEach(function (p) { list.push({ sym: r.sym, p: p }); });
+    });
+    box.classList.toggle("hidden", !list.length);
+    if (!list.length) return;
+    list.sort(function (a, b) { return a.p.paid === b.p.paid ? (a.sym < b.sym ? -1 : 1) : a.p.paid < b.p.paid ? 1 : -1; });
+
+    var gross = 0, tax = 0, net = 0, wait = 0;
+    body.innerHTML = list.map(function (x) {
+      var p = x.p;
+      gross += p.gross; tax += p.tax; net += p.net; if (!p.into) wait += p.net;
+      return "<tr>" +
+        '<td class="mth">' + x.sym + '<br><span class="sub-note">' + day(p.paid) + "</span></td>" +
+        "<td>$" + p.per.toFixed(4) + '<br><span class="sub-note">\u00d7 ' + p.shares + " share" + (p.shares === 1 ? "" : "s") + "</span></td>" +
+        "<td>" + usd(p.gross, 2) + "</td>" +
+        "<td>" + (p.tax > 0 ? "\u2212" : "") + usd(p.tax, 2) + "</td>" +
+        "<td>" + usd(p.net, 2) + "</td>" +
+        "<td>" + (p.into ? E.monthLabel(p.into) + " buy" : "next buy") + "</td></tr>";
+    }).join("");
+    $("div-total").innerHTML = "<tr><td>Total</td><td></td><td>" + usd(gross, 2) + "</td><td>" + (cents(tax) > 0 ? "\u2212" : "") + usd(tax, 2) +
+      "</td><td>" + usd(net, 2) + "</td><td></td></tr>";
+
+    var who = runs.length > 1 ? "The two funds have" : runs[0].sym + " has";
+    $("div-line").textContent = who + " paid " + usd(gross, 2) + " so far. The US kept " + usd(tax, 2) + " of it, and the other " + usd(net, 2) +
+      " went back into the plan" + (cents(wait) > 0
+        ? (cents(net - wait) > 0 ? ": " + usd(net - wait, 2) + " has been counted in a monthly buy and " + usd(wait, 2) + " is in the cash for the next one." : ", in the cash for the next buy.")
+        : ", all of it counted in a monthly buy.");
+  }
+
   /* The drawdown and tier columns depend on the record high, which arrives
      from the network after the first paint. The table is rebuilt rather than
      patched in place so both layers go through the same code. */
@@ -517,7 +570,7 @@
           ? '<td><span class="sig s' + d.tier.n + '">' + d.tier.label + "</span></td>"
           : "<td>\u2014</td>") +
         "<td>" + pct(d.deployPct, 0) + "</td>" +
-        "<td>" + usd(d.available) + "</td>" +
+        "<td>" + usd(d.available) + divNote(d) + "</td>" +
         "<td>" + usd(d.spent) + "</td>" +
         "<td>" + d.bought + (d.deviated ? '<span class="dev" title="The rules said ' + d.ruleBought + '">\u2260</span>' : "") + "</td>" +
         "<td>" + d.shares + "</td>" +
@@ -577,23 +630,25 @@
 
     paintTier(last);
 
-    $("s-value").firstChild.nodeValue = usd(last.portfolio);
+    // today's standing: the last buy, and any dividend paid since
+    var now = E.standing(history);
+    $("s-value").firstChild.nodeValue = usd(now.portfolio);
     $("s-in").firstChild.nodeValue    = usd(last.moneyIn);
     var plEl = $("s-pl");
-    var shownL = plShown(last.etfValue, last.shares * last.avgCost, last.interestTotal);
+    var shownL = plShown(last.etfValue, last.shares * last.avgCost, last.interestTotal, now.dividendTotal);
     plEl.firstChild.nodeValue = E.signedUsd(shownL, 2);
     plEl.className = E.signClass(shownL, 2);
-    paintCosts(last.mgmtTotal, last.interestTotal);
-    $("s-pl-sub").textContent = plLine(last.moneyIn, last.pl, last.interestTotal,
-                                       last.etfValue, last.shares * last.avgCost);
+    paintCosts(last.mgmtTotal, last.interestTotal, now.dividendTotal);
+    $("s-pl-sub").textContent = plLine(last.moneyIn, now.pl, last.interestTotal,
+                                       last.etfValue, last.shares * last.avgCost, now.dividendTotal);
     $("s-dd").firstChild.nodeValue    = last.highKnown ? ddPct(last.drawdown) : "\u2014";
     $("s-dd-sub").textContent         = last.highKnown
       ? "high-water mark " + usd(last.high, 2)
       : "waiting on the record high from Yahoo Finance";
     $("s-sh").firstChild.nodeValue    = last.shares.toLocaleString("en-US");
     $("s-avg").firstChild.nodeValue   = usd(last.avgCost, 2);
-    $("s-cash").firstChild.nodeValue  = usd(last.reserve);
-    $("s-alloc").firstChild.nodeValue = Math.round(last.pctEtf * 100) + "% / " + Math.round(last.pctCash * 100) + "%";
+    $("s-cash").firstChild.nodeValue  = usd(now.reserve);
+    $("s-alloc").firstChild.nodeValue = Math.round(now.pctEtf * 100) + "% / " + Math.round(now.pctCash * 100) + "%";
     var allocSub = $("s-alloc-sub");
     if (allocSub) allocSub.textContent = "fund / cash \u00b7 never rebalanced";
 
@@ -622,6 +677,7 @@
     drawValueChart($("chart1"), history, sleeve.sym);
 
     $("rows").innerHTML = logRows(history);
+    paintDivs([{ sym: sleeve.sym, hist: history }]);
     paintTally(history, sleeve.sym);
 
     show("data");
@@ -675,6 +731,7 @@
           paintTier(hist[hist.length - 1]);
           paintLatest(hist[hist.length - 1], sleeve.sym);
           $("rows").innerHTML = logRows(hist);
+          paintDivs([{ sym: sleeve.sym, hist: hist }]);
           paintTally(hist, sleeve.sym);
         }
 
@@ -696,12 +753,12 @@
         // only the "what is it worth now" figures move; the log stays as bought
         $("s-value").firstChild.nodeValue = usd(r.portfolio);
         var plEl = $("s-pl");
-        var shownR = plShown(r.etfValue, r.shares * r.avgCost, r.interestTotal);
+        var shownR = plShown(r.etfValue, r.shares * r.avgCost, r.interestTotal, r.dividendTotal);
         plEl.firstChild.nodeValue = E.signedUsd(shownR, 2);
         plEl.className = E.signClass(shownR, 2);
-        paintCosts(r.mgmtTotal, r.interestTotal);
+        paintCosts(r.mgmtTotal, r.interestTotal, r.dividendTotal);
         $("s-pl-sub").textContent = plLine(r.moneyIn, r.pl, r.interestTotal,
-                                           r.etfValue, r.shares * r.avgCost);
+                                           r.etfValue, r.shares * r.avgCost, r.dividendTotal);
         /* The cards here are valued at the live price, so the pill is the tier
            at that price too. Left on the last buy's tier it could sit beside a
            drawdown from a different rung. */
@@ -728,7 +785,7 @@
             "<td>\u2014</td><td>\u2014</td><td>\u2014</td>" +
             "<td>" + r.shares + "</td>" +
             "<td>" + usd(r.avgCost, 2) + "</td>" +
-            "<td>" + usd(r.reserve) + "</td>" +
+            "<td>" + usd(r.reserve) + (r.late > 0 ? '<br><span class="sub-note">' + usd(r.late, 2) + " of it a new dividend</span>" : "") + "</td>" +
             "<td>" + usd(r.portfolio) + "</td>" +
             "<td>" + usd(r.moneyIn) + "</td>" +
             '<td class="' + E.signClass(r.ret, 1, true) + '">' + E.signedPct(r.ret) + "</td>";
@@ -799,26 +856,27 @@
        invested" figures disagreed. Same fix here: once live prices are in,
        the last point carries them. Money in, cost and reserve do not move with
        the market, so only the two values change. */
-    if (merged.length && runs.some(function (r) { return r.live; })) {
+    if (merged.length) {
       var lastM = {}, src = merged[merged.length - 1];
       for (var key in src) lastM[key] = src[key];
       lastM.etfValue = 0; lastM.portfolio = 0;
       runs.forEach(function (r) {
-        var v = r.live || r.hist[r.hist.length - 1];
+        var v = r.live || E.standing(r.hist);
         lastM.etfValue  += v.etfValue;
         lastM.portfolio += v.portfolio;
       });
       merged[merged.length - 1] = lastM;
     }
-    var value = 0, moneyIn = 0, reserve = 0, etfValue = 0, interest = 0, cost = 0;
+    var value = 0, moneyIn = 0, reserve = 0, etfValue = 0, interest = 0, divs = 0, cost = 0;
 
     runs.forEach(function (r) {
-      var v = r.live || r.hist[r.hist.length - 1];
+      var v = r.live || E.standing(r.hist);
       value    += v.portfolio;
       moneyIn  += v.moneyIn;
       reserve  += v.reserve;
       etfValue += v.etfValue;
       interest += v.interestTotal || 0;
+      divs     += v.dividendTotal || 0;
       cost     += (v.shares || 0) * (v.avgCost || 0);
     });
 
@@ -836,11 +894,12 @@
     var plEl = $("s-pl");
     var mgmt = 0;
     runs.forEach(function (r) { var v = r.live || r.hist[r.hist.length - 1]; mgmt += v.mgmtTotal || 0; });
-    var shownB = plShown(etfValue, cost, interest);
+    var shownB = plShown(etfValue, cost, interest, divs);
     plEl.firstChild.nodeValue = E.signedUsd(shownB, 2);
     plEl.className = E.signClass(shownB, 2);
-    paintCosts(mgmt, interest);
-    $("s-pl-sub").textContent = plLine(moneyIn, pl, interest, etfValue, cost);
+    paintCosts(mgmt, interest, divs);
+    paintDivs(runs.map(function (r) { return { sym: r.sl.sym, hist: r.hist }; }));
+    $("s-pl-sub").textContent = plLine(moneyIn, pl, interest, etfValue, cost, divs);
 
     $("s-cash").firstChild.nodeValue = usd(reserve);
     $("s-cash-sub").textContent = "both reserves";
@@ -986,7 +1045,7 @@
           ? '<td><span class="sig s' + d.tier.n + '">' + d.tier.label + "</span></td>"
           : "<td>\u2014</td>") +
         "<td>" + pct(d.tier.pct, 0) + "</td>" +
-        "<td>" + usd(d.available) + "</td>" +
+        "<td>" + usd(d.available) + divNote(d) + "</td>" +
         "<td>" + usd(d.spent) + "</td>" +
         "<td>" + d.bought + "</td>" +
         "<td>" + d.shares + "</td>" +
@@ -1009,12 +1068,23 @@
   var sleeves = (cfg.SLEEVES || []).map(function (s) { return cfg.sleeve(s.sym); })
                   .filter(function (s) { return s; });
 
+  /* Both rewrites the small print under five of the tiles. A fund's own tab
+     puts the page's wording back, or it goes on saying "across 2 funds". */
+  var SUBS = {};
+  ["value", "in", "cash", "sh", "avg"].forEach(function (k) {
+    var e = $("s-" + k + "-sub");
+    if (e) SUBS[k] = e.textContent;
+  });
+  function ownSubs() {
+    for (var k in SUBS) $("s-" + k + "-sub").textContent = SUBS[k];
+  }
+
   function draw(which) {
     hide("empty");
     if (which === "BOTH") renderBoth(sleeves);
     else {
       var one = sleeves.filter(function (s) { return s.sym === which; })[0];
-      if (one) renderSleeve(one);
+      if (one) { ownSubs(); renderSleeve(one); }
     }
     /* Each fund gets its own comparison, against the pair named in its sleeve:
        QLD against QQQ and TQQQ, SSO against VOO and UPRO. There is nothing

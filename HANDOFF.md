@@ -45,6 +45,16 @@ one. Anything else you read in an old file or an old chat is superseded.
   first; the fee comes out of the cash afterwards
 - **Cash reserve earns 4% a year**, accrued monthly, counted as return not as
   money in
+- **Dividends** (from 30 Dec 2026): each payment, after the 15% the US holds
+  back (`DIV_TAX`), joins that fund's own reserve on the day it is paid and the
+  next buy counts it. A return, not money in, as interest is. The payments are
+  `TTF_DIVIDENDS` in `js/data.js`, dollars a share; `run()` works out the shares
+  held the day before the ex-date, to the cent, and hands back every payment as
+  `history.payments`. One paid since the last buy rides on the last row as
+  `late`: `standing()`, `revalue()` and `next()` add it, and the row stays as it
+  was on the day of the buy. Shown in Progress's Dividends section, its log, the
+  totals there and on Home, the Journal's figures, and in words on Home and
+  Strategy. The comparisons (`benchmark.js`) stay at prices alone on every line
 - Management fees are reported, never deducted — an ETF accrues them inside
   its own price, so subtracting would double-count
 - **The price that decides the tier and the share count is the last close
