@@ -802,8 +802,9 @@ upload it to the chat, get the two files back, commit.
   the "(rebuilt)" in the read-out and the cautions in the third paragraph,
   and keep the rebuild's formula the same as `js/dca.js`. A problem with
   UPRO's or TQQQ's history may only ever cost a teal line, never the charts
-- **The orange look (31 Dec 2026, the owner's pick: "F", an orange like the
-  horse's).** Before it that night: pale gold, and the coral look of 25 Dec.
+- **The light orange look (31 Dec 2026, the owner's pick: "E", a soft orange
+  from the horse's sun).** Before it that night: a deeper orange (`#FFCB85`),
+  pale gold, and the coral look of 25 Dec.
   Every page has the same block at the top of its `<style>`: `--page`,
   `--cream`, `--head`, `--band`, `--title`, `--line`, `--btn`, `--btn-deep`,
   `--step1`, `--step2`, `--glint`, `--ink`, `--ink2`, `--muted`, `--hair`,
@@ -814,11 +815,11 @@ upload it to the chat, get the two files back, commit.
   - **There is one red, `#E11D48`**: a heading's words (`--title`), the buttons
     (`--btn`) and a loss (`--loss`). The owner, the same night: "the red texts
     across the website should be that same red"
-  - A page's title sits on an orange band, edge to edge (`.hero`; on Home the
+  - A page's title sits on a light orange band, edge to edge (`.hero`; on Home the
     band is `.masthead`, the horse and the name). The page is a warm white
-  - **The band can't go darker than `#FFCB85`.** The red title is 3.16:1 on it,
-    and the horse's sun starts to fade into it. On the two orange rungs of the
-    ladder the heading is `--ink`, because the red is under 3:1 on the deeper one
+  - **Keep `--band` and `--step2` light enough for the red.** The red heading is
+    3.6:1 on the band and 3.1:1 on the Deep dip box, and 3:1 is the floor for
+    big words. A deeper orange also hides the horse's sun
   - **Orange is never the colour of words on a light ground.** There the words
     are ink and the orange is a line under or beside them. A loss always has
     its minus sign, because a heading is the same red
@@ -829,7 +830,8 @@ upload it to the chat, get the two files back, commit.
   - Every word on every page was measured at 4.5:1 or better on its own ground
     (3:1 from 24px up). The charts' `--k-*` colours did not change
   - He turned down: a sky, yellow, teal and coral version ("too much"), a
-    pale blue band, the coral, a dark red heading, and pale gold
+    pale blue band, the coral, a dark red heading, pale gold, and the
+    deeper orange
 - Site copy must not use the word **"sleeve"**. It reads as AI jargon. Say
   "fund", "the two funds", "the Nasdaq side"
 - **Chart colours (20 Nov 2026).** Every chart uses one set. They are CSS
