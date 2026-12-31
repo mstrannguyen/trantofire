@@ -35,8 +35,9 @@ one. Anything else you read in an old file or an old chat is superseded.
   a month in each fund from August to December 2026, which bought 25 QLD and 26
   SSO, then US$250 from January 2027, to make room for other strategies. The log
   counts US$250 from August, so it shows 7 of each. December's journal entry
-  says so with the amounts (`added:`), and a line under the log on Progress says
-  so without them. Keep both, and don't name the other strategies anywhere
+  says so with the amounts (`added:`) and that he bought more QLD on 1 December,
+  after the fall (12, against 5 in November). A line under the log on Progress
+  says so without the amounts. Keep both, and don't name the other strategies anywhere
 - Each runs its own reserve and its own record high. Nothing is shared
 - Deploy % of ALL available cash (prior reserve + this month's contribution),
   by drawdown from the record high:

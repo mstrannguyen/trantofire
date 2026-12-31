@@ -109,7 +109,7 @@ window.TTF_JOURNAL = [
     added: {
       date: "31 December",
       body: [
-        "I've scaled this down to make room for other strategies that I don't cover on this blog. From August to December I put US$800 a month into each fund. From January it's US$250.",
+        "I've scaled this down to make room for other strategies that I don't cover on this blog. From August to December I put US$800 a month into each fund, and that includes buying more QLD on 1 December, after the fall. From January it's US$250, with the same rules.",
         "This site only follows SSO and QLD, so nothing here shows how the other strategies are going.",
         "The log now counts US$250 a month from August, so it shows 7 shares of each fund. I own 25 QLD and 26 SSO, all bought on the same days at the same prices."
       ]
