@@ -257,7 +257,8 @@
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}
   .hero a{text-decoration-color:currentColor}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
+  .nav-links{flex-wrap:wrap;row-gap:8px}
+  @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
   .hero .lede{text-wrap:balance}      /* no single word left on the last line */
 </style>
 </head>
@@ -271,6 +272,7 @@
       <a href="../about/index.html" aria-current="page">My Story</a>
       <a href="../strategy/index.html">The Strategy</a>
       <a href="../progress/index.html">Progress</a>
+      <a href="../performance/index.html">Performance</a>
       <a href="../updates/index.html">Journal</a>
     </div>
   </div>
@@ -501,6 +503,6 @@
 
 <script src="../js/chartkit.js?v=9" defer></script>
 <script src="../js/house.js?v=2" defer></script>
-<script src="../js/comments.js?v=5" defer></script>
+<script src="../js/comments.js?v=6" defer></script>
 </body>
 </html>

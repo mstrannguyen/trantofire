@@ -309,7 +309,8 @@
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}
   .hero a{text-decoration-color:currentColor}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
+  .nav-links{flex-wrap:wrap;row-gap:8px}
+  @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
 </style>
 </head>
 <body>
@@ -322,6 +323,7 @@
       <a href="../about/index.html">My Story</a>
       <a href="../strategy/index.html">The Strategy</a>
       <a href="../progress/index.html" aria-current="page">Progress</a>
+      <a href="../performance/index.html">Performance</a>
       <a href="../updates/index.html">Journal</a>
     </div>
   </div>
@@ -574,13 +576,13 @@
 <script src="../js/config.js?v=25" defer></script>
 <script src="../js/data.js?v=23" defer></script>
 <script src="../js/engine.js?v=17" defer></script>
-<script src="../js/live.js?v=24" defer></script>
+<script src="../js/live.js?v=25" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
 <script src="../js/chartkit.js?v=9" defer></script>
 <script src="../js/benchmark.js?v=19" defer></script>
 <script src="../js/progress.js?v=39" defer></script>
 
-<script src="../js/comments.js?v=5" defer></script>
+<script src="../js/comments.js?v=6" defer></script>
 </body>
 </html>

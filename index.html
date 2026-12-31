@@ -246,7 +246,8 @@
   .risk-list p{margin:0;font-size:16px;line-height:1.7;color:#BDB7AE}
 
   /* doors */
-  .doors{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:920px;margin:56px auto 0}
+  .doors{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;max-width:1060px;margin:56px auto 0}
+  .door:nth-child(-n+2){grid-column:span 3} .door:nth-child(n+3){grid-column:span 2}
   .door{
     background:#fff;border:1px solid var(--hair);border-radius:18px;padding:40px 34px;
     text-decoration:none;color:var(--ink);display:block;transition:.28s ease;
@@ -269,7 +270,7 @@
     .strip-grid div:nth-child(3),.strip-grid div:nth-child(4){border-top:1px solid var(--hair)}
     .split{grid-template-columns:1fr;gap:18px}
     .grid2,.risk-list{grid-template-columns:1fr;gap:0}
-    .doors{grid-template-columns:1fr}
+    .doors{grid-template-columns:1fr} .door:nth-child(n){grid-column:auto}
   }
   @media (max-width:640px){
     .wrap{padding:0 22px}
@@ -497,7 +498,8 @@
   .masthead-tag{color:var(--ink)}
   .masthead::after{display:none}
   .hero-in{padding-top:58px}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
+  .nav-links{flex-wrap:wrap;row-gap:8px}
+  @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
 </style>
 </head>
 <body>
@@ -510,6 +512,7 @@
       <a href="about/index.html">My Story</a>
       <a href="strategy/index.html">The Strategy</a>
       <a href="progress/index.html">Progress</a>
+      <a href="performance/index.html">Performance</a>
       <a href="updates/index.html">Journal</a>
     </div>
   </div>
@@ -537,7 +540,7 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">What I buy</p>
-    <h2 style="text-wrap:balance">The five funds and why I buy them.</h2>
+    <h2>Five funds, every month.</h2>
     <p class="lede">I started in August 2026 with SSO and QLD by themselves. From January 2027 I also buy SCHD, GDE and DBMF. SSO and QLD still get most of the money, because they're there for growth. The other three are there so the whole lot doesn't fall as far. I buy every month and I don't rebalance. The cash I haven't spent yet sits in SGOV.</p>
   </div>
 
@@ -546,7 +549,86 @@
       <span class="ix-read" id="mx-pie-read">US$800 a month, split five ways</span>
       <div class="cmp-chart in-chart" id="mx-pie"></div>
     </figure>
+  </div>
+</section>
 
+<section class="signal-band">
+  <div class="wrap">
+    <p class="eyebrow center" style="margin-bottom:26px">The signal right now</p>
+    <div class="sig-grid sig-grid-2up">
+
+      <div class="sig-card act" id="sg-act-QLD">
+        <dt>QLD · 2× Nasdaq-100</dt>
+        <dd id="sg-deploy-QLD">—</dd>
+        <p class="sub" id="sg-deploy-sub-QLD">Spend this much of the cash I have.</p>
+        <p class="sub hold" id="sg-hold-QLD">Nothing held yet.</p>
+      </div>
+
+      <div class="sig-card act" id="sg-act-SSO">
+        <dt>SSO · 2× S&amp;P 500</dt>
+        <dd id="sg-deploy-SSO">—</dd>
+        <p class="sub" id="sg-deploy-sub-SSO">Spend this much of the cash I have.</p>
+        <p class="sub hold" id="sg-hold-SSO">Nothing held yet.</p>
+      </div>
+
+    </div>
+    <div class="sig-grid sig-grid-2">
+      <div class="sig-card act" id="sg-act-SCHD">
+        <dt>SCHD · Dividend shares</dt>
+        <dd id="sg-deploy-SCHD">US$100</dd>
+        <p class="sub" id="sg-deploy-sub-SCHD">Every month</p>
+        <p class="sub hold" id="sg-hold-SCHD">First buy in January 2027.</p>
+      </div>
+      <div class="sig-card act" id="sg-act-GDE">
+        <dt>GDE · Gold + shares</dt>
+        <dd id="sg-deploy-GDE">US$100</dd>
+        <p class="sub" id="sg-deploy-sub-GDE">Every month</p>
+        <p class="sub hold" id="sg-hold-GDE">First buy in January 2027.</p>
+      </div>
+      <div class="sig-card act" id="sg-act-DBMF">
+        <dt>DBMF · Managed futures</dt>
+        <dd id="sg-deploy-DBMF">US$100</dd>
+        <p class="sub" id="sg-deploy-sub-DBMF">Every month</p>
+        <p class="sub hold" id="sg-hold-DBMF">First buy in January 2027.</p>
+      </div>
+    </div>
+    <p class="eyebrow center" id="sg-summary-h" hidden style="margin:52px 0 26px">Portfolio overview</p>
+    <div class="sig-grid sig-grid-2 sig-grid-2up" id="sg-summary" hidden>
+      <div class="sig-card sig-card-return">
+        <dt>Return on money invested</dt>
+        <dd id="sg-return-funds" class="sg-return">—</dd>
+        <p class="sub" id="sg-return-funds-sub">Waiting on the first buy.</p>
+      </div>
+      <div class="sig-card sig-card-return">
+        <dt>Return on money in, cash included</dt>
+        <dd id="sg-return" class="sg-return">—</dd>
+        <p class="sub" id="sg-return-sub">Waiting on the first buy.</p>
+      </div>
+    </div>
+    <div class="sig-grid sig-grid-2 sig-grid-2up" id="sg-summary-2" hidden>
+      <div class="sig-card">
+        <dt>Portfolio value</dt>
+        <dd id="sg-portfolio">—</dd>
+        <p class="sub" id="sg-portfolio-sub">The funds plus the cash.</p>
+      </div>
+      <div class="sig-card">
+        <dt>Cash waiting in SGOV</dt>
+        <dd id="sg-reserve">—</dd>
+        <p class="sub">A fund of US Treasury bills. It holds SSO's and QLD's cash until a buy needs it.</p>
+      </div>
+    </div>
+    <p class="sig-foot"><span id="sg-live"></span> Return on money invested only looks at what I've spent on shares, brokerage included. Return on money in looks at everything I've put in, including the cash I haven't spent yet, and it counts the interest and dividends too. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
+  </div>
+</section>
+
+<section class="band" id="fund-why">
+  <div class="wrap narrow center">
+    <span class="orn"></span>
+    <p class="eyebrow">The five funds</p>
+    <h2>Why I buy each one.</h2>
+  </div>
+
+  <div class="wrap">
     <div class="jobs">
       <div class="job">
         <p class="k">Growth</p>
@@ -652,75 +734,6 @@
     <p style="margin-top:40px">SCHD, GDE and DBMF don't use SGOV. All of their US$100 goes in every month. How the cash moves in and out, with an example, is <a href="strategy/index.html#sgov">on the Strategy page</a>.</p>
     <p>I tested the five together on prices since June 2019. They fell less than SSO and QLD alone and made less money too. The chart and the figures are <a href="strategy/index.html#five">on the Strategy page</a>.</p>
     <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GDE's are its published yearly returns, and its two falls are PortfoliosLab's. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
-  </div>
-</section>
-
-<section class="signal-band">
-  <div class="wrap">
-    <p class="eyebrow center" style="margin-bottom:26px">The signal right now</p>
-    <div class="sig-grid sig-grid-2up">
-
-      <div class="sig-card act" id="sg-act-QLD">
-        <dt>QLD · 2× Nasdaq-100</dt>
-        <dd id="sg-deploy-QLD">—</dd>
-        <p class="sub" id="sg-deploy-sub-QLD">Spend this much of the cash I have.</p>
-        <p class="sub hold" id="sg-hold-QLD">Nothing held yet.</p>
-      </div>
-
-      <div class="sig-card act" id="sg-act-SSO">
-        <dt>SSO · 2× S&amp;P 500</dt>
-        <dd id="sg-deploy-SSO">—</dd>
-        <p class="sub" id="sg-deploy-sub-SSO">Spend this much of the cash I have.</p>
-        <p class="sub hold" id="sg-hold-SSO">Nothing held yet.</p>
-      </div>
-
-    </div>
-    <div class="sig-grid sig-grid-2">
-      <div class="sig-card act" id="sg-act-SCHD">
-        <dt>SCHD · Dividend shares</dt>
-        <dd id="sg-deploy-SCHD">US$100</dd>
-        <p class="sub" id="sg-deploy-sub-SCHD">Every month</p>
-        <p class="sub hold" id="sg-hold-SCHD">First buy in January 2027.</p>
-      </div>
-      <div class="sig-card act" id="sg-act-GDE">
-        <dt>GDE · Gold + shares</dt>
-        <dd id="sg-deploy-GDE">US$100</dd>
-        <p class="sub" id="sg-deploy-sub-GDE">Every month</p>
-        <p class="sub hold" id="sg-hold-GDE">First buy in January 2027.</p>
-      </div>
-      <div class="sig-card act" id="sg-act-DBMF">
-        <dt>DBMF · Managed futures</dt>
-        <dd id="sg-deploy-DBMF">US$100</dd>
-        <p class="sub" id="sg-deploy-sub-DBMF">Every month</p>
-        <p class="sub hold" id="sg-hold-DBMF">First buy in January 2027.</p>
-      </div>
-    </div>
-    <p class="eyebrow center" id="sg-summary-h" hidden style="margin:52px 0 26px">Portfolio overview</p>
-    <div class="sig-grid sig-grid-2 sig-grid-2up" id="sg-summary" hidden>
-      <div class="sig-card sig-card-return">
-        <dt>Return on money invested</dt>
-        <dd id="sg-return-funds" class="sg-return">—</dd>
-        <p class="sub" id="sg-return-funds-sub">Waiting on the first buy.</p>
-      </div>
-      <div class="sig-card sig-card-return">
-        <dt>Return on money in, cash included</dt>
-        <dd id="sg-return" class="sg-return">—</dd>
-        <p class="sub" id="sg-return-sub">Waiting on the first buy.</p>
-      </div>
-    </div>
-    <div class="sig-grid sig-grid-2 sig-grid-2up" id="sg-summary-2" hidden>
-      <div class="sig-card">
-        <dt>Portfolio value</dt>
-        <dd id="sg-portfolio">—</dd>
-        <p class="sub" id="sg-portfolio-sub">The funds plus the cash.</p>
-      </div>
-      <div class="sig-card">
-        <dt>Cash waiting in SGOV</dt>
-        <dd id="sg-reserve">—</dd>
-        <p class="sub">A fund of US Treasury bills. It holds SSO's and QLD's cash until a buy needs it.</p>
-      </div>
-    </div>
-    <p class="sig-foot"><span id="sg-live"></span> Return on money invested only looks at what I've spent on shares, brokerage included. Return on money in looks at everything I've put in, including the cash I haven't spent yet, and it counts the interest and dividends too. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
   </div>
 </section>
 
@@ -998,7 +1011,7 @@
 
     <p style="margin-top:34px">If you'd put money in once, at the end of 2021, it would have taken 29 months to get back to level. US$10,000 was US$3,936 a year later and US$10,011 at the end of May 2024. The monthly buyer put in US$7,250 over those months and ended up with shares worth US$11,652, which is 61% more than they paid. That's because every purchase after the first was made below the starting price. The US$250 of January 2023 bought 14.3 shares, where the first US$250 had bought 5.6. Their average price came to US$27.73 a share, in a fund that ended at US$44.56.</p>
     <p>The ladder used the same US$7,250 but changed how much it spent each month. It spent US$50 of the first US$250 and kept the rest. As QLD fell it spent a bigger share of its cash, and twice, in October 2022 and January 2023, it spent all of it. Its average price was US$26.17 a share. It finished with US$11,018 in shares and US$778 in reserve, US$145 more than the monthly buyer.</p>
-    <p>That's a small gain, and it only shows up because I started at a high, which is when holding cash helps. The reserve never gets very big. Near the high, spending a fifth of the cash each month, it levels off at about four months of contributions. If the fund goes up instead, that waiting cash costs you. Start both again at the end of 2022 and run them to the end of 2025, and each puts in US$9,000. The monthly buyer finishes with US$16,420 and the ladder with US$15,640, which is 4.7% less. Both times, most of the result came from buying every month. I explain why I still hold a reserve <a href="strategy/index.html#why">on the Strategy page</a>.</p>
+    <p>That's a small gain, and it only shows up because I started at a high, which is when holding cash helps. The reserve never gets very big. Near the high, spending a fifth of the cash each month, it levels off at about four months of contributions. If the fund goes up instead, that waiting cash costs you. Start both again at the end of 2022 and run them to the end of 2025, and each puts in US$9,000. The monthly buyer finishes with US$16,420 and the ladder with US$15,640, which is 4.7% less. Both times, most of the result came from buying every month.</p>
     <p class="cmp-note">QLD's month-end closes are from Digrin's price history. They agree with ChartRow's year-end prices, and with Yahoo Finance on the twelve month-ends I checked. Prices are on today's share count. QLD split two for one in November 2025, so in 2022 a share traded at twice these figures. Each buy is sized and filled at the last close before the first trading day of the month. The ladder measures that close against the highest price QLD had traded, which was on 22 November 2021. Month-end closes cannot show that day, so I worked it out from QQQ's high: US$47.26. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. QLD is the one charted because it fell further than SSO. This is a sum on past prices. It isn't a forecast or advice.</p>
   </div>
 
@@ -1032,7 +1045,7 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">Where to start</p>
-    <h2>Four pages to read next.</h2>
+    <h2>Five pages to read next.</h2>
   </div>
   <div class="wrap">
     <div class="doors">
@@ -1050,6 +1063,11 @@
         <div class="k">The numbers</div>
         <h3>Progress</h3>
         <p>Every month since August 2026: the price, how far it was below the high, what I bought, the dividends, the cash and the return so far.</p>
+      </a>
+      <a class="door" href="performance/index.html">
+        <div class="k">The results</div>
+        <h3>Performance</h3>
+        <p>What each fund has made or lost, month by month, beside the same money in the S&amp;P 500, and where the money is now.</p>
       </a>
       <a class="door" href="updates/index.html">
         <div class="k">The diary</div>
@@ -1090,7 +1108,7 @@
 <script src="js/config.js?v=25" defer></script>
 <script src="js/data.js?v=23" defer></script>
 <script src="js/engine.js?v=17" defer></script>
-<script src="js/live.js?v=24" defer></script>
+<script src="js/live.js?v=25" defer></script>
 <script src="js/funds.js?v=2" defer></script>
 <script src="js/signal.js?v=17" defer></script>
 <script src="js/marks.js?v=4" defer></script>
@@ -1102,6 +1120,6 @@
 <script src="js/since.js?v=13" defer></script>
 <script src="js/mix.js?v=1" defer></script>
 <script src="js/years.js?v=2" defer></script>
-<script src="js/comments.js?v=5" defer></script>
+<script src="js/comments.js?v=6" defer></script>
 </body>
 </html>

@@ -45,8 +45,10 @@ DBMF 100 no rebalance") there are five funds and US$800 a month. Until December
 - SCHD, GDE and DBMF have no tiers, no reserve in SGOV and no record high on the
   page. `EVERY: true` in `js/config.js` marks them. The engine spends all the
   cash the fund has on whole shares and leaves room for the $3
-- Home's first section after the opening, `#funds`, groups them by job, with "Why
-  it works" and "The cost" under each. The owner asked for that split and those
+- Home's first section after the opening, `#funds`, is the pie. The cards that
+  group the funds by job, with "Why it works" and "The cost" under each, are in
+  `#fund-why`, after the signal and the overview (moved there 1 Jan 2027, the
+  owner). The owner asked for that split and those
   two headings. GDE is never called a hedge or protection: it is 90% in shares
 - See "The five together" below for the test, its figures and its method
 
@@ -239,6 +241,7 @@ happened and what it did to the position, not just a column of prices.
 - `js/progress.js` — Progress page: a tab for each fund and All, charts, log
   table. SCHD, GDE and DBMF show no tier, no fall from the high and no price
   chart. Their tabs say when the first buy is until one is logged
+- `js/performance.js` — Performance page. See "The Performance page" below
 - `js/benchmark.js` — per-fund comparison. QLD against QQQ and TQQQ, SSO
   against VOO and UPRO, driven by each sleeve's `bench` pair. Cards show
   today; a daily chart under them plots the fund against its 1x fund only
@@ -322,11 +325,12 @@ step that drag-and-drop deploys skip. The proxy needs no build.
 
 ### Pages
 
-Home, My Story, Strategy, Progress, Journal, Privacy. The menu runs in that
-order on every page (31 Dec 2026, the owner), so people meet him before the
-rules, and Home ends with the same four pages in the same order.
+Home, My Story, Strategy, Progress, Performance, Journal, Privacy. The menu runs
+in that order on every page (31 Dec 2026, the owner), so people meet him before
+the rules, and Home ends with the same five pages in the same order.
+Performance came in between Progress and Journal on 1 Jan 2027 (the owner).
 
-Home runs: The five funds and why I buy them (1 Jan 2027), the signal now, the overview, the four facts in a strip, The two
+Home runs: Five funds, every month (the pie), the signal now, the overview, Why I buy each one (the cards), the four facts in a strip, The two
 indexes, The family of funds, How it works (the two ideas, the ladder, both
 of them in QLD's fall of 2022, then the ladder on both funds every month
 since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), Where to
@@ -360,7 +364,7 @@ page, Where to start cream. Take a section out or put one in and
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
 Strategy runs: The five funds, The five together (both 1 Jan 2027), The intention, Optimal leverage (Cooper), The tier ladder,
-Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What
+Worked example, Dollar-cost averaging, Lifecycle investing, What
 this experiment leaves out, How this could go wrong, Comments.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
@@ -567,9 +571,49 @@ and why they are diversified, top companies in the world."
   The two disagree about TSMC, Tesla, Broadcom and Anthropic, so the table gives
   no order and no value
 
+## The Performance page (added 1 Jan 2027)
+
+The owner asked for it "for only the public portfolio", between Progress and
+Journal. Three parts: five tiles over a table of what is held; every fund's
+return by month, quarter or financial year in coloured cells, beside the same
+money in the S&P 500, the worst fall and the most he was down; and a ring with
+where the money is, by fund or by what it's in.
+
+- **Nothing to update by hand.** It reads the log in `js/data.js` and Yahoo's
+  prices. A new month adds its own row
+- **One sum with Progress and Home.** A fund is worth its shares at the live
+  price plus its cash (`E.revalue`), and the last day of the walk is set to
+  that. So the total here, "return on money in, cash included" on Home and the
+  All tab on Progress must always be the same figure. If they differ it's a bug
+- **A return is** the gain or loss over what was there at the start plus what
+  went in. In dollars a column adds up to its total, because each cell is
+  rounded on the running total. The percentages don't multiply up to the total,
+  because money goes in every month
+- **The worst fall** leaves new money out, as on Strategy. **Most I was down** is
+  the furthest the value was under the money put in by then
+- **The S&P 500 column** is the same money into VOO on the same days, at the
+  close with dividends put back in (`total` in `daily()`), in fractions, with no
+  brokerage. Progress's comparison leaves dividends out on both sides, so its
+  VOO figures are not meant to match these
+- **No Australian dollar profit here.** Progress has it, with the line that says
+  how much of it is the exchange rate. On its own, beside a loss in US dollars,
+  it reads as a mistake. A$ is given only for what went in and what it's worth
+- **A cell says "not bought yet"** where a fund hasn't started. `FIRST_BUY`
+  in the script is the words shown until a fund's first line is logged
+- **More than 12 months**: the months view shows the last 12 with a button for
+  the rest. Quarters and financial years show everything
+- **It needs every fund's daily history back to its first buy.** The daily routes
+  in `_redirects` ask for five years, so from August 2031 they must ask for more
+  or the table says it can't be worked out. The tiles carry on either way
+- **Checked by** a separate script that shares no code with the page, on the
+  real log, on the log with January 2027 filled in, and on a made-up log of 41
+  months with a skipped month, dividends and all five funds: 1,420 figures, none
+  different. The page was also loaded with VOO and the exchange rate missing, and
+  with nothing from Yahoo at all
+
 ## Dollar-cost averaging (Strategy, added 22 Nov 2026)
 
-A section between the worked example and "Why not just buy every month": what
+A section after the worked example: what
 dollar-cost averaging is, and what it did in the hardest case there is. Two
 charts of TQQQ from the Nasdaq-100's high on 27 Mar 2000 to the end of 2025:
 $10,000 put in that day and nothing after, and the same $10,000 followed by
@@ -663,9 +707,10 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
   $55.63, $60.40, $63.50, $65.21, $69.24 and $76.70)
 - **What moves together**: the two captions under the chart names (the script
   rewrites them and they must read the same before it runs), the table, the
-  three paragraphs after it, and Strategy's "Why not just buy every month",
-  whose table prints both runs ($145 ahead, $780 or 4.7% behind) and links here. Home links
-  the other way to `strategy/index.html#why`
+  three paragraphs after it. Strategy had a section, "Why not just buy every
+  month", that set the two runs side by side ($145 ahead, $780 or 4.7% behind),
+  with "What this requires of me" and the Waterloo paper under it. The owner had
+  the whole section taken off on 1 Jan 2027. Don't put any of it back
 - **Colours**: teal is the fund here (31 Dec 2026, the owner's choice; it was
   orange, and still is on the charts that set it beside other funds), blue the
   record high, and the rung colours are the tier colours. The bars under "Dollar-cost averaging" are ink
@@ -848,9 +893,8 @@ anchor is `#since-2006`.
   the monthly amount spent every month. The owner had them taken out the same day (29 Nov
   2026). Do not put them back. The comparison in this block is with SPY and
   QQQ, and with UPRO and TQQQ by the same ladder. The charts of 2022 above
-  it, and "Why not just buy every month" on
-  Strategy, still set plain monthly buying of QLD beside the ladder, and
-  were left as they are
+  it still set plain monthly buying of QLD beside the ladder, and were left as
+  they are
 - **Checked by** working every figure out a second time, separately, from
   daily prices. All of them matched. The block was also loaded with one feed
   missing, to see the line that replaces the charts. For the 3x lines (6 Dec
@@ -929,11 +973,9 @@ upload it to the chat, get the two files back, commit.
       The privacy page has a section saying they come from Google; take it out
       when this is done
 - [ ] Email signup section is commented out in `index.html`. Needs a provider
-- [ ] **The menu is too wide for a small phone** (found 22 Nov 2026, not
-      changed). In the site's own typefaces the five links need 384px. On a
-      375px phone the page slides 9px sideways and on a 360px phone 24px, and
-      "The Strategy" and "My Story" break onto two lines at any phone width.
-      A smaller gap and letter-spacing under 400px would fix it, on every page
+- [x] The menu wraps onto a second line when it doesn't fit, with a smaller gap
+      and letter-spacing up to 640px (1 Jan 2027, with the sixth link). Checked
+      at 320, 360, 390, 412, 430 and 600px: nothing slides sideways
 
 ---
 
@@ -972,7 +1014,7 @@ upload it to the chat, get the two files back, commit.
   Every page has the same block at the top of its `<style>`: `--page`,
   `--cream`, `--head`, `--band`, `--title`, `--line`, `--btn`, `--btn-deep`,
   `--step1`, `--step2`, `--glint`, `--ink`, `--ink2`, `--muted`, `--hair`,
-  `--wash`. Change one and change all six pages. The words on the charts are
+  `--wash`. Change one and change all seven pages. The words on the charts are
   in `js/chartkit.js` (`CK.K.ink`, `greyText`, `axis`), the two drawings on
   Strategy have their words' colours written in, and `og-image.png` has the
   horse on `--cream`.
@@ -1126,7 +1168,7 @@ sentences on Home, Strategy, My Story, Progress and Privacy were rewritten
 the way he would say them, and the most mechanical lines of the Journal's
 five entries with them. No figure, date, source or rule changed. New copy
 has to pass the same list.
-- Em-dashes in prose. Currently zero across all six pages. Keep it there.
+- Em-dashes in prose. Currently zero across all seven pages. Keep it there.
 
 **Say the plain thing and stop.** "TQQQ has consistently outperformed it
 historically" beats adding "and that is what decided me". The reader draws

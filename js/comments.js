@@ -19,6 +19,7 @@
        home            the home page
        strategy        the Strategy page
        progress        the Progress page
+       performance     the Performance page
        my-story        the My Story page
        journal-2026-08 one per journal entry, set in js/journal-render.js
 

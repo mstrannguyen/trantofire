@@ -309,7 +309,8 @@
   .hero .eyebrow{color:var(--ink)}
   .hero .lede{color:var(--ink)}
   .hero a{text-decoration-color:currentColor}
-  @media (max-width:400px){ .nav-links{flex-wrap:wrap;gap:8px 9px;letter-spacing:.07em} }
+  .nav-links{flex-wrap:wrap;row-gap:8px}
+  @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
 
   .rung .lab,.rung .num small{opacity:.92}
   .r2 .lab,.r2 .rung-note,.r2 .num small{color:var(--ink);opacity:1}
@@ -394,6 +395,7 @@
       <a href="../about/index.html">My Story</a>
       <a href="../strategy/index.html" aria-current="page">The Strategy</a>
       <a href="../progress/index.html">Progress</a>
+      <a href="../performance/index.html">Performance</a>
       <a href="../updates/index.html">Journal</a>
     </div>
   </div>
@@ -423,7 +425,7 @@
     <span class="orn"></span>
     <p class="eyebrow">The five funds</p>
     <h2>What I buy each month.</h2>
-    <p class="lede">I started in August 2026 with SSO and QLD by themselves. SCHD, GDE and DBMF join them in January 2027, to make the falls smaller. What each one holds, why it works and what it costs is <a href="../index.html#funds">on the Home page</a>.</p>
+    <p class="lede">I started in August 2026 with SSO and QLD by themselves. SCHD, GDE and DBMF join them in January 2027, to make the falls smaller. What each one holds, why it works and what it costs is <a href="../index.html#fund-why">on the Home page</a>.</p>
   </div>
   <div class="wrap narrow">
     <div class="table-scroll">
@@ -960,46 +962,7 @@
 </section>
 
 
-<section class="band" id="why">
-  <div class="wrap narrow center">
-    <span class="orn"></span>
-    <p class="eyebrow">Why not just buy every month</p>
-    <h2>It depends when you start.</h2>
-    <p class="lede">You could skip the tiers and buy the same amount every month. It's simpler, and for most people it's the better choice. Holding cash back only pays off if prices fall after I start, and nobody knows whether they will.</p>
-    <p class="lede">I ran both ways on QLD, once from near the high and once from near the low.</p>
-  </div>
-
-  <div class="wrap narrow">
-    <div class="table-scroll">
-      <table class="money">
-        <caption>US$250 a month into QLD, and what it was worth at the end, in US dollars. One way spends all US$250 every month. The other follows my tiers: a fifth of the cash near the high, and more as the fund falls.</caption>
-        <thead><tr><th>When it started</th><th>Put in</th><th>The same amount every month</th><th>Holding cash for the falls</th></tr></thead>
-        <tbody>
-          <tr><td class="band-name">Near the high<br><span class="sub">Jan 2022 to May 2024</span></td><td>$7,250</td><td>$11,652</td><td class="total">$11,797</td></tr>
-          <tr><td class="band-name">Near the low<br><span class="sub">Jan 2023 to Dec 2025</span></td><td>$9,000</td><td class="total">$16,420</td><td>$15,640</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin-top:34px">From near the high, holding cash finished US$145 ahead, because it bought more while QLD was falling. From near the low it finished US$780 behind, because QLD mostly went up while some of the cash sat there. So whether it helps comes down to when you start, and you can't know that in advance.</p>
-    <p>My reserve never gets very big. Near the high it levels off at about four months of contributions, so in both runs most of the result came from buying every month. The working is <a href="../index.html#fall-2022">on the Home page</a>.</p>
-    <p>I started in August 2026, with the Nasdaq off its record high and the S&amp;P close to its own. That wasn't a clear low or a clear peak. I keep the reserve so I don't have to guess which it was.</p>
-
-    <p style="margin-top:34px">The other reason is that it gives me something to do in a crash. If I bought the same amount every month, all I could do is sit through it. With some cash set aside I can use the fall to buy more, and I think that will make it easier to keep going for twenty years.</p>
-    <div class="clarify" style="margin-top:34px">
-      <p class="clarify-h">What this requires of me</p>
-      <p>None of this works unless I put the money in every month and spend the reserve when the rules say to, including the months when I won't want to. Holding cash only helps if I <strong>buy during the falls</strong>. If I skip months in a crash, or hold the cash until things calm down, all I have is what I bought before it started.</p>
-      <p>A 2026 paper from the University of Waterloo found much the same thing in a different way. Forsyth, van Staden and Li tested leveraged funds on a century of market data. They rebuilt it back to 1926, because the funds only date from 2006 and their real record covers an unusually good period. They found these funds do well when you keep adjusting how much you hold, and badly when you buy and then leave them. They also found it matters which index you pick. A leveraged fund on a broad market is very different from one on a narrow, volatile sector, and most of the bad outcomes come from the second kind.</p>
-      <p>Picking the fund is easy. Putting money in during the worst months is the hard part, and that's what I'm testing here.</p>
-    </div>
-
-    <p class="src-note" style="margin-top:30px">Both runs use QLD's month-end closes. Fractions of a share are allowed, and dividends, interest on the reserve, brokerage, currency and tax are left out. This is a sum on past prices. It isn't a forecast or advice. The Waterloo paper is Forsyth, van Staden and Li, <a href="https://cs.uwaterloo.ca/~paforsyt/letf_explanation.pdf">Making Leveraged Exchange-Traded Funds Work for your Portfolio</a>, March 2026.</p>
-  </div>
-</section>
-
-
-
-<section class="band band-cream" id="lifecycle">
+<section class="band" id="lifecycle">
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">Lifecycle investing</p>
@@ -1019,7 +982,7 @@
   </div>
 </section>
 
-<section class="band" id="other">
+<section class="band band-cream" id="other">
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">Other ways to do this</p>
@@ -1098,9 +1061,9 @@
 <script src="../js/chartkit.js?v=9" defer></script>
 <script src="../js/dca.js?v=6" defer></script>
 <script src="../js/config.js?v=25" defer></script>
-<script src="../js/live.js?v=24" defer></script>
+<script src="../js/live.js?v=25" defer></script>
 <script src="../js/mix.js?v=1" defer></script>
 <script src="../js/marks.js?v=4" defer></script>
-<script src="../js/comments.js?v=5" defer></script>
+<script src="../js/comments.js?v=6" defer></script>
 </body>
 </html>

@@ -308,8 +308,10 @@
     var quote  = result.indicators && result.indicators.quote && result.indicators.quote[0];
     var closes = (quote && quote.close) || [];
     var his    = (quote && quote.high)  || [];
+    var adj    = result.indicators && result.indicators.adjclose && result.indicators.adjclose[0];
+    var adjArr = (adj && adj.adjclose) || [];
 
-    var days = {}, highs = {}, dates = [], n = 0;
+    var days = {}, highs = {}, total = {}, dates = [], n = 0;
     for (var i = 0; i < stamps.length; i++) {
       var v = closes[i];
       if (typeof v !== "number" || !isFinite(v) || v <= 0) continue;
@@ -317,6 +319,9 @@
       days[k] = v;
       var h = his[i];
       highs[k] = (typeof h === "number" && isFinite(h) && h >= v) ? h : v;
+      // the close with dividends put back in, for the S&P 500 on Performance
+      var t = adjArr[i];
+      total[k] = (typeof t === "number" && isFinite(t) && t > 0) ? t : v;
       dates.push(k);
       n++;
     }
@@ -330,7 +335,7 @@
       var dk = dates[j], hp = highs[dates[j - 1]], hn = highs[dates[j + 1]];
       if (highs[dk] > hp * 1.5 && highs[dk] > hn * 1.5) highs[dk] = days[dk];
     }
-    return { days: days, highs: highs, dates: dates };
+    return { days: days, highs: highs, total: total, dates: dates };
   }
 
   /* Resolves to null on any failure. Callers fall back to monthly closes. */

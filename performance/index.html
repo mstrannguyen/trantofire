@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance | Tran to Fire</title>
+<link rel="canonical" href="https://trantofire.au/performance/">
+<link rel="icon" href="../favicon.png">
+<meta name="description" content="What each of my five funds has made or lost since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
+<meta property="og:title" content="Performance | Tran to Fire">
+<meta property="og:description" content="What each of my five funds has made or lost since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
+<meta property="og:site_name" content="Tran to Fire">
+<meta name="twitter:title" content="Performance | Tran to Fire">
+<meta name="twitter:description" content="What each of my five funds has made or lost since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
+<meta property="og:image" content="https://trantofire.au/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* The site's colours. The same block on every page. --line is for rules,
+       marks and buttons, never for small words on a light ground: those are
+       --ink, --ink2 or --muted, each 4.5:1 or better on every ground it
+       sits on. White words sit on --btn. */
+    --page:#FFFEFB;       /* the page, a warm white */
+    --cream:#FFF5E6;      /* a section's band, a quiet panel */
+    --head:#FFF5E6;       /* a table's heading row */
+    --band:#FFDCA6;       /* the band a page's title sits on */
+    --title:#E11D48;      /* a heading's words, on the light grounds */
+    --line:#F08A24;      /* rules, a tile's top edge, the line under a link */
+    --btn:#E11D48;        /* a button, a label */
+    --btn-deep:#BE123C;   /* a button under the pointer */
+    --step1:#FFDCA6;      /* the tiers after Baseline: Dip */
+    --step2:#FFC98A;      /* Deep dip */
+    --glint:#FFC58A;      /* small words on a dark panel */
+    --ink:#33211A;        /* words, and the dark panels */
+    --ink2:#574238;       /* longer text, labels */
+    --muted:#735D51;      /* notes */
+    --hair:rgba(124,60,22,.18);
+    --wash:rgba(240,138,36,.10);
+    --gain:#047857;       /* a gain, wherever one is printed or drawn */
+    --loss:#E11D48;       /* a loss, the same */
+
+    /* Chart colours. The same block on every page with a chart; what each
+       one is for is in js/chartkit.js. -t is the step for words. */
+    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
+    --k-orange:#F2641A; --k-orange-t:#C2410C;
+    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
+    --k-up:#047857;     --k-up-t:#047857;
+    --k-h1:#CD8200;     --k-h1-t:#B45309;
+    --k-h2:#D75500;     --k-h2-t:#C2410C;
+    --k-h3:#E11D48;     --k-h3-t:#E11D48;
+    --k-red:#E11D48;    --k-red-t:#E11D48;
+    --display:"Cormorant Garamond",Georgia,serif;
+    --body:"EB Garamond",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.75;font-variant-numeric:lining-nums tabular-nums}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .wrap-wide{max-width:min(1560px, 96vw);margin:0 auto;padding:0 24px}
+  @media (max-width:900px){ .wrap-wide{padding:0 16px} }
+
+  .narrow{max-width:720px;margin-left:auto;margin-right:auto}
+  .center{text-align:center}
+
+  h1,h2,h3{color:var(--title);font-family:var(--display);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.005em}
+  h1{font-size:clamp(42px,6.6vw,80px);font-weight:300}
+  h2{font-size:clamp(29px,4.1vw,46px);font-weight:300;margin:0 0 22px}
+  h3{font-size:24px;margin-bottom:10px}
+  p{margin:0 0 22px}
+  em{font-family:var(--display);font-style:italic;font-size:1.08em}
+  strong{font-weight:600}
+  a{color:var(--ink);text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
+  .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.72;color:var(--ink2)}
+  .center .lede{text-align:left}
+  .hero .lede,.comments .lede{text-align:center}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+  .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--line)}
+
+  .nav{border-bottom:1px solid var(--hair)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
+  .mark{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+  .mark span{margin-left:-10px}
+  .mk{width:56px;height:42px;flex:0 0 56px;display:block}
+  .foot-mark{display:inline-flex;align-items:center;gap:10px}
+  .foot-mark .mk{width:48px;height:36px;flex:0 0 48px}
+  .nav-links{display:flex;gap:30px;font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .nav-links a{text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:3px}
+  .nav-links a:hover,.nav-links a[aria-current]{opacity:1;border-bottom:2px solid var(--line)}
+
+  .hero{padding:80px 0 64px;position:relative}
+  .hero-in{position:relative}
+  .hero h1{max-width:16ch;margin:0 auto}
+  .hero .lede{max-width:58ch;margin:28px auto 0}
+
+  .band{padding:88px 0}
+  /* Section rhythm. One value everywhere: 88px above and below on desktop,
+     64px on a phone. Two sections of the SAME background sitting next to each
+     other used to add both paddings together and leave a void with nothing in
+     it, so the second one drops most of its top padding. Sections that change
+     background keep the full pair, because the colour edge is what the space
+     is separating. */
+  .band:not(.band-cream) + .band:not(.band-cream),
+  .band-cream + .band-cream{padding-top:32px}
+
+  .band-cream{background:var(--cream)}
+
+  /* headline stats */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px}
+  .stat{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px 18px;text-align:center;box-shadow:inset 0 5px 0 var(--line)}
+  .stat dt{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .stat dd{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1}
+  .stat dd small{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted);margin-top:9px;letter-spacing:.01em;line-height:1.5}
+  .pos{color:var(--gain)}
+  .neg{color:var(--loss)}
+
+  /* Tables. The same look on every page of the site: a pale heading band with
+     dark words and a coloured rule under it, white rows on a rounded panel, and
+     the first column in the darker ink. A gain or a loss printed as a figure
+     is --gain or --loss, as everywhere else, and a weight heavier here. */
+
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:30px;border:1px solid var(--hair);border-radius:18px;background:#fff}
+  /* The tier a month landed on. The four step darker as the fall deepens, in
+     the same four colours as the tier cards on Home and the tier named at the
+     top of this page. */
+  .sig{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .sig.s1{background:var(--step1);box-shadow:none}
+  .sig.s2{background:var(--step2);box-shadow:none}
+  .sig.s3{background:var(--ink);color:#fff;box-shadow:none}
+
+
+  .note{font-size:13.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--hair);padding-top:20px;margin-top:32px}
+
+  .foot{padding:60px 0 78px;border-top:1px solid var(--hair)}
+  .foot-mark{font-family:var(--display);font-size:23px;letter-spacing:.06em;margin-bottom:24px}
+  .foot p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:74ch;margin:0 0 16px}
+  .foot-links{margin-top:26px}
+  .foot-links a{color:var(--ink2);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
+
+  @media (max-width:1000px){ .stats{grid-template-columns:repeat(6,1fr)} .stat{grid-column:span 2} .stat:nth-child(-n+2){grid-column:span 3} }
+  @media (max-width:640px){
+    .wrap{padding:0 22px}
+    .hero{padding:48px 0 40px}
+    .band{padding:64px 0}
+    .band:not(.band-cream) + .band:not(.band-cream),
+    .band-cream + .band-cream{padding-top:24px}
+    .nav-links{gap:18px;font-size:10.5px}
+    .stats{grid-template-columns:1fr 1fr;gap:12px} .stat:nth-child(n){grid-column:auto} .stat:nth-child(5){grid-column:1/-1}
+    .stat{padding:20px 12px}
+  }
+
+  /* comments (FastComments, see js/comments.js) */
+  .comments{padding:64px 0 80px;border-top:1px solid var(--hair);background:var(--page)}
+  .comments h2{font-size:clamp(24px,3.4vw,34px);font-weight:300;margin:0 0 16px}
+  .comments .lede{max-width:50ch;margin:0 auto 38px}
+  .fc-slot{max-width:760px;margin:0 auto;min-height:60px}
+  .fc-note{font-size:14px;color:var(--muted);text-align:center;margin:0}
+
+  /* the title sits on the band, edge to edge */
+  .hero{background:var(--band);color:var(--ink)}
+  .hero .eyebrow{color:var(--ink)}
+  .hero .lede{color:var(--ink)}
+  .hero a{text-decoration-color:currentColor}
+  .nav-links{flex-wrap:wrap;row-gap:8px}
+  @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
+
+  /* what is held, a row for each fund. On a phone each row is a card */
+  .tbl{border:1px solid var(--hair);border-radius:18px;background:#fff;overflow:hidden;margin-top:26px}
+  table.own{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+  table.own th{background:var(--head);color:var(--ink);text-align:right;font-size:13.5px;font-weight:600;letter-spacing:.03em;line-height:1.35;vertical-align:bottom;padding:14px 14px 12px;border-bottom:3px solid var(--line)}
+  table.own td{text-align:right;padding:14px;border-bottom:1px solid var(--hair);line-height:1.4;vertical-align:top;white-space:nowrap}
+  table.own th:first-child,table.own td:first-child{text-align:left;padding-left:24px}
+  table.own th:last-child,table.own td:last-child{padding-right:24px}
+  table.own tbody tr:last-child td{border-bottom:0}
+  table.own small,table.pf small{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+  table.own td.f{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2;color:var(--ink)}
+  table.own td.f small{font-family:var(--body);font-weight:400;margin-top:3px;white-space:normal}
+  table.own .pos,table.own .neg{font-weight:600}
+  table.own .pos small,table.own .neg small{color:inherit;font-weight:400}
+  table.own .sig{display:inline-block;margin-bottom:3px}
+  table.own tfoot td{background:var(--wash);font-weight:600;border-top:2px solid var(--line);border-bottom:0}
+  @media (max-width:820px){
+    #holdings thead{display:none}
+    #holdings,#holdings tbody,#holdings tr{display:block}
+    #holdings tr{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:18px 20px 16px;border-bottom:1px solid var(--hair)}
+    #holdings tr:last-child{border-bottom:0}
+    #holdings td,#holdings td:first-child,#holdings td:last-child{border:0;padding:7px 0;text-align:left;white-space:normal}
+    #holdings td.f{grid-column:1/-1;padding-bottom:4px}
+    #holdings tr.un td:nth-child(2),#holdings tr.un td:nth-child(5),#holdings tr.un td:nth-child(6),#holdings tr.un td:nth-child(7){display:none}
+    #holdings td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--ink2);font-weight:400}
+  }
+
+  /* the switches over the table and over the ring */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:#fff}
+  .seg button{font-family:var(--body);font-size:15.5px;color:var(--ink);background:none;border:0;border-left:1px solid var(--line);padding:9px 20px;cursor:pointer;line-height:1.3}
+  .seg button:first-child{border-left:0}
+  .seg button:hover{background:var(--cream)}
+  .seg button[aria-pressed="true"]{background:var(--band);font-weight:600}
+  .seg button:focus-visible{outline-offset:-4px;border-radius:100px}
+  .more{font-family:var(--body);font-size:15px;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--line);padding:0 0 2px;cursor:pointer}
+  @media (max-width:420px){ .seg button{padding:9px 13px;font-size:14.5px} }
+
+  /* each fund, period by period. The first column stays put when it scrolls */
+  .tbl-wrap{margin-top:24px}
+  table.pf{width:100%;min-width:1060px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:15.5px;font-variant-numeric:tabular-nums}
+  table.pf th{background:var(--head);text-align:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.3;vertical-align:bottom;padding:14px 5px 11px;border-bottom:3px solid var(--line)}
+  table.pf th:first-child{width:132px} table.pf th:nth-last-child(-n+3){width:112px}
+  table.pf td{text-align:center;padding:9px 6px;line-height:1.3;border:1.5px solid #fff;border-radius:9px;white-space:nowrap}
+  table.pf th:first-child,table.pf td:first-child{text-align:left;padding-left:18px;position:sticky;left:0;z-index:1}
+  table.pf td:first-child{background:#fff;font-weight:600;border-radius:0}
+  table.pf td:first-child small{font-weight:400}
+  table.pf td small{font-size:11.5px;color:inherit;opacity:.9;white-space:normal}
+  table.pf td.b{font-weight:600} table.pf td.b small{font-weight:400}
+  table.pf td.put{background:var(--cream)}
+  table.pf tfoot td{border-top:2px solid var(--line);border-radius:0}
+  table.pf tfoot td:first-child{background:#fff}
+  .pf .u2,.heat-key .u2{background:var(--gain);color:#fff} .pf .u1,.heat-key .u1{background:#A7E3D3;color:#0B3F35}
+  .pf .z0,.heat-key .z0{background:#F1F1EE;color:#47423F}
+  .pf .d1,.heat-key .d1{background:#FBC0CB;color:#6B0F25} .pf .d2,.heat-key .d2{background:var(--loss);color:#fff}
+  .pf .nb,.heat-key .nb{background:#fff;color:var(--muted);box-shadow:inset 0 0 0 1px var(--hair)} .pf .nb{font-size:12px}
+  .pf .l1{background:#FFF0E0} .pf .l2{background:#FFDCB8} .pf .l3{background:#FFBF85} .pf .l4{background:#F79A4B}
+  .heat-key{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:13.5px;color:var(--ink2);margin:18px 0 0}
+  .heat-key span{white-space:nowrap}
+  .heat-key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+  .swipe{display:none;font-size:13.5px;color:var(--muted);margin:14px 0 -10px;text-align:center}
+  @media (max-width:1090px){ .swipe{display:block} }
+  @media (max-width:640px){ table.pf th:first-child,table.pf td:first-child{padding-left:12px} table.pf th:first-child{width:104px} }
+
+  /* where the money is */
+  .where{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start;margin-top:26px}
+  .ring{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:24px 18px 20px;text-align:center}
+  .ring svg{width:100%;height:auto;display:block;overflow:visible}
+  .ring .read{display:block;font-size:15px;color:var(--ink2);min-height:1.7em}
+  .ring-key{font-size:13.5px;color:var(--ink2);margin:14px 0 0}
+  .ring-key i{display:inline-block;width:15px;height:15px;border-radius:4px;margin:0 7px 0 0;vertical-align:-2px;background:var(--ink2)}
+  .ring-key span + span{margin-left:20px}
+  .ring-key i.st{background:repeating-linear-gradient(135deg,var(--ink2) 0 2.5px,#fff 2.5px 5px);box-shadow:inset 0 0 0 1px var(--hair)}
+  .where .tbl{margin-top:0}
+  table.own td.f i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:1px}
+  @media (max-width:900px){ .where{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .where table.own{font-size:15px} .where table.own th,.where table.own td{padding-left:7px;padding-right:7px} .where table.own th:first-child,.where table.own td:first-child{padding-left:16px} .where table.own th:last-child,.where table.own td:last-child{padding-right:16px} }
+  #held h2,#periods h2{margin-bottom:10px}
+  .under{font-size:16px;line-height:1.6;color:var(--ink2);margin:0 auto 22px;max-width:62ch}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="../index.html"><img class="mk" src="../mark.png" alt="" width="56" height="42">Tran to Fire<span>.</span></a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../about/index.html">My Story</a>
+      <a href="../strategy/index.html">The Strategy</a>
+      <a href="../progress/index.html">Progress</a>
+      <a href="../performance/index.html" aria-current="page">Performance</a>
+      <a href="../updates/index.html">Journal</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in center">
+    <p class="eyebrow">Performance</p>
+    <h1>What I've made <em>and lost</em>.</h1>
+    <p class="lede">This adds up the five funds I buy for this site. The returns count all the money I've put in, the cash that's waiting too. Figures are in US dollars, after the $3 brokerage on each buy and before Australian tax.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="held">
+    <div class="wrap-wide">
+      <dl class="stats">
+        <div class="stat"><dt>This financial year</dt><dd><span id="t-fy">—</span><small id="t-fy-sub">Waiting on the prices from Yahoo Finance.</small></dd></div>
+        <div class="stat"><dt>Total return</dt><dd><span id="t-all">—</span><small id="t-all-sub">on money in, cash included</small></dd></div>
+        <div class="stat"><dt>Win rate</dt><dd><span id="t-win">—</span><small id="t-win-sub">buys worth more than they cost</small></dd></div>
+        <div class="stat"><dt>Buys so far</dt><dd><span id="t-buys">—</span><small id="t-buys-sub">nothing sold</small></dd></div>
+        <div class="stat"><dt>Funds I hold</dt><dd><span id="t-held">—</span><small id="t-held-sub">and what they're worth</small></dd></div>
+      </dl>
+
+      <div class="center" style="margin-top:72px">
+        <span class="orn"></span>
+        <h2>What I hold.</h2>
+        <p class="under" id="h-asof">At the last prices I logged.</p>
+      </div>
+      <div class="tbl">
+        <table class="own" id="holdings">
+          <thead><tr><th>Fund</th><th>Return</th><th>Next buy</th><th>Started</th><th>Shares</th><th>Average cost</th><th>Price now</th></tr></thead>
+          <tbody id="h-rows"></tbody>
+        </table>
+      </div>
+      <p class="note" id="h-cash"></p>
+    </div>
+  </section>
+
+  <section class="band band-cream" id="periods">
+    <div class="wrap-wide">
+      <div class="center">
+        <span class="orn"></span>
+        <h2>How each fund has done.</h2>
+        <p class="under">Each fund with its own cash. The big figure is the return and the small one is what it made or lost in dollars.</p>
+      </div>
+      <div class="center"><div class="seg" id="pf-span" role="group" aria-label="Show it by">
+        <button type="button" data-v="month" aria-pressed="true">Months</button><button type="button" data-v="quarter" aria-pressed="false">Quarters</button><button type="button" data-v="year" aria-pressed="false">Financial years</button>
+      </div></div>
+      <p class="swipe">Swipe the table sideways to see every fund.</p>
+      <p class="note" id="pf-state">Reading each fund's daily prices from Yahoo Finance.</p>
+      <div id="pf-table"></div>
+      <p style="text-align:center;margin:18px 0 0"><button type="button" class="more" id="pf-more" hidden>Show every month</button></p>
+      <p class="note">A return is what the money made or lost, divided by what was there at the start plus what went in. The total does the same from the first day, so it matches the return on money in on the Home page and on Progress. Dollars are rounded, so a row can be a dollar out. The S&amp;P 500 column puts the same money into VOO on the same days, with its dividends put back in and no brokerage. The worst fall is from a high to the low that followed, with the new money left out. The last column is the furthest the whole lot was below what I'd put in by then. A$ is at the exchange rate on the day the money went in. A financial year runs from July to June.</p>
+    </div>
+  </section>
+
+  <section class="band" id="where">
+    <div class="wrap-wide">
+      <div class="center">
+        <span class="orn"></span>
+        <h2>Where the money is.</h2>
+      </div>
+      <div class="center"><div class="seg" id="w-view" role="group" aria-label="Split it by">
+        <button type="button" data-v="fund" aria-pressed="true">By fund</button><button type="button" data-v="in" aria-pressed="false">By what it's in</button>
+      </div></div>
+      <div class="where">
+        <div class="ring">
+          <span class="read" id="w-read"></span>
+          <div id="w-pie"></div>
+          <p class="ring-key" id="w-key"><span><i></i>in shares</span><span><i class="st"></i>cash waiting</span></p>
+        </div>
+        <div class="tbl">
+          <table class="own">
+            <thead><tr><th>Fund</th><th>Value</th><th id="w-cash-h">Of it, cash</th><th>Share</th></tr></thead>
+            <tbody id="w-rows"></tbody>
+            <tfoot id="w-total"></tfoot>
+          </table>
+        </div>
+      </div>
+      <p class="note">SSO's and QLD's cash waits in SGOV, a fund of US Treasury bills, until a buy needs it. <a href="../strategy/index.html#sgov">How that works</a>. This page counts the same buys as <a href="../progress/index.html">Progress</a>: US$250 a month in QLD and in SSO from August 2026, and US$100 a month each in SCHD, GDE and DBMF from January 2027. I put in more than that until December, so I own more shares than it shows. I also run other strategies that aren't on this site.</p>
+    </div>
+  </section>
+</main>
+
+<section class="comments">
+  <div class="wrap narrow center">
+    <span class="orn"></span>
+    <p class="eyebrow">Comments</p>
+    <h2>How does yours compare?</h2>
+    <p class="lede">If a figure here looks wrong, tell me and I'll check it.</p>
+  </div>
+  <div class="wrap">
+    <div class="fc-slot" data-comments="performance"
+         data-comments-title="Performance (Tran to Fire)"
+         data-comments-url="https://trantofire.au/performance/"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
+    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence and I am not a registered tax agent. Nothing here is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month: US$250 each in QLD and SSO, and US$100 each in SCHD, GDE and DBMF. The AUD cost of that moves with the exchange rate.</p>
+    <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
+    <p>© 2026 Tran to Fire</p>
+  </div>
+</footer>
+
+<script src="../js/config.js?v=25" defer></script>
+<script src="../js/data.js?v=23" defer></script>
+<script src="../js/engine.js?v=17" defer></script>
+<script src="../js/live.js?v=25" defer></script>
+<script src="../js/chartkit.js?v=9" defer></script>
+<script src="../js/performance.js?v=1" defer></script>
+
+<script src="../js/comments.js?v=6" defer></script>
+</body>
+</html>
