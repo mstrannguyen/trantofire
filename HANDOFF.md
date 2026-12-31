@@ -358,7 +358,11 @@ of the loan is in the last table's two bottom rows and nowhere else.
   what Sydney costs, so which should a spare dollar go to; house, loan and
   shares, ending with rates and tax today; so money outside the loan and super
   has to earn more, how he found leveraged funds, what they are, the four
-  warnings; who he learned it from; where he is now. A point is made in one
+  warnings; who he learned it from, ending with the test and that it is only
+  part of his finances. There is no chapter five: "Where I am right now" went on
+  31 Dec 2026 (the owner: "do I even need that section"), because Home and
+  Strategy say the rest. Don't put it back. Its line about not planning to retire
+  early is in chapter three, with super (his words, keep them). A point is made in one
   chapter only. The one line saying the plain funds suit most people stays
 
 ## Corrections of 22 Nov 2026: what was checked, and what moves together
