@@ -78,7 +78,7 @@ TQQQ and UPRO are **not part of the plan**. The site is SSO and QLD only.
   with separate money. It was removed on that day, with every line that
   pointed to it (Home, Strategy, `js/config.js`). Do not bring it back
 - TQQQ and UPRO stay on the site as **comparisons only**: the fund family
-  table and growth chart on Home, the leverage chart and "What this
+  table and the charts since 2006 on Home, the leverage chart and "What this
   experiment leaves out" on Strategy, and each fund's `bench` pair on Progress
 - Site copy must not describe the plan's own funds as 3×. QLD and SSO are 2×
 
@@ -189,9 +189,8 @@ happened and what it did to the position, not just a column of prices.
   (QQQ, VOO), same cash on the same buy days, same $3, priced at every close
 - `TTF_ENGINE.ticks()` — round-number gridlines for any chart that crosses
   zero. Use it for new charts; quarters of the range put "0%" off zero
-- `js/compare.js` — the home page growth-of-$10k chart (typed annual balances
-  for QQQ, QLD and TQQQ, each from Yahoo's annual total returns; the table
-  under the chart prints the same QQQ and TQQQ figures)
+- `js/compare.js` — not loaded by any page since 31 Dec 2026. It drew the
+  growth-of-$10k chart that used to be on Home
 - `js/indexes.js` — the two index charts on Home, the S&P 500 and the
   Nasdaq-100: $10,000 from the end of 1999 to the end of 2025 with the four
   big falls shaded. The series are typed into the file (SPY's and QQQ's
@@ -246,12 +245,11 @@ happened and what it did to the position, not just a column of prices.
   for Home alone
 - `_headers` — CSP `script-src 'self'`, so NO inline scripts. HSTS commented out
 
-**Nothing on the site is a typed-in figure that could go stale**, with five
-deliberate exceptions: the home page growth chart's annual balances, the two
-index charts above it, the two dollar-cost averaging charts on Strategy, the
+**Nothing on the site is a typed-in figure that could go stale**, with four
+deliberate exceptions: the two index charts on Home, the two dollar-cost averaging charts on Strategy, the
 years on My Story (`js/house.js`), and two things from ProShares that are dated where they are printed: the fee and
 size columns of the fund table, and what each fund holds in "What is inside
-them". All four sets of charts stop at the end of 2025, the last complete
+them". All three sets of charts stop at the end of 2025, the last complete
 year, and get their next year together each January (late January for My
 Story's, when Domain's December report is out). The two charts of the
 fall of 2022 in "How it works" are typed too, but they are a closed piece of
@@ -263,13 +261,26 @@ step that drag-and-drop deploys skip. The proxy needs no build.
 
 ### Pages
 
-Home, Strategy, Progress, Journal, My Story, Privacy.
+Home, My Story, Strategy, Progress, Journal, Privacy. The menu runs in that
+order on every page (31 Dec 2026, the owner), so people meet him before the
+rules, and Home ends with the same four pages in the same order.
 
 Home runs: the signal now, the overview, the four facts in a strip, The two
 indexes, The family of funds, How it works (the two ideas, the ladder, both
 of them in QLD's fall of 2022, then the ladder on both funds every month
-since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), Growth
-over time, Where to start, Comments.
+since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), Where to
+start, Comments.
+
+Four things were taken off on 31 Dec 2026 so that each point is made once (the
+owner: "anything to remove", then "Yes" to the list). Do not put them back:
+- "What $10,000 turned into over fifteen years" on Home. It was one sum left in
+  TQQQ, and the plan buys QLD and SSO every month
+- "Where the fee goes" and "What the funds pay" on Home. Progress explains
+  both, in the note under the log and the one under the dividends
+- "Not the same as borrowing" on Home. One sentence at the end of The family of
+  funds says it, and My Story has the long version
+- "The practical rules" on Strategy. The ladder, the worked example and
+  Progress already say all of it, and the page now ends on the risks
 
 Two sections were taken off Home on 22 Nov 2026 at the owner's request. "What
 I'm trying" said the plan holds most of the money in cash near a high, and
@@ -284,12 +295,12 @@ because none are now. It still tells readers to see a tax agent about the
 
 The sections alternate the page's colour and cream from the strip down: the
 strip is cream, The two indexes page, The family of funds cream, How it works
-page, Growth over time cream, Where to start page. Take a section out or put one in and
+page, Where to start cream. Take a section out or put one in and
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
 Strategy runs: The intention, Optimal leverage (Cooper), The tier ladder,
 Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What
-this experiment leaves out, How this could go wrong, The mechanics, Comments.
+this experiment leaves out, How this could go wrong, Comments.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
 The home page once said none of these funds hold the shares in their index,
@@ -357,20 +368,16 @@ Every page was read against its sources and against the other pages.
 - **Fund fees and sizes** are ProShares' own figures of 20 Nov 2026: net
   expense ratios TQQQ 0.78%, QLD 0.89%, UPRO 0.88%, SSO 0.84% (gross 0.94%,
   0.96%, 0.88%, 0.88%), net assets about $24b, $10b, $4b and $6b. The fees
-  are in four places that change together: the fund table and its caption,
-  "QLD's 0.89%" under it, the home page footer, and `EXPENSE_RATIO` in
+  are in three places that change together: the fund table and its caption,
+  the home page footer, and `EXPENSE_RATIO` in
   `js/config.js` (three lines). They can change when ProShares renews its
   prospectus each October, so check them then
-- **The growth chart and its table.** QQQ's 2025 return had been typed as
-  2024's (+25.6%); it was +20.8%. QLD's line had been worked out from QQQ and
-  TQQQ and finished $131k too high; it is now QLD's own annual returns.
-  $10,000 from the end of 2010 to the end of 2025: QQQ $128,804, QLD $564,971,
-  TQQQ $1,435,525. The table's QQQ and TQQQ cells are the same numbers as the
-  points in `js/compare.js`
 - **2022, two ways.** Calendar year: QQQ −32.6%, QLD −60.5%, TQQQ −79.1%. From
   the November 2021 high to the December 2022 low: QLD −63.7%, TQQQ −81.7%.
   Say which one a sentence means, and don't set one beside the other
-- **Collins, read from the book.** His plan is $83 a month, spent once a
+- **Collins, read from the book.** (His two timing runs are on My Story only;
+  Strategy's "It depends when you start" uses the plan's own two QLD runs since
+  31 Dec 2026.) His plan is $83 a month, spent once a
   quarter. The run from January 2003 is twenty years and the run from October
   2007 is fifteen; both end on 3 October 2022 ($1,906,628 and $1,907,248
   against $334,609 and $389,151). TQQQ before February 2010 is his
@@ -434,8 +441,7 @@ charts of TQQQ from the Nasdaq-100's high on 27 Mar 2000 to the end of 2025:
 $10,000 put in that day and nothing after, and the same $10,000 followed by
 $500 at the first close of every month, what the plan puts into its two funds
 together. It answers "a 3x fund gets wiped
-out": true of one purchase, and silent about the purchases after it. Home's
-"The engine" has one sentence pointing here (`strategy/index.html#dca`).
+out": true of one purchase, and silent about the purchases after it.
 
 - **TQQQ is here as the case the warning is about. It is not in the plan**,
   and the section says so. The plan's funds are still never called 3x
@@ -468,11 +474,6 @@ out": true of one purchase, and silent about the purchases after it. Home's
   money put in. A dotted line at February 2010 marks where the rebuilt fund
   ends. Labels are placed the way the index charts' are, and the label check
   passes at sixteen widths from 300 to 1440
-- **Collins's line in the next section was corrected to match.** The page
-  used to say his figure was $1,000 in January 2000 still worth about $1,000
-  twenty years on. His book says it "would likely be around breakeven", which
-  is a guess, and the rebuilt fund makes it about $70 ($68.53 on 3 Jan 2020).
-  The page now gives both
 - **Each January**: add the year's closes to `D`, `P` and `BUY` (the header of
   `js/dca.js` says how), then change the captions, the table's last row and
   the paragraphs that quote the end figures
@@ -528,8 +529,8 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
   $55.63, $60.40, $63.50, $65.21, $69.24 and $76.70)
 - **What moves together**: the two captions under the chart names (the script
   rewrites them and they must read the same before it runs), the table, the
-  three paragraphs after it, and one paragraph in Strategy's "Why not just buy
-  every month", which quotes the $290 and the 4.7% and links here. Home links
+  three paragraphs after it, and Strategy's "Why not just buy every month",
+  whose table prints both runs ($145 ahead, $780 or 4.7% behind) and links here. Home links
   the other way to `strategy/index.html#why`
 - **Colours**: teal is the fund here (31 Dec 2026, the owner's choice; it was
   orange, and still is on the charts that set it beside other funds), blue the
@@ -811,8 +812,6 @@ upload it to the chat, get the two files back, commit.
   that month's buy valued at today's price
 - The **fund family table** computes itself from Yahoo
 - **No sell rule is published** for the monthly funds
-- The home page growth chart is the **hardcoded** version, ending 2025, the
-  last complete year, so it matches the annual table beside it
 - **The charts' look (29 Nov 2026)**: a soft fill under the main line, a
   halo on the dot where a line ends, shaded bands as a wash with rounded
   corners, and a faint shadow under every chart card. It is done with
@@ -886,10 +885,10 @@ upload it to the chat, get the two files back, commit.
     against (QQQ or VOO, the return on money in, the S&P 500 on the leverage
     chart)
   - **orange** `#F2641A`: the fund itself (what the rules bought, the return
-    on money invested, QLD on the growth chart, the Nasdaq-100 on the leverage
+    on money invested, the Nasdaq-100 on the leverage
     chart)
-  - **teal** `#0891B2` (`--k-cyan`, words `#0E7490`): 3× (TQQQ on the growth
-    chart and in its table, the 3× marker on the leverage chart). It was
+  - **teal** `#0891B2` (`--k-cyan`, words `#0E7490`): 3× (UPRO and
+    TQQQ in the charts since 2006, the 3× marker on the leverage chart). It was
     purple `#A21CAF` until 22 Nov 2026. **No purple is used anywhere on the
     site** (Tran, 22 Nov 2026: "I don't like this purple or any other
     purple"), so do not bring one back for a new chart. Teal was the one hue
@@ -978,7 +977,7 @@ correction, dozens of times. Cut on sight:
 - Short fragments for effect. "Painful, but bounded." "It cuts both ways,
   and hard." "It's a sales pitch."
 - Headings that are epigrams. A heading says what the section is: "What
-  these funds are", "The risks", "The practical rules".
+  these funds are", "The risks".
 
 - Stiff wording. Write "I'm", "it's", "don't". Write "spend", not "deploy",
   and "record high", not "high-water mark".
