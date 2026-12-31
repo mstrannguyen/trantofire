@@ -398,7 +398,7 @@
   .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:var(--loss);margin-left:16px}
   .ix-key span{white-space:nowrap}
 
-  /* what's inside the two indexes: the two pies (js/holdings.js), the sectors, the biggest companies */
+  /* what the five funds hold: the five pies (js/holdings.js) and the table under them */
   .in-chart{padding:26px 16px 24px}
   .in-chart:empty{padding:0;border:0;background:none;box-shadow:none}
   @media (max-width:560px){ .in-chart{padding:20px 10px 18px} }
@@ -408,6 +408,12 @@
   .in-table td{font-weight:600}
   .in-table td .ix-sub{font-weight:400}
   .in-table .none{font-weight:400;color:var(--muted)}
+  /* five pies, two to a row, the last one in the middle */
+  @media (min-width:861px){ .in-grid .ix-fig:last-child{grid-column:1 / -1;width:calc(50% - 13px);margin:0 auto} }
+  .in-five th:nth-child(n+2),.in-five td:nth-child(n+2){text-align:left}
+  .in-five td{font-weight:400;line-height:1.5}
+  .in-five td:first-child{font-weight:600}
+  @media (max-width:560px){ .in-five td:first-child,.in-five th:first-child{padding-right:10px} }
 
   /* the five funds, grouped by the job each one does */
   .jobs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
@@ -728,90 +734,56 @@
 <section class="band" id="indexes">
   <div class="wrap narrow center">
     <span class="orn"></span>
-    <p class="eyebrow">The two indexes</p>
-    <h2>The S&amp;P 500 and the <span style="white-space:nowrap">Nasdaq-100.</span></h2>
-    <p class="lede">SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it.</p>
+    <p class="eyebrow">What's inside</p>
+    <h2>What the five funds hold.</h2>
+    <p class="lede">SSO follows the S&amp;P 500, about 500 of the biggest companies in the US. QLD follows the Nasdaq-100, the 100 biggest on the Nasdaq that aren't banks or insurers. The other three are there because they hold different things.</p>
   </div>
 
   <div class="wrap">
-    <div class="ix-grid">
+    <div class="ix-grid in-grid">
       <figure class="ix-fig">
-        <figcaption><span class="ix-name">What's in the S&amp;P 500</span><span class="ix-read" id="in-spx-read">The seven biggest are 32.9% of it</span></figcaption>
+        <figcaption><span class="ix-name">SSO: the S&amp;P 500</span><span class="ix-read" id="in-spx-read">The seven biggest are 32.9% of it</span></figcaption>
         <div class="cmp-chart in-chart" id="in-spx"></div>
       </figure>
       <figure class="ix-fig">
-        <figcaption><span class="ix-name">What's in the Nasdaq-100</span><span class="ix-read" id="in-ndx-read">The same seven are 35.2% of it</span></figcaption>
+        <figcaption><span class="ix-name">QLD: the Nasdaq-100</span><span class="ix-read" id="in-ndx-read">The same seven are 35.2% of it</span></figcaption>
         <div class="cmp-chart in-chart" id="in-ndx"></div>
       </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">SCHD: dividend shares</span><span class="ix-read" id="in-schd-read">It holds none of those seven</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-schd"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">GDE: shares and gold</span><span class="ix-read" id="in-gde-read">About US$90 of each for every US$100</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-gde"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">DBMF: managed futures</span><span class="ix-read" id="in-dbmf-read">Its bets on 23 December 2026, by size</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-dbmf"></div>
+      </figure>
     </div>
-    <p class="ix-key">Each company's share of the index on 30 December 2026. Touch a slice to see it in dollars.</p>
+    <p class="ix-key">Touch a slice to read more. The companies are as they stood in late December 2026. DBMF can change its bets every week.</p>
   </div>
 
   <div class="wrap narrow">
     <h3 class="yr-h">How spread out they are.</h3>
-    <p>The S&amp;P 500 has companies from all eleven sectors. Technology is about a third of it and more than half of the Nasdaq-100, so a bad year for technology hurts both, and the Nasdaq-100 more.</p>
     <div class="table-scroll">
-      <table class="annual falls in-table">
-        <caption>Each sector's share of the index on 30 December 2026, and how many stocks are in it. The names are some of the biggest.</caption>
-        <thead><tr><th>Sector</th><th>S&amp;P 500</th><th>Nasdaq-100</th></tr></thead>
+      <table class="annual falls in-table in-five">
+        <thead><tr><th>Fund</th><th>What it holds</th><th>Where most of it is</th></tr></thead>
         <tbody>
-          <tr><td>Technology<span class="ix-sub">Apple, Microsoft, Nvidia</span></td><td>35.0%<span class="ix-sub">76 stocks</span></td><td>55.7%<span class="ix-sub">44 stocks</span></td></tr>
-          <tr><td>Financials<span class="ix-sub">Berkshire Hathaway, JPMorgan, Visa</span></td><td>12.3%<span class="ix-sub">77 stocks</span></td><td>0.2%<span class="ix-sub">1 stock</span></td></tr>
-          <tr><td>Health care<span class="ix-sub">Eli Lilly, Johnson &amp; Johnson</span></td><td>10.3%<span class="ix-sub">60 stocks</span></td><td>4.7%<span class="ix-sub">9 stocks</span></td></tr>
-          <tr><td>Shops, cars and travel<span class="ix-sub">Amazon, Tesla</span></td><td>9.7%<span class="ix-sub">48 stocks</span></td><td>11.6%<span class="ix-sub">12 stocks</span></td></tr>
-          <tr><td>Media and communications<span class="ix-sub">Alphabet, Meta</span></td><td>9.4%<span class="ix-sub">22 stocks</span></td><td>11.2%<span class="ix-sub">7 stocks</span></td></tr>
-          <tr><td>Industrials<span class="ix-sub">GE Aerospace, Caterpillar, SpaceX</span></td><td>8.4%<span class="ix-sub">83 stocks</span></td><td>6.4%<span class="ix-sub">13 stocks</span></td></tr>
-          <tr><td>Food and household goods<span class="ix-sub">Walmart, Costco</span></td><td>5.1%<span class="ix-sub">33 stocks</span></td><td>7.4%<span class="ix-sub">8 stocks</span></td></tr>
-          <tr><td>Energy<span class="ix-sub">ExxonMobil, Chevron</span></td><td>3.7%<span class="ix-sub">22 stocks</span></td><td>0.4%<span class="ix-sub">2 stocks</span></td></tr>
-          <tr><td>Utilities<span class="ix-sub">NextEra Energy</span></td><td>2.1%<span class="ix-sub">30 stocks</span></td><td>1.2%<span class="ix-sub">4 stocks</span></td></tr>
-          <tr><td>Real estate<span class="ix-sub">Welltower, Prologis</span></td><td>1.9%<span class="ix-sub">29 stocks</span></td><td class="none">none</td></tr>
-          <tr><td>Materials<span class="ix-sub">Linde</span></td><td>1.7%<span class="ix-sub">23 stocks</span></td><td>1.0%<span class="ix-sub">1 stock</span></td></tr>
+          <tr><td>SSO</td><td>About 500 companies</td><td>Technology 35.0%, financials 12.3%, health care 10.3%</td></tr>
+          <tr><td>QLD</td><td>100 companies</td><td>Technology 55.7%, shops, cars and travel 11.6%, media 11.2%</td></tr>
+          <tr><td>SCHD</td><td>About 100 companies</td><td>Food and household goods 20.5%, health care 18.8%, energy 14.7%</td></tr>
+          <tr><td>GDE</td><td>500 companies and gold</td><td>Half and half. The companies are nearly the same ones as SSO's</td></tr>
+          <tr><td>DBMF</td><td>10 markets</td><td>US government bonds, currencies, shares, gold and oil</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:34px">The lists change too. A company that shrinks far enough is dropped and a growing one takes its place, so I don't have to pick the winners.</p>
 
-    <h3 class="yr-h">Why hold both when they overlap?</h3>
-    <p>They do overlap, a lot. Put $10,000 in each and about $14,200 of the $20,000 is in the same 86 stocks.</p>
-    <div class="table-scroll">
-      <table class="annual falls in-table">
-        <caption>Where $10,000 in each index goes, at the end of December 2026.</caption>
-        <thead><tr><th>$10,000 in each</th><th>S&amp;P 500</th><th>Nasdaq-100</th></tr></thead>
-        <tbody>
-          <tr><td>In both indexes<span class="ix-sub">Apple, Microsoft, Nvidia</span></td><td>$5,250<span class="ix-sub">86 stocks</span></td><td>$8,990<span class="ix-sub">86 stocks</span></td></tr>
-          <tr><td>Only in the S&amp;P 500<span class="ix-sub">Eli Lilly, Visa, Johnson &amp; Johnson</span></td><td>$4,750<span class="ix-sub">418 stocks</span></td><td class="none">none</td></tr>
-          <tr><td>Only in the Nasdaq-100<span class="ix-sub">SpaceX, Anthropic, Shopify</span></td><td class="none">none</td><td>$1,010<span class="ix-sub">15 stocks</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:34px">The S&amp;P 500 adds the banks, oil companies and others that the Nasdaq-100 leaves out, such as JPMorgan and ExxonMobil. They also take turns. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit.</p>
-    <p>Holding both has cost money lately. The Nasdaq-100 won 14 of the 17 years from 2009 to 2025, so QLD by itself would have made more.</p>
-
-    <h3 class="yr-h">The top companies in the world.</h3>
-    <p>These twelve were all among the ten most valuable companies in the world at some point in December 2026. Ten of them are in one index or both.</p>
-    <div class="table-scroll">
-      <table class="annual falls in-table">
-        <caption>Each company's share of the index on 30 December 2026.</caption>
-        <thead><tr><th>Company</th><th>S&amp;P 500</th><th>Nasdaq-100</th></tr></thead>
-        <tbody>
-          <tr><td>Apple<span class="ix-sub">iPhones and computers</span></td><td>7.8%</td><td>7.6%</td></tr>
-          <tr><td>Microsoft<span class="ix-sub">Windows, Office and cloud computing</span></td><td>5.4%</td><td>5.2%</td></tr>
-          <tr><td>Alphabet<span class="ix-sub">Google, YouTube and Android</span></td><td>4.8%</td><td>4.9%</td></tr>
-          <tr><td>Nvidia<span class="ix-sub">The chips AI runs on</span></td><td>5.3%</td><td>5.1%</td></tr>
-          <tr><td>Amazon<span class="ix-sub">Online shopping and cloud computing</span></td><td>4.2%</td><td>4.5%</td></tr>
-          <tr><td>Anthropic<span class="ix-sub">AI, the company behind Claude</span></td><td class="none">not in it</td><td>2.8%</td></tr>
-          <tr><td>SpaceX<span class="ix-sub">Rockets and Starlink internet</span></td><td class="none">not in it</td><td>3.6%</td></tr>
-          <tr><td>Broadcom<span class="ix-sub">Chips and business software</span></td><td>3.0%</td><td>4.3%</td></tr>
-          <tr><td>Meta<span class="ix-sub">Facebook, Instagram and WhatsApp</span></td><td>2.5%</td><td>3.6%</td></tr>
-          <tr><td>Tesla<span class="ix-sub">Electric cars and batteries</span></td><td>1.7%</td><td>3.4%</td></tr>
-          <tr><td>TSMC<span class="ix-sub">Taiwan. Makes chips for Apple and Nvidia</span></td><td class="none">not in it</td><td class="none">not in it</td></tr>
-          <tr><td>Saudi Aramco<span class="ix-sub">Saudi Arabia. Oil</span></td><td class="none">not in it</td><td class="none">not in it</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:34px">SpaceX and Anthropic only joined the stock market in 2026. The S&amp;P 500 waits a year, so they aren't in it yet.</p>
+    <h3 class="yr-h">Why hold both SSO and QLD?</h3>
+    <p>They overlap a lot: 86 companies are in both. But the S&amp;P 500 also has the banks and oil companies that the Nasdaq-100 leaves out. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit. Since 2009, QLD by itself would have made more.</p>
     <details class="how"><summary>Where these figures come from</summary>
-      <p class="cmp-note">The shares and the sectors are from the holdings of SPY and QQQ, the funds that track the two indexes, as InsiderFinance lists them. Alphabet has two kinds of share in both indexes, added together here. The two lists don't sort every company the same way, and each adds up to a little under 100%. The overlap is Slickcharts', for the same two funds, rounded to $10. The better year is the higher return of SPY and QQQ with dividends in. The twelve are from two lists of the most valuable companies, Finimpulse's for 3 December and Axi's for 28 December, which don't agree on every place.</p>
+      <p class="cmp-note">The S&amp;P 500 and the Nasdaq-100 are from the holdings of SPY and QQQ, the funds that track them, on 30 December 2026, as InsiderFinance lists them. Alphabet has two kinds of share in both, added together here. The overlap is Slickcharts', for the same two funds. The better year is the higher return of SPY and QQQ with dividends in. SCHD's companies are GNG Research's list for 26 December. GDE's split is the one WisdomTree, which runs it, aims for. DBMF's bets are from StockAnalysis for 23 December: each bet's size in dollars as a share of all of them, whether it's betting on a rise or a fall. A bet on two-year bonds moves a lot less than one the same size on shares.</p>
     </details>
 
     <h3 class="yr-h">Twenty-six years of the S&amp;P 500 and the Nasdaq-100.</h3>
@@ -865,19 +837,19 @@
     <span class="orn"></span>
     <p class="eyebrow">The family of funds</p>
     <h2>What these funds are.</h2>
-    <p class="lede">A leveraged ETF tries to move by a multiple of its index each day. These are the four best-known ones: what they track, what they cost, how big they are and how they've done.</p>
+    <p class="lede">A leveraged ETF tries to move by a multiple of its index each day. These are the four best-known ones: what they track, what they cost and how they've done.</p>
   </div>
 
   <div class="wrap">
     <div class="table-scroll">
       <table class="funds">
-        <caption>Fee and size are ProShares' figures for 20 November 2026. The returns include dividends.</caption>
-        <thead><tr><th>Fund</th><th>Tracks</th><th>Fee</th><th>Started</th><th>Size</th><th>1 year<span class="hsub">total</span></th><th>5 years<span class="hsub">a year</span></th><th>Since start<span class="hsub">a year</span></th></tr></thead>
+        <caption>Fees are ProShares' figures for 20 November 2026. The returns include dividends.</caption>
+        <thead><tr><th>Fund</th><th>Tracks</th><th>Fee</th><th>Started</th><th>1 year<span class="hsub">total</span></th><th>5 years<span class="hsub">a year</span></th><th>Since start<span class="hsub">a year</span></th></tr></thead>
         <tbody>
-          <tr><td class="band-name">TQQQ</td><td>Nasdaq-100<span class="fsub">3× daily</span></td><td>0.78%</td><td>Feb 2010</td><td>$24b</td><td id="f-TQQQ-1y">—</td><td id="f-TQQQ-5y">—</td><td id="f-TQQQ-all">—</td></tr>
-          <tr><td class="band-name">QLD</td><td>Nasdaq-100<span class="fsub">2× daily</span></td><td>0.89%</td><td>Jun 2006</td><td>$10b</td><td id="f-QLD-1y">—</td><td id="f-QLD-5y">—</td><td id="f-QLD-all">—</td></tr>
-          <tr><td class="band-name">UPRO</td><td>S&amp;P 500<span class="fsub">3× daily</span></td><td>0.88%</td><td>Jun 2009</td><td>$4b</td><td id="f-UPRO-1y">—</td><td id="f-UPRO-5y">—</td><td id="f-UPRO-all">—</td></tr>
-          <tr><td class="band-name">SSO</td><td>S&amp;P 500<span class="fsub">2× daily</span></td><td>0.84%</td><td>Jun 2006</td><td>$6b</td><td id="f-SSO-1y">—</td><td id="f-SSO-5y">—</td><td id="f-SSO-all">—</td></tr>
+          <tr><td class="band-name">TQQQ</td><td>Nasdaq-100<span class="fsub">3× daily</span></td><td>0.78%</td><td>Feb 2010</td><td id="f-TQQQ-1y">—</td><td id="f-TQQQ-5y">—</td><td id="f-TQQQ-all">—</td></tr>
+          <tr><td class="band-name">QLD</td><td>Nasdaq-100<span class="fsub">2× daily</span></td><td>0.89%</td><td>Jun 2006</td><td id="f-QLD-1y">—</td><td id="f-QLD-5y">—</td><td id="f-QLD-all">—</td></tr>
+          <tr><td class="band-name">UPRO</td><td>S&amp;P 500<span class="fsub">3× daily</span></td><td>0.88%</td><td>Jun 2009</td><td id="f-UPRO-1y">—</td><td id="f-UPRO-5y">—</td><td id="f-UPRO-all">—</td></tr>
+          <tr><td class="band-name">SSO</td><td>S&amp;P 500<span class="fsub">2× daily</span></td><td>0.84%</td><td>Jun 2006</td><td id="f-SSO-1y">—</td><td id="f-SSO-5y">—</td><td id="f-SSO-all">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -903,7 +875,7 @@
     </div>
     <p style="margin-top:32px">So the four funds are really two indexes, each doubled or tripled. I buy the two 2× funds. The leverage is inside the fund, so there's no loan in my name, nobody can make me sell, and the most I can lose is what I put in.</p>
     <details class="how"><summary>Where these figures come from</summary>
-      <p class="cmp-note">Fee and size are ProShares' figures for 20 November 2026. The fee is the net annual expense ratio, after ProShares' fee waiver. Before the waiver the four are 0.94%, 0.96%, 0.88% and 0.88%. Size is net assets, rounded. The three return columns are worked out from Yahoo's monthly history, with distributions reinvested. One year is the total return for that year. Five years and since start are yearly rates. The periods end on month ends, so the figures differ a little from the ones ProShares publishes.</p>
+      <p class="cmp-note">Fees are ProShares' figures for 20 November 2026. The fee is the net annual expense ratio, after ProShares' fee waiver. Before the waiver the four are 0.94%, 0.96%, 0.88% and 0.88%. The three return columns are worked out from Yahoo's monthly history, with distributions reinvested. One year is the total return for that year. Five years and since start are yearly rates. The periods end on month ends, so the figures differ a little from the ones ProShares publishes.</p>
       <p class="cmp-note">Share of each fund's net assets, from the holdings ProShares publishes on its website every day: 19 November 2026 for SSO, UPRO and TQQQ, and 20 November for QLD. Futures are 14 to 16 points of the top layer in each fund and swaps are the rest. The split moves a few points from day to day as the funds reset.</p>
     </details>
   </div>
@@ -996,7 +968,7 @@
 
   <div class="wrap narrow" id="since-2006">
     <h3 class="dp-h">Every month since SSO and QLD began.</h3>
-    <p>I picked 2022 because it started at a high, so here's a longer run: US$250 a month into each fund since July 2006, spent by the tiers above. Beside it are the same money in the plain index fund, and the same rules in the 3× fund.</p>
+    <p>I picked 2022 because it started at a high, so here's a longer run: US$250 a month into each fund since 2006, spent by the tiers above. Beside it are the same money in the plain index fund, and the same rules in the 3× fund.</p>
     <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
   </div>
 
@@ -1081,21 +1053,21 @@
     <p>The information here is general in nature and does not take into account your objectives, financial situation or needs. Before acting on anything you read, consider whether it is appropriate for you, read the relevant Product Disclosure Statement, and seek advice from a licensed financial adviser and a registered tax agent, particularly regarding the 2027 capital gains transitional rules.</p>
     <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD, 0.84% for SSO, 0.85% for DBMF, 0.20% for GDE and 0.06% for SCHD, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
     <p class="foot-links"><a href="privacy/index.html">Privacy</a></p>
-    <p>© 2026 Tran to Fire</p>
+    <p>© 2026–2027 Tran to Fire</p>
   </div>
 </footer>
 
 
 <script src="js/config.js?v=25" defer></script>
-<script src="js/data.js?v=23" defer></script>
-<script src="js/engine.js?v=17" defer></script>
+<script src="js/data.js?v=24" defer></script>
+<script src="js/engine.js?v=18" defer></script>
 <script src="js/live.js?v=25" defer></script>
 <script src="js/funds.js?v=2" defer></script>
 <script src="js/signal.js?v=17" defer></script>
-<script src="js/marks.js?v=4" defer></script>
+<script src="js/marks.js?v=5" defer></script>
 
 <script src="js/chartkit.js?v=9" defer></script>
-<script src="js/holdings.js?v=2" defer></script>
+<script src="js/holdings.js?v=3" defer></script>
 <script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=6" defer></script>
 <script src="js/since.js?v=14" defer></script>

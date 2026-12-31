@@ -286,9 +286,8 @@ happened and what it did to the position, not just a column of prices.
   big falls shaded. The series are typed into the file (SPY's and QQQ's
   adjusted closes at each month end, plus each fall's high, low and recovery
   day). See "The two indexes" below
-- `js/holdings.js` — the two pies above them: the seven biggest companies in
-  each index and everyone else. The shares are typed into the file. See
-  "What's inside the two indexes" below
+- `js/holdings.js`: the five pies above them, one a fund. The shares are typed
+  into the file. See "What the five funds hold" below
 - `js/dca.js` — the two dollar-cost averaging charts on Strategy: TQQQ from
   the 27 Mar 2000 high to the end of 2025, bought once and bought every
   month. One series is typed into the file and both holdings are worked out
@@ -568,46 +567,36 @@ paragraphs that end on what SSO and QLD did in the same falls.
 - The page prints the end values in each figure's caption before the script
   runs. `resting()` in the script writes the same words, so change both
 
-## What's inside the two indexes (Home, added 31 Dec 2026)
+## What the five funds hold
 
-The owner: "explain a bit more in the home page with 2 pie charts on what
-companies S&P 500 and Nasdaq 100 invest in. Top companies and then others
-category right above the two charts of the performance, and tables on sectors
-and why they are diversified, top companies in the world."
+Home, `#indexes`, above the charts of the two indexes. Built 31 Dec 2026 for the
+two indexes and cut down on 1 Jan 2027 (the owner: "a pie chart for the other
+funds", "cut the description of the two indexes shorter but able to show how
+diversified they are by the companies under them but in a more concise way").
 
-- **The section now runs:** what the two indexes are, the two pies, How spread
-  out they are (the sectors), Why hold both when they overlap, The top companies
-  in the world, then the performance: the two charts under their old heading
-  ("Twenty-six years of the S&P 500 and the Nasdaq-100"), the four falls and
-  Year by year. The owner,
-  31 Dec 2026: "after the pie charts before the performance". The section's own
-  heading is "The S&P 500 and the Nasdaq-100"
-- **All of it is for one day, 30 December 2026.** The pies are in
-  `js/holdings.js`; the two tables, the paragraph in dollars and the captions
-  are in `index.html`. Search both for "30 December 2026" and change them
-  together. Every three months is enough: the shares move slowly
+- **It runs:** five pies, one table with a row a fund, one paragraph on why hold
+  both SSO and QLD, then the performance: the two charts ("Twenty-six years of
+  the S&P 500 and the Nasdaq-100"), the four falls and Year by year. The eleven
+  sectors, the overlap table and the twelve biggest companies in the world went
+  on that day. Don't put them back
+- **The pies are in `js/holdings.js`**, the table and the days in `index.html`.
+  Change them together, every three months
 - **Where the figures come from:** insiderfinance.io/sp-500-companies and
-  /nasdaq-100-companies, which list the holdings of SPY and QQQ. Alphabet's two
-  kinds of share are added together. The two pages name some sectors
-  differently, so the table uses plain names
-- **Each company has one colour in both pies**, and a line to its name. The
-  colours are the owner's choice, from a picture he sent on 31 Dec 2026: its
-  yellow for everyone else and its four blues, with the site's own two oranges
-  and teal. Checked for colour blindness in that order; none is the gain green
-  or the loss red
-- **"Why hold both when they overlap?"** sits between the sectors and the top
-  companies (the owner, the same evening: "elaborate why do both if they
-  overlap"). The overlap is slickcharts.com/etf/overlap for SPY and QQQ: 86
-  stocks in both, 52.5% of SPY and 89.9% of QQQ, so $5,250 and $8,990 of
-  $10,000 in each. The years and the long stretch are SPY's and QQQ's adjusted
-  closes: the Nasdaq-100 ahead in 16 of the 26 years, the S&P 500 in 2000,
-  2001, 2002, 2004, 2005, 2006, 2008, 2016, 2021 and 2022. From the end of
-  1999 the S&P 500 was ahead on every close from 29 September 2000 to 22 June
-  2020. It says plainly that QLD alone would have made more since 2009
-- **The twelve companies** are everyone on either of two lists of the world's
-  ten most valuable in December 2026 (Finimpulse, 3 December; Axi, 28 December).
-  The two disagree about TSMC, Tesla, Broadcom and Anthropic, so the table gives
-  no order and no value
+  /nasdaq-100-companies for SPY and QQQ, 30 December 2026. SCHD:
+  gngresearch.com/stock/SCHD/holdings, 26 December, after its December
+  rebalance, checked against a second list; none of the seven giants is in it.
+  GDE: WisdomTree's own split. DBMF: stockanalysis.com/etf/dbmf/holdings, 23
+  December: euro -71%, two-year notes -57%, ten-year -41%, long bond -2%, yen
+  +24%, developed markets outside the US -10%, gold -7%, emerging markets +5%,
+  oil +3%, S&P 500 under 1%. The pie is each one's size over the total of 220,
+  whichever way the bet goes
+- **SSO's and QLD's seven companies have one colour each in both pies**, and
+  every slice has a line to its name. The colours are the owner's choice, from a
+  picture he sent on 31 Dec 2026. Checked for colour blindness in that order;
+  none is the gain green or the loss red
+- The overlap is slickcharts.com/etf/overlap for SPY and QQQ: 86 stocks in both.
+  The Nasdaq-100 had the better year in 16 of the 26, the S&P 500 in 2000, 2001,
+  2002, 2004, 2005, 2006, 2008, 2016, 2021 and 2022
 
 ## The Performance page (added 1 Jan 2027)
 

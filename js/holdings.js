@@ -1,18 +1,23 @@
-/* Home page: what is inside the two indexes.
+/* Home page: what the five funds hold.
 
-   One pie each for the S&P 500 and the Nasdaq-100: the seven biggest
-   companies, then everyone else in one slice. The same seven lead both, in
-   the same order, so each company keeps one colour in both pies. A line runs
-   from each slice to its name and its share, so nothing is told by colour
-   alone.
+   One pie a fund. SSO's and QLD's are the index each follows: the seven biggest
+   companies, then everyone else in one slice. The same seven lead both, in the
+   same order, so each company keeps one colour in both. SCHD's is its own seven
+   biggest, none of them the same companies. GDE's is its split between shares
+   and gold, and DBMF's is the size of its bets. A line runs from each slice to
+   its name and its share, so nothing is told by colour alone.
 
-   THE NUMBERS ARE HELD IN THIS FILE: each company's share of the index in
-   percent, from the holdings of SPY and QQQ, the funds that track the two.
-   Alphabet has two kinds of share in both and they are added together.
-   To bring them up to date, change AS and the two lists here, then the words
-   and the two tables in index.html that quote the same day (search the page
-   for that date). If the seven are no longer the same in both, or not in this
-   order, give a company its own colour and keep it wherever it lands.
+   THE NUMBERS ARE HELD IN THIS FILE, in percent.
+   - SSO, QLD: the holdings of SPY and QQQ, the funds that track the two
+     indexes. Alphabet has two kinds of share in both, added together here.
+   - SCHD: its own list. It is rebalanced every three months, so the order moves.
+   - GDE: the split WisdomTree aims for, US$90 of shares and US$90 of gold
+     futures for every US$100. It doesn't need updating.
+   - DBMF: every futures contract's size in dollars, a rise or a fall counted the
+     same, as a share of them all. It changes every week.
+   To bring them up to date, change the lists and the days here, then the words,
+   the days and the table in index.html. If SSO's seven and QLD's are no longer
+   the same, give a company its own colour and keep it wherever it lands.
 
    The colours are the owner's choice (31 Dec 2026): the yellow and the four
    blues of a picture he sent, with the site's own two oranges and teal. Next
@@ -26,18 +31,25 @@
   var CK = window.TTF_CHART;
   if (!CK) return;
 
-  var AS = "30 December 2026";
-  var COLOUR = { "Apple": "#2F5FEE", "Microsoft": "#54C1E8", "Nvidia": "#F2641A", "Alphabet": "#BEE7F6",
-                 "Amazon": "#F08A24", "Broadcom": "#B0C2F8", "Meta": "#0891B2" };
+  var SET = ["#2F5FEE", "#54C1E8", "#F2641A", "#BEE7F6", "#F08A24", "#B0C2F8", "#0891B2"];
   var REST = "#FFCC00", LINE = "#A99E92";
 
-  var INDEX = {
-    spx: { name: "S&P 500", companies: 500,
-      top: [["Apple", 7.81], ["Microsoft", 5.37], ["Nvidia", 5.29], ["Alphabet", 4.75], ["Amazon", 4.22], ["Broadcom", 2.97], ["Meta", 2.50]],
-      rest: "The seven biggest are " },
-    ndx: { name: "Nasdaq-100", companies: 100,
-      top: [["Apple", 7.55], ["Microsoft", 5.19], ["Nvidia", 5.11], ["Alphabet", 4.92], ["Amazon", 4.48], ["Broadcom", 4.29], ["Meta", 3.61]],
-      rest: "The same seven are " }
+  /* top: the slices with a line to their name. last: the yellow one, named on
+     the pie itself. tip: what touching a slice says, when it isn't the dollars
+     in every $10,000. */
+  var FUND = {
+    "in-spx": { name: "S&P 500, 30 December 2026", last: "493 others",
+      top: [["Apple", 7.81], ["Microsoft", 5.37], ["Nvidia", 5.29], ["Alphabet", 4.75], ["Amazon", 4.22], ["Broadcom", 2.97], ["Meta", 2.50]] },
+    "in-ndx": { name: "Nasdaq-100, 30 December 2026", last: "93 others",
+      top: [["Apple", 7.55], ["Microsoft", 5.19], ["Nvidia", 5.11], ["Alphabet", 4.92], ["Amazon", 4.48], ["Broadcom", 4.29], ["Meta", 3.61]] },
+    "in-schd": { name: "SCHD, 26 December 2026", last: "91 others", wide: true,
+      top: [["Texas Instruments", 4.33], ["Verizon", 4.33], ["Abbott", 4.11], ["Procter & Gamble", 4.10], ["Qualcomm", 4.09], ["Coca-Cola", 4.05], ["Amgen", 4.02]] },
+    "in-gde": { name: "GDE, for every US$100 in it", last: "Gold", lastSay: "US$90", lastTip: "Gold futures worth about US$90, on top",
+      at: 146, top: [["500 companies", 50, "US$90", "About US$90 in 500 big US companies"]] },
+    "in-dbmf": { name: "DBMF's bets by size, 23 December 2026", last: "US bonds", lastTip: "Betting US government bonds fall", wide: true,
+      // the small ones first, so every slice with a line is on the side the names are on
+      top: [["Gold and oil", 4.5, "", "Betting gold falls and oil rises"], ["Shares", 6.8, "", "Emerging markets up, Europe, Japan and Australia down"],
+            ["Japanese yen", 10.9, "", "Betting the yen rises"], ["Euro", 32.3, "", "Betting the euro falls"]] }
   };
 
   function round1(v) { return Math.round(v * 10 + 1e-6) / 10; }
@@ -46,20 +58,20 @@
 
   function paint(host, read, X) {
     var sum = X.top.reduce(function (t, c) { return t + c[1]; }, 0);
-    var others = X.companies - X.top.length;
-    // the slices, clockwise from the top: the seven, then everyone else
-    var parts = X.top.map(function (c) { return { name: c[0], v: c[1], say: pct(c[1]), fill: COLOUR[c[0]] }; });
-    parts.push({ name: others + " others", v: 100 - sum, say: (100 - round1(sum)).toFixed(1) + "%", fill: REST, others: true });
+    var said = read ? read.textContent : "";
+    // the slices, clockwise from the top: the named ones, then the yellow one
+    var parts = X.top.map(function (c, i) { return { name: c[0], v: c[1], say: c[2] || pct(c[1]), tip: c[3], fill: SET[i] }; });
+    parts.push({ name: X.last, v: 100 - sum, say: X.lastSay || (100 - round1(sum)).toFixed(1) + "%", tip: X.lastTip, fill: REST, others: true });
 
-    function rest() { if (read) read.textContent = X.rest + pct(sum) + " of it"; }
+    function rest() { if (read) read.textContent = said; }
 
     CK.fit(host, 560, function (W) {
-      var small = W < 400, R = small ? Math.min(74, Math.round(W * 0.225)) : 112;
-      var fs = small ? 13.5 : 15.5, step = small ? 21 : 27, gap = small ? 30 : 46, valueAt = small ? 104 : 126;
-      var H = Math.max(2 * R + 12, X.top.length * step + 8), group = 2 * R + gap + valueAt, x0 = Math.max(2, (W - group) / 2);
+      var small = W < 400, R = small ? Math.min(X.wide ? 62 : 74, Math.round(W * (X.wide ? 0.19 : 0.225))) : X.wide ? 104 : 112;
+      var fs = small ? 13.5 : 15.5, step = small ? 21 : 27, gap = small ? 30 : 46, valueAt = X.at && !small ? X.at : X.wide ? (small ? 144 : 172) : small ? (X.at ? 124 : 104) : 126;
+      var H = Math.max(small ? 2 * R + 12 : 236, 7 * step + 8), group = 2 * R + gap + valueAt, x0 = Math.max(2, (W - group) / 2);
       var cx = x0 + R, cy = H / 2, nameX = cx + R + gap;
       var el = CK.el;
-      var s = CK.svg(host, W, H, X.name + ", " + AS + ": " + parts.map(function (p) { return p.name + " " + p.say; }).join(", ") + ".");
+      var s = CK.svg(host, W, H, X.name + ": " + parts.map(function (p) { return p.name + " " + p.say; }).join(", ") + ".");
 
       function at(a, r) { return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
       var a0 = 0, groups = [];
@@ -71,11 +83,12 @@
           " A" + R + "," + R + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + B[0].toFixed(2) + "," + B[1].toFixed(2) + " Z",
           fill: p.fill, stroke: CK.K.card, "stroke-width": "2", "stroke-linejoin": "round" }));
         if (p.others) {
-          var tx = cx - R * 0.42, ty = cy + R * 0.24;
+          // on the wide yellow slice a little under the middle; on one of half or less, in the middle of it
+          var half = p.v < 50.5, tx = half ? cx + R * (small ? 0.48 : 0.54) * Math.sin(mid) : cx - R * 0.42, ty = half ? cy - R * (small ? 0.48 : 0.54) * Math.cos(mid) - 4 : cy + R * 0.24;
           CK.text(s, tx, ty, p.name, { "text-anchor": "middle", "font-size": small ? "13" : "15.5", fill: CK.K.ink, "pointer-events": "none" });
           CK.text(s, tx, ty + (small ? 17 : 21), p.say, { "text-anchor": "middle", "font-size": small ? "13.5" : "16.5", "font-weight": "600", fill: CK.K.ink, "pointer-events": "none" });
         } else {
-          var y = Math.max(step / 2 + 2, cy - (X.top.length - 1) / 2 * step - R * 0.1) + i * step, E = at(mid, R + 1), F = at(mid, R + (small ? 6 : 9));
+          var y = (X.top.length > 1 && X.top.length < 7 ? cy - R * 0.86 : Math.max(step / 2 + 2, cy - (X.top.length - 1) / 2 * step - R * 0.1)) + i * step, E = at(mid, R + 1), F = at(mid, R + (small ? 6 : 9));
           g.appendChild(el("path", { d: "M" + E[0].toFixed(1) + "," + E[1].toFixed(1) + " L" + F[0].toFixed(1) + "," + F[1].toFixed(1) +
             " L" + (nameX - (small ? 12 : 16)) + "," + y.toFixed(1) + " L" + (nameX - 6) + "," + y.toFixed(1),
             fill: "none", stroke: LINE, "stroke-width": "1.2", "stroke-linejoin": "round" }));
@@ -89,7 +102,7 @@
         g.addEventListener("pointerenter", show); g.addEventListener("pointerdown", show); g.addEventListener("pointerleave", hide);
         function show() {
           groups.forEach(function (o) { o.setAttribute("opacity", o === g ? "1" : ".32"); });
-          if (read) read.textContent = (p.others ? "The other " + others : p.name) + ": " + dollars(p.v) + " of every $10,000";
+          if (read) read.textContent = p.tip || (p.others ? "The other " + p.name.replace(" others", "") : p.name) + ": " + dollars(p.v) + " of every $10,000";
         }
         function hide() { groups.forEach(function (o) { o.removeAttribute("opacity"); }); rest(); }
       });
@@ -98,9 +111,9 @@
   }
 
   function start() {
-    [["spx", "in-spx"], ["ndx", "in-ndx"]].forEach(function (p) {
-      var host = document.getElementById(p[1]);
-      if (host) paint(host, document.getElementById(p[1] + "-read"), INDEX[p[0]]);
+    Object.keys(FUND).forEach(function (id) {
+      var host = document.getElementById(id);
+      if (host) paint(host, document.getElementById(id + "-read"), FUND[id]);
     });
   }
 

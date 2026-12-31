@@ -155,7 +155,8 @@
   .r3 h3{color:#fff}
   .r3 .deploy .amt{color:var(--glint)}
   .r3 .rung-note{color:#D5D0C8}
-  .flag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--btn);color:#fff;padding:6px 14px;border-radius:100px;margin-bottom:14px}
+  .flag[hidden]{display:none}
+  .flag:not([hidden]){display:inline-block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--btn);color:#fff;padding:6px 14px;border-radius:100px;margin-bottom:14px}
   .gauge-foot{text-align:center;font-size:14.5px;color:var(--muted);margin:30px 0 0}
 
   /* Tables. The same look on every page of the site: a pale heading band with
@@ -779,7 +780,7 @@
       <div class="rung r0">
         <div class="depth"><span class="num"><small>Under</small>20%</span><span class="lab">Baseline</span></div>
         <div>
-          <span class="flag">Where we are now</span>
+          <span class="flag" data-rung="0" hidden></span>
           <h3>Near the high</h3>
           <p class="deploy">Spend <span class="amt">20%</span> of the cash</p>
           <p class="rung-note">The other four fifths waits in SGOV. A fund can sit at this level for years.</p>
@@ -788,6 +789,7 @@
       <div class="rung r1">
         <div class="depth"><span class="num">−20%</span><span class="lab">Dip</span></div>
         <div>
+          <span class="flag" data-rung="1" hidden></span>
           <h3>Correction</h3>
           <p class="deploy">Spend <span class="amt">33%</span> of the cash</p>
           <p class="rung-note">I spend a third of the cash. When a 2× fund is down 20%, its index is down about half that.</p>
@@ -796,6 +798,7 @@
       <div class="rung r2">
         <div class="depth"><span class="num">−40%</span><span class="lab">Deep dip</span></div>
         <div>
+          <span class="flag" data-rung="2" hidden></span>
           <h3>Bear market</h3>
           <p class="deploy">Spend <span class="amt">67%</span> of the cash</p>
           <p class="rung-note">I spend two thirds of the cash in one order and keep the rest for next month.</p>
@@ -804,6 +807,7 @@
       <div class="rung r3">
         <div class="depth"><span class="num">−60%</span><span class="lab">Crash</span></div>
         <div>
+          <span class="flag" data-rung="3" hidden></span>
           <h3>Everything in</h3>
           <p class="deploy">Spend <span class="amt">100%</span> of the cash</p>
           <p class="rung-note">I spend all of it. After that I'm fully invested and all I have is next month's US$250. I expect this one to be the hardest to do.</p>
@@ -1085,7 +1089,7 @@
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of my long-term buy and hold portfolio, including the parts that don't work.</p>
     <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month; the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage, interest and dividends, and every figure ignores FX conversion costs and Australian tax.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
-    <p>© 2026 Tran to Fire</p>
+    <p>© 2026–2027 Tran to Fire</p>
   </div>
 </footer>
 
@@ -1094,7 +1098,7 @@
 <script src="../js/config.js?v=25" defer></script>
 <script src="../js/live.js?v=25" defer></script>
 <script src="../js/mix.js?v=2" defer></script>
-<script src="../js/marks.js?v=4" defer></script>
+<script src="../js/marks.js?v=5" defer></script>
 <script src="../js/comments.js?v=6" defer></script>
 </body>
 </html>

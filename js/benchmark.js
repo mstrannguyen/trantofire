@@ -605,7 +605,7 @@
           var h = $("bench-chart-h");
           if (h) h.textContent = sleeve.sym + " against " + baseSym + ", day by day";
           var lo = $("bench-lg-own"), lb = $("bench-lg-base");
-          if (lo) lo.textContent = sleeve.sym + ", what the rules bought";
+          if (lo) lo.textContent = sleeve.sym + ", what I bought";
           if (lb) lb.textContent = baseSym + ", the same money on the same days";
           drawCompare($("bench-chart"), pts, sleeve.sym, baseSym);
           var sum = $("bench-chart-sum");

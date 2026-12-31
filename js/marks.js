@@ -17,6 +17,22 @@
   var nodes = document.querySelectorAll("[data-hwm]");
   if (!nodes.length) return;
 
+  /* Strategy's tier ladder: each level has an empty label with data-rung, 0 for
+     baseline to 3 for a crash. It says which fund is at that level at today's
+     price, so nothing is claimed until a price is in. */
+  var at = {};
+  function here(sym, live) {
+    var labels = document.querySelectorAll("[data-rung]");
+    if (!labels.length || !(live.price > 0)) return;
+    var fall = Math.round((1 - live.price / live.ath) * 1e6) / 1e6;
+    at[sym] = fall >= 0.6 ? 3 : fall >= 0.4 ? 2 : fall >= 0.2 ? 1 : 0;
+    for (var k = 0; k < labels.length; k++) {
+      var on = Object.keys(at).sort().reverse().filter(function (s) { return at[s] === Number(labels[k].getAttribute("data-rung")); });
+      labels[k].hidden = !on.length;
+      labels[k].textContent = on.length ? on.join(" and ") + (on.length > 1 ? " are" : " is") + " here now" : "";
+    }
+  }
+
   var wanted = {};
   for (var i = 0; i < nodes.length; i++) wanted[nodes[i].getAttribute("data-hwm")] = 1;
 
@@ -34,6 +50,7 @@
     window.TTF_LIVE.quoteFor(sym).then(function (live) {
       if (!live || !(live.ath > 0)) return;   // the remembered figure stays
       paint(sym, live.ath);
+      here(sym, live);
     }).catch(function () { /* the remembered figure stays */ });
   });
 })();
