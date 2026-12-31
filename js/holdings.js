@@ -14,9 +14,12 @@
    for that date). If the seven are no longer the same in both, or not in this
    order, give a company its own colour and keep it wherever it lands.
 
-   The colours are this file's own. They were checked for the common kinds of
-   colour blindness in this order round the pie, and none is the site's gain
-   green or loss red. Drawn at the width it is shown at, through chartkit.js. */
+   The colours are the owner's choice (31 Dec 2026): the yellow and the four
+   blues of a picture he sent, with the site's own two oranges and teal. Next
+   to each other they were checked for the common kinds of colour blindness in
+   this order round the pie, and none is the site's gain green or loss red. The
+   lines to the names are grey, because the pale blues are too faint for a line.
+   Drawn at the width it is shown at, through chartkit.js. */
 (function () {
   "use strict";
 
@@ -24,9 +27,9 @@
   if (!CK) return;
 
   var AS = "30 December 2026";
-  var COLOUR = { "Apple": "#2563EB", "Microsoft": "#F2641A", "Nvidia": "#0891B2", "Alphabet": "#CD8200",
-                 "Amazon": "#9A4F0E", "Broadcom": "#E5679B", "Meta": "#6E9A1B" };
-  var REST = "#EADBC8";
+  var COLOUR = { "Apple": "#2F5FEE", "Microsoft": "#54C1E8", "Nvidia": "#F2641A", "Alphabet": "#BEE7F6",
+                 "Amazon": "#F08A24", "Broadcom": "#B0C2F8", "Meta": "#0891B2" };
+  var REST = "#FFCC00", LINE = "#A99E92";
 
   var INDEX = {
     spx: { name: "S&P 500", companies: 500,
@@ -75,7 +78,7 @@
           var y = Math.max(step / 2 + 2, cy - (X.top.length - 1) / 2 * step - R * 0.1) + i * step, E = at(mid, R + 1), F = at(mid, R + (small ? 6 : 9));
           g.appendChild(el("path", { d: "M" + E[0].toFixed(1) + "," + E[1].toFixed(1) + " L" + F[0].toFixed(1) + "," + F[1].toFixed(1) +
             " L" + (nameX - (small ? 12 : 16)) + "," + y.toFixed(1) + " L" + (nameX - 6) + "," + y.toFixed(1),
-            fill: "none", stroke: p.fill, "stroke-width": "1.5", "stroke-linejoin": "round" }));
+            fill: "none", stroke: LINE, "stroke-width": "1.2", "stroke-linejoin": "round" }));
           var t = CK.text(s, nameX, y + fs * 0.32, p.name, { "font-size": fs, fill: CK.K.ink });
           var v = CK.text(s, nameX + valueAt, y + fs * 0.32, p.say, { "font-size": fs, "font-weight": "600", "text-anchor": "end", fill: CK.K.ink });
           g.appendChild(t); g.appendChild(v);

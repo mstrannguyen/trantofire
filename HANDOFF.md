@@ -469,8 +469,19 @@ and why they are diversified, top companies in the world."
   kinds of share are added together. The two pages name some sectors
   differently, so the table uses plain names
 - **Each company has one colour in both pies**, and a line to its name. The
-  colours are the file's own, checked for colour blindness in that order, and
-  none is the gain green or the loss red
+  colours are the owner's choice, from a picture he sent on 31 Dec 2026: its
+  yellow for everyone else and its four blues, with the site's own two oranges
+  and teal. Checked for colour blindness in that order; none is the gain green
+  or the loss red
+- **"Why hold both when they overlap?"** sits between the sectors and the top
+  companies (the owner, the same evening: "elaborate why do both if they
+  overlap"). The overlap is slickcharts.com/etf/overlap for SPY and QQQ: 86
+  stocks in both, 52.5% of SPY and 89.9% of QQQ, so $5,250 and $8,990 of
+  $10,000 in each. The years and the long stretch are SPY's and QQQ's adjusted
+  closes: the Nasdaq-100 ahead in 16 of the 26 years, the S&P 500 in 2000,
+  2001, 2002, 2004, 2005, 2006, 2008, 2016, 2021 and 2022. From the end of
+  1999 the S&P 500 was ahead on every close from 29 September 2000 to 22 June
+  2020. It says plainly that QLD alone would have made more since 2009
 - **The twelve companies** are everyone on either of two lists of the world's
   ten most valuable in December 2026 (Finimpulse, 3 December; Axi, 28 December).
   The two disagree about TSMC, Tesla, Broadcom and Anthropic, so the table gives
