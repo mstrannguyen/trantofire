@@ -1081,7 +1081,8 @@ upload it to the chat, get the two files back, commit.
   portfolio (it only buys and holds, tax, whipsaws), never about not wanting
   to watch a chart, trade or time a buy. TQQQ and UPRO are described as funds for a big crash
   that could be a great way to build wealth, with rules that aren't part of this
-  portfolio. My Story's note under "How this site makes money" says the rest of the
+  portfolio. "What I leave out" has those two and 9-Sig. The SMA method came off on 1
+  Jan 2027 (the owner). Don't put it back. My Story's note under "How this site makes money" says the rest of the
   money isn't shown and can include other funds the site writes about
 - **SSO and QLD are index funds** (31 Dec 2026, the owner: "this is an index
   fund. Make it clearer that its about leveraged of the same index funds").
