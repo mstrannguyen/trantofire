@@ -111,7 +111,8 @@ window.TTF_JOURNAL = [
       body: [
         "I've scaled this down to make room for other strategies that I don't cover on this blog. From August to December I put US$800 a month into each fund, and that includes buying more QLD on 1 December, after the fall. From January it's US$250, with the same rules.",
         "This site only follows SSO and QLD, so nothing here shows how the other strategies are going.",
-        "The log now counts US$250 a month from August, so it shows 7 shares of each fund. I own 25 QLD and 26 SSO, all bought on the same days at the same prices."
+        "The log now counts US$250 a month from August, so it shows 7 shares of each fund. I own 25 QLD and 26 SSO, all bought on the same days at the same prices.",
+        "1 January 2027: I'm adding three more funds here from this month. SCHD, GDE and DBMF get US$100 a month each, and SSO and QLD stay at US$250."
       ]
     },
 

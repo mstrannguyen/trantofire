@@ -1,6 +1,6 @@
 # The monthly update
 
-Ten minutes, once a month. Two buys, QLD and SSO. Only two files ever change:
+Ten minutes, once a month. Five buys: QLD, SSO, SCHD, GDE and DBMF. Only two files ever change:
 `js/data.js` and `js/journal.js`. Everything else on the site is calculated from them.
 
 ---
@@ -30,10 +30,12 @@ Say what it is:
 
 > Monthly update for October 2026. Current site attached.
 
-**3. Send the buy details, for both funds**
+**3. Send the buy details, for all five funds**
 
-There are two buys a month now: QLD and SSO. They go in two arrays in the
-same file, `TTF_DATA` and `TTF_DATA_SSO`. For each one:
+There are five buys a month: US$250 each in QLD and SSO by the tiers, and
+US$100 each in SCHD, GDE and DBMF, all of it. They go in five arrays in the
+same file: `TTF_DATA` (QLD), `TTF_DATA_SSO`, `TTF_DATA_SCHD`, `TTF_DATA_GDE`
+and `TTF_DATA_DBMF`. For each one:
 
 - the month
 - the price the tier was measured against
@@ -42,13 +44,18 @@ same file, `TTF_DATA` and `TTF_DATA_SSO`. For each one:
 - the number of shares you bought, always. It is checked against the count the
   site works out, and goes into the line as `shares:` only if the two differ
 - the brokerage, only if it was not $3
+- the interest, from January 2027: what SGOV paid on that fund's reserve since
+  the last buy, less the brokerage on SGOV's orders (`interest:` on the line;
+  leave it out when there was neither)
 
-If you only bought one of them, say so. A missing month in one fund is fine;
-the two are independent and neither waits for the other.
+If you skipped one, say so. A missing month in one fund is fine. The five are
+independent and none waits for another.
 
 **In January, April, July and October: the dividends too**
 
-Both funds pay late in March, June, September and December. The line goes in
+QLD and SSO pay late in March, June, September and December, and share a line.
+SCHD and DBMF pay four times a year on their own days, and GDE pays in October
+and December, so each of those gets a line of its own. The line goes in
 `TTF_DIVIDENDS`, at the very bottom of `js/data.js`: the ex-dividend date, the
 day it was paid, and the dollars a share for each fund with all their
 decimals. The broker's app has them, and so does each fund's page on
@@ -75,7 +82,7 @@ Working preferences.
 
 You should be told, before anything is written:
 
-> Found N QLD entries and P SSO entries in data.js, and M in journal.js.
+> Found N entries for each of the five funds in data.js, and M in journal.js.
 > Adding October 2026. Nothing else touched.
 
 If N and M do not match what you expect, stop. Something is wrong with the

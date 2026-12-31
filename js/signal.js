@@ -7,10 +7,10 @@
  * fund doing right now and what would the rules say about it" is useful from
  * the first day the site is up, long before the first buy.
  *
- * One card per sleeve up top, shaded by that sleeve's own tier, so the state
- * of both funds reads at a glance without doubling the number of cards. The
- * portfolio row underneath is the two sleeves added together, with the split
- * in the small print.
+ * One card per fund up top. QLD's and SSO's are shaded by their own tier and
+ * say how much of the cash to spend. SCHD, GDE and DBMF have no tiers, so
+ * theirs say the monthly amount. The portfolio row underneath is every fund
+ * added together, with the split in the small print.
  */
 (function () {
   "use strict";
@@ -53,6 +53,11 @@
   var state = {};
 
   function signalCard(sl, d, liveNote) {
+    if (sl.EVERY) {
+      setText("sg-deploy-" + sl.sym, "US" + usd(sl.CONTRIBUTION));
+      setText("sg-deploy-sub-" + sl.sym, "Every month \u00b7 " + usd(d.price, 2) + (liveNote ? " \u00b7 live" : ""));
+      return;
+    }
     setText("sg-deploy-" + sl.sym, pct(d.tier.pct, 0));
     setText("sg-deploy-sub-" + sl.sym,
       d.tier.label + " \u00b7 " + usd(d.price, 2) + ", " +
@@ -81,7 +86,7 @@
       divs      += v.dividends || 0;
       // "average cost", as on the Progress page: the $3 is in it, so it is not a price paid
       setText("sg-hold-" + sl.sym, v.shares + " share" + (v.shares === 1 ? "" : "s") +
-        ", average cost " + usd(v.avgCost, 2) + " \u00b7 " + usd(v.reserve) + " in reserve");
+        ", average cost " + usd(v.avgCost, 2) + " \u00b7 " + usd(v.reserve) + (sl.EVERY ? " left over" : " in reserve"));
     });
     if (!any) return;
 
@@ -91,7 +96,7 @@
 
     setText("sg-reserve", usd(reserve));
     setText("sg-portfolio", usd(portfolio));
-    setText("sg-portfolio-sub", usd(position) + " in funds plus the reserves.");
+    setText("sg-portfolio-sub", usd(position) + " in the funds plus the cash.");
 
     /* Two returns, one gain, two denominators.
 
@@ -127,7 +132,7 @@
        whatever the fund had actually done. The card waits for Yahoo instead of
        printing a tier it cannot stand behind. The money below is unaffected:
        the buy is logged at the shares actually bought. */
-    if (last.highKnown) signalCard(sl, last, false);
+    if (last.highKnown || sl.EVERY) signalCard(sl, last, false);
     else {
       setText("sg-deploy-" + sl.sym, "\u2014");
       setText("sg-deploy-sub-" + sl.sym, "Waiting on the record high from Yahoo Finance.");

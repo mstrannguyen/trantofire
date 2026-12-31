@@ -331,7 +331,7 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">Progress</p>
     <h1>How it's going <em>so far</em>.</h1>
-    <p class="lede">Each month I log the fund's last close before I bought, which is the price I size the buy on. If I paid something different, that goes in beside it. The rest is worked out from the rules. Each fund has its own cash and its own record high, so one doesn't affect the other. Figures are in US dollars.</p>
+    <p class="lede">Each month I log the fund's last close before I bought, which is the price I size the buy on. If I paid something different, that goes in beside it. The rest is worked out from the rules. Each fund has its own cash, so one doesn't affect another. QLD and SSO started in August 2026. SCHD, GDE and DBMF start in January 2027. Figures are in US dollars.</p>
   </div>
 </header>
 
@@ -348,7 +348,7 @@
   <!-- EMPTY -->
   <div id="empty" class="state hidden">
     <h3>Nothing logged yet</h3>
-    <p>The first row goes up in August 2026.</p>
+    <p id="empty-line">The first row goes up in August 2026.</p>
   </div>
 
   <!-- DATA -->
@@ -356,7 +356,10 @@
     <div id="sleeve-tabs" class="sleeve-tabs" role="tablist" aria-label="Which fund">
       <button type="button" data-sym="QLD" role="tab" aria-selected="true">QLD<span>2× Nasdaq-100</span></button>
       <button type="button" data-sym="SSO" role="tab" aria-selected="false">SSO<span>2× S&amp;P 500</span></button>
-      <button type="button" data-sym="BOTH" role="tab" aria-selected="false">Both<span>combined</span></button>
+      <button type="button" data-sym="SCHD" role="tab" aria-selected="false">SCHD<span>Dividend shares</span></button>
+      <button type="button" data-sym="GDE" role="tab" aria-selected="false">GDE<span>Shares + gold</span></button>
+      <button type="button" data-sym="DBMF" role="tab" aria-selected="false">DBMF<span>Managed futures</span></button>
+      <button type="button" data-sym="BOTH" role="tab" aria-selected="false">All<span>combined</span></button>
     </div>
   </div>
 
@@ -391,7 +394,7 @@
           <div class="stat"><dt>Drawdown from high</dt><dd id="s-dd">—<small id="s-dd-sub">from the record high</small></dd></div>
           <div class="stat"><dt>Shares held</dt><dd id="s-sh">—<small id="s-sh-sub">whole shares only</small></dd></div>
           <div class="stat"><dt>Average cost</dt><dd id="s-avg">—<small id="s-avg-sub">per share</small></dd></div>
-          <div class="stat"><dt>Cash reserve</dt><dd id="s-cash">—<small id="s-cash-sub">not spent yet</small></dd></div>
+          <div class="stat"><dt>Cash reserve</dt><dd id="s-cash">—<small id="s-cash-sub">in SGOV until a buy needs it</small></dd></div>
           <div class="stat"><dt>Allocation</dt><dd id="s-alloc">—<small id="s-alloc-sub">fund vs cash</small></dd></div>
         </dl>
         <div id="aud" class="aud hidden">
@@ -483,7 +486,7 @@
             <tfoot id="div-total"></tfoot>
           </table>
         </div>
-        <p class="note" style="margin-top:18px">Both funds pay late in March, June, September and December. You get the dividend if you held the shares the day before the ex-dividend date, and the money arrives about a week later. The US takes 15% in tax. The rest goes into that fund's cash, so it's there for the next monthly buy along with everything else. That's how it gets reinvested. Dividends count as return and not as money I've put in. They're a small part of it: in 2026 SSO paid US$0.58 a share, about 0.9% of its price, and QLD paid US$0.24, about 0.3%.</p>
+        <p class="note" style="margin-top:18px">QLD and SSO pay late in March, June, September and December. SCHD and DBMF pay four times a year too, on their own days, and GDE pays in October and December. You get the dividend if you held the shares the day before the ex-dividend date, and the money arrives about a week later. The US takes 15% in tax. The rest goes into that fund's cash, so it's there for the next monthly buy along with everything else. That's how it gets reinvested. Dividends count as return and not as money I've put in. For QLD and SSO they're a small part of it: in 2026 SSO paid US$0.58 a share, about 0.9% of its price, and QLD paid US$0.24, about 0.3%.</p>
       </div>
     </section>
 
@@ -518,8 +521,8 @@
           </table>
         </div>
 
-        <p class="note">The log counts US$250 a month in each fund from August 2026. I put in more than that until December, so I own more shares than it shows. I also run other strategies that aren't on this site.</p>
-        <p class="note" id="srcnote">These figures are all worked out from the prices I log each month and the rules on the Strategy page. If a month is marked ≠, I bought something different from what the rules said, and both numbers are shown. They're in US dollars and include the $3 brokerage on every buy, and the dividends after the 15% US tax. They leave out currency conversion costs and Australian tax, which would make the return a little worse. An ETF takes its management fee out of the fund a little every day, so the price already has it taken off, and taking it off again would count it twice. There's an estimate of what the fees have cost below. I count interest on the cash at 4% a year, added monthly. That's a fixed rate, and at the end of 2026 it's less than a high-interest saver or an offset account pays. Interest counts as return and not as money I've put in. The line below shows how much there has been.</p>
+        <p class="note">The log counts US$250 a month in QLD and in SSO from August 2026. I put in more than that until December, so I own more shares than it shows. SCHD, GDE and DBMF get US$100 a month each from January 2027. I also run other strategies that aren't on this site.</p>
+        <p class="note" id="srcnote">These figures are all worked out from the prices I log each month and the rules on the Strategy page. If a month is marked ≠, I bought something different from what the rules said, and both numbers are shown. They're in US dollars and include the $3 brokerage on every buy, and the dividends after the 15% US tax. They leave out currency conversion costs and Australian tax, which would make the return a little worse. An ETF takes its management fee out of the fund a little every day, so the price already has it taken off, and taking it off again would count it twice. There's an estimate of what the fees have cost below. Up to December 2026 I counted interest on the cash at a fixed 4% a year, added monthly. From January 2027 the cash is in SGOV, an iShares fund of US Treasury bills with up to three months to run. What it pays me is the interest, less $3 brokerage on each SGOV order. Interest counts as return and not as money I've put in. The line below shows how much there has been.</p>
         <p class="note" id="srcnote-figs"></p>
       </div>
     </section>
@@ -562,21 +565,21 @@
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence and I am not a registered tax agent. Nothing here is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month; the AUD cost of that moves with the exchange rate.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month: US$250 each in QLD and SSO, and US$100 each in SCHD, GDE and DBMF. The AUD cost of that moves with the exchange rate.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
 </footer>
 
-<script src="../js/config.js?v=24" defer></script>
-<script src="../js/data.js?v=22" defer></script>
-<script src="../js/engine.js?v=16" defer></script>
-<script src="../js/live.js?v=23" defer></script>
+<script src="../js/config.js?v=25" defer></script>
+<script src="../js/data.js?v=23" defer></script>
+<script src="../js/engine.js?v=17" defer></script>
+<script src="../js/live.js?v=24" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
 <script src="../js/chartkit.js?v=9" defer></script>
 <script src="../js/benchmark.js?v=19" defer></script>
-<script src="../js/progress.js?v=38" defer></script>
+<script src="../js/progress.js?v=39" defer></script>
 
 <script src="../js/comments.js?v=5" defer></script>
 </body>

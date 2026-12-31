@@ -61,8 +61,10 @@ Do this after you place your buy order.
 26. Go to github.com and open your `trantofire` repository.
 27. Click the **`js`** folder, then click **`data.js`**.
 28. Click the **pencil icon** at the top right of the file.
-29. The file holds two lists, one for each fund: `TTF_DATA` is QLD and
-    `TTF_DATA_SSO` is SSO. Every month is already written and commented out.
+29. The file holds five lists, one for each fund: `TTF_DATA` is QLD,
+    `TTF_DATA_SSO` is SSO, and `TTF_DATA_SCHD`, `TTF_DATA_GDE` and
+    `TTF_DATA_DBMF` are the three that start in January 2027. Every month is
+    already written and commented out.
     In each list, find the month, delete the two slashes at the front and
     fill it in:
 
@@ -156,8 +158,9 @@ and how to undo a mistake, are in JOURNAL.md.
 
 `js/config.js` holds three things you may want to change one day:
 
-    CONTRIBUTION      how much goes into each fund each month, in US dollars
-    CASH_RATE         interest earned on the idle cash reserve (0.04 = 4% a year)
+    CONTRIBUTION      how much goes into QLD and SSO each month, in US dollars (the other three have their own)
+    CASH_RATE         interest credited on the cash reserve to December 2026
+                      (0.04 = 4% a year; CASH_RATE_TO is its last month)
     DIV_TAX           US tax held back from each dividend (0.15 = 15%)
 
 The all-time high is pulled live from Yahoo Finance every time someone loads

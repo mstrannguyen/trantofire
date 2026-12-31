@@ -16,6 +16,10 @@
     { at: 0.00, pct: 0.20, label: "Baseline", n: 0 }
   ];
 
+  /* A fund with EVERY set has no ladder: all of its cash goes in every month,
+     whatever the price has done. */
+  var EVERY = { at: 0, pct: 1, label: "Every month", n: 0, every: true };
+
   function tierFor(drawdown) {
     /* Rounded to six decimal places first. A price exactly 20% under the high
        comes out of the subtraction as 0.19999999999999993, which would land on
@@ -32,6 +36,15 @@
     var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
     if (isNaN(d.getTime())) return String(ym);
     return d.toLocaleDateString("en-AU", { month: "short", year: "numeric" });
+  }
+
+  /* Whether the fixed rate in the settings is credited in a month. */
+  function rateRuns(cfg, ym) {
+    return !cfg.CASH_RATE_TO || String(ym) <= String(cfg.CASH_RATE_TO);
+  }
+  function monthAfter(ym) {
+    var y = parseInt(String(ym).slice(0, 4), 10), m = parseInt(String(ym).slice(5, 7), 10);
+    return m === 12 ? (y + 1) + "-01" : y + "-" + (m < 9 ? "0" : "") + (m + 1);
   }
 
   /* ---------- dividends ----------
@@ -88,6 +101,10 @@
     // accrues daily and pays monthly, so a twelfth of the annual rate each
     // month is the honest approximation. Interest is a RETURN, not a
     // contribution, so it lifts the portfolio without lifting money-in.
+    // CASH_RATE_TO is the last month that rate is credited. After it the cash
+    // waits in SGOV, a fund of US Treasury bills, and a month's interest is
+    // what SGOV paid since the last buy, less the brokerage on its orders:
+    // the `interest:` typed on that month's line, and nothing without one.
     var monthlyRate = (isFinite(cfg.CASH_RATE) ? Number(cfg.CASH_RATE) : 0) / 12;
     var firstMonth  = true;
 
@@ -103,8 +120,9 @@
       // the reserve earns interest for the month before the new money lands.
       // Nothing accrues in the very first month: there was no reserve yet.
       var monthInterest = 0;
-      if (!firstMonth && monthlyRate > 0 && reserve > 0) {
-        monthInterest = reserve * monthlyRate;
+      var typed = !firstMonth && r.interest !== undefined && isFinite(r.interest);
+      if (typed || (!firstMonth && rateRuns(cfg, r.month) && monthlyRate > 0 && reserve > 0)) {
+        monthInterest = typed ? Number(r.interest) : reserve * monthlyRate;
         reserve  += monthInterest;
         interest += monthInterest;
       }
@@ -130,7 +148,7 @@
       if (price > high) high = price;
 
       var drawdown  = (price - high) / high;          // 0 or negative
-      var tier      = tierFor(drawdown);
+      var tier      = cfg.EVERY ? EVERY : tierFor(drawdown);
       var available = reserve + contribution + monthDivs;
       var target    = available * tier.pct;
 
@@ -143,7 +161,9 @@
       var brokerage = isFinite(r.fee) ? Number(r.fee)
                     : (isFinite(cfg.BROKERAGE) ? Number(cfg.BROKERAGE) : 0);
 
-      var ruleBought = Math.floor(target / price);
+      // With no ladder the whole of the cash is spent, so the count has to
+      // leave room for the brokerage.
+      var ruleBought = Math.max(0, Math.floor((cfg.EVERY ? target - brokerage : target) / price));
       var bought     = isFinite(r.shares) ? Number(r.shares) : ruleBought;
       var deviated   = bought !== ruleBought;
 
@@ -321,16 +341,17 @@
     if (price > high) high = price;
 
     var drawdown  = (price - high) / high;
-    var tier      = tierFor(drawdown);
+    var tier      = cfg.EVERY ? EVERY : tierFor(drawdown);
     // the month's interest lands before the new money, exactly as run() adds it
     // when the month is logged, so the buy shown here is the buy the log will
-    // call for at this price
+    // call for at this price. Once the cash is in SGOV the interest is known
+    // only when it is logged, a few dollars at most, so none is guessed here.
     var monthlyRate = (isFinite(cfg.CASH_RATE) ? Number(cfg.CASH_RATE) : 0) / 12;
-    var interest  = last && reserve > 0 ? reserve * monthlyRate : 0;
+    var interest  = last && reserve > 0 && rateRuns(cfg, monthAfter(last.month)) ? reserve * monthlyRate : 0;
     var late      = last ? last.late || 0 : 0;        // dividends paid since the last buy
     var available = reserve + interest + cfg.CONTRIBUTION + late;
     var target    = available * tier.pct;
-    var bought    = Math.floor(target / price);
+    var bought    = Math.max(0, Math.floor((cfg.EVERY ? target - (Number(cfg.BROKERAGE) || 0) : target) / price));
 
     return {
       price: price, high: high, highKnown: haveHigh, drawdown: drawdown, tier: tier,
@@ -368,7 +389,7 @@
     if (athNow > high) high = Number(athNow);
     if (price > high) high = price;
     var drawdown = (price - high) / high;
-    var tier = tierFor(drawdown);
+    var tier = last.tier && last.tier.every ? EVERY : tierFor(drawdown);
 
     return {
       price:      price,

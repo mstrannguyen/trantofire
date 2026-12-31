@@ -152,8 +152,14 @@
      get a block. */
   function figures(month) {
     return rowsAt(month).filter(function (x) { return x.own; }).map(function (x) {
-      var m = x.d;
-      var cells = [
+      var m = x.d, own = m.tier.every;             // SCHD, GDE and DBMF: no tiers
+      var cells = own ? [
+        [m.bought > 0 ? "Price paid" : "Last close", usd(m.bought > 0 ? m.fill : m.price, 2)],
+        ["Buys",        "Every month"],
+        ["Bought",      m.bought + " share" + (m.bought === 1 ? "" : "s")],
+        ["Spent",       usd(m.spent)],
+        ["Left over",   usd(m.reserve)]
+      ] : [
         [m.bought > 0 ? "Price paid" : "Last close", usd(m.bought > 0 ? m.fill : m.price, 2)],
         ["From high",   m.highKnown ? ddPct(m.drawdown) : "\u2014"],
         ["Tier",        m.highKnown ? m.tier.label + " \u00b7 " + pct(m.deployPct, 0) : "\u2014"],

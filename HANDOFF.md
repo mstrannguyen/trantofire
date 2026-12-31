@@ -26,7 +26,31 @@ experiment with a defined carve-out slice, not the whole portfolio.
 The site went through several shapes in one long session. THIS is the current
 one. Anything else you read in an old file or an old chat is superseded.
 
-### The two funds on the monthly schedule
+### The five funds on the monthly schedule
+
+From January 2027 (1 Jan 2027, the owner: "SSO 250, qld 250, SCHD 100, GDE 100,
+DBMF 100 no rebalance") there are five funds and US$800 a month. Until December
+2026 there were two, QLD and SSO.
+
+| Fund | Its job on the site | A month | How it's bought |
+|---|---|---|---|
+| SSO | Growth, 2× S&P 500 | US$250 | By the tiers |
+| QLD | Growth, 2× Nasdaq-100 | US$250 | By the tiers |
+| SCHD | Dividend shares | US$100 | All of its cash, every month |
+| GDE | Gold + shares | US$100 | All of its cash, every month |
+| DBMF | Managed futures | US$100 | All of its cash, every month |
+
+- **None of the five is ever rebalanced and none is sold.** Strategy says what
+  that cost in the test, and why. Keep both halves
+- SCHD, GDE and DBMF have no tiers, no reserve in SGOV and no record high on the
+  page. `EVERY: true` in `js/config.js` marks them. The engine spends all the
+  cash the fund has on whole shares and leaves room for the $3
+- Home's first section after the opening, `#funds`, groups them by job, with "Why
+  it works" and "The cost" under each. The owner asked for that split and those
+  two headings. GDE is never called a hedge or protection: it is 90% in shares
+- See "The five together" below for the test, its figures and its method
+
+What follows is about QLD and SSO.
 
 - **QLD** (2× Nasdaq-100) and **SSO** (2× S&P 500)
 - **US$250 a month into each**, fixed in USD, so US$500 in total, from August
@@ -37,7 +61,9 @@ one. Anything else you read in an old file or an old chat is superseded.
   counts US$250 from August, so it shows 7 of each. December's journal entry
   says so with the amounts (`added:`) and that he bought more QLD on 1 December,
   after the fall (12, against 5 in November). A line under the log on Progress
-  says so without the amounts. Keep both, and don't name the other strategies anywhere
+  says so without the amounts. Keep both, and don't name the other strategies anywhere.
+  A line dated 1 January 2027 at the end of that entry says the three funds are
+  added
 - Each runs its own reserve and its own record high. Nothing is shared
 - Deploy % of ALL available cash (prior reserve + this month's contribution),
   by drawdown from the record high:
@@ -46,12 +72,31 @@ one. Anything else you read in an old file or an old chat is superseded.
   - Deep dip (−40%) → **67%**
   - Crash (−60%) → **100%**
 - Whole shares only. One buy a month per fund
-- **Neither is ever rebalanced and neither is sold**
 - 20-year horizon, Aug 2026 to Jul 2046
 - **$3 brokerage** per trade on both funds. The tier sets the share count
   first; the fee comes out of the cash afterwards
-- **Cash reserve earns 4% a year**, accrued monthly, counted as return not as
-  money in
+- **Cash reserve earned 4% a year to December 2026**, accrued monthly, counted
+  as return not as money in. **From January 2027 it waits in SGOV** (iShares
+  0-3 Month Treasury Bond ETF, one holding for both funds), and a month's
+  interest is what SGOV paid less its brokerage, typed as `interest:` on that
+  month's line. `CASH_RATE_TO` in `js/config.js` is the last month at 4%.
+  SGOV is only where the cash waits: it is not one of the five funds, and it has
+  no log row, chart or return of its own. **All of it stays in SGOV until a buy
+  needs it**, and the site explains what SGOV is (1 Jan 2027, the owner:
+  "Incorporate the cash reserve in SGOV all the time until its needed to be
+  deployed and make it clearer what is sgov"): a card on Home under the four
+  jobs, a card on Strategy (`#sgov`) under the worked example, and a column in
+  that example for money in and out. SGOV's figures there: a deepest fall of
+  0.03% from May 2020 to 30 Dec 2026, and 1.6%, 5.1% and 3.7% in 2022, 2023 and
+  2026, from its adjusted closes; fee 0.09%
+- **DBMF's section** (Strategy, `#dbmf`, 1 Jan 2027, the owner: "Add some
+  literature or information on managed futures DBMF and why it is a good
+  hedge"): what it does, a table of SPY's four falls of more than 10% since
+  May 2019, the research for it and the research against it. Keep both sides.
+  The table is typed, high to low on SPY's adjusted closes to 30 Dec 2026: add a
+  row when SPY next falls 10% and has made a new high, and check the 2026 row if
+  SPY goes below its 15 Dec 2026 low first. The monthly count (33 of 91, DBMF up
+  in 16) is month-end to month-end, June 2019 to 30 Dec 2026
 - **Dividends** (from 30 Dec 2026): each payment, after the 15% the US holds
   back (`DIV_TAX`), joins that fund's own reserve on the day it is paid and the
   next buy counts it. A return, not money in, as interest is. The payments are
@@ -78,7 +123,7 @@ one. Anything else you read in an old file or an old chat is superseded.
 
 ### The 3× funds
 
-TQQQ and UPRO are **not part of the plan**. The site is SSO and QLD only.
+TQQQ and UPRO are **not part of the plan**. They were never one of its funds.
 
 - Until 15 Nov 2026 the Strategy page had a section, "When it really falls"
   (`id="crash"`), on buying TQQQ and UPRO from 30% below their record high
@@ -183,14 +228,17 @@ happened and what it did to the position, not just a column of prices.
 
 ### Architecture
 
-- `js/config.js` — `SLEEVES` (QLD, SSO), shared CASH_RATE 0.04, BROKERAGE 3
+- `js/config.js` — `SLEEVES` (QLD, SSO, SCHD, GDE, DBMF), shared CASH_RATE 0.04 to CASH_RATE_TO, BROKERAGE 3
 - `js/engine.js` — the strategy as code. `run(rows, cfg)`, ticker-agnostic
-- `js/data.js` — `TTF_DATA` (QLD) and `TTF_DATA_SSO`. The only regular edit
+- `js/data.js` — `TTF_DATA` (QLD), `TTF_DATA_SSO`, `TTF_DATA_SCHD`,
+  `TTF_DATA_GDE` and `TTF_DATA_DBMF`. The only regular edit
 - `js/live.js` — Yahoo via the proxy. `get()`, `quoteFor(sym)`, `series(sym)`,
   `daily(sym)`, `asOfLabel()`
 - `js/marks.js` — fills record highs printed in page text (`data-hwm="QLD|SSO"`)
 - `js/signal.js` — home page cards, one per fund plus combined totals
-- `js/progress.js` — Progress page: QLD | SSO | Both tabs, charts, log table
+- `js/progress.js` — Progress page: a tab for each fund and All, charts, log
+  table. SCHD, GDE and DBMF show no tier, no fall from the high and no price
+  chart. Their tabs say when the first buy is until one is logged
 - `js/benchmark.js` — per-fund comparison. QLD against QQQ and TQQQ, SSO
   against VOO and UPRO, driven by each sleeve's `bench` pair. Cards show
   today; a daily chart under them plots the fund against its 1x fund only
@@ -246,13 +294,15 @@ happened and what it did to the position, not just a column of prices.
   line, `mark()` is the dot with a halo where a line ends, and `band()` is a
   shaded stretch of the plot with a wash and rounded upper corners. Loaded
   on Home, Strategy and Progress, before the chart scripts
+- `js/mix.js` — the five funds together: the pie on Home, and the chart, the
+  second pie and the live year-by-year table on Strategy
 - `js/journal.js` / `js/journal-render.js` — the Journal, one figures block
   per fund
 - `js/funds.js` — fills the return columns in the home page fund table
 - `js/comments.js` — FastComments loader. Tenant ID lives here
-- `_redirects` — the `/api/*` PROXY rules. Fourteen of them: monthly for
-  TQQQ, QQQ, QLD, UPRO, SSO, VOO, SPY; daily for TQQQ, QQQ, QLD, SSO, VOO,
-  UPRO, and for the Australian dollar (AUDUSD=X, from 25 July 2026). SPY's is
+- `_redirects` — the `/api/*` PROXY rules. Twenty of them: monthly for
+  TQQQ, QQQ, QLD, UPRO, SSO, VOO, SPY, SCHD, GDE, DBMF; daily for TQQQ, QQQ,
+  QLD, SSO, VOO, UPRO, SCHD, GDE, DBMF, and for the Australian dollar (AUDUSD=X, from 25 July 2026). SPY's is
   for Home alone
 - `_headers` — CSP `script-src 'self'`, so NO inline scripts. HSTS commented out
 
@@ -276,7 +326,7 @@ Home, My Story, Strategy, Progress, Journal, Privacy. The menu runs in that
 order on every page (31 Dec 2026, the owner), so people meet him before the
 rules, and Home ends with the same four pages in the same order.
 
-Home runs: the signal now, the overview, the four facts in a strip, The two
+Home runs: The five funds and why I buy them (1 Jan 2027), the signal now, the overview, the four facts in a strip, The two
 indexes, The family of funds, How it works (the two ideas, the ladder, both
 of them in QLD's fall of 2022, then the ladder on both funds every month
 since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), Where to
@@ -309,7 +359,7 @@ strip is cream, The two indexes page, The family of funds cream, How it works
 page, Where to start cream. Take a section out or put one in and
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
-Strategy runs: The intention, Optimal leverage (Cooper), The tier ladder,
+Strategy runs: The five funds, The five together (both 1 Jan 2027), The intention, Optimal leverage (Cooper), The tier ladder,
 Worked example, Dollar-cost averaging, Why not just buy every month, Lifecycle investing, What
 this experiment leaves out, How this could go wrong, Comments.
 
@@ -411,6 +461,34 @@ Every page was read against its sources and against the other pages.
   +2.7%, Nasdaq-100 +4.2%, Dow +1.5%
 - **Footers.** The Journal's figures come from the log, so they include
   brokerage. Strategy's worked example leaves it out and says so
+
+## The five together (Strategy `#five`, added 1 Jan 2027)
+
+- **One finished sum on past prices**, 3 June 2019 to 30 December 2026: US$800 on
+  the first trading day of every month, US$72,800 in all. The five funds
+  US$157,650 and a worst fall of 39.7%; SSO and QLD alone at US$400 each
+  US$174,519 and 53.1%; QQQ US$144,206 and 35.1%; SPY US$128,163 and 33.5%.
+  Evened up every January the five make US$167,772 and fall 34.7%. The worst fall
+  leaves the new money out. The series are in `js/mix.js`
+- **It starts in June 2019** because DBMF began in May 2019. The site doesn't
+  rebuild SCHD, GDE or DBMF for 2008, and says it can't show that fall
+- **The method** is in the note under it. SSO and QLD by the tiers with their
+  cash at the Treasury bill rate, the other three all in every month, fractions
+  allowed, dividends back into the fund that paid them, no brokerage, currency
+  or tax. GDE before April 2022 is rebuilt from SPY and GLD, and its months since
+  are set to its published returns
+- **Say what it cost.** The five finished behind SSO and QLD alone. That stays
+  beside the smaller fall, and so does the line that evening them up would have
+  done better in this test
+- **The year-by-year table is live** from Yahoo, as Home's is. A new year needs
+  nothing
+- **Fees**: SCHD 0.06%, GDE 0.20%, DBMF 0.85%, as the funds listed them in
+  December 2026. They are on Home (the cards and the footer) and in
+  `js/config.js`
+- **Things people say about these funds that the prices don't show.** GDE doesn't
+  move against the Nasdaq-100: month by month since April 2022 it has gone the
+  same way (0.65 with QLD, 0.72 with SSO). Gold was about level over 2022 (GLD
+  -0.8%), and up over 2008 (+4.9%), with a fall inside each year
 
 ## The two indexes (Home, added 22 Nov 2026)
 
@@ -828,7 +906,7 @@ Journal).
 
 ## The monthly routine
 
-Two buys a month now, QLD and SSO, in two arrays in the same file. The
+Five buys a month now, in five arrays in the same file. The
 protocol is in `MONTHLY.md`. Short version: download the zip from GitHub,
 upload it to the chat, get the two files back, commit.
 

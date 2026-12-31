@@ -8,6 +8,11 @@ window.TTF = {
   // 0.04 = 4% a year, accrued monthly. Set to 0 to ignore interest.
   CASH_RATE:  0.04,
 
+  // The last month that rate is credited. From January 2027 the reserve waits
+  // in SGOV (iShares 0-3 Month Treasury Bond ETF), and a month's interest is
+  // what SGOV paid, typed as `interest:` on that month's line in js/data.js.
+  CASH_RATE_TO: "2026-12",
+
   // US tax held back from each dividend before it is paid. 15% is the rate for
   // an Australian who has filed a W-8BEN. The payments are in js/data.js.
   DIV_TAX:    0.15,
@@ -19,15 +24,21 @@ window.TTF = {
   BROKERAGE:  3,
 
   /* ---------------------------------------------------------
-     The two funds bought on a schedule. Both are 2x, one on each index.
+     The five funds bought on a schedule, from January 2027. Until December
+     2026 there were two, QLD and SSO.
 
-     Each runs its own reserve, its own high-water mark and its own tier
-     ladder. Nothing is shared between them except the rules themselves, so
-     a crash in one does not reach into the other's cash.
+     QLD and SSO are 2x, one on each index. Each runs its own reserve, its own
+     high-water mark and its own tier ladder. Nothing is shared between them
+     except the rules themselves, so a crash in one does not reach into the
+     other's cash.
 
-     Neither is ever rebalanced and neither has a target. Bought and held:
-     selling to trim a position realises a gain and hands over the tax, and
-     the compounding after that runs on what is left.
+     SCHD, GDE and DBMF have no ladder. EVERY: true spends all the cash that
+     fund has each month, whatever the price. Whole shares only, so a few
+     dollars carry over, and the count leaves room for the brokerage.
+
+     None of the five is ever rebalanced and none has a target. Bought and
+     held: selling to trim a position realises a gain and hands over the tax,
+     and the compounding after that runs on what is left.
 
      TQQQ and UPRO are not part of the plan and are not in this list. They
      appear on the site only as comparisons (each fund's `bench` pair, the
@@ -69,6 +80,36 @@ window.TTF = {
       EXPENSE_RATIO:   0.0084,           // 0.84%, per the fund table on /
       BROKERAGE:       3,
       bench:        ["VOO", "UPRO"]      // the same money into 1x and 3x
+    },
+    {
+      sym:          "SCHD",              // dividend shares
+      index:        "Dow Jones U.S. Dividend 100",
+      mult:         1,
+      data:         "TTF_DATA_SCHD",
+      CONTRIBUTION: 100,
+      EVERY:        true,                // all of its cash, every month
+      EXPENSE_RATIO:   0.0006,
+      BROKERAGE:       3
+    },
+    {
+      sym:          "GDE",               // US shares and gold futures
+      index:        "",
+      mult:         1,
+      data:         "TTF_DATA_GDE",
+      CONTRIBUTION: 100,
+      EVERY:        true,
+      EXPENSE_RATIO:   0.0020,
+      BROKERAGE:       3
+    },
+    {
+      sym:          "DBMF",              // managed futures
+      index:        "",
+      mult:         1,
+      data:         "TTF_DATA_DBMF",
+      CONTRIBUTION: 100,
+      EVERY:        true,
+      EXPENSE_RATIO:   0.0085,
+      BROKERAGE:       3
     }
   ],
 
@@ -103,7 +144,7 @@ window.TTF.sleeve = function (sym) {
   var base = window.TTF, out = null;
   (base.SLEEVES || []).forEach(function (s) { if (s.sym === sym) out = s; });
   if (!out) return null;
-  var cfg = { CASH_RATE: base.CASH_RATE, BROKERAGE: base.BROKERAGE };
+  var cfg = { CASH_RATE: base.CASH_RATE, CASH_RATE_TO: base.CASH_RATE_TO, BROKERAGE: base.BROKERAGE };
   for (var k in out) cfg[k] = out[k];
   cfg.rows = window[out.data] || [];
   // this fund's dividends, a share: [{ ex, paid, per }]

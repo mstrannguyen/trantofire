@@ -461,6 +461,11 @@
   function paintTier(row) {
     var pill = $("tier");
     if (!pill) return;
+    if (row.tier && row.tier.every) {
+      pill.textContent = "Every month \u00b7 all of its cash";
+      pill.className = "tierpill t0";
+      return;
+    }
     if (row.highKnown) {
       pill.textContent = row.tier.label + " \u00b7 spend " + pct(row.deployPct || row.tier.pct, 0) +
         (row.live ? " \u00b7 live" : "");
@@ -484,7 +489,7 @@
     var head = $("tally-h");
     if (head) head.textContent = "Months at each tier" + (what ? " \u00b7 " + what : "");
 
-    var known = history.filter(function (d) { return d.highKnown; });
+    var known = history.filter(function (d) { return d.highKnown && !d.tier.every; });   // SCHD, GDE and DBMF have no tiers
     var count = {}, worst = {};
     known.forEach(function (d) {
       var k = d.tier.label;
@@ -545,7 +550,7 @@
     $("div-total").innerHTML = "<tr><td>Total</td><td></td><td>" + usd(gross, 2) + "</td><td>" + (cents(tax) > 0 ? "\u2212" : "") + usd(tax, 2) +
       "</td><td>" + usd(net, 2) + "</td><td></td></tr>";
 
-    var who = runs.length > 1 ? "The two funds have" : runs[0].sym + " has";
+    var who = runs.length > 1 ? "The funds have" : runs[0].sym + " has";
     $("div-line").textContent = who + " paid " + usd(gross, 2) + " so far. The US took " + usd(tax, 2) + " in tax, which left " + usd(net, 2) + " to reinvest. " + (cents(wait) > 0
         ? (cents(net - wait) > 0 ? usd(net - wait, 2) + " of that has gone towards a monthly buy and " + usd(wait, 2) + " is waiting for the next one." : "It's waiting for the next buy.")
         : "It has all gone towards a monthly buy.");
@@ -595,12 +600,20 @@
       $("aud-now").textContent = A(s.worth);
       $("aud-pl").textContent = S(s.diff);
       $("aud-pl").className = s.diff > 0 ? "pos" : s.diff < 0 ? "neg" : "";
-      $("aud-note").textContent = "Each month's money is at the exchange rate on the day of the buy (August and September 2026 are at the rate on the 1st), and today's value is at US$" + fx.now.toFixed(4) +
+      $("aud-note").textContent = "Each month's money is at the exchange rate on the day of the buy" + (parts.some(function (p) { return p.rows.some(function (r) { return !r.date; }); }) ? " (August and September 2026 are at the rate on the 1st)" : "") + ", and today's value is at US$" + fx.now.toFixed(4) +
         " to the Australian dollar. " + (parts.length > 1 ? "The funds have " : "The fund has ") + (s.funds < 0 ? "lost " : "made ") + A(s.funds) +
         ", with the interest and dividends counted, and the exchange rate has " + (s.rate < 0 ? "taken off " : "added ") + A(s.rate) + ". Conversion fees are left out.";
       box.classList.remove("hidden");
     });
   }
+
+  /* "From high" and "Tier", for one buy. A fund with no tiers has neither. */
+  function tierCells(d) {
+    if (d.tier.every) return "<td>\u2014</td><td>Every month</td>";
+    return "<td>" + (d.highKnown ? ddPct(d.drawdown) : "\u2014") + "</td>" +
+      (d.highKnown ? '<td><span class="sig s' + d.tier.n + '">' + d.tier.label + "</span></td>" : "<td>\u2014</td>");
+  }
+  function names(list) { return list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
 
   /* The drawdown and tier columns depend on the record high, which arrives
      from the network after the first paint. The table is rebuilt rather than
@@ -615,10 +628,7 @@
         // the price the buy was sized on, and what was paid when the fill differed
         "<td>" + usd(d.price, 2) +
           (Math.abs(d.fill - d.price) >= 0.005 ? '<br><span class="sub-note">paid ' + usd(d.fill, 2) + "</span>" : "") + "</td>" +
-        "<td>" + (d.highKnown ? ddPct(d.drawdown) : "\u2014") + "</td>" +
-        (d.highKnown
-          ? '<td><span class="sig s' + d.tier.n + '">' + d.tier.label + "</span></td>"
-          : "<td>\u2014</td>") +
+        tierCells(d) +
         "<td>" + pct(d.deployPct, 0) + "</td>" +
         "<td>" + usd(d.available) + divNote(d) + "</td>" +
         "<td>" + usd(d.spent) + "</td>" +
@@ -643,6 +653,12 @@
       ? " <b>The rules said " + last.ruleBought + " share" + (last.ruleBought === 1 ? "" : "s") +
         "; I bought " + last.bought + ".</b>" + (last.note ? " " + last.note + "." : "")
       : "";
+    if (last.tier.every) {
+      $("r-line").innerHTML = (last.bought > 0
+        ? "Bought <b>" + last.bought + " share" + (last.bought === 1 ? "" : "s") + "</b> at " + usd(last.fill, 2) + ", spending <b>" + usd(last.spent) + "</b> of the " + usd(last.available) + " available. " + usd(last.reserve) + " was left over and goes into next month."
+        : "No shares bought this month. " + usd(last.available) + " wasn't enough for a whole share at " + usd(last.price, 2) + ", so it all goes into next month.") + deviationNote;
+      return;
+    }
     var why = last.highKnown ? ", because " + sym + " was " + ddPct(last.drawdown) + " below its high" : "";
     $("r-line").innerHTML = last.bought > 0
       ? "Bought <b>" + last.bought + " share" + (last.bought === 1 ? "" : "s") + "</b> at " + usd(last.fill, 2) +
@@ -665,7 +681,12 @@
     hide("loading");
     audHide();
 
-    if (!history.length) { show("empty"); hide("data"); return; }
+    if (!history.length) {
+      var wait = $("empty-line");
+      if (wait) wait.textContent = sleeve.EVERY ? "The first buy of " + sleeve.sym + " goes up in January 2027." : "The first row goes up in August 2026.";
+      ++renderToken;                                 // a slow reply for the tab before must not bring the page back
+      show("empty"); hide("data"); return;
+    }
 
     var last = history[history.length - 1];
 
@@ -692,13 +713,15 @@
     paintCosts(last.mgmtTotal, last.interestTotal, now.dividendTotal);
     $("s-pl-sub").textContent = plLine(last.moneyIn, now.pl, last.interestTotal,
                                        last.etfValue, last.shares * last.avgCost, now.dividendTotal);
-    $("s-dd").firstChild.nodeValue    = last.highKnown ? ddPct(last.drawdown) : "\u2014";
-    $("s-dd-sub").textContent         = last.highKnown
+    var ladder = !sleeve.EVERY;                      // SCHD, GDE and DBMF have no tiers, so no fall to measure
+    $("s-dd").firstChild.nodeValue    = ladder && last.highKnown ? ddPct(last.drawdown) : "\u2014";
+    $("s-dd-sub").textContent         = !ladder ? "not used for this fund" : last.highKnown
       ? "record high " + usd(last.high, 2)
       : "waiting on the record high from Yahoo Finance";
     $("s-sh").firstChild.nodeValue    = last.shares.toLocaleString("en-US");
     $("s-avg").firstChild.nodeValue   = usd(last.avgCost, 2);
     $("s-cash").firstChild.nodeValue  = usd(now.reserve);
+    if (!ladder) $("s-cash-sub").textContent = "left over for next month";
     $("s-alloc").firstChild.nodeValue = Math.round(now.pctEtf * 100) + "% / " + Math.round(now.pctCash * 100) + "%";
     var allocSub = $("s-alloc-sub");
     if (allocSub) allocSub.textContent = "fund / cash \u00b7 never rebalanced";
@@ -717,7 +740,7 @@
        the price line and the drawdown would be a flat zero, which reads as a
        fund that has never been down rather than as a figure the page does not
        have yet. */
-    if (last.highKnown) {
+    if (ladder && last.highKnown) {
       show("block-price"); show("block-drawdown");
       drawPriceChart($("chart0"), history);
       drawDrawdownChart($("chart2"), months, history.map(function (d) { return -Math.abs(d.drawdown); }));
@@ -795,7 +818,7 @@
         lastRow.etfValue = r.etfValue;
         points[points.length - 1] = lastRow;
         drawValueChart($("chart1"), points, sleeve.sym);
-        if (r.highKnown) {
+        if (ladder && r.highKnown) {
           show("block-price"); show("block-drawdown");
           drawPriceChart($("chart0"), points);
           drawDrawdownChart($("chart2"), points.map(function (d) { return d.label; }),
@@ -815,8 +838,8 @@
            at that price too. Left on the last buy's tier it could sit beside a
            drawdown from a different rung. */
         if (r.highKnown) paintTier({ highKnown: true, tier: r.tier, live: true });
-        $("s-dd").firstChild.nodeValue = r.highKnown ? ddPct(r.drawdown) : "\u2014";
-        $("s-dd-sub").textContent = r.highKnown
+        $("s-dd").firstChild.nodeValue = ladder && r.highKnown ? ddPct(r.drawdown) : "\u2014";
+        $("s-dd-sub").textContent = !ladder ? "not used for this fund" : r.highKnown
           ? "record high " + usd(r.high, 2)
           : "waiting on the record high from Yahoo Finance";
         $("s-alloc").firstChild.nodeValue =
@@ -831,8 +854,9 @@
           tr.innerHTML =
             '<td class="mth">Today<br><span class="sub-note">live price</span></td>' +
             "<td>" + usd(r.price, 2) + "</td>" +
-            "<td>" + ddPct(r.drawdown) + "</td>" +
-            '<td><span class="sig s' + r.tier.n + '">' + r.tier.label + "</span></td>" +
+            (ladder ? "<td>" + ddPct(r.drawdown) + "</td>" +
+            '<td><span class="sig s' + r.tier.n + '">' + r.tier.label + "</span></td>"
+              : "<td>\u2014</td><td>Every month</td>") +
             "<td>" + pct(r.tier.pct, 0) + "</td>" +
             "<td>\u2014</td><td>\u2014</td><td>\u2014</td>" +
             "<td>" + r.shares + "</td>" +
@@ -940,8 +964,8 @@
       ? "one fund logged so far" : "across " + runs.length + " funds";
     $("s-in").firstChild.nodeValue = usd(moneyIn);
     $("s-in-sub").textContent = usd(runs.reduce(function (a, r) {
-      return a + r.sl.CONTRIBUTION; }, 0)) + " a month, " + runs.map(function (r) {
-      return r.sl.sym; }).join(" and ");
+      return a + r.sl.CONTRIBUTION; }, 0)) + " a month, " + names(runs.map(function (r) {
+      return r.sl.sym; }));
 
     var plEl = $("s-pl");
     var mgmt = 0;
@@ -954,7 +978,7 @@
     $("s-pl-sub").textContent = plLine(moneyIn, pl, interest, etfValue, cost, divs);
 
     $("s-cash").firstChild.nodeValue = usd(reserve);
-    $("s-cash-sub").textContent = "both reserves";
+    $("s-cash-sub").textContent = "mostly in SGOV";
     $("s-alloc").firstChild.nodeValue =
       Math.round(etfShare * 100) + "% / " + Math.round((1 - etfShare) * 100) + "%";
     $("s-alloc-sub").textContent = "funds / cash";
@@ -968,8 +992,8 @@
     });
 
     var hValue = $("h-value");
-    if (hValue) hValue.textContent = "What the two funds have done with the money in them";
-    drawValueChart($("chart1"), merged, "both funds");
+    if (hValue) hValue.textContent = "What the funds have done with the money in them";
+    drawValueChart($("chart1"), merged, "all the funds");
 
     /* Only on Both. Per fund the cash reserve is one of two, so dividing that
        fund's gain by its own share of the money in answers a question nobody
@@ -1014,8 +1038,8 @@
 
     $("r-month").textContent = label;
     $("r-line").innerHTML =
-      "Bought " + bought.join(" and ") + ", spending <b>" + usd(spent) + "</b> of the " +
-      usd(available) + " available across both. " + usd(reserve) + " goes into next month." +
+      "Bought " + names(bought) + ", spending <b>" + usd(spent) + "</b> of the " +
+      usd(available) + " available across the funds. " + usd(reserve) + " goes into next month." +
       (notes.length ? " <b>" + notes.join(" ") + "</b>" : "");
 
     var grid = $("r-grid"); if (grid) grid.classList.add("hidden");
@@ -1027,12 +1051,12 @@
     var stamp = document.getElementById("p-live");
     if (!stamp) return;
     if (!isLive) {
-      stamp.textContent = "Both funds at their last logged prices.";
+      stamp.textContent = "Every fund at its last logged price.";
       return;
     }
     var asOf = null;
     runs.forEach(function (r) { if (!asOf && r.asOf) asOf = r.asOf; });
-    stamp.textContent = "Both funds at live prices" +
+    stamp.textContent = "Every fund at its live price" +
       (asOf && window.TTF_LIVE.asOfLabel
         ? ", " + window.TTF_LIVE.asOfLabel(asOf) + " Sydney time" : "") +
       ". Open a fund's tab for its month-by-month log.";
@@ -1096,10 +1120,7 @@
       return "<tr>" +
         '<td class="mth">' + r.sl.sym + "<br><span class=\"sub-note\">" + d.label + "</span></td>" +
         "<td>" + usd(d.fill, 2) + "</td>" +
-        "<td>" + (d.highKnown ? ddPct(d.drawdown) : "\u2014") + "</td>" +
-        (d.highKnown
-          ? '<td><span class="sig s' + d.tier.n + '">' + d.tier.label + "</span></td>"
-          : "<td>\u2014</td>") +
+        tierCells(d) +
         "<td>" + pct(d.tier.pct, 0) + "</td>" +
         "<td>" + usd(d.available) + divNote(d) + "</td>" +
         "<td>" + usd(d.spent) + "</td>" +
@@ -1117,7 +1138,7 @@
        counts once under each, because the ladder ran separately on each. */
     var all = [];
     runs.forEach(function (r) { all = all.concat(r.hist); });
-    paintTally(all, "both funds");
+    paintTally(all, "QLD and SSO");
   }
 
   /* ---------- tabs ---------- */
@@ -1144,15 +1165,16 @@
     }
     /* Each fund gets its own comparison, against the pair named in its sleeve:
        QLD against QQQ and TQQQ, SSO against VOO and UPRO. There is nothing
-       sensible to compare on the combined tab, since the two schedules run on
-       different indexes, so it is hidden there. */
+       sensible to compare on the combined tab, since the schedules run on
+       different indexes, and SCHD, GDE and DBMF have no fund with another
+       multiple beside them, so it is hidden on all four. */
     var bench = document.getElementById("bench");
-    if (which === "BOTH") {
+    var against = sleeves.filter(function (s) { return s.sym === which && (s.bench || []).length; })[0];
+    if (!against) {
       if (window.TTF_BENCH && window.TTF_BENCH.cancel) window.TTF_BENCH.cancel();
       if (bench) bench.classList.add("hidden");
     } else if (window.TTF_BENCH && window.TTF_BENCH.render) {
-      var b = sleeves.filter(function (s) { return s.sym === which; })[0];
-      if (b) window.TTF_BENCH.render(b);
+      window.TTF_BENCH.render(against);
     }
 
     var tabs = document.querySelectorAll("#sleeve-tabs button");

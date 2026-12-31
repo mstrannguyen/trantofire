@@ -6,12 +6,12 @@
 <title>Tran to Fire | Financial Independence Retire Early</title>
 <link rel="canonical" href="https://trantofire.au/">
 <link rel="icon" href="favicon.png">
-<meta name="description" content="I'm Tran, I live in Sydney, and I'm putting US$500 a month into two leveraged index funds, QLD and SSO, for twenty years. I share every buy, how it's going and how it felt.">
+<meta name="description" content="I'm Tran, I live in Sydney, and I'm putting US$800 a month into five funds for twenty years: SSO and QLD for growth, then SCHD, GDE and DBMF. I share every buy, how it's going and how it felt.">
 <meta property="og:title" content="Tran to Fire | Financial Independence Retire Early">
-<meta property="og:description" content="I'm Tran, I live in Sydney, and I'm putting US$500 a month into two leveraged index funds, QLD and SSO, for twenty years. I share every buy, how it's going and how it felt.">
+<meta property="og:description" content="I'm Tran, I live in Sydney, and I'm putting US$800 a month into five funds for twenty years: SSO and QLD for growth, then SCHD, GDE and DBMF. I share every buy, how it's going and how it felt.">
 <meta property="og:site_name" content="Tran to Fire">
 <meta name="twitter:title" content="Tran to Fire | Financial Independence Retire Early">
-<meta name="twitter:description" content="I'm Tran, I live in Sydney, and I'm putting US$500 a month into two leveraged index funds, QLD and SSO, for twenty years. I share every buy, how it's going and how it felt.">
+<meta name="twitter:description" content="I'm Tran, I live in Sydney, and I'm putting US$800 a month into five funds for twenty years: SSO and QLD for growth, then SCHD, GDE and DBMF. I share every buy, how it's going and how it felt.">
 <meta property="og:image" content="https://trantofire.au/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -408,6 +408,23 @@
   .in-table td .ix-sub{font-weight:400}
   .in-table .none{font-weight:400;color:var(--muted)}
 
+  /* the five funds, grouped by the job each one does */
+  .jobs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+  .job{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:36px 34px 30px;box-shadow:inset 0 5px 0 var(--line)}
+  .job .k{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:0 0 14px}
+  .job h3{font-size:29px;margin-bottom:4px}
+  .job .each{font-size:15px;color:var(--muted);margin:0 0 16px}
+  .job p{font-size:16.5px;line-height:1.68;margin:0 0 18px}
+  .job h4{font-family:var(--body);font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
+  .job ul{margin:0 0 18px;padding:0 0 0 18px;font-size:16px;line-height:1.62;color:var(--ink2)}
+  .job li{margin:0 0 7px} .job li::marker{color:var(--line)}
+  .job ul:last-child{margin-bottom:0}
+  .job-cash{margin-top:26px;background:var(--cream)}
+  .job-two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  .mx-fig{max-width:620px;margin:40px auto 0}
+  .mx-fig .ix-read{display:block;text-align:center;margin:0 0 12px}
+  @media (max-width:860px){ .jobs{grid-template-columns:1fr;gap:18px} .job{padding:30px 24px 24px} .job-cash{margin-top:18px} .job-two{grid-template-columns:1fr} .job .job-two div:first-child ul{margin-bottom:18px} }
+
   /* How it works: the two charts of QLD's fall of 2022, and the table under them.
      The caption is stacked, with room for a readout of two lines, so the chart
      does not move when a pointer crosses it. */
@@ -508,13 +525,135 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">Sydney · A monthly journal</p>
     <h2 class="hero-h">Hi, I'm Tran.<br>I'm investing for twenty years <em>and writing it all down</em>.</h2>
-    <p class="lede">I'm in Sydney, and every month I put US$250 into a 2× Nasdaq-100 fund and US$250 into a 2× S&amp;P 500 fund. I wrote my rules down before I started, so I'd have something to stick to when the market falls. Each month I share what I bought, how it's going and how it felt. If you're doing something similar, tell me how yours is going.</p>
+    <p class="lede">I'm in Sydney, and I put US$800 a month into five funds. Most of it goes into two 2× index funds, SSO and QLD. The rest goes into a dividend fund, a fund that holds shares and gold, and a managed futures fund. I wrote my rules down, so I have something to stick to when the market falls. Each month I share what I bought, how it's going and how it felt. If you're doing something similar, tell me how yours is going.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="strategy/index.html">Read the strategy</a>
       <a class="btn btn-line" href="progress/index.html">See the numbers</a>
     </div>
   </div>
 </header>
+
+<section class="band" id="funds">
+  <div class="wrap narrow center">
+    <span class="orn"></span>
+    <p class="eyebrow">What I buy</p>
+    <h2 style="text-wrap:balance">The five funds and why I buy them.</h2>
+    <p class="lede">I started in August 2026 with SSO and QLD by themselves. From January 2027 I also buy SCHD, GDE and DBMF. SSO and QLD still get most of the money, because they're there for growth. The other three are there so the whole lot doesn't fall as far. I buy every month and I don't rebalance. The cash I haven't spent yet sits in SGOV.</p>
+  </div>
+
+  <div class="wrap">
+    <figure class="ix-fig mx-fig">
+      <span class="ix-read" id="mx-pie-read">US$800 a month, split five ways</span>
+      <div class="cmp-chart in-chart" id="mx-pie"></div>
+    </figure>
+
+    <div class="jobs">
+      <div class="job">
+        <p class="k">Growth</p>
+        <h3>SSO and QLD</h3>
+        <p class="each">2× index funds, US$250 a month each</p>
+        <p>SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. Each aims for twice its index's move every day.</p>
+        <h4>Why it works</h4>
+        <ul>
+          <li>In a good year they go up about twice as much as the index. QLD made 88.9% in 2020 and 117.7% in 2023.</li>
+          <li>I keep some of their money in cash and spend more of it the further they fall.</li>
+        </ul>
+        <h4>The cost</h4>
+        <ul>
+          <li>They fall about twice as far as well. In 2022 SSO lost 39.0% and QLD lost 60.5%.</li>
+          <li>They usually fall at the same time, so one doesn't help the other.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <p class="k">Dividend shares</p>
+        <h3>SCHD</h3>
+        <p class="each">US$100 a month</p>
+        <p>About 100 US companies that have paid a dividend for at least ten years in a row. The biggest parts are household goods, health care and energy.</p>
+        <h4>Why it works</h4>
+        <ul>
+          <li>It holds up better when technology falls. In 2022 it lost 3.3%.</li>
+          <li>It pays a dividend every quarter, and I use that to buy more of it.</li>
+          <li>It costs 0.06% a year.</li>
+        </ul>
+        <h4>The cost</h4>
+        <ul>
+          <li>It gets left behind when technology runs. It made 4.5% in 2023, when QLD more than doubled.</li>
+          <li>It's still shares, so it falls in a crash. It lost a third in early 2020.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <p class="k">Gold + shares</p>
+        <h3>GDE</h3>
+        <p class="each">US$100 a month</p>
+        <p>For every US$100, about US$90 is in large US companies, and gold futures add about US$90 of gold on top.</p>
+        <h4>Why it works</h4>
+        <ul>
+          <li>I get some gold without holding fewer shares to make room for it.</li>
+          <li>When shares and gold both go up, it gets both. It made 44.8% in 2024 and 73.8% in 2025.</li>
+          <li>It costs 0.20% a year.</li>
+        </ul>
+        <h4>The cost</h4>
+        <ul>
+          <li>It won't protect me in a crash, because it's full of shares too. It fell 32% in 2022 and about 35% in 2026.</li>
+          <li>It pays its gold gains out as income, and I pay tax on that. In October 2026 it paid US$8.58 on a share worth about US$61.</li>
+          <li>It only began in March 2022.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <p class="k">Managed futures</p>
+        <h3>DBMF</h3>
+        <p class="each">US$100 a month</p>
+        <p>It follows trends in shares, bonds, currencies and commodities. It can bet on a price falling as well as rising, so it doesn't need shares to go up. That's why I hold it as a hedge.</p>
+        <h4>Why it works</h4>
+        <ul>
+          <li>It was one of the few things that went up in 2022. It made 21.6%.</li>
+          <li>In SSO's twelve worst months since June 2019, SSO lost 14.2% on average and DBMF gained 1.8%.</li>
+          <li>A study going back to 1880 found that this way of trading made money in eight of the ten worst falls. The <a href="strategy/index.html#dbmf">research for and against it</a> is on the Strategy page.</li>
+        </ul>
+        <h4>The cost</h4>
+        <ul>
+          <li>It can lose money when there's no clear trend. It lost 8.9% in 2023, when SSO made 46.7%.</li>
+          <li>A quick crash can catch it out. It fell 6.6% in early 2020.</li>
+          <li>It costs 0.85% a year, much more than SCHD or GDE.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job job-cash">
+      <p class="k">Cash that's waiting</p>
+      <h3>SGOV</h3>
+      <p class="each">SSO's and QLD's cash, until a buy needs it</p>
+      <p>SGOV is a fund of US Treasury bills. Those are short loans to the US government, paid back within three months. A share stays close to US$100 and the interest is paid out every month. Near the high I only spend a fifth of SSO's and QLD's cash. The rest goes into SGOV and stays there until they fall and I need it.</p>
+      <div class="job-two">
+        <div>
+          <h4>Why it works</h4>
+          <ul>
+            <li>The cash earns something while it waits. SGOV made 5.1% in 2023 and 3.7% in 2026.</li>
+            <li>It doesn't fall when shares do. It made 1.6% in 2022, when SSO lost 39.0%, so the money was all there to buy with.</li>
+            <li>It costs 0.09% a year.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>The cost</h4>
+          <ul>
+            <li>When SSO and QLD keep going up, the cash in SGOV gets left behind.</li>
+            <li>What it pays goes up and down with US interest rates, and I pay tax on it.</li>
+            <li>Moving money in or out is another $3 of brokerage.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow">
+    <p style="margin-top:40px">SCHD, GDE and DBMF don't use SGOV. All of their US$100 goes in every month. How the cash moves in and out, with an example, is <a href="strategy/index.html#sgov">on the Strategy page</a>.</p>
+    <p>I tested the five together on prices since June 2019. They fell less than SSO and QLD alone and made less money too. The chart and the figures are <a href="strategy/index.html#five">on the Strategy page</a>.</p>
+    <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GDE's are its published yearly returns, and its two falls are PortfoliosLab's. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
+  </div>
+</section>
 
 <section class="signal-band">
   <div class="wrap">
@@ -536,6 +675,26 @@
       </div>
 
     </div>
+    <div class="sig-grid sig-grid-2">
+      <div class="sig-card act" id="sg-act-SCHD">
+        <dt>SCHD · Dividend shares</dt>
+        <dd id="sg-deploy-SCHD">US$100</dd>
+        <p class="sub" id="sg-deploy-sub-SCHD">Every month</p>
+        <p class="sub hold" id="sg-hold-SCHD">First buy in January 2027.</p>
+      </div>
+      <div class="sig-card act" id="sg-act-GDE">
+        <dt>GDE · Gold + shares</dt>
+        <dd id="sg-deploy-GDE">US$100</dd>
+        <p class="sub" id="sg-deploy-sub-GDE">Every month</p>
+        <p class="sub hold" id="sg-hold-GDE">First buy in January 2027.</p>
+      </div>
+      <div class="sig-card act" id="sg-act-DBMF">
+        <dt>DBMF · Managed futures</dt>
+        <dd id="sg-deploy-DBMF">US$100</dd>
+        <p class="sub" id="sg-deploy-sub-DBMF">Every month</p>
+        <p class="sub hold" id="sg-hold-DBMF">First buy in January 2027.</p>
+      </div>
+    </div>
     <p class="eyebrow center" id="sg-summary-h" hidden style="margin:52px 0 26px">Portfolio overview</p>
     <div class="sig-grid sig-grid-2 sig-grid-2up" id="sg-summary" hidden>
       <div class="sig-card sig-card-return">
@@ -553,12 +712,12 @@
       <div class="sig-card">
         <dt>Portfolio value</dt>
         <dd id="sg-portfolio">—</dd>
-        <p class="sub" id="sg-portfolio-sub">Both funds plus the cash.</p>
+        <p class="sub" id="sg-portfolio-sub">The funds plus the cash.</p>
       </div>
       <div class="sig-card">
-        <dt>Cash reserve</dt>
+        <dt>Cash waiting in SGOV</dt>
         <dd id="sg-reserve">—</dd>
-        <p class="sub">For both funds, earning 4% a year until I spend it.</p>
+        <p class="sub">A fund of US Treasury bills. It holds SSO's and QLD's cash until a buy needs it.</p>
       </div>
     </div>
     <p class="sig-foot"><span id="sg-live"></span> Return on money invested only looks at what I've spent on shares, brokerage included. Return on money in looks at everything I've put in, including the cash I haven't spent yet, and it counts the interest and dividends too. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
@@ -568,9 +727,9 @@
 <section class="strip">
   <div class="wrap">
     <dl class="strip-grid">
-      <div><dt>Holding</dt><dd>QLD · SSO<small>2× Nasdaq-100 and 2× S&amp;P 500</small></dd></div>
-      <div><dt>Each month</dt><dd>US$250 each<small>US$500 in total, converted from AUD</small></dd></div>
-      <div><dt>Started</dt><dd>Aug 2026<small>Running now</small></dd></div>
+      <div><dt>Buying</dt><dd>5 funds<small>SSO, QLD, SCHD, GDE and DBMF</small></dd></div>
+      <div><dt>Each month</dt><dd>US$800<small>US$250 each in SSO and QLD, US$100 each in the rest, converted from AUD</small></dd></div>
+      <div><dt>Started</dt><dd>Aug 2026<small>SCHD, GDE and DBMF from Jan 2027</small></dd></div>
       <div><dt>Horizon</dt><dd>20 years<small>Aug 2026 – 2046</small></dd></div>
     </dl>
   </div>
@@ -581,7 +740,7 @@
     <span class="orn"></span>
     <p class="eyebrow">The two indexes</p>
     <h2>The S&amp;P 500 and the <span style="white-space:nowrap">Nasdaq-100.</span></h2>
-    <p class="lede">Each of my funds follows an index. SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it. The bigger a company is, the bigger its share of the index.</p>
+    <p class="lede">SSO and QLD each follow an index. SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it. The bigger a company is, the bigger its share of the index.</p>
   </div>
 
   <div class="wrap">
@@ -702,10 +861,10 @@
     </div>
 
     <p style="margin-top:34px">The S&amp;P 500 more than halved once, in the financial crisis. The Nasdaq-100 more than halved twice, and it also fell more than 20% in late 2018 and early 2025, though both times it was back within a year. Some falls are much faster than others. In 2020 the S&amp;P 500 lost a third in 33 days and had it back in under six months. In the financial crisis it took 17 months to reach its low and almost five years to get back.</p>
-    <p>My two funds move about twice as far as their index each day, so they fell a lot further. SSO and QLD both began in June 2006, so they've been through three of the four. In the financial crisis SSO lost about 85% and QLD 84%. In 2020 they lost 59% and 52% in about a month. In 2022 they lost 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to a loss of more than 98%.</p>
+    <p>SSO and QLD move about twice as far as their index each day, so they fell a lot further. SSO and QLD both began in June 2006, so they've been through three of the four. In the financial crisis SSO lost about 85% and QLD 84%. In 2020 they lost 59% and 52% in about a month. In 2022 they lost 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to a loss of more than 98%.</p>
     <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
 
-    <h3 class="yr-h" id="years">Year by year, with my two funds beside them.</h3>
+    <h3 class="yr-h" id="years">Year by year, with SSO and QLD beside them.</h3>
     <p>Green years went up, red ones went down and grey ones didn't move much. SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
     <p class="sn-state" id="yr-state">Reading each fund's price history from Yahoo Finance.</p>
     <div id="yr-out"></div>
@@ -771,12 +930,12 @@
       <div class="card card-old">
         <p class="when">Every month</p>
         <h3>Dollar-cost averaging</h3>
-        <p>I put US$250 into each fund every month whatever the price is doing, so I don't have to guess when to buy. Some of it buys shares straight away and the rest stays in cash.</p>
+        <p>I put the same amount into each fund every month whatever the price is doing, so I don't have to guess when to buy. SCHD, GDE and DBMF get all of theirs straight away. For SSO and QLD some of it buys shares and the rest waits in SGOV.</p>
       </div>
       <div class="card card-new">
         <p class="when">As the market falls</p>
         <h3>Buying the dips</h3>
-        <p>How much of the cash I spend depends on how far the fund is below its record high. Near the high I only spend a little and the cash builds up. The further it falls, the more I spend.</p>
+        <p>This part is for SSO and QLD. How much of the cash I spend depends on how far the fund is below its record high. Near the high I only spend a little and the cash builds up. The further it falls, the more I spend.</p>
       </div>
     </div>
 
@@ -802,7 +961,7 @@
         <div class="rung-deploy">100%</div>
       </div>
     </div>
-    <p class="fine center ladder-note">Each percentage is a share of all the cash I have for that fund: this month's US$250, what's left from earlier months, the interest on it and any dividend the fund has paid. I only buy whole shares, and what's left carries into next month. My broking app charges $3 a buy, which comes out of the cash separately. I measure the fall from each fund's record high, the highest price it has traded at, taken live from Yahoo Finance: QLD's <span data-hwm="QLD">record high</span> and SSO's <span data-hwm="SSO">record high</span>. I measure it to the fund's last close before I buy.</p>
+    <p class="fine center ladder-note">Each percentage is a share of all the cash I have for that fund: this month's US$250, what's waiting in SGOV from earlier months, what SGOV has paid on it and any dividend the fund has paid. I only buy whole shares, and what's left carries into next month. My broking app charges $3 a buy, which comes out of the cash separately. I measure the fall from each fund's record high, the highest price it has traded at, taken live from Yahoo Finance: QLD's <span data-hwm="QLD">record high</span> and SSO's <span data-hwm="SSO">record high</span>. I measure it to the fund's last close before I buy.</p>
   </div>
 
   <div class="wrap narrow" id="fall-2022">
@@ -840,11 +999,11 @@
     <p style="margin-top:34px">If you'd put money in once, at the end of 2021, it would have taken 29 months to get back to level. US$10,000 was US$3,936 a year later and US$10,011 at the end of May 2024. The monthly buyer put in US$7,250 over those months and ended up with shares worth US$11,652, which is 61% more than they paid. That's because every purchase after the first was made below the starting price. The US$250 of January 2023 bought 14.3 shares, where the first US$250 had bought 5.6. Their average price came to US$27.73 a share, in a fund that ended at US$44.56.</p>
     <p>The ladder used the same US$7,250 but changed how much it spent each month. It spent US$50 of the first US$250 and kept the rest. As QLD fell it spent a bigger share of its cash, and twice, in October 2022 and January 2023, it spent all of it. Its average price was US$26.17 a share. It finished with US$11,018 in shares and US$778 in reserve, US$145 more than the monthly buyer.</p>
     <p>That's a small gain, and it only shows up because I started at a high, which is when holding cash helps. The reserve never gets very big. Near the high, spending a fifth of the cash each month, it levels off at about four months of contributions. If the fund goes up instead, that waiting cash costs you. Start both again at the end of 2022 and run them to the end of 2025, and each puts in US$9,000. The monthly buyer finishes with US$16,420 and the ladder with US$15,640, which is 4.7% less. Both times, most of the result came from buying every month. I explain why I still hold a reserve <a href="strategy/index.html#why">on the Strategy page</a>.</p>
-    <p class="cmp-note">QLD's month-end closes are from Digrin's price history. They agree with ChartRow's year-end prices, and with Yahoo Finance on the twelve month-ends I checked. Prices are on today's share count. QLD split two for one in November 2025, so in 2022 a share traded at twice these figures. Each buy is sized and filled at the last close before the first trading day of the month. The ladder measures that close against the highest price QLD had traded, which was on 22 November 2021. Month-end closes cannot show that day, so I worked it out from QQQ's high: US$47.26. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. QLD is the one charted because it fell further of my two funds. This is a sum on past prices. It isn't a forecast or advice.</p>
+    <p class="cmp-note">QLD's month-end closes are from Digrin's price history. They agree with ChartRow's year-end prices, and with Yahoo Finance on the twelve month-ends I checked. Prices are on today's share count. QLD split two for one in November 2025, so in 2022 a share traded at twice these figures. Each buy is sized and filled at the last close before the first trading day of the month. The ladder measures that close against the highest price QLD had traded, which was on 22 November 2021. Month-end closes cannot show that day, so I worked it out from QQQ's high: US$47.26. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. QLD is the one charted because it fell further than SSO. This is a sum on past prices. It isn't a forecast or advice.</p>
   </div>
 
   <div class="wrap narrow" id="since-2006">
-    <h3 class="dp-h">Every month since the two funds began.</h3>
+    <h3 class="dp-h">Every month since SSO and QLD began.</h3>
     <p>I picked 2022 because it started at a high, so here's a longer run. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$250</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Orange is what SSO or QLD was worth at each month's end, shares and cash together. Dashed blue is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Teal is the same ladder and the same monthly amount in UPRO or TQQQ, the 3× fund on the same index, to compare with. UPRO only began in June 2009 and TQQQ in February 2010, so left of the dotted line each is rebuilt from its index. Grey is the money put in.</p>
     <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
   </div>
@@ -921,19 +1080,19 @@
     <div class="foot-mark"><img class="mk" src="mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
     <p>The information here is general in nature and does not take into account your objectives, financial situation or needs. Before acting on anything you read, consider whether it is appropriate for you, read the relevant Product Disclosure Statement, and seek advice from a licensed financial adviser and a registered tax agent, particularly regarding the 2027 capital gains transitional rules.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because both funds are US-listed and I contribute a fixed US$250 to each of them every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD and 0.84% for SSO, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD, 0.84% for SSO, 0.85% for DBMF, 0.20% for GDE and 0.06% for SCHD, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
     <p class="foot-links"><a href="privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
   </div>
 </footer>
 
 
-<script src="js/config.js?v=24" defer></script>
-<script src="js/data.js?v=22" defer></script>
-<script src="js/engine.js?v=16" defer></script>
-<script src="js/live.js?v=23" defer></script>
+<script src="js/config.js?v=25" defer></script>
+<script src="js/data.js?v=23" defer></script>
+<script src="js/engine.js?v=17" defer></script>
+<script src="js/live.js?v=24" defer></script>
 <script src="js/funds.js?v=2" defer></script>
-<script src="js/signal.js?v=16" defer></script>
+<script src="js/signal.js?v=17" defer></script>
 <script src="js/marks.js?v=4" defer></script>
 
 <script src="js/chartkit.js?v=9" defer></script>
@@ -941,6 +1100,7 @@
 <script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=6" defer></script>
 <script src="js/since.js?v=13" defer></script>
+<script src="js/mix.js?v=1" defer></script>
 <script src="js/years.js?v=2" defer></script>
 <script src="js/comments.js?v=5" defer></script>
 </body>
