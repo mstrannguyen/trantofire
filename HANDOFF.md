@@ -31,6 +31,12 @@ one. Anything else you read in an old file or an old chat is superseded.
 - **QLD** (2× Nasdaq-100) and **SSO** (2× S&P 500)
 - **US$250 a month into each**, fixed in USD, so US$500 in total, from August
   2026. The amount is `CONTRIBUTION` in `js/config.js`
+- **What was really put in** (31 Dec 2026, the owner's choice to say it): US$800
+  a month in each fund from August to December 2026, which bought 25 QLD and 26
+  SSO, then US$250 from January 2027, to make room for other strategies. The log
+  counts US$250 from August, so it shows 7 of each. December's journal entry
+  says so with the amounts (`added:`), and a line under the log on Progress says
+  so without them. Keep both, and don't name the other strategies anywhere
 - Each runs its own reserve and its own record high. Nothing is shared
 - Deploy % of ALL available cash (prior reserve + this month's contribution),
   by drawdown from the record high:
@@ -116,7 +122,8 @@ tier except QLD's December, its first Dip month:
 
 After December: QLD 7 shares and $672.92 in reserve, SSO 7 shares and
 $775.88, with $1,250 put into each. Every share count is the one the rules
-call for, so no month is marked ≠.
+call for at US$250, so no month is marked ≠. Every buy above was made that day
+at that price, as part of a larger order (August's too: 1 QLD and 2 SSO).
 
 ---
 

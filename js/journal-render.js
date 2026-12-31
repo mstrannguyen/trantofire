@@ -169,6 +169,16 @@
     }).join("");
   }
 
+  /* Something added to an entry after it went up: { date, body }. It stays in
+     sight whether the entry is open or not. */
+  function addedHTML(a) {
+    var ps = a ? toParas(a.body) : [];
+    if (!ps.length) return "";
+    return '<div class="card-added">' + ps.map(function (p, i) {
+      return "<p>" + (i || !a.date ? "" : "<strong>Added " + esc(a.date) + ":</strong> ") + esc(p) + "</p>";
+    }).join("") + "</div>";
+  }
+
   host.innerHTML = entries.map(function (e) {
     var has    = known[e.month];
     var body   = toParas(e.body);
@@ -190,6 +200,7 @@
           (e.mood ? '<p class="card-mood">' + esc(e.mood) + "</p>" : "") +
         "</div>" +
         '<div class="card-teaser"><p>' + esc(teaser) + "</p></div>" +
+        addedHTML(e.added) +
         '<div class="card-full" id="' + esc(id) + '-full" hidden>' +
           '<div class="entry-figs-wrap" data-month="' + esc(e.month) + '">' +
             (has ? figures(e.month) : "") + dev + "</div>" +

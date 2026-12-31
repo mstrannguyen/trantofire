@@ -105,6 +105,16 @@ window.TTF_JOURNAL = [
       "QLD is on the first rung for the first time since the log began. Its last close of November was more than 20% under its record, so a third of its cash went in instead of a fifth. Last month's entry said another bad stretch for tech would do that, and November was one. SSO fell as well but is still inside the baseline band, for a fifth month."
     ],
 
+    // shows on the card at all times, under the first paragraph (js/journal-render.js)
+    added: {
+      date: "31 December",
+      body: [
+        "I've scaled this down to make room for other strategies that I don't cover on this blog. From August to December I put US$800 a month into each fund. From January it's US$250.",
+        "This site only follows SSO and QLD, so nothing here shows how the other strategies are going.",
+        "The log now counts US$250 a month from August, so it shows 7 shares of each fund. I own 25 QLD and 26 SSO, all bought on the same days at the same prices."
+      ]
+    },
+
     macro: {
       heading: "Markets and macro",
 
@@ -324,7 +334,7 @@ window.TTF_JOURNAL = [
     mood:  "Starting a long way under the high",
 
     body: [
-      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the first US$250 is US$50, which isn't enough for one share of either, so I didn't buy anything this month. The cash stays put and earns interest."
+      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the first US$250 is US$50, which isn't enough for one share of either, so the log has no buy this month. The cash stays put and earns interest."
     ],
 
     macro: {

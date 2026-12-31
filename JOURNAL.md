@@ -39,6 +39,13 @@ Optional:
     mood: "Quiet month",
 ```
 
+```js
+    added: { date: "31 December", body: [ "First paragraph.", "Second." ] },
+```
+
+- **added** — something you add after the entry went up. It shows under the
+  teaser at all times, starting "Added 31 December:".
+
 Newest entries can go anywhere in the list. The site sorts by month itself.
 
 ---
