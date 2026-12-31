@@ -455,11 +455,13 @@ companies S&P 500 and Nasdaq 100 invest in. Top companies and then others
 category right above the two charts of the performance, and tables on sectors
 and why they are diversified, top companies in the world."
 
-- **The section now runs:** what the two indexes are, the two pies, the two
-  performance charts under their old heading ("Twenty-six years of both"), the
-  four falls, How spread out they are (the sectors), The top companies in the
-  world, Year by year. The section's own heading is "The S&P 500 and the
-  Nasdaq-100"
+- **The section now runs:** what the two indexes are, the two pies, How spread
+  out they are (the sectors), Why hold both when they overlap, The top companies
+  in the world, then the performance: the two charts under their old heading
+  ("Twenty-six years of the S&P 500 and the Nasdaq-100"), the four falls and
+  Year by year. The owner,
+  31 Dec 2026: "after the pie charts before the performance". The section's own
+  heading is "The S&P 500 and the Nasdaq-100"
 - **All of it is for one day, 30 December 2026.** The pies are in
   `js/holdings.js`; the two tables, the paragraph in dollars and the captions
   are in `index.html`. Search both for "30 December 2026" and change them
