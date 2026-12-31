@@ -1,8 +1,8 @@
-/* The five funds together: the pie on Home, and the pie, the chart and the
-   year-by-year table on Strategy.
+/* The five funds together: the pie on Home, and the chart and the year-by-year
+   table on Strategy.
 
-   HELD IN THIS FILE: the monthly amounts in the first pie, the shares in the
-   second, and the two series of the chart. They are one finished sum on past
+   HELD IN THIS FILE: the monthly amounts in the pie, and the two series of the
+   chart. The series are one finished sum on past
    prices, from 3 June 2019 to 30 December 2026, so nothing here needs a
    monthly update. The words, the table and the captions on Strategy quote the
    same sum. Search strategy/index.html for "30 December 2026" and change them
@@ -28,11 +28,10 @@
   if (!CK) return;
   var el = CK.el, K = CK.K;
 
-  var COLOUR = { SSO: "#2F5FEE", QLD: "#F2641A", SCHD: "#0891B2", GDE: "#FFCC00", DBMF: "#B0C2F8", cash: "#A99E92" };
+  var COLOUR = { SSO: "#2F5FEE", QLD: "#F2641A", SCHD: "#0891B2", GDE: "#FFCC00", DBMF: "#B0C2F8" };
   var LINE = "#A99E92";
 
   var MONTHLY = { all: 800, parts: [["SSO", 250], ["QLD", 250], ["SCHD", 100], ["GDE", 100], ["DBMF", 100]] };
-  var GROWN = { all: 157650, parts: [["SSO", 49903], ["QLD", 57314], ["SCHD", 15315], ["GDE", 20958], ["DBMF", 12303], ["cash", 1857]] };
 
   // the value at the end of each month, June 2019 to December 2026
   var FIVE = [
@@ -60,7 +59,7 @@
     CK.fit(host, 560, function (W) {
       var small = W < 400, R = small ? Math.min(78, Math.round(W * 0.25)) : 118, H = 2 * R + (small ? 74 : 86);
       var cx = W / 2, cy = H / 2, a0 = 0, groups = [];
-      var s = CK.svg(host, W, H, label + ": " + X.parts.map(function (p) { return (p[0] === "cash" ? "cash in SGOV" : p[0]) + " " + say(p[1]); }).join(", ") + ".");
+      var s = CK.svg(host, W, H, label + ": " + X.parts.map(function (p) { return p[0] + " " + say(p[1]); }).join(", ") + ".");
       function at(a, r) { return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
       X.parts.forEach(function (p) {
         var a1 = a0 + p[1] / X.all * 2 * Math.PI, mid = (a0 + a1) / 2, A = at(a0, R), B = at(a1, R);
@@ -74,7 +73,7 @@
         g.appendChild(el("path", { d: "M" + E[0].toFixed(1) + "," + E[1].toFixed(1) + " L" + F[0].toFixed(1) + "," + F[1].toFixed(1), fill: "none", stroke: LINE, "stroke-width": "1.2" }));
         var anchor = foot || crown ? "middle" : side > 0 ? "start" : "end";
         var y = foot ? L[1] + 13 : crown ? L[1] - 17 : L[1] - 1 - 14 * Math.max(0, Math.cos(mid) - 0.3);
-        var t1 = CK.text(s, L[0], y, p[0] === "cash" ? "SGOV" : p[0], { "text-anchor": anchor, "font-size": small ? "13.5" : "15.5", "font-weight": "600", fill: K.ink });
+        var t1 = CK.text(s, L[0], y, p[0], { "text-anchor": anchor, "font-size": small ? "13.5" : "15.5", "font-weight": "600", fill: K.ink });
         var t2 = CK.text(s, L[0], y + (small ? 15 : 17), say(p[1]), { "text-anchor": anchor, "font-size": small ? "12.5" : "14", fill: K.greyText });
         g.appendChild(t1); g.appendChild(t2);
         groups.push(g);
@@ -170,8 +169,6 @@
     var $ = function (id) { return document.getElementById(id); };
     pie($("mx-pie"), $("mx-pie-read"), MONTHLY, "US$800 a month, split five ways", money,
       function (p) { return p[0] + ": " + money(p[1]) + " of every US$800"; }, "US$800 a month");
-    pie($("mx-now"), $("mx-now-read"), GROWN, money(GROWN.all) + " on 30 December 2026", function (v) { return pct(v / GROWN.all); },
-      function (p) { return (p[0] === "cash" ? "SSO\u2019s and QLD\u2019s cash in SGOV" : p[0]) + ": " + money(p[1]) + " of " + money(GROWN.all); }, "What the five funds had grown into");
     chart($("mx-chart"), $("mx-chart-read"));
     years();
   }

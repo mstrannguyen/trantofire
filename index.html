@@ -500,6 +500,10 @@
   .hero-in{padding-top:58px}
   .nav-links{flex-wrap:wrap;row-gap:8px}
   @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
+  /* a long note, folded behind a line that opens */
+  .how{border-top:1px solid var(--hair);margin:30px 0 0;padding-top:14px}
+  .how > summary{cursor:pointer;font-size:15px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px;width:fit-content}
+  .how > p{border-top:0!important;padding-top:0!important;margin:12px 0 0!important}
 </style>
 </head>
 <body>
@@ -528,7 +532,7 @@
   <div class="wrap hero-in center">
     <p class="eyebrow">Sydney · A monthly journal</p>
     <h2 class="hero-h">Hi, I'm Tran.<br>I'm investing for twenty years <em>and writing it all down</em>.</h2>
-    <p class="lede">I'm in Sydney, and I put US$800 a month into five funds. Most of it goes into two 2× index funds, SSO and QLD. The rest goes into a dividend fund, a fund that holds shares and gold, and a managed futures fund. I wrote my rules down, so I have something to stick to when the market falls. Each month I share what I bought, how it's going and how it felt. If you're doing something similar, tell me how yours is going.</p>
+    <p class="lede">I'm in Sydney, and this is my long-term buy and hold portfolio. I want it to grow, so most of the money goes into SSO and QLD, two index funds with 2× leverage. I also want to be able to live with the bad years, so I hold dividend shares, gold and managed futures beside them, and I keep some cash back for when prices fall. They won't all go up at once, and I'm fine with that. Each month I share what I bought, how it's going and how it felt. If you're doing something similar, tell me how yours is going.</p>
     <div class="cta-row">
       <a class="btn btn-solid" href="strategy/index.html">Read the strategy</a>
       <a class="btn btn-line" href="progress/index.html">See the numbers</a>
@@ -541,7 +545,7 @@
     <span class="orn"></span>
     <p class="eyebrow">What I buy</p>
     <h2>Five funds, every month.</h2>
-    <p class="lede">I started in August 2026 with SSO and QLD by themselves. From January 2027 I also buy SCHD, GDE and DBMF. SSO and QLD still get most of the money, because they're there for growth. The other three are there so the whole lot doesn't fall as far. I buy every month and I don't rebalance. The cash I haven't spent yet sits in SGOV.</p>
+    <p class="lede">SSO and QLD get most of the money, because they're there for growth. SCHD, GDE and DBMF joined in January 2027 so the whole lot doesn't fall as far. I buy every month and I don't rebalance.</p>
   </div>
 
   <div class="wrap">
@@ -617,7 +621,7 @@
         <p class="sub">A fund of US Treasury bills. It holds SSO's and QLD's cash until a buy needs it.</p>
       </div>
     </div>
-    <p class="sig-foot"><span id="sg-live"></span> Return on money invested only looks at what I've spent on shares, brokerage included. Return on money in looks at everything I've put in, including the cash I haven't spent yet, and it counts the interest and dividends too. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
+    <p class="sig-foot"><span id="sg-live"></span> The first return is only on what I've spent on shares. The second is on everything I've put in, with the cash, interest and dividends. <a href="strategy/index.html">How the tiers work</a> · <a href="progress/index.html">Full history</a></p>
   </div>
 </section>
 
@@ -633,73 +637,63 @@
       <div class="job">
         <p class="k">Growth</p>
         <h3>SSO and QLD</h3>
-        <p class="each">2× index funds, US$250 a month each</p>
+        <p class="each">US$250 a month each. Fees 0.84% and 0.89% a year</p>
         <p>SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. Each aims for twice its index's move every day.</p>
         <h4>Why it works</h4>
         <ul>
-          <li>In a good year they go up about twice as much as the index. QLD made 88.9% in 2020 and 117.7% in 2023.</li>
-          <li>I keep some of their money in cash and spend more of it the further they fall.</li>
+          <li>In a good year they go up about twice as much as the index. QLD made 117.7% in 2023.</li>
+          <li>I keep some of their cash back and spend more of it the further they fall.</li>
         </ul>
         <h4>The cost</h4>
         <ul>
-          <li>They fall about twice as far as well. In 2022 SSO lost 39.0% and QLD lost 60.5%.</li>
-          <li>They usually fall at the same time, so one doesn't help the other.</li>
+          <li>They fall about twice as far as well. In 2022 SSO fell 39.0% and QLD fell 60.5%.</li>
         </ul>
       </div>
 
       <div class="job">
         <p class="k">Dividend shares</p>
         <h3>SCHD</h3>
-        <p class="each">US$100 a month</p>
-        <p>About 100 US companies that have paid a dividend for at least ten years in a row. The biggest parts are household goods, health care and energy.</p>
+        <p class="each">US$100 a month. Fee 0.06% a year</p>
+        <p>About 100 US companies that have paid a dividend for at least ten years in a row.</p>
         <h4>Why it works</h4>
         <ul>
-          <li>It holds up better when technology falls. In 2022 it lost 3.3%.</li>
-          <li>It pays a dividend every quarter, and I use that to buy more of it.</li>
-          <li>It costs 0.06% a year.</li>
+          <li>It holds up better when technology falls. In 2022 it fell 3.3%.</li>
+          <li>It pays a dividend every quarter, and that buys more of it.</li>
         </ul>
         <h4>The cost</h4>
         <ul>
-          <li>It gets left behind when technology runs. It made 4.5% in 2023, when QLD more than doubled.</li>
-          <li>It's still shares, so it falls in a crash. It lost a third in early 2020.</li>
+          <li>It gets left behind when technology runs, and it's still shares. It fell a third in early 2020.</li>
         </ul>
       </div>
 
       <div class="job">
         <p class="k">Gold + shares</p>
         <h3>GDE</h3>
-        <p class="each">US$100 a month</p>
+        <p class="each">US$100 a month. Fee 0.20% a year</p>
         <p>For every US$100, about US$90 is in large US companies, and gold futures add about US$90 of gold on top.</p>
         <h4>Why it works</h4>
         <ul>
-          <li>I get some gold without holding fewer shares to make room for it.</li>
-          <li>When shares and gold both go up, it gets both. It made 44.8% in 2024 and 73.8% in 2025.</li>
-          <li>It costs 0.20% a year.</li>
+          <li>I get gold without holding fewer shares. It made 44.8% in 2024 and 73.8% in 2025.</li>
         </ul>
         <h4>The cost</h4>
         <ul>
-          <li>It won't protect me in a crash, because it's full of shares too. It fell 32% in 2022 and about 35% in 2026.</li>
-          <li>It pays its gold gains out as income, and I pay tax on that. In October 2026 it paid US$8.58 on a share worth about US$61.</li>
-          <li>It only began in March 2022.</li>
+          <li>It's full of shares too, so it can fall hard. It fell 32% in 2022 and about 35% in 2026.</li>
+          <li>It pays its gold gains out as income, and I pay tax on that.</li>
         </ul>
       </div>
 
       <div class="job">
         <p class="k">Managed futures</p>
         <h3>DBMF</h3>
-        <p class="each">US$100 a month</p>
-        <p>It follows trends in shares, bonds, currencies and commodities. It can bet on a price falling as well as rising, so it doesn't need shares to go up. That's why I hold it as a hedge.</p>
+        <p class="each">US$100 a month. Fee 0.85% a year</p>
+        <p>It follows trends in shares, bonds, currencies and commodities. It can bet on a price falling as well as rising, so it doesn't need shares to go up.</p>
         <h4>Why it works</h4>
         <ul>
           <li>It was one of the few things that went up in 2022. It made 21.6%.</li>
-          <li>In SSO's twelve worst months since June 2019, SSO lost 14.2% on average and DBMF gained 1.8%.</li>
-          <li>A study going back to 1880 found that this way of trading made money in eight of the ten worst falls. The <a href="strategy/index.html#dbmf">research for and against it</a> is on the Strategy page.</li>
         </ul>
         <h4>The cost</h4>
         <ul>
-          <li>It can lose money when there's no clear trend. It lost 8.9% in 2023, when SSO made 46.7%.</li>
-          <li>A quick crash can catch it out. It fell 6.6% in early 2020.</li>
-          <li>It costs 0.85% a year, much more than SCHD or GDE.</li>
+          <li>It can fall when there's no clear trend. It was down 8.9% in 2023, when SSO made 46.7%.</li>
         </ul>
       </div>
     </div>
@@ -707,33 +701,16 @@
     <div class="job job-cash">
       <p class="k">Cash that's waiting</p>
       <h3>SGOV</h3>
-      <p class="each">SSO's and QLD's cash, until a buy needs it</p>
-      <p>SGOV is a fund of US Treasury bills. Those are short loans to the US government, paid back within three months. A share stays close to US$100 and the interest is paid out every month. Near the high I only spend a fifth of SSO's and QLD's cash. The rest goes into SGOV and stays there until they fall and I need it.</p>
-      <div class="job-two">
-        <div>
-          <h4>Why it works</h4>
-          <ul>
-            <li>The cash earns something while it waits. SGOV made 5.1% in 2023 and 3.7% in 2026.</li>
-            <li>It doesn't fall when shares do. It made 1.6% in 2022, when SSO lost 39.0%, so the money was all there to buy with.</li>
-            <li>It costs 0.09% a year.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>The cost</h4>
-          <ul>
-            <li>When SSO and QLD keep going up, the cash in SGOV gets left behind.</li>
-            <li>What it pays goes up and down with US interest rates, and I pay tax on it.</li>
-            <li>Moving money in or out is another $3 of brokerage.</li>
-          </ul>
-        </div>
-      </div>
+      <p class="each">Where SSO's and QLD's cash waits. Fee 0.09% a year</p>
+      <p>A fund of US Treasury bills, which are short loans to the US government. A share stays close to US$100 and pays interest every month. The cash stays here until SSO or QLD falls and I need it. In 2022 it made 1.6%, when SSO fell 39.0%. When shares keep going up, it gets left behind.</p>
     </div>
   </div>
 
   <div class="wrap narrow">
-    <p style="margin-top:40px">SCHD, GDE and DBMF don't use SGOV. All of their US$100 goes in every month. How the cash moves in and out, with an example, is <a href="strategy/index.html#sgov">on the Strategy page</a>.</p>
-    <p>I tested the five together on prices since June 2019. They fell less than SSO and QLD alone and made less money too. The chart and the figures are <a href="strategy/index.html#five">on the Strategy page</a>.</p>
-    <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GDE's are its published yearly returns, and its two falls are PortfoliosLab's. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
+    <p style="margin-top:40px">The Strategy page has <a href="strategy/index.html#sgov">how the cash works</a>, and the research for and against <a href="strategy/index.html#dbmf">managed futures</a> and <a href="strategy/index.html#gold">gold</a>.</p>
+    <details class="how"><summary>How I worked this out</summary>
+      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GDE's are its published yearly returns, and its two falls are PortfoliosLab's. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
+    </details>
   </div>
 </section>
 
@@ -753,7 +730,7 @@
     <span class="orn"></span>
     <p class="eyebrow">The two indexes</p>
     <h2>The S&amp;P 500 and the <span style="white-space:nowrap">Nasdaq-100.</span></h2>
-    <p class="lede">SSO and QLD each follow an index. SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it. The bigger a company is, the bigger its share of the index.</p>
+    <p class="lede">SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it.</p>
   </div>
 
   <div class="wrap">
@@ -771,9 +748,8 @@
   </div>
 
   <div class="wrap narrow">
-    <p style="margin-top:34px">Put $10,000 in the S&amp;P 500 and about $780 of it is in Apple, $540 in Microsoft and $530 in Nvidia. The seven biggest come to about $3,300, and the other $6,700 is spread over 493 companies. The same seven are at the top of the Nasdaq-100, where they come to about $3,500.</p>
     <h3 class="yr-h">How spread out they are.</h3>
-    <p>The S&amp;P 500 has companies from all eleven sectors in it, so the money is in banks, hospitals, supermarkets and power companies as well as technology. No company is as much as 8% of either index. If Apple went to nothing overnight, $10,000 in the S&amp;P 500 would lose about $780 and the other 499 companies would still be there.</p>
+    <p>The S&amp;P 500 has companies from all eleven sectors. Technology is about a third of it and more than half of the Nasdaq-100, so a bad year for technology hurts both, and the Nasdaq-100 more.</p>
     <div class="table-scroll">
       <table class="annual falls in-table">
         <caption>Each sector's share of the index on 30 December 2026, and how many stocks are in it. The names are some of the biggest.</caption>
@@ -793,8 +769,7 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:34px">The lists change too. A company that shrinks far enough is dropped and a growing one takes its place, so I don't have to pick the winners. And more than a quarter of what S&amp;P 500 companies sell is sold outside the United States.</p>
-    <p>It isn't an even spread. Technology is about a third of the S&amp;P 500 and more than half of the Nasdaq-100, so a bad year for technology hurts both, and the Nasdaq-100 more. Being spread out doesn't stop a crash either, as the falls further down show.</p>
+    <p style="margin-top:34px">The lists change too. A company that shrinks far enough is dropped and a growing one takes its place, so I don't have to pick the winners.</p>
 
     <h3 class="yr-h">Why hold both when they overlap?</h3>
     <p>They do overlap, a lot. Put $10,000 in each and about $14,200 of the $20,000 is in the same 86 stocks.</p>
@@ -809,9 +784,8 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:34px">What I get from the S&amp;P 500 is the other $4,750. The Nasdaq-100 leaves out financial companies and anything listed on another exchange, however big it is. That's why JPMorgan, ExxonMobil and Berkshire Hathaway aren't in it.</p>
-    <p>They also take turns. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times. Start them both at the end of 1999 and the S&amp;P 500 was ahead from October 2000 to June 2020. That's nearly twenty years, about as long as this whole plan, and I don't know which one the next twenty will suit.</p>
-    <p>Holding both has cost money lately. The Nasdaq-100 won 14 of the 17 years from 2009 to 2025, so QLD by itself would have made more than the two together. If the next twenty years go the same way, SSO will have held me back.</p>
+    <p style="margin-top:34px">The S&amp;P 500 adds the banks, oil companies and others that the Nasdaq-100 leaves out, such as JPMorgan and ExxonMobil. They also take turns. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit.</p>
+    <p>Holding both has cost money lately. The Nasdaq-100 won 14 of the 17 years from 2009 to 2025, so QLD by itself would have made more.</p>
 
     <h3 class="yr-h">The top companies in the world.</h3>
     <p>These twelve were all among the ten most valuable companies in the world at some point in December 2026. Ten of them are in one index or both.</p>
@@ -835,8 +809,10 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:34px">SpaceX and Anthropic only joined the stock market in 2026. The Nasdaq-100 took each of them in about a month later. The S&amp;P 500 waits a year, so they aren't in it yet.</p>
-    <p class="cmp-note">The shares and the sectors are from the holdings of SPY and QQQ, the funds that track the two indexes, as InsiderFinance lists them. Alphabet has two kinds of share in both indexes, added together here. The two lists don't sort every company the same way, and each adds up to a little under 100%. The overlap is Slickcharts', for the same two funds, rounded to $10. The better year is the higher return of SPY and QQQ with dividends in. The twelve are from two lists of the most valuable companies, Finimpulse's for 3 December and Axi's for 28 December, which don't agree on every place. Sales outside the United States are Goldman Sachs' figure for 2024, 28%.</p>
+    <p style="margin-top:34px">SpaceX and Anthropic only joined the stock market in 2026. The S&amp;P 500 waits a year, so they aren't in it yet.</p>
+    <details class="how"><summary>Where these figures come from</summary>
+      <p class="cmp-note">The shares and the sectors are from the holdings of SPY and QQQ, the funds that track the two indexes, as InsiderFinance lists them. Alphabet has two kinds of share in both indexes, added together here. The two lists don't sort every company the same way, and each adds up to a little under 100%. The overlap is Slickcharts', for the same two funds, rounded to $10. The better year is the higher return of SPY and QQQ with dividends in. The twelve are from two lists of the most valuable companies, Finimpulse's for 3 December and Axi's for 28 December, which don't agree on every place.</p>
+    </details>
 
     <h3 class="yr-h">Twenty-six years of the S&amp;P 500 and the Nasdaq-100.</h3>
     <p>These two charts show each index by itself, before any doubling: $10,000 put in at the end of 1999 and left until the end of 2025. The shaded parts are the four big falls.</p>
@@ -857,8 +833,7 @@
   </div>
 
   <div class="wrap narrow">
-    <p style="margin-top:40px">Over those 26 years the two finished close together. $10,000 in the S&amp;P 500 became $73,703, which is 8.0% a year. In the Nasdaq-100 it became $79,597, or 8.3% a year. Each index rose in 20 of the 26 calendar years.</p>
-    <p>That's mostly down to the starting date. The end of 1999 was three months before the top of the dot-com boom. The Nasdaq-100 then lost 83% and took until February 2015 to get back to that top. Start with the same $10,000 at the end of 2009 instead, and by the end of 2025 the S&amp;P 500 had returned about 14% a year and the Nasdaq-100 almost 19%. When people talk about how well the Nasdaq-100 does, it's usually those later years they mean.</p>
+    <p style="margin-top:40px">They finished close together, at 8.0% and 8.3% a year. The starting date matters a lot, though. From the end of 2009 instead, the S&amp;P 500 made about 14% a year and the Nasdaq-100 almost 19%.</p>
 
     <div class="table-scroll">
       <table class="annual falls">
@@ -873,12 +848,13 @@
       </table>
     </div>
 
-    <p style="margin-top:34px">The S&amp;P 500 more than halved once, in the financial crisis. The Nasdaq-100 more than halved twice, and it also fell more than 20% in late 2018 and early 2025, though both times it was back within a year. Some falls are much faster than others. In 2020 the S&amp;P 500 lost a third in 33 days and had it back in under six months. In the financial crisis it took 17 months to reach its low and almost five years to get back.</p>
-    <p>SSO and QLD move about twice as far as their index each day, so they fell a lot further. SSO and QLD both began in June 2006, so they've been through three of the four. In the financial crisis SSO lost about 85% and QLD 84%. In 2020 they lost 59% and 52% in about a month. In 2022 they lost 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to a loss of more than 98%.</p>
-    <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
+    <p style="margin-top:34px">SSO and QLD fell a lot further. In the financial crisis SSO fell about 85% and QLD 84%. In 2020 they fell 59% and 52% in about a month, and in 2022 they fell 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to more than 98%.</p>
+    <details class="how"><summary>How I worked this out</summary>
+      <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
+    </details>
 
     <h3 class="yr-h" id="years">Year by year, with SSO and QLD beside them.</h3>
-    <p>Green years went up, red ones went down and grey ones didn't move much. SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
+    <p>SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
     <p class="sn-state" id="yr-state">Reading each fund's price history from Yahoo Finance.</p>
     <div id="yr-out"></div>
   </div>
@@ -895,7 +871,7 @@
   <div class="wrap">
     <div class="table-scroll">
       <table class="funds">
-        <caption>Fee and size are ProShares' figures for 20 November 2026. The fee is the net annual expense ratio, after ProShares' fee waiver. Before the waiver the four are 0.94%, 0.96%, 0.88% and 0.88%. Size is net assets, rounded. The three return columns are worked out from Yahoo's monthly history, with distributions reinvested. One year is the total return for that year. Five years and since start are yearly rates. The periods end on month ends, so the figures differ a little from the ones ProShares publishes.</caption>
+        <caption>Fee and size are ProShares' figures for 20 November 2026. The returns include dividends.</caption>
         <thead><tr><th>Fund</th><th>Tracks</th><th>Fee</th><th>Started</th><th>Size</th><th>1 year<span class="hsub">total</span></th><th>5 years<span class="hsub">a year</span></th><th>Since start<span class="hsub">a year</span></th></tr></thead>
         <tbody>
           <tr><td class="band-name">TQQQ</td><td>Nasdaq-100<span class="fsub">3× daily</span></td><td>0.78%</td><td>Feb 2010</td><td>$24b</td><td id="f-TQQQ-1y">—</td><td id="f-TQQQ-5y">—</td><td id="f-TQQQ-all">—</td></tr>
@@ -906,15 +882,14 @@
       </table>
     </div>
     <p class="note" id="f-asof" style="margin-top:16px"></p>
-    <p style="margin-top:28px">All four are run by ProShares. Based in Bethesda, Maryland, it has run leveraged and inverse funds since 2006 and lists more than 160 ETFs holding about $120 billion, which makes it the thirteenth largest ETF provider in the United States. TQQQ is its biggest single fund and the largest leveraged ETF in the world.</p>
+    <p style="margin-top:28px">All four are run by ProShares. TQQQ is the largest leveraged ETF in the world.</p>
 
     <div class="clarify" id="inside" style="margin-top:34px">
       <p class="clarify-h">What is inside them</p>
-      <p><strong>Each of these funds owns the shares in its index, the same companies a plain index fund owns.</strong> QLD holds every company in the Nasdaq-100, and on 20 November 2026 the largest was Apple, at 7.6% of the fund. SSO holds all of the S&amp;P 500's companies. A plain fund has all of its money in the shares and nothing else.</p>
-      <p>A leveraged fund puts most of its money into those shares, then adds contracts on the same index until each dollar in the fund moves like two dollars, or three. Most of those contracts are swaps with about ten investment banks, and the rest are index futures. About two thirds of SSO and about four fifths of QLD is the shares themselves. The contracts on top are what make the funds move twice as far.</p>
+      <p>Each fund owns the shares in its index, the same companies a plain index fund owns. QLD holds every company in the Nasdaq-100, and SSO holds all of the S&amp;P 500's. Then it adds contracts on the same index until each dollar in the fund moves like two dollars, or three.</p>
       <div class="table-scroll">
         <table class="annual falls inside">
-          <caption>Share of each fund's net assets, from the holdings ProShares publishes on its website every day: 19 November 2026 for SSO, UPRO and TQQQ, and 20 November for QLD. Futures are 14 to 16 points of the top layer in each fund and swaps are the rest. The split moves a few points from day to day as the funds reset.</caption>
+          <caption>Share of each fund's net assets in November 2026.</caption>
           <thead><tr><th>Fund</th><th>The shares</th><th>Swaps and futures on top</th><th>Adds up to</th></tr></thead>
           <tbody>
             <tr><td>A plain index fund<span class="ix-sub">QQQ or SPY</span></td><td>100%</td><td>none</td><td>100%</td></tr>
@@ -925,9 +900,12 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-top:22px">The money that isn't in shares is kept in Treasury bills and a money market fund. So a fund the size of TQQQ can aim for three times the daily move without owning three times the shares.</p>
     </div>
-    <p style="margin-top:32px">So the four funds are really two indexes, each doubled or tripled. I want about twice the index without much upkeep, so I buy the two 2× funds: QLD for the Nasdaq-100 and SSO for the S&amp;P 500. The leverage is inside the fund, so there's no loan in my name, nobody can make me sell, and the most I can lose is what I put in. My tier rules decide how fast the money goes in.</p>
+    <p style="margin-top:32px">So the four funds are really two indexes, each doubled or tripled. I buy the two 2× funds. The leverage is inside the fund, so there's no loan in my name, nobody can make me sell, and the most I can lose is what I put in.</p>
+    <details class="how"><summary>Where these figures come from</summary>
+      <p class="cmp-note">Fee and size are ProShares' figures for 20 November 2026. The fee is the net annual expense ratio, after ProShares' fee waiver. Before the waiver the four are 0.94%, 0.96%, 0.88% and 0.88%. Size is net assets, rounded. The three return columns are worked out from Yahoo's monthly history, with distributions reinvested. One year is the total return for that year. Five years and since start are yearly rates. The periods end on month ends, so the figures differ a little from the ones ProShares publishes.</p>
+      <p class="cmp-note">Share of each fund's net assets, from the holdings ProShares publishes on its website every day: 19 November 2026 for SSO, UPRO and TQQQ, and 20 November for QLD. Futures are 14 to 16 points of the top layer in each fund and swaps are the rest. The split moves a few points from day to day as the funds reset.</p>
+    </details>
   </div>
 </section>
 
@@ -943,12 +921,12 @@
       <div class="card card-old">
         <p class="when">Every month</p>
         <h3>Dollar-cost averaging</h3>
-        <p>I put the same amount into each fund every month whatever the price is doing, so I don't have to guess when to buy. SCHD, GDE and DBMF get all of theirs straight away. For SSO and QLD some of it buys shares and the rest waits in SGOV.</p>
+        <p>I put the same amount in every month whatever the price is doing, so I don't have to guess when to buy.</p>
       </div>
       <div class="card card-new">
         <p class="when">As the market falls</p>
         <h3>Buying the dips</h3>
-        <p>This part is for SSO and QLD. How much of the cash I spend depends on how far the fund is below its record high. Near the high I only spend a little and the cash builds up. The further it falls, the more I spend.</p>
+        <p>This part is for SSO and QLD. Near the high I only spend a little of their cash and the rest builds up. The further they fall, the more I spend.</p>
       </div>
     </div>
 
@@ -974,12 +952,12 @@
         <div class="rung-deploy">100%</div>
       </div>
     </div>
-    <p class="fine center ladder-note">Each percentage is a share of all the cash I have for that fund: this month's US$250, what's waiting in SGOV from earlier months, what SGOV has paid on it and any dividend the fund has paid. I only buy whole shares, and what's left carries into next month. My broking app charges $3 a buy, which comes out of the cash separately. I measure the fall from each fund's record high, the highest price it has traded at, taken live from Yahoo Finance: QLD's <span data-hwm="QLD">record high</span> and SSO's <span data-hwm="SSO">record high</span>. I measure it to the fund's last close before I buy.</p>
+    <p class="fine center ladder-note">Each percentage is a share of all the cash I have for that fund. The fall is measured from its record high, live from Yahoo Finance: QLD's <span data-hwm="QLD">record high</span> and SSO's <span data-hwm="SSO">record high</span>. The full rules are <a href="strategy/index.html#tiers">on the Strategy page</a>.</p>
   </div>
 
   <div class="wrap narrow" id="fall-2022">
     <h3 class="dp-h">How both worked in QLD's fall of 2022.</h3>
-    <p>QLD closed 2021 at US$44.51, within 6% of its record high. A year later it closed at US$17.52. It didn't finish a month above where it started until the end of May 2024, at US$44.56. Each chart starts with nothing and puts in US$250 on the first trading day of every month from January 2022, 29 times.</p>
+    <p>QLD closed 2021 near its record high, fell about 60% in a year, and took until May 2024 to get back. Each chart puts in US$250 a month from January 2022, 29 times.</p>
   </div>
 
   <div class="wrap">
@@ -1009,15 +987,16 @@
       </table>
     </div>
 
-    <p style="margin-top:34px">If you'd put money in once, at the end of 2021, it would have taken 29 months to get back to level. US$10,000 was US$3,936 a year later and US$10,011 at the end of May 2024. The monthly buyer put in US$7,250 over those months and ended up with shares worth US$11,652, which is 61% more than they paid. That's because every purchase after the first was made below the starting price. The US$250 of January 2023 bought 14.3 shares, where the first US$250 had bought 5.6. Their average price came to US$27.73 a share, in a fund that ended at US$44.56.</p>
-    <p>The ladder used the same US$7,250 but changed how much it spent each month. It spent US$50 of the first US$250 and kept the rest. As QLD fell it spent a bigger share of its cash, and twice, in October 2022 and January 2023, it spent all of it. Its average price was US$26.17 a share. It finished with US$11,018 in shares and US$778 in reserve, US$145 more than the monthly buyer.</p>
-    <p>That's a small gain, and it only shows up because I started at a high, which is when holding cash helps. The reserve never gets very big. Near the high, spending a fifth of the cash each month, it levels off at about four months of contributions. If the fund goes up instead, that waiting cash costs you. Start both again at the end of 2022 and run them to the end of 2025, and each puts in US$9,000. The monthly buyer finishes with US$16,420 and the ladder with US$15,640, which is 4.7% less. Both times, most of the result came from buying every month.</p>
-    <p class="cmp-note">QLD's month-end closes are from Digrin's price history. They agree with ChartRow's year-end prices, and with Yahoo Finance on the twelve month-ends I checked. Prices are on today's share count. QLD split two for one in November 2025, so in 2022 a share traded at twice these figures. Each buy is sized and filled at the last close before the first trading day of the month. The ladder measures that close against the highest price QLD had traded, which was on 22 November 2021. Month-end closes cannot show that day, so I worked it out from QQQ's high: US$47.26. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. QLD is the one charted because it fell further than SSO. This is a sum on past prices. It isn't a forecast or advice.</p>
+    <p style="margin-top:34px">Money put in once, at the end of 2021, took 29 months to get back to level. The monthly buyer finished with 61% more than they put in, because every later purchase was made below the starting price.</p>
+    <p>Holding cash for the falls finished US$145 further ahead, but only because it started at a high. Start at the end of 2022 instead, run to the end of 2025, and it finishes 4.7% behind. Both times, most of the result came from buying every month.</p>
+    <details class="how"><summary>How I worked this out</summary>
+      <p class="cmp-note">QLD's month-end closes are from Digrin's price history. They agree with ChartRow's year-end prices, and with Yahoo Finance on the twelve month-ends I checked. Prices are on today's share count. QLD split two for one in November 2025, so in 2022 a share traded at twice these figures. Each buy is sized and filled at the last close before the first trading day of the month. The ladder measures that close against the highest price QLD had traded, which was on 22 November 2021. Month-end closes cannot show that day, so I worked it out from QQQ's high: US$47.26. Fractions of a share are allowed. Distributions, interest on the reserve, brokerage, currency and tax are left out. QLD is the one charted because it fell further than SSO. This is a sum on past prices. It isn't a forecast or advice.</p>
+    </details>
   </div>
 
   <div class="wrap narrow" id="since-2006">
     <h3 class="dp-h">Every month since SSO and QLD began.</h3>
-    <p>I picked 2022 because it started at a high, so here's a longer run. SSO and QLD have traded since June 2006, a little over a year before the financial crisis. Each chart starts with nothing and puts <span id="sn-monthly">US$250</span> into one fund on the first trading day of every month from <span id="sn-from">July 2006</span> to now, spent by the ladder above. Orange is what SSO or QLD was worth at each month's end, shares and cash together. Dashed blue is the same money on the same days in SPY or QQQ, the unleveraged fund on the same index. Teal is the same ladder and the same monthly amount in UPRO or TQQQ, the 3× fund on the same index, to compare with. UPRO only began in June 2009 and TQQQ in February 2010, so left of the dotted line each is rebuilt from its index. Grey is the money put in.</p>
+    <p>I picked 2022 because it started at a high, so here's a longer run: US$250 a month into each fund since July 2006, spent by the tiers above. Beside it are the same money in the plain index fund, and the same rules in the 3× fund.</p>
     <p class="sn-state" id="sn-state">Reading each fund's price history from Yahoo Finance.</p>
   </div>
 
@@ -1032,12 +1011,14 @@
         <div class="cmp-chart ix-chart" id="sn-qld"></div>
       </figure>
     </div>
-    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>SSO or QLD, by the ladder</span> <span><i class="snk-idx"></i>The same money in SPY or QQQ</span><br><span><i class="snk-tri"></i>UPRO or TQQQ, by the same ladder</span><br><span><i class="snk-put"></i>Money put in</span> <span><i class="ixk-fall snk-gap"></i>SSO or QLD worth less than that</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's SSO or QLD buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Left of the dotted line UPRO or TQQQ is rebuilt from SPY or QQQ, because UPRO only began in June 2009 and TQQQ in February 2010.<br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
+    <p class="ix-key dp-key sn-key"><span><i class="snk-val"></i>SSO or QLD, by the ladder</span> <span><i class="snk-idx"></i>The same money in SPY or QQQ</span><br><span><i class="snk-tri"></i>UPRO or TQQQ, by the same ladder</span><br><span><i class="snk-put"></i>Money put in</span> <span><i class="ixk-fall snk-gap"></i>SSO or QLD worth less than that</span> <span><i class="ixk-low"></i>Furthest under</span><br>Along the foot of each chart, the rung each month's SSO or QLD buy was on.<br><span><i class="dpk-t t0"></i>Near the high</span> <span><i class="dpk-t t1"></i>−20%</span> <span><i class="dpk-t t2"></i>−40%</span> <span><i class="dpk-t t3"></i>−60%</span><br>Left of the dotted line UPRO or TQQQ is rebuilt from SPY or QQQ. Both charts use the same log scale. Move across a chart to read any month.</p>
   </div>
 
   <div class="wrap narrow" id="sn-words" hidden>
     <div id="sn-out"></div>
-    <p class="cmp-note">Prices are Yahoo Finance's monthly history for the six funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures a fund's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days as SSO and QLD, with the same reserve beside them. UPRO and TQQQ run the ladder on their own prices and keep their own reserve. UPRO began on 25 June 2009 and TQQQ on 11 February 2010. Before that each is rebuilt from SPY's or QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.53% a year for UPRO, or 0.47% for TQQQ, for what the swaps cost. Each of those two figures is the one that makes the same sum, run from the fund's first day to the end of 2025, land on the real fund's result. The rebuilt months are my arithmetic and not prices anyone traded at. They are the only prices in these two charts that are not read from Yahoo. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started in August 2026, so everything before that is a rule applied to past prices. This is a sum on past prices. It isn't a forecast or advice.</p>
+    <details class="how"><summary>How I worked this out</summary>
+      <p class="cmp-note">Prices are Yahoo Finance's monthly history for the six funds, read each time this page loads, so the last point is the latest price and not a month-end. Each buy is sized and filled at the last close of the month before. The ladder measures a fund's close against the highest price that fund had traded up to then. SPY and QQQ get the same dollars on the same days as SSO and QLD, with the same reserve beside them. UPRO and TQQQ run the ladder on their own prices and keep their own reserve. UPRO began on 25 June 2009 and TQQQ on 11 February 2010. Before that each is rebuilt from SPY's or QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.53% a year for UPRO, or 0.47% for TQQQ, for what the swaps cost. Each of those two figures is the one that makes the same sum, run from the fund's first day to the end of 2025, land on the real fund's result. The rebuilt months are my arithmetic and not prices anyone traded at. They are the only prices in these two charts that are not read from Yahoo. Distributions are put back into the fund that paid them, which the charts of 2022 do not do. SPY stands for the S&amp;P 500 because VOO, the fund Progress compares SSO with, only began in September 2010. Fractions of a share are allowed. Interest on the reserve, brokerage, currency and tax are left out. I started in August 2026, so everything before that is a rule applied to past prices. This is a sum on past prices. It isn't a forecast or advice.</p>
+    </details>
   </div>
 </section>
 
@@ -1057,7 +1038,7 @@
       <a class="door" href="strategy/index.html">
         <div class="k">The rules</div>
         <h3>The Strategy</h3>
-        <p>My full rules, an example with US$250 a month, what this experiment leaves out, and how it could go wrong.</p>
+        <p>My full rules, an example with US$250 a month, why I hold managed futures and gold, and how it could go wrong.</p>
       </a>
       <a class="door" href="progress/index.html">
         <div class="k">The numbers</div>
@@ -1067,7 +1048,7 @@
       <a class="door" href="performance/index.html">
         <div class="k">The results</div>
         <h3>Performance</h3>
-        <p>What each fund has made or lost, month by month, beside the same money in the S&amp;P 500, and where the money is now.</p>
+        <p>How each fund is tracking, month by month, beside the same money in the S&amp;P 500, and where the money is now.</p>
       </a>
       <a class="door" href="updates/index.html">
         <div class="k">The diary</div>
@@ -1096,7 +1077,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
-    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
+    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of my long-term buy and hold portfolio.</p>
     <p>The information here is general in nature and does not take into account your objectives, financial situation or needs. Before acting on anything you read, consider whether it is appropriate for you, read the relevant Product Disclosure Statement, and seek advice from a licensed financial adviser and a registered tax agent, particularly regarding the 2027 capital gains transitional rules.</p>
     <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures on this site are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month. They include $3 brokerage on every buy. The management fees, 0.89% for QLD, 0.84% for SSO, 0.85% for DBMF, 0.20% for GDE and 0.06% for SCHD, are charged inside the funds and are therefore already in their prices, so they are reported separately rather than subtracted twice. The cost in Australian dollars varies with the exchange rate, and that is part of my return.</p>
     <p class="foot-links"><a href="privacy/index.html">Privacy</a></p>
@@ -1117,9 +1098,9 @@
 <script src="js/holdings.js?v=2" defer></script>
 <script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=6" defer></script>
-<script src="js/since.js?v=13" defer></script>
-<script src="js/mix.js?v=1" defer></script>
-<script src="js/years.js?v=2" defer></script>
+<script src="js/since.js?v=14" defer></script>
+<script src="js/mix.js?v=2" defer></script>
+<script src="js/years.js?v=3" defer></script>
 <script src="js/comments.js?v=6" defer></script>
 </body>
 </html>

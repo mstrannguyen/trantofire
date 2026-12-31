@@ -11,11 +11,33 @@ shorter and it is the only file you need for a routine update.
 
 ## Who and what
 
-Tran, in Sydney. Building a public FIRE blog documenting a counter-cyclical
-leveraged-ETF experiment, modelled loosely on aussiefirebug.com.
+Tran, in Sydney. Building a public FIRE blog about his long-term buy and hold
+portfolio, modelled loosely on aussiefirebug.com.
 
-Not retiring — enjoys the job. Wants wealth beyond index returns. This is ONE
-experiment with a defined carve-out slice, not the whole portfolio.
+Not retiring — enjoys the job. Wants wealth beyond index returns. The site is
+about this portfolio only, and it isn't all of his money.
+
+**Never call it an experiment, a test or a trial** (1 Jan 2027, the owner:
+"Remove references to experiment across the website. This is my long term buy
+and hold portfolio"). "Test" is fine for a sum on past prices. Home's opening
+paragraph is his pick of three from the same night. It is about growth he can
+live with, spread over shares, gold, managed futures and cash. Keep amounts and
+rules out of it.
+
+**Never say he has lost money, or "made and lost"** (1 Jan 2027, the owner: "its
+not lost when its holding long term"). Performance is headed "Tracking my
+portfolio". A figure under zero is "down", a "change" or a "return", and Progress
+says "Return so far". The figures themselves are never softened or hidden: the
+minus signs, the biggest fall and the furthest below what he put in all stay.
+
+**Keep it short** (1 Jan 2027, the owner: "Cut some of the explanation shorter so
+readers are not overwhelmed with lots of information, remove duplication"). Home
+and Strategy lost about a third of their words that night. Say each thing once,
+on one page, and link to it: the tiers in full on Strategy, why each fund on
+Home, SGOV on Strategy. A paragraph that reads out the table above it comes off.
+Long notes on method and sources sit in `<details class="how">`, which opens
+without a script. New ones go in there too. Risks and what a thing cost are never
+folded away.
 
 **Live at https://trantofire.au** (primary). trantofire.com redirects to it.
 
@@ -91,14 +113,20 @@ What follows is about QLD and SSO.
   that example for money in and out. SGOV's figures there: a deepest fall of
   0.03% from May 2020 to 30 Dec 2026, and 1.6%, 5.1% and 3.7% in 2022, 2023 and
   2026, from its adjusted closes; fee 0.09%
-- **DBMF's section** (Strategy, `#dbmf`, 1 Jan 2027, the owner: "Add some
-  literature or information on managed futures DBMF and why it is a good
-  hedge"): what it does, a table of SPY's four falls of more than 10% since
-  May 2019, the research for it and the research against it. Keep both sides.
-  The table is typed, high to low on SPY's adjusted closes to 30 Dec 2026: add a
-  row when SPY next falls 10% and has made a new high, and check the 2026 row if
-  SPY goes below its 15 Dec 2026 low first. The monthly count (33 of 91, DBMF up
-  in 16) is month-end to month-end, June 2019 to 30 Dec 2026
+- **Managed futures and gold** (Strategy, 1 Jan 2027, the owner: "Add some
+  literature or information on managed futures DBMF and why it is a good hedge",
+  then "adding the section on the managed futures and gold stuff"). `#others`
+  has a table of SPY's falls and the live year-by-year table. `#dbmf` and
+  `#gold` each say what the fund does, the research for it and the research
+  against it. Keep both sides in both. GDE is never called a hedge by itself
+- **The table of SPY's falls** is typed: every fall of more than 10% from a
+  record high since GLD began in November 2004, high to low on SPY's adjusted
+  closes to 30 Dec 2026, eight of them. Gold is GLD. Add a row when SPY next
+  falls 10% and has made a new high, and check the 2026 row if SPY goes below its
+  15 Dec 2026 low first. The monthly counts are month-end to month-end: DBMF, SPY
+  down in 33 of 91 months from June 2019, DBMF up in 16 of them; gold, SPY down
+  in 90 of 265 from December 2004, gold up in 42 of them. No GDE column: its
+  daily prices here are worked out, only its months are published
 - **Dividends** (from 30 Dec 2026): each payment, after the 15% the US holds
   back (`DIV_TAX`), joins that fund's own reserve on the day it is paid and the
   next buy counts it. A return, not money in, as interest is. The payments are
@@ -132,8 +160,8 @@ TQQQ and UPRO are **not part of the plan**. They were never one of its funds.
   with separate money. It was removed on that day, with every line that
   pointed to it (Home, Strategy, `js/config.js`). Do not bring it back
 - TQQQ and UPRO stay on the site as **comparisons only**: the fund family
-  table and the charts since 2006 on Home, the leverage chart and "What this
-  experiment leaves out" on Strategy, and each fund's `bench` pair on Progress
+  table and the charts since 2006 on Home, the leverage chart and "What I leave
+  out" on Strategy, and each fund's `bench` pair on Progress
 - Site copy must not describe the plan's own funds as 3×. QLD and SSO are 2×
 
 ### What was tried and removed
@@ -363,9 +391,13 @@ strip is cream, The two indexes page, The family of funds cream, How it works
 page, Where to start cream. Take a section out or put one in and
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
-Strategy runs: The five funds, The five together (both 1 Jan 2027), The intention, Optimal leverage (Cooper), The tier ladder,
-Worked example, Dollar-cost averaging, Lifecycle investing, What
-this experiment leaves out, How this could go wrong, Comments.
+Strategy runs, in the owner's order (1 Jan 2027): What I buy each month, The five
+together (kept short: the chart, a table, a paragraph and why he doesn't
+rebalance), then everything on SSO and QLD (The intention, Optimal leverage
+(Cooper), The tier ladder, Worked example with SGOV, Dollar-cost averaging,
+Lifecycle investing), then Managed futures and gold (`#others`), DBMF
+(`#dbmf`), Gold (`#gold`), What I leave out, How this could go wrong, Comments.
+The page's colour and cream alternate from the tier ladder down.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
 The home page once said none of these funds hold the shares in their index,
@@ -484,6 +516,9 @@ Every page was read against its sources and against the other pages.
 - **Say what it cost.** The five finished behind SSO and QLD alone. That stays
   beside the smaller fall, and so does the line that evening them up would have
   done better in this test
+- **Kept short** (1 Jan 2027, the owner). The 2022 column, the paragraphs on
+  2020 and 2022 and the pie of what the five had grown into came off. The
+  year-by-year table moved to `#others`. Don't put the rest back
 - **The year-by-year table is live** from Yahoo, as Home's is. A new year needs
   nothing
 - **Fees**: SCHD 0.06%, GDE 0.20%, DBMF 0.85%, as the funds listed them in
@@ -576,7 +611,8 @@ and why they are diversified, top companies in the world."
 The owner asked for it "for only the public portfolio", between Progress and
 Journal. Three parts: five tiles over a table of what is held; every fund's
 return by month, quarter or financial year in coloured cells, beside the same
-money in the S&P 500, the worst fall and the most he was down; and a ring with
+money in the S&P 500, the biggest fall and the furthest it was below what he put
+in; and a ring with
 where the money is, by fund or by what it's in.
 
 - **Nothing to update by hand.** It reads the log in `js/data.js` and Yahoo's
@@ -589,8 +625,8 @@ where the money is, by fund or by what it's in.
   went in. In dollars a column adds up to its total, because each cell is
   rounded on the running total. The percentages don't multiply up to the total,
   because money goes in every month
-- **The worst fall** leaves new money out, as on Strategy. **Most I was down** is
-  the furthest the value was under the money put in by then
+- **The biggest fall** leaves new money out, as on Strategy. **Furthest below what
+  I put in** is the most the value was under the money put in by then
 - **The S&P 500 column** is the same money into VOO on the same days, at the
   close with dividends put back in (`total` in `daily()`), in fractions, with no
   brokerage. Progress's comparison leaves dividends out on both sides, so its
@@ -1038,14 +1074,14 @@ upload it to the chat, get the two files back, commit.
   - He turned down: a sky, yellow, teal and coral version ("too much"), a
     pale blue band, the coral, a dark red heading, pale gold, and the
     deeper orange
-- **The site speaks for this experiment only** (31 Dec 2026, the owner). It
-  says what the experiment covers and what it leaves out. It never says or
+- **The site speaks for this portfolio only** (31 Dec 2026, the owner). It
+  says what the portfolio holds and what it leaves out. It never says or
   hints what else is or isn't held, so no "I decided against", "I changed my
   mind" or "I don't buy". The reason something is left out is about this
-  experiment (it only buys and holds, tax, whipsaws), never about not wanting
+  portfolio (it only buys and holds, tax, whipsaws), never about not wanting
   to watch a chart, trade or time a buy. TQQQ and UPRO are described as funds for a big crash
-  that could be a great way to build wealth, with rules this experiment doesn't
-  cover. My Story's note under "How this site makes money" says the rest of the
+  that could be a great way to build wealth, with rules that aren't part of this
+  portfolio. My Story's note under "How this site makes money" says the rest of the
   money isn't shown and can include other funds the site writes about
 - **SSO and QLD are index funds** (31 Dec 2026, the owner: "this is an index
   fund. Make it clearer that its about leveraged of the same index funds").

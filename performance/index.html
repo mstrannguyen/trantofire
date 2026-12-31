@@ -6,12 +6,12 @@
 <title>Performance | Tran to Fire</title>
 <link rel="canonical" href="https://trantofire.au/performance/">
 <link rel="icon" href="../favicon.png">
-<meta name="description" content="What each of my five funds has made or lost since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
+<meta name="description" content="How each of my five funds is tracking since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
 <meta property="og:title" content="Performance | Tran to Fire">
-<meta property="og:description" content="What each of my five funds has made or lost since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
+<meta property="og:description" content="How each of my five funds is tracking since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
 <meta property="og:site_name" content="Tran to Fire">
 <meta name="twitter:title" content="Performance | Tran to Fire">
-<meta name="twitter:description" content="What each of my five funds has made or lost since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
+<meta name="twitter:description" content="How each of my five funds is tracking since August 2026, month by month, beside the same money in the S&amp;P 500, and where the money is now.">
 <meta property="og:image" content="https://trantofire.au/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -246,6 +246,10 @@
   #held h2,#periods h2{margin-bottom:10px}
   .under{font-size:16px;line-height:1.6;color:var(--ink2);margin:0 auto 22px;max-width:62ch}
   [hidden]{display:none!important}
+  /* a long note, folded behind a line that opens */
+  .how{border-top:1px solid var(--hair);margin:30px 0 0;padding-top:14px}
+  .how > summary{cursor:pointer;font-size:15px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px;width:fit-content}
+  .how > p{border-top:0!important;padding-top:0!important;margin:12px 0 0!important}
 </style>
 </head>
 <body>
@@ -267,8 +271,8 @@
 <header class="hero">
   <div class="wrap hero-in center">
     <p class="eyebrow">Performance</p>
-    <h1>What I've made <em>and lost</em>.</h1>
-    <p class="lede">This adds up the five funds I buy for this site. The returns count all the money I've put in, the cash that's waiting too. Figures are in US dollars, after the $3 brokerage on each buy and before Australian tax.</p>
+    <h1>Tracking <em>my portfolio</em>.</h1>
+    <p class="lede">This is my long-term buy and hold portfolio, all five funds added up. Nothing has been sold. Figures are in US dollars, after brokerage and before Australian tax.</p>
   </div>
 </header>
 
@@ -303,7 +307,7 @@
       <div class="center">
         <span class="orn"></span>
         <h2>How each fund has done.</h2>
-        <p class="under">Each fund with its own cash. The big figure is the return and the small one is what it made or lost in dollars.</p>
+        <p class="under">Each fund with its own cash. The big figure is the return and the small one is the change in dollars.</p>
       </div>
       <div class="center"><div class="seg" id="pf-span" role="group" aria-label="Show it by">
         <button type="button" data-v="month" aria-pressed="true">Months</button><button type="button" data-v="quarter" aria-pressed="false">Quarters</button><button type="button" data-v="year" aria-pressed="false">Financial years</button>
@@ -312,7 +316,9 @@
       <p class="note" id="pf-state">Reading each fund's daily prices from Yahoo Finance.</p>
       <div id="pf-table"></div>
       <p style="text-align:center;margin:18px 0 0"><button type="button" class="more" id="pf-more" hidden>Show every month</button></p>
-      <p class="note">A return is what the money made or lost, divided by what was there at the start plus what went in. The total does the same from the first day, so it matches the return on money in on the Home page and on Progress. Dollars are rounded, so a row can be a dollar out. The S&amp;P 500 column puts the same money into VOO on the same days, with its dividends put back in and no brokerage. The worst fall is from a high to the low that followed, with the new money left out. The last column is the furthest the whole lot was below what I'd put in by then. A$ is at the exchange rate on the day the money went in. A financial year runs from July to June.</p>
+      <details class="how"><summary>How I worked this out</summary>
+        <p class="note">A return is the change in value, divided by what was there at the start plus what went in. The total does the same from the first day, so it matches the return on money in on Home and on Progress. Dollars are rounded, so a row can be a dollar out. The S&amp;P 500 column puts the same money into VOO on the same days, with its dividends put back in and no brokerage. The biggest fall is from a high to the low that followed, with the new money left out. The last column is the furthest the whole lot was below what I'd put in by then. A$ is at the exchange rate on the day the money went in. A financial year runs from July to June.</p>
+      </details>
     </div>
   </section>
 
@@ -339,7 +345,7 @@
           </table>
         </div>
       </div>
-      <p class="note">SSO's and QLD's cash waits in SGOV, a fund of US Treasury bills, until a buy needs it. <a href="../strategy/index.html#sgov">How that works</a>. This page counts the same buys as <a href="../progress/index.html">Progress</a>: US$250 a month in QLD and in SSO from August 2026, and US$100 a month each in SCHD, GDE and DBMF from January 2027. I put in more than that until December, so I own more shares than it shows. I also run other strategies that aren't on this site.</p>
+      <p class="note">This page counts the same buys as <a href="../progress/index.html">Progress</a>. I put in more than that until December, so I own more shares than it shows. I also run other strategies that aren't on this site.</p>
     </div>
   </section>
 </main>
@@ -361,7 +367,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
-    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence and I am not a registered tax agent. Nothing here is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
+    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence and I am not a registered tax agent. Nothing here is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of my long-term buy and hold portfolio.</p>
     <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Figures are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month: US$250 each in QLD and SSO, and US$100 each in SCHD, GDE and DBMF. The AUD cost of that moves with the exchange rate.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
@@ -373,7 +379,7 @@
 <script src="../js/engine.js?v=17" defer></script>
 <script src="../js/live.js?v=25" defer></script>
 <script src="../js/chartkit.js?v=9" defer></script>
-<script src="../js/performance.js?v=1" defer></script>
+<script src="../js/performance.js?v=2" defer></script>
 
 <script src="../js/comments.js?v=6" defer></script>
 </body>

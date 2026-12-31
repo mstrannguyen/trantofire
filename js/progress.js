@@ -601,7 +601,7 @@
       $("aud-pl").textContent = S(s.diff);
       $("aud-pl").className = s.diff > 0 ? "pos" : s.diff < 0 ? "neg" : "";
       $("aud-note").textContent = "Each month's money is at the exchange rate on the day of the buy" + (parts.some(function (p) { return p.rows.some(function (r) { return !r.date; }); }) ? " (August and September 2026 are at the rate on the 1st)" : "") + ", and today's value is at US$" + fx.now.toFixed(4) +
-        " to the Australian dollar. " + (parts.length > 1 ? "The funds have " : "The fund has ") + (s.funds < 0 ? "lost " : "made ") + A(s.funds) +
+        " to the Australian dollar. " + (parts.length > 1 ? "The funds are " : "The fund is ") + (s.funds < 0 ? "down " : "up ") + A(s.funds) +
         ", with the interest and dividends counted, and the exchange rate has " + (s.rate < 0 ? "taken off " : "added ") + A(s.rate) + ". Conversion fees are left out.";
       box.classList.remove("hidden");
     });

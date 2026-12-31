@@ -68,12 +68,12 @@
     var both = worst[0].y === worst[1].y;
     out.push((both ? "The worst year for both indexes was " + worst[0].y + ". " : "") + PAIRS.map(function (p, i) {
       var w = worst[i];
-      return w.v[p[0]] >= 0 ? "" : (both ? p[2].replace("the", "The") : "The worst year for " + p[2] + " was " + w.y + ". It") + " lost " + size(w.v[p[0]]) + " and " + p[1] +
-        (w.v[p[1]] < 0 ? " lost " : " made ") + size(w.v[p[1]]) + ".";
+      return w.v[p[0]] >= 0 ? "" : (both ? p[2].replace("the", "The") : "The worst year for " + p[2] + " was " + w.y + ". It") + " fell " + size(w.v[p[0]]) + " and " + p[1] +
+        (w.v[p[1]] < 0 ? " fell " : " made ") + size(w.v[p[1]]) + ".";
     }).filter(Boolean).join(" "));
     var odd = PAIRS.map(function (p) {
       var ys = full.filter(function (r) { return Math.round(r.v[p[0]] * 1000) > 0 && Math.round(r.v[p[1]] * 1000) < 0; }).map(function (r) { return r.y; });
-      return ys.length ? "In " + list(ys) + ", " + p[2] + " went up a little and " + p[1] + " still lost money." : "";
+      return ys.length ? "In " + list(ys) + ", " + p[2] + " went up a little and " + p[1] + " still fell." : "";
     }).filter(Boolean);
     if (odd.length) out.push(odd.join(" ") + " That happens in a year that goes up and down a lot without getting far. The funds aim for twice the move each day, so over a year they can make more than twice the index, or less.");
     return out.filter(Boolean).map(function (t, i) { return (i ? "<p>" : '<p style="margin-top:34px">') + t.replace(/&/g, "&amp;") + "</p>"; }).join("");

@@ -15,7 +15,7 @@
    dividend paid since. Interest joins the cash on the day of the next buy, as it
    does in the log.
 
-   A PERIOD'S RETURN is what the money made or lost in it, over what was there at
+   A PERIOD'S RETURN is the change in value in it, over what was there at
    the start plus what went in during it. The total row is the same sum from the
    first day, so it is the "return on money in, cash included" of the other
    pages. The periods in a column add up to its total in dollars. They don't
@@ -224,7 +224,7 @@
     var P = periods(), cut = span === "month" && !every && P.length > 12, show = cut ? P.slice(-12) : P;
     out.innerHTML = '<div class="tbl-wrap"><table class="heat pf"><thead><tr><th>' + (span === "month" ? "Month" : span === "quarter" ? "Quarter" : "Year to June") + "</th><th>Put in</th>" +
       funds.map(function (f) { return "<th>" + f.sym + "</th>"; }).join("") +
-      "<th>All together</th><th>The same money in the S&amp;P 500</th><th>Worst fall, all together</th><th>Most I was down, all together</th></tr></thead><tbody>" +
+      "<th>All together</th><th>The same money in the S&amp;P 500</th><th>Biggest fall, all together</th><th>Furthest below what I put in</th></tr></thead><tbody>" +
       show.map(function (p) { return row(p, false); }).join("") + "</tbody><tfoot>" + row({ name: "Total", a: 0, b: W.D.length - 1 }, true) + "</tfoot></table></div>" +
       '<p class="heat-key">' + KEY.map(function (k) { return '<span><i class="' + k[0] + '"></i>' + k[1] + "</span>"; }).join("") + "</p>";
     if (state) state.hidden = true;
@@ -302,7 +302,7 @@
     }).join("");
     var live = held().every(function (f) { return f.live; });
     text("h-asof", live ? "Prices from Yahoo Finance" + (asOf ? ", " + LIVE.asOfLabel(asOf) + " Sydney time" : "") + "." : "At the last prices I logged. Waiting on Yahoo Finance.");
-    text("h-cash", "The return here is only on the shares, brokerage included. The cash that's waiting comes to " + usd(sums().cash) + " (" + cash.join(", ") + "). It counts in the figures above, and it isn't in these rows.");
+    text("h-cash", "The return here is only on the shares. The cash that's waiting, " + usd(sums().cash) + " (" + cash.join(", ") + "), counts in the figures above.");
   }
 
   /* ---------- where the money is ---------- */

@@ -562,44 +562,22 @@
     out.appendChild(p1);
 
     // how far under the money put in each one went, which is what the shading shows
-    var low = function (S) {
-      if (!(S.low.g < -0.0005)) return S.sym + " was never worth less than the money put in at a month's end.";
-      var words = S.sym + " was furthest under the money put in at the end of " + monthName(S.low.key) + ", by " + pct1(S.low.g) + ". ";
-      if (!(S.idxLow.g < -0.0005)) return words + S.idx + " was never under it at a month's end.";
-      return words + S.idx + "'s furthest was " + pct1(S.idxLow.g) +
-        (S.idxLow.key === S.low.key ? ", the same month." : ", at the end of " + monthName(S.idxLow.key) + ".");
-    };
-    var p2 = tag("p");
-    p2.textContent = "Neither got there smoothly. " + low(A) + " " + low(B) +
-      " The shading on each chart is the months SSO or QLD was worth less than the money put in.";
-    out.appendChild(p2);
+    var low = [A, B].filter(function (S) { return S.low.g < -0.0005; });
+    if (low.length) {
+      var p2 = tag("p");
+      p2.textContent = (low.length === 2 ? "Neither got there smoothly. " : "") + "At its furthest, " + low.map(function (S) { return S.sym + " was " + pct1(S.low.g) + (S === low[0] ? " under the money put in" : " under"); }).join(" and ") + ".";
+      out.appendChild(p2);
+    }
 
-    // the 3x funds: rebuilt before they existed, what the same ladder made in each, and how far each fell
+    // the 3x funds: what the same ladder made in each, and how far each fell
     var T = [A, B].filter(function (S) { return !!S.tri; });
     if (!T.length) return;
-    var two = T.length === 2, U = T[0], V = T[1];
-    var lowTri = function (S) {
-      if (!(S.triLow.g < -0.0005)) return S.tri + " was never worth less than the money put in at a month's end.";
-      return S.tri + " was furthest under the money put in at the end of " + monthName(S.triLow.key) + ", by " + pct1(S.triLow.g) + ".";
-    };
+    var both = function (f) { return T.map(f).join(" and "); };
     var p3 = tag("p");
-    p3.textContent = (two
-        ? "The teal line on each chart is the same ladder and the same US$" + commas(monthly) + " a month in the 3× fund on the same index, " +
-          U.tri + " beside " + U.sym + " and " + V.tri + " beside " + V.sym + ". Neither fund existed in " + U.first.slice(0, 4) + ". " +
-          U.tri + " began in " + monthName(U.split) + " and " + V.tri + " in " + monthName(V.split) + ". Left of the dotted line each is rebuilt from " + U.idx + " or " + V.idx +
-          " as three times each day's move, less what the fund costs to run, so nobody lived through that part of the line. " +
-          "Worked out that way, " + U.tri + " turned the " + usd(U.put) + " into " + usd(U.triValue) + ", " + times(U.triValue / U.put) + " times the money put in, and " +
-          V.tri + " turned it into " + usd(V.triValue) + ", " + times(V.triValue / V.put) + " times. "
-        : "The teal line on the " + U.sym + " chart is the same ladder and the same US$" + commas(monthly) + " a month in " + U.tri + ", the 3× fund on the same index. " +
-          U.tri + " did not exist in " + U.first.slice(0, 4) + ". It began in " + monthName(U.split) + ", and left of the dotted line it is rebuilt from " + U.idx +
-          " as three times each day's move, less what the fund costs to run, so nobody lived through that part of the line. " +
-          "Worked out that way, " + U.tri + " turned the " + usd(U.put) + " into " + usd(U.triValue) + ", " + times(U.triValue / U.put) + " times the money put in. ") +
-      T.map(lowTri).join(" ") + " " +
-      "Over these months " + U.tri + "'s price fell as much as " + pct1(U.triFall.g) + " between one month's end and a later one, and " + U.sym + "'s as much as " + pct1(U.fall.g) + "." +
-      (two ? " " + V.tri + "'s fell as much as " + pct1(V.triFall.g) + ", and " + V.sym + "'s as much as " + pct1(V.fall.g) + "." : "") +
-      (two && U.tri22 && V.tri22 ? " A single year can take much of it back. In 2022 the " + U.tri + " holding went from " + usd(U.tri22[0]) + " to " + usd(U.tri22[1]) +
-          ", and the " + V.tri + " holding from " + usd(V.tri22[0]) + " to " + usd(V.tri22[1]) + "."
-        : !two && U.tri22 ? " A single year can take much of it back. In 2022 the " + U.tri + " holding went from " + usd(U.tri22[0]) + " to " + usd(U.tri22[1]) + "." : "");
+    p3.textContent = "The same rules turned the same money into " + both(function (S) { return usd(S.triValue) + " in " + S.tri; }) +
+      ", but the years before " + both(function (S) { return S.split.slice(0, 4); }) + " are rebuilt. The 3\u00d7 fund" + (T.length > 1 ? "s" : "") + " fell further too, by as much as " +
+      both(function (S) { return pct1(S.triFall.g) + " in " + S.tri; }) + "." +
+      (T.every(function (S) { return S.tri22; }) ? " In 2022 alone " + both(function (S) { return "the " + S.tri + " holding went from " + usd(S.tri22[0]) + " to " + usd(S.tri22[1]); }) + "." : "");
     out.appendChild(p3);
   }
 

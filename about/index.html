@@ -260,6 +260,10 @@
   .nav-links{flex-wrap:wrap;row-gap:8px}
   @media (max-width:640px){ .nav-links{gap:8px 14px;letter-spacing:.09em} }
   .hero .lede{text-wrap:balance}      /* no single word left on the last line */
+  /* a long note, folded behind a line that opens */
+  .how{border-top:1px solid var(--hair);margin:30px 0 0;padding-top:14px}
+  .how > summary{cursor:pointer;font-size:15px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px;width:fit-content}
+  .how > p{border-top:0!important;padding-top:0!important;margin:12px 0 0!important}
 </style>
 </head>
 <body>
@@ -332,7 +336,6 @@
       </table>
     </div>
     <p style="margin-top:30px">Over the ten years, putting it all on the loan gave up about A$41,000 against a plain S&amp;P 500 fund. SSO and QLD, with their 2× leverage, did better again, in ten good years for both indexes.</p>
-    <p>A lower rate makes that gap bigger. From 2024 to 2026 the plain fund finished about A$1,400 ahead of the loan. If the loan had still cost 3%, it would've been about A$2,300.</p>
   </div>
 
   <div class="wrap narrow" id="house">
@@ -342,9 +345,8 @@
     <p class="hs-key"><span><i class="c"></i>QLD</span> <span><i class="b"></i>SSO</span> <span><i class="a"></i>Sydney house price</span> <span>Each step up the side is ten times the one below.</span></p>
     <div class="table-scroll" id="hs-table"></div>
     <p style="margin-top:34px" id="hs-words"></p>
-    <p>The funds have a few things going for them here. The count starts right after the financial crisis, which was about the best time there was to buy shares. In 2008 SSO lost 68% and QLD lost 73%, in US dollars. The Australian dollar also went from 90 US cents to 67 over these years, and that added to what a US fund made here.</p>
-    <p>The house is only its price. It leaves out the rent you save by living there, and the stamp duty, rates and repairs you pay.</p>
-    <p>And the funds were much harder to hold. SSO fell by more than half in five weeks in 2020. QLD lost 61% from November 2021 to January 2023. The worst year for the house was a fall of 10.9%.</p>
+    <p>The count starts right after the financial crisis, about the best time there was to buy shares, and a falling Australian dollar added to it. The house is only its price. It leaves out the rent you save by living there, and the stamp duty, rates and repairs you pay.</p>
+    <p>And the funds were much harder to hold. SSO fell by more than half in five weeks in 2020, and QLD fell 61% from November 2021 to January 2023. The worst year for the house was a fall of 10.9%.</p>
   </div>
 
   <div class="wrap narrow" id="now">
@@ -366,9 +368,13 @@
       </table>
     </div>
     <p style="margin-top:30px">So it's close now. Shares come out about a point a year ahead, and only if I hold them for twenty years. If I sold after a year it'd be a tie. Under the old rules I was paid about 2.1 points a year for taking the risk.</p>
-    <p>That can change again. If rates come down, the loan saves less. If inflation drops, less of the gain on shares is let off tax. Either way, taking risk pays less than it used to, and I didn't want my answer to be working a few more years.</p>
-    <p class="src-note">3-bedroom houses: SQM Research's asking prices for Sydney on 29 December 2026, with the earlier ones worked back from its 3, 7 and 10-year changes. Domain's median 3-bedroom sale was A$1,198,000 (May 2025). All houses: the change from one December quarter to the next, from the ABS (6416.0, established houses) for 2010 to 2012 and from Domain's House Price Report since 2013, when Australian Property Monitors published it. Home loan rates: the Reserve Bank's, for the banks' discounted variable loan to 2019 and for what people were paying after that. Today's is Canstar's, after November's rise.</p>
-    <p class="src-note" style="margin-top:14px;border-top:0;padding-top:0">The A$500 goes in on the first trading day of each month, up to 17 December 2026, at Yahoo Finance's adjusted closes and that day's exchange rate. Tax is 47% of the gain, halved on anything held for over a year. The plain S&amp;P 500 fund is SPY. The yearly figures for SSO and QLD stop at the end of 2025, before tax. Brokerage and conversion fees are left out. The new capital gains rules are in the Treasury Laws Amendment (Tax Reform No. 1) Act 2026, and the twenty-year figures assume one sale at the end, with no dividends or franking credits. These are sums on past prices. They aren't a forecast or advice, and I'm not a tax agent, so check your own position with one.</p>
+    <p>That can change if rates or inflation come down. Either way, taking risk pays less than it used to, and I didn't want my answer to be working a few more years.</p>
+    <details class="how"><summary>Where these figures come from</summary>
+      <p class="src-note">3-bedroom houses: SQM Research's asking prices for Sydney on 29 December 2026, with the earlier ones worked back from its 3, 7 and 10-year changes. Domain's median 3-bedroom sale was A$1,198,000 (May 2025). All houses: the change from one December quarter to the next, from the ABS (6416.0, established houses) for 2010 to 2012 and from Domain's House Price Report since 2013, when Australian Property Monitors published it. Home loan rates: the Reserve Bank's, for the banks' discounted variable loan to 2019 and for what people were paying after that. Today's is Canstar's, after November's rise.</p>
+    </details>
+    <details class="how"><summary>How I worked this out</summary>
+      <p class="src-note" style="margin-top:14px;border-top:0;padding-top:0">The A$500 goes in on the first trading day of each month, up to 17 December 2026, at Yahoo Finance's adjusted closes and that day's exchange rate. Tax is 47% of the gain, halved on anything held for over a year. The plain S&amp;P 500 fund is SPY. The yearly figures for SSO and QLD stop at the end of 2025, before tax. Brokerage and conversion fees are left out. The new capital gains rules are in the Treasury Laws Amendment (Tax Reform No. 1) Act 2026, and the twenty-year figures assume one sale at the end, with no dividends or franking credits. These are sums on past prices. They aren't a forecast or advice, and I'm not a tax agent, so check your own position with one.</p>
+    </details>
   </div>
 </section>
 
@@ -380,7 +386,7 @@
     <p>That makes it hard for a plain index fund outside super. On the same sums as the last table, the same fund inside super makes about 9.5% a year after tax, against 7.7% outside. To match super, a fund outside it would have to make about 12% a year before tax.</p>
     <p>I can't touch super until I'm 60, though. I'm not planning to retire early, but I'd like to be able to. So if I'm putting money anywhere else, I want a higher return from the same index, enough to make it worth doing instead of just paying off the loan and filling up super.</p>
     <p>I didn't know there was a way to do that. Leveraged ETFs aren't in the super menus, the local brokers don't show them to you, and people here mostly talk about plain index funds and property. I only found out about them by reading what people overseas were doing.</p>
-    <p>SSO and QLD are index funds. SSO follows the S&amp;P 500, the same as SPY, and QLD follows the Nasdaq-100, the same as QQQ. Nobody is picking stocks or forecasting anything. The difference is the leverage. On any one day, a dollar in QLD moves about as much as two dollars in QQQ, up or down. The leverage is inside the fund, so there's no loan in my name. It might get me the higher return and it might not. The plain ones are still the better choice for most people, because they're a lot easier to hold.</p>
+    <p>SSO and QLD are index funds. They follow the same indexes as SPY and QQQ, and nobody is picking stocks. The difference is the leverage, which is inside the fund. On any one day, a dollar in QLD moves about as much as two dollars in QQQ, up or down. It might get me the higher return and it might not. The plain ones are still the better choice for most people, because they're a lot easier to hold.</p>
     <p>I read what I could find, then built my own backtests in a spreadsheet to check the numbers myself. People give the same four warnings every time, so I went through each one.</p>
   </div>
 
@@ -388,23 +394,27 @@
     <ul class="myths">
       <li>
         <div class="myth-h"><span class="myth-n">What people say</span><h3>"You'll get margin-called."</h3></div>
-        <p><strong>The leverage is inside the fund.</strong> ProShares explains it like this: $10 in a 2× fund buys $20 of exposure and the most you can lose is the $10, while borrowing $10 to put $20 on margin risks the whole $20, and a sharp fall there can bring a call for more cash or a forced sale. The fund resets its own exposure at each day's close and no broker can ask me for money. I could still lose everything if the price fell far enough. SSO's prospectus says that if the S&amp;P 500 approaches a 50% loss at any point in a single day, the fund could lose its entire investment. And if you bought the fund itself on margin you could still get a margin call. FINRA doubles the maintenance requirement on a 2× fund to 50% because of that.</p>
+        <p><strong>The leverage is inside the fund.</strong> No broker can ask me for money, and the most I can lose is what I put in. That can still be everything. SSO's prospectus says that if the S&amp;P 500 approaches a 50% loss at any point in a single day, the fund could lose its entire investment.</p>
       </li>
       <li>
         <div class="myth-h"><span class="myth-n">What people say</span><h3>"Decay drags them to zero."</h3></div>
-        <p><strong>It gets close, but it doesn't get there.</strong> Collins takes an index that falls one percent every single day and follows both funds down. After ten days the plain fund is down 9.6% and the 3× is down 26.3%, which is 2.7 times as much. After a hundred days the index is down 63% and the 3× is down 95%, which is only 1.5 times as much. Each day's fall is three times one percent of a smaller amount, so the further it falls the less the multiple costs you.</p>
+        <p><strong>It gets close, but it doesn't get there.</strong> Collins takes an index that falls one percent every single day. After a hundred days the index is down 63% and the 3× fund is down 95%, about 1.5 times as much. Each day's fall is on a smaller amount, so the further it falls the less the multiple costs you.</p>
       </li>
       <li>
         <div class="myth-h"><span class="myth-n">What people say</span><h3>"You'd have to time it perfectly."</h3></div>
-        <p><strong>Collins tested that.</strong> He ran the same plan twice, $83 a month spent once a quarter, to the same day in October 2022. One run began at the bottom of the 2003 crash, the best moment available. The other began at the top of the 2007 peak, close to the worst, and had fifteen years to run where the first had twenty. Worked from his tables, the money grew at about 37% a year from the low and about 35% from the high. If you keep buying for long enough, the day you started doesn't matter that much.</p>
+        <p><strong>Collins tested that.</strong> He ran the same plan from the bottom of the 2003 crash and from the top of 2007, the best moment and close to the worst. Worked from his tables, the money grew at about 37% a year from the low and about 35% from the high.</p>
       </li>
       <li>
         <div class="myth-h"><span class="myth-n">What people say</span><h3>"Volatility drag is the problem."</h3></div>
-        <p><strong>Every fund has it.</strong> If a price falls 10% and then rises 10%, you're still 1% down. A plain index fund has the same problem, only smaller. So if it's fine to hold a 1× fund for decades with some drag in it, drag by itself can't be the reason to rule out a 2× one.</p>
+        <p><strong>Every fund has it.</strong> If a price falls 10% and then rises 10%, you're still 1% down. A plain index fund has the same problem, only smaller.</p>
       </li>
     </ul>
-    <p class="src-note">Sources: ProShares, <a href="https://www.proshares.com/resources/geared-faqs" rel="noopener">About Geared Funds</a>, for the exposure and maximum-loss comparison. The 50% figure is the Leverage Risk paragraph in the ProShares Ultra S&amp;P500 prospectus. Margin requirements are FINRA's <a href="https://www.finra.org/rules-guidance/guidance/interps-4210" rel="noopener">interpretations of Rule 4210</a>, which raise the requirement on a leveraged fund in line with its multiple, capped at 100% on a long position. The decay example and the two timing runs are from Collins. I worked the decay percentages exactly, so the multiples sit a little under the 2.88 and 1.48 he prints, and the yearly rates are my arithmetic on his totals.</p>
-    <p class="src-note" style="margin-top:14px;border-top:0;padding-top:0">Super: the ATO's 15% on money going in under the yearly cap, which is A$32,500 for 2026–27 with your employer's part counted. It's 30% for people on more than A$250,000. Super funds keep their one-third discount on capital gains after 1 July 2027, which makes 15% into 10%. The 9.5% uses chapter two's figures: 10% a year for twenty years and one sale at the end. It leaves out the tax saved going in, dividends and the super fund's fees.</p>
+    <details class="how"><summary>Where these figures come from</summary>
+      <p class="src-note">Sources: ProShares, <a href="https://www.proshares.com/resources/geared-faqs" rel="noopener">About Geared Funds</a>, for the most you can lose. The 50% figure is the Leverage Risk paragraph in the ProShares Ultra S&amp;P500 prospectus. The decay example and the two timing runs are from Collins. I worked the decay percentages exactly, so the multiples sit a little under the 2.88 and 1.48 he prints, and the yearly rates are my arithmetic on his totals.</p>
+    </details>
+    <details class="how"><summary>The super figures</summary>
+      <p class="src-note" style="margin-top:14px;border-top:0;padding-top:0">Super: the ATO's 15% on money going in under the yearly cap, which is A$32,500 for 2026–27 with your employer's part counted. It's 30% for people on more than A$250,000. Super funds keep their one-third discount on capital gains after 1 July 2027, which makes 15% into 10%. The 9.5% uses chapter two's figures: 10% a year for twenty years and one sale at the end. It leaves out the tax saved going in, dividends and the super fund's fees.</p>
+    </details>
   </div>
 </section>
 
@@ -440,7 +450,7 @@
     </div>
   </div>
   <div class="wrap narrow" style="margin-top:44px">
-    <p>I found them both convincing, but that doesn't mean they're right. So I'm testing it with my own money and posting what happens every month. This is one part of my finances, and every figure here is only that part.</p>
+    <p>I found them both convincing, but that doesn't mean they're right. So I'm putting my own money into it and posting what happens every month. It's my long-term buy and hold portfolio. It's also only one part of my finances, and every figure here is just that part.</p>
   </div>
 </section>
 
@@ -494,7 +504,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
-    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of one experiment run with a defined slice of my own money, not my whole portfolio.</p>
+    <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of my long-term buy and hold portfolio.</p>
     <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Books and articles linked from this page are the work of their authors, who have their own commercial interests; linking is not endorsement. Consider your own circumstances and seek licensed advice before acting on anything you read here.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026 Tran to Fire</p>
