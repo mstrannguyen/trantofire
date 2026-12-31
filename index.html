@@ -397,6 +397,17 @@
   .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:var(--loss);margin-left:16px}
   .ix-key span{white-space:nowrap}
 
+  /* what's inside the two indexes: the two pies (js/holdings.js), the sectors, the biggest companies */
+  .in-chart{padding:26px 16px 24px}
+  .in-chart:empty{padding:0;border:0;background:none;box-shadow:none}
+  @media (max-width:560px){ .in-chart{padding:20px 10px 18px} }
+  .in-chart path{transition:opacity .12s}
+  .in-table .ix-sub{white-space:normal}
+  .falls.in-table td:first-child{white-space:normal}
+  .in-table td{font-weight:600}
+  .in-table td .ix-sub{font-weight:400}
+  .in-table .none{font-weight:400;color:var(--muted)}
+
   /* How it works: the two charts of QLD's fall of 2022, and the table under them.
      The caption is stacked, with room for a readout of two lines, so the chart
      does not move when a pointer crosses it. */
@@ -569,8 +580,28 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">The two indexes</p>
-    <h2>Twenty-six years of the S&amp;P 500 and the Nasdaq-100.</h2>
-    <p class="lede">Each of my funds follows an index. SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it. The charts show each index by itself, before any doubling: $10,000 put in at the end of 1999 and left until the end of 2025. The shaded parts are the four big falls.</p>
+    <h2>The S&amp;P 500 and the <span style="white-space:nowrap">Nasdaq-100.</span></h2>
+    <p class="lede">Each of my funds follows an index. SSO follows the S&amp;P 500, about 500 of the largest companies listed in the United States. QLD follows the Nasdaq-100, the hundred largest non-financial companies on the Nasdaq exchange, with a lot of technology in it. The bigger a company is, the bigger its share of the index.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="ix-grid">
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">What's in the S&amp;P 500</span><span class="ix-read" id="in-spx-read">The seven biggest are 32.9% of it</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-spx"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">What's in the Nasdaq-100</span><span class="ix-read" id="in-ndx-read">The same seven are 35.2% of it</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-ndx"></div>
+      </figure>
+    </div>
+    <p class="ix-key">Each company's share of the index on 30 December 2026. Touch a slice to see it in dollars.</p>
+  </div>
+
+  <div class="wrap narrow">
+    <p style="margin-top:34px">Put $10,000 in the S&amp;P 500 and about $780 of it is in Apple, $540 in Microsoft and $530 in Nvidia. The seven biggest come to about $3,300, and the other $6,700 is spread over 493 companies. The same seven are at the top of the Nasdaq-100, where they come to about $3,500.</p>
+    <h3 class="yr-h">Twenty-six years of both.</h3>
+    <p>These two charts show each index by itself, before any doubling: $10,000 put in at the end of 1999 and left until the end of 2025. The shaded parts are the four big falls.</p>
   </div>
 
   <div class="wrap">
@@ -607,6 +638,55 @@
     <p style="margin-top:34px">The S&amp;P 500 more than halved once, in the financial crisis. The Nasdaq-100 more than halved twice, and it also fell more than 20% in late 2018 and early 2025, though both times it was back within a year. Some falls are much faster than others. In 2020 the S&amp;P 500 lost a third in 33 days and had it back in under six months. In the financial crisis it took 17 months to reach its low and almost five years to get back.</p>
     <p>My two funds move about twice as far as their index each day, so they fell a lot further. SSO and QLD both began in June 2006, so they've been through three of the four. In the financial crisis SSO lost about 85% and QLD 84%. In 2020 they lost 59% and 52% in about a month. In 2022 they lost 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to a loss of more than 98%.</p>
     <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
+
+    <h3 class="yr-h">How spread out they are.</h3>
+    <p>The S&amp;P 500 has companies from all eleven sectors in it, so the money is in banks, hospitals, supermarkets and power companies as well as technology. No company is as much as 8% of either index. If Apple went to nothing overnight, $10,000 in the S&amp;P 500 would lose about $780 and the other 499 companies would still be there.</p>
+    <div class="table-scroll">
+      <table class="annual falls in-table">
+        <caption>Each sector's share of the index on 30 December 2026, and how many stocks are in it. The names are some of the biggest.</caption>
+        <thead><tr><th>Sector</th><th>S&amp;P 500</th><th>Nasdaq-100</th></tr></thead>
+        <tbody>
+          <tr><td>Technology<span class="ix-sub">Apple, Microsoft, Nvidia</span></td><td>35.0%<span class="ix-sub">76 stocks</span></td><td>55.7%<span class="ix-sub">44 stocks</span></td></tr>
+          <tr><td>Financials<span class="ix-sub">Berkshire Hathaway, JPMorgan, Visa</span></td><td>12.3%<span class="ix-sub">77 stocks</span></td><td>0.2%<span class="ix-sub">1 stock</span></td></tr>
+          <tr><td>Health care<span class="ix-sub">Eli Lilly, Johnson &amp; Johnson</span></td><td>10.3%<span class="ix-sub">60 stocks</span></td><td>4.7%<span class="ix-sub">9 stocks</span></td></tr>
+          <tr><td>Shops, cars and travel<span class="ix-sub">Amazon, Tesla</span></td><td>9.7%<span class="ix-sub">48 stocks</span></td><td>11.6%<span class="ix-sub">12 stocks</span></td></tr>
+          <tr><td>Media and communications<span class="ix-sub">Alphabet, Meta</span></td><td>9.4%<span class="ix-sub">22 stocks</span></td><td>11.2%<span class="ix-sub">7 stocks</span></td></tr>
+          <tr><td>Industrials<span class="ix-sub">GE Aerospace, Caterpillar, SpaceX</span></td><td>8.4%<span class="ix-sub">83 stocks</span></td><td>6.4%<span class="ix-sub">13 stocks</span></td></tr>
+          <tr><td>Food and household goods<span class="ix-sub">Walmart, Costco</span></td><td>5.1%<span class="ix-sub">33 stocks</span></td><td>7.4%<span class="ix-sub">8 stocks</span></td></tr>
+          <tr><td>Energy<span class="ix-sub">ExxonMobil, Chevron</span></td><td>3.7%<span class="ix-sub">22 stocks</span></td><td>0.4%<span class="ix-sub">2 stocks</span></td></tr>
+          <tr><td>Utilities<span class="ix-sub">NextEra Energy</span></td><td>2.1%<span class="ix-sub">30 stocks</span></td><td>1.2%<span class="ix-sub">4 stocks</span></td></tr>
+          <tr><td>Real estate<span class="ix-sub">Welltower, Prologis</span></td><td>1.9%<span class="ix-sub">29 stocks</span></td><td class="none">none</td></tr>
+          <tr><td>Materials<span class="ix-sub">Linde</span></td><td>1.7%<span class="ix-sub">23 stocks</span></td><td>1.0%<span class="ix-sub">1 stock</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:34px">The lists change too. A company that shrinks far enough is dropped and a growing one takes its place, so I don't have to pick the winners. And more than a quarter of what S&amp;P 500 companies sell is sold outside the United States.</p>
+    <p>It isn't an even spread. Technology is about a third of the S&amp;P 500 and more than half of the Nasdaq-100, so a bad year for technology hurts both, and the Nasdaq-100 more. Being spread out doesn't stop a crash either, as the falls above show.</p>
+
+    <h3 class="yr-h">The top companies in the world.</h3>
+    <p>These twelve were all among the ten most valuable companies in the world at some point in December 2026. Ten of them are in one index or both.</p>
+    <div class="table-scroll">
+      <table class="annual falls in-table">
+        <caption>Each company's share of the index on 30 December 2026.</caption>
+        <thead><tr><th>Company</th><th>S&amp;P 500</th><th>Nasdaq-100</th></tr></thead>
+        <tbody>
+          <tr><td>Apple<span class="ix-sub">iPhones and computers</span></td><td>7.8%</td><td>7.6%</td></tr>
+          <tr><td>Microsoft<span class="ix-sub">Windows, Office and cloud computing</span></td><td>5.4%</td><td>5.2%</td></tr>
+          <tr><td>Alphabet<span class="ix-sub">Google, YouTube and Android</span></td><td>4.8%</td><td>4.9%</td></tr>
+          <tr><td>Nvidia<span class="ix-sub">The chips AI runs on</span></td><td>5.3%</td><td>5.1%</td></tr>
+          <tr><td>Amazon<span class="ix-sub">Online shopping and cloud computing</span></td><td>4.2%</td><td>4.5%</td></tr>
+          <tr><td>Anthropic<span class="ix-sub">AI, the company behind Claude</span></td><td class="none">not in it</td><td>2.8%</td></tr>
+          <tr><td>SpaceX<span class="ix-sub">Rockets and Starlink internet</span></td><td class="none">not in it</td><td>3.6%</td></tr>
+          <tr><td>Broadcom<span class="ix-sub">Chips and business software</span></td><td>3.0%</td><td>4.3%</td></tr>
+          <tr><td>Meta<span class="ix-sub">Facebook, Instagram and WhatsApp</span></td><td>2.5%</td><td>3.6%</td></tr>
+          <tr><td>Tesla<span class="ix-sub">Electric cars and batteries</span></td><td>1.7%</td><td>3.4%</td></tr>
+          <tr><td>TSMC<span class="ix-sub">Taiwan. Makes chips for Apple and Nvidia</span></td><td class="none">not in it</td><td class="none">not in it</td></tr>
+          <tr><td>Saudi Aramco<span class="ix-sub">Saudi Arabia. Oil</span></td><td class="none">not in it</td><td class="none">not in it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:34px">SpaceX and Anthropic only joined the stock market in 2026. The Nasdaq-100 took each of them in about a month later. The S&amp;P 500 waits a year, so they aren't in it yet.</p>
+    <p class="cmp-note">The shares and the sectors are from the holdings of SPY and QQQ, as InsiderFinance lists them. Alphabet has two kinds of share in both indexes, added together here. The two lists don't sort every company the same way, and each adds up to a little under 100%. The twelve are from two lists of the most valuable companies, Finimpulse's for 3 December and Axi's for 28 December, which don't agree on every place. Sales outside the United States are Goldman Sachs' figure for 2024, 28%.</p>
 
     <h3 class="yr-h" id="years">Year by year, with my two funds beside them.</h3>
     <p>Green years went up, red ones went down and grey ones didn't move much. SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. The table starts in 2007, the first full year the two funds had.</p>
@@ -840,6 +920,7 @@
 <script src="js/marks.js?v=4" defer></script>
 
 <script src="js/chartkit.js?v=9" defer></script>
+<script src="js/holdings.js?v=1" defer></script>
 <script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=6" defer></script>
 <script src="js/since.js?v=13" defer></script>

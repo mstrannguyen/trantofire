@@ -204,6 +204,9 @@ happened and what it did to the position, not just a column of prices.
   big falls shaded. The series are typed into the file (SPY's and QQQ's
   adjusted closes at each month end, plus each fall's high, low and recovery
   day). See "The two indexes" below
+- `js/holdings.js` — the two pies above them: the seven biggest companies in
+  each index and everyone else. The shares are typed into the file. See
+  "What's inside the two indexes" below
 - `js/dca.js` — the two dollar-cost averaging charts on Strategy: TQQQ from
   the 27 Mar 2000 high to the end of 2025, bought once and bought every
   month. One series is typed into the file and both holdings are worked out
@@ -444,6 +447,34 @@ paragraphs that end on what SSO and QLD did in the same falls.
   beside the index's name. It is the only chart on the site that does this
 - The page prints the end values in each figure's caption before the script
   runs. `resting()` in the script writes the same words, so change both
+
+## What's inside the two indexes (Home, added 31 Dec 2026)
+
+The owner: "explain a bit more in the home page with 2 pie charts on what
+companies S&P 500 and Nasdaq 100 invest in. Top companies and then others
+category right above the two charts of the performance, and tables on sectors
+and why they are diversified, top companies in the world."
+
+- **The section now runs:** what the two indexes are, the two pies, the two
+  performance charts under their old heading ("Twenty-six years of both"), the
+  four falls, How spread out they are (the sectors), The top companies in the
+  world, Year by year. The section's own heading is "The S&P 500 and the
+  Nasdaq-100"
+- **All of it is for one day, 30 December 2026.** The pies are in
+  `js/holdings.js`; the two tables, the paragraph in dollars and the captions
+  are in `index.html`. Search both for "30 December 2026" and change them
+  together. Every three months is enough: the shares move slowly
+- **Where the figures come from:** insiderfinance.io/sp-500-companies and
+  /nasdaq-100-companies, which list the holdings of SPY and QQQ. Alphabet's two
+  kinds of share are added together. The two pages name some sectors
+  differently, so the table uses plain names
+- **Each company has one colour in both pies**, and a line to its name. The
+  colours are the file's own, checked for colour blindness in that order, and
+  none is the gain green or the loss red
+- **The twelve companies** are everyone on either of two lists of the world's
+  ten most valuable in December 2026 (Finimpulse, 3 December; Axi, 28 December).
+  The two disagree about TSMC, Tesla, Broadcom and Anthropic, so the table gives
+  no order and no value
 
 ## Dollar-cost averaging (Strategy, added 22 Nov 2026)
 
