@@ -451,6 +451,11 @@
     return l.length ? ", including " + l.join(" and ") : "";
   }
 
+  /* "$8,000 put in, less $2,739 taken out", or nothing when none was. */
+  function inLine(moneyIn, out) {
+    return out > 0.005 ? usd(moneyIn + out) + " put in, less " + usd(out) + " taken out" : "";
+  }
+
   function plLine(moneyIn, pl, interest, etfValue, cost, divs) {
     var first = E.signedPct(moneyIn ? pl / moneyIn : 0) + " on money in";
     first += extras(interest, divs);
@@ -568,17 +573,19 @@
      its value today. A month with no date uses the rate on the 1st, as its
      dividends do, so both funds get the same rate. Hidden until every rate is
      there. */
+  // a month's money, less any cash taken out after its buy, at the same day's rate
+  function netIn(r, each) { return (isFinite(r.contribution) ? Number(r.contribution) : each) - (isFinite(r.out) ? Number(r.out) : 0); }
   function audSum(parts, fx) {
     var put = 0, usdIn = 0, worth = 0, ok = true;
     parts.forEach(function (p) {
       p.rows.forEach(function (r) {
-        var usd = isFinite(r.contribution) ? Number(r.contribution) : p.each;
+        var usd = netIn(r, p.each);
         var rate = fx.on(r.date || r.month + "-01");
         if (!(rate > 0)) { ok = false; return; }
         put += usd / rate; usdIn += usd;
       });
       worth += p.v.portfolio;
-      if (Math.abs(p.v.moneyIn - p.rows.reduce(function (t, r) { return t + (isFinite(r.contribution) ? Number(r.contribution) : p.each); }, 0)) > 0.005) ok = false;
+      if (Math.abs(p.v.moneyIn - p.rows.reduce(function (t, r) { return t + netIn(r, p.each); }, 0)) > 0.005) ok = false;
     });
     if (!ok || !(put > 0)) return null;
     var a = Math.round(put), b = Math.round(worth / fx.now), funds = Math.round((worth - usdIn) / fx.now);
@@ -601,7 +608,7 @@
       $("aud-pl").textContent = S(s.diff);
       $("aud-pl").className = s.diff > 0 ? "pos" : s.diff < 0 ? "neg" : "";
       $("aud-note").textContent = "Each month's money is at the exchange rate on the day of the buy" + (parts.some(function (p) { return p.rows.some(function (r) { return !r.date; }); }) ? " (August and September 2026 are at the rate on the 1st)" : "") + ", and today's value is at US$" + fx.now.toFixed(4) +
-        " to the Australian dollar. " + (parts.length > 1 ? "The funds are " : "The fund is ") + (s.funds < 0 ? "down " : "up ") + A(s.funds) +
+        " to the Australian dollar. " + (parts.some(function (p) { return p.rows.some(function (r) { return r.out > 0; }); }) ? "The cash I took out comes off at the rate on the day of that month's buy. " : "") + (parts.length > 1 ? "The funds are " : "The fund is ") + (s.funds < 0 ? "down " : "up ") + A(s.funds) +
         ", with the interest and dividends counted, and the exchange rate has " + (s.rate < 0 ? "taken off " : "added ") + A(s.rate) + ". Conversion fees are left out.";
       box.classList.remove("hidden");
     });
@@ -618,6 +625,13 @@
   /* The drawdown and tier columns depend on the record high, which arrives
      from the network after the first paint. The table is rebuilt rather than
      patched in place so both layers go through the same code. */
+  function outNote(d) {
+    return d.takenOut > 0 ? '<br><span class="sub-note">after ' + usd(d.takenOut) + " taken out</span>" : "";
+  }
+  /* What is left, in words. With cash taken out it is said, or the sum wouldn't add up. */
+  function leftOver(reserve, out) {
+    return (out > 0 ? "I took " + usd(out) + " of the rest out later that month, and " : "") + usd(reserve) + " goes into next month.";
+  }
   function logRows(history) {
     var html = "";
     for (var k = history.length - 1; k >= 0; k--) {
@@ -635,7 +649,7 @@
         "<td>" + d.bought + (d.deviated ? '<span class="dev" title="The rules said ' + d.ruleBought + '">\u2260</span>' : "") + "</td>" +
         "<td>" + d.shares + "</td>" +
         "<td>" + usd(d.avgCost, 2) + "</td>" +
-        "<td>" + usd(d.reserve) + "</td>" +
+        "<td>" + usd(d.reserve) + outNote(d) + "</td>" +
         "<td>" + usd(d.portfolio) + "</td>" +
         "<td>" + usd(d.moneyIn) + "</td>" +
         '<td class="' + E.signClass(d.ret, 1, true) + '">' + E.signedPct(d.ret) + "</td>" +
@@ -663,7 +677,7 @@
     $("r-line").innerHTML = last.bought > 0
       ? "Bought <b>" + last.bought + " share" + (last.bought === 1 ? "" : "s") + "</b> at " + usd(last.fill, 2) +
         ", spending <b>" + usd(last.spent) + "</b>, " + pct(last.deployPct, 0) + " of the " + usd(last.available) +
-        " available" + why + ". " + usd(last.reserve) + " goes into next month." + deviationNote
+        " available" + why + ". " + leftOver(last.reserve, last.takenOut) + deviationNote
       : "No shares bought this month. " + usd(last.available) + " was available and the rules said to spend " +
         pct(last.deployPct, 0) + ", which wasn't enough for a whole share at " + usd(last.price, 2) + ". It all goes into next month." + deviationNote;
   }
@@ -706,6 +720,7 @@
     var now = E.standing(history);
     $("s-value").firstChild.nodeValue = usd(now.portfolio);
     $("s-in").firstChild.nodeValue    = usd(last.moneyIn);
+    $("s-in-sub").textContent         = inLine(last.moneyIn, last.takenOutTotal) || "contributions to date";
     var plEl = $("s-pl");
     var shownL = plShown(last.etfValue, last.shares * last.avgCost, last.interestTotal, now.dividendTotal);
     plEl.firstChild.nodeValue = E.signedUsd(shownL, 2);
@@ -943,12 +958,13 @@
       });
       merged[merged.length - 1] = lastM;
     }
-    var value = 0, moneyIn = 0, reserve = 0, etfValue = 0, interest = 0, divs = 0, cost = 0;
+    var value = 0, moneyIn = 0, out = 0, reserve = 0, etfValue = 0, interest = 0, divs = 0, cost = 0;
 
     runs.forEach(function (r) {
       var v = r.live || E.standing(r.hist);
       value    += v.portfolio;
       moneyIn  += v.moneyIn;
+      out      += v.takenOutTotal || 0;
       reserve  += v.reserve;
       etfValue += v.etfValue;
       interest += v.interestTotal || 0;
@@ -963,7 +979,7 @@
     $("s-value-sub").textContent = runs.length === 1
       ? "one fund logged so far" : "across " + runs.length + " funds";
     $("s-in").firstChild.nodeValue = usd(moneyIn);
-    $("s-in-sub").textContent = usd(runs.reduce(function (a, r) {
+    $("s-in-sub").textContent = inLine(moneyIn, out) || usd(runs.reduce(function (a, r) {
       return a + r.sl.CONTRIBUTION; }, 0)) + " a month, " + names(runs.map(function (r) {
       return r.sl.sym; }));
 
@@ -1020,10 +1036,10 @@
       if (d.month > latest) { latest = d.month; label = d.label; }
     });
 
-    var bought = [], spent = 0, reserve = 0, available = 0, notes = [];
+    var bought = [], spent = 0, reserve = 0, available = 0, out = 0, notes = [];
     runs.forEach(function (r) {
       var d = r.hist[r.hist.length - 1];
-      spent += d.spent; reserve += d.reserve; available += d.available;
+      spent += d.spent; reserve += d.reserve; available += d.available; out += d.takenOut;
       bought.push(d.bought > 0
         ? "<b>" + d.bought + " " + r.sl.sym + "</b> at " + usd(d.fill, 2)
         : "<b>no " + r.sl.sym + "</b>");
@@ -1039,7 +1055,7 @@
     $("r-month").textContent = label;
     $("r-line").innerHTML =
       "Bought " + names(bought) + ", spending <b>" + usd(spent) + "</b> of the " +
-      usd(available) + " available across the funds. " + usd(reserve) + " goes into next month." +
+      usd(available) + " available across the funds. " + leftOver(reserve, out) +
       (notes.length ? " <b>" + notes.join(" ") + "</b>" : "");
 
     var grid = $("r-grid"); if (grid) grid.classList.add("hidden");

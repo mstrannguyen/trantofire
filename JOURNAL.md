@@ -40,11 +40,11 @@ Optional:
 ```
 
 ```js
-    added: { date: "31 December", body: [ "First paragraph.", "Second." ] },
+    added: { date: "1 January", body: [ "First paragraph.", "Second." ] },
 ```
 
 - **added** — something you add after the entry went up. It shows under the
-  teaser at all times, starting "Added 31 December:".
+  teaser at all times, starting "Added 1 January:".
 
 Newest entries can go anywhere in the list. The site sorts by month itself.
 

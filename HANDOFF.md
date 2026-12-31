@@ -77,17 +77,20 @@ DBMF 100 no rebalance") there are five funds and US$800 a month. Until December
 What follows is about QLD and SSO.
 
 - **QLD** (2× Nasdaq-100) and **SSO** (2× S&P 500)
-- **US$250 a month into each**, fixed in USD, so US$500 in total, from August
-  2026. The amount is `CONTRIBUTION` in `js/config.js`
-- **What was really put in** (31 Dec 2026, the owner's choice to say it): US$800
-  a month in each fund from August to December 2026, which bought 25 QLD and 26
-  SSO, then US$250 from January 2027, to make room for other strategies. The log
-  counts US$250 from August, so it shows 7 of each. December's journal entry
-  says so with the amounts (`added:`) and that he bought more QLD on 1 December,
-  after the fall (12, against 5 in November). A line under the log on Progress
-  says so without the amounts. Keep both, and don't name the other strategies anywhere.
-  A line dated 1 January 2027 at the end of that entry says the three funds are
-  added
+- **US$250 a month into each** from January 2027, fixed in USD, so US$500 in
+  total. The amount is `CONTRIBUTION` in `js/config.js`
+- **To December 2026 it was US$800 a month into each**, from August. Those months
+  carry `contribution: 800` in `js/data.js`. They bought 25 QLD and 26 SSO
+- **In late December 2026 he scaled it down** to make room for other strategies
+  and took cash out of the reserves: US$1,263.33 from QLD and US$1,475.32 from
+  SSO, `out:` on December's lines. No shares were sold. The engine takes `out:`
+  off the reserve and off the money in, after that month's buy, so the return in
+  dollars doesn't move. Progress says it under the log and in December's row,
+  Performance in its table, and December's journal entry in full (`added:`)
+- **The log is the real record** (1 Jan 2027, the owner: "for August - December
+  uses actual shares purchase"). From 15 to 31 December 2026 it counted a smaller
+  amount and fewer shares. Don't go back to that. Don't name the other strategies
+  anywhere
 - Each runs its own reserve and its own record high. Nothing is shared
 - Deploy % of ALL available cash (prior reserve + this month's contribution),
   by drawdown from the record high:
@@ -185,21 +188,21 @@ sits — the site says so.
 
 ## What is logged so far
 
-August to December 2026 in `js/data.js`. Every month was on the baseline
-tier except QLD's December, its first Dip month:
+August to December 2026 in `js/data.js`, at US$800 a month in each fund. Every
+month was on the baseline tier except QLD's December, its first Dip month:
 
 | Month | QLD | SSO |
 |---|---|---|
-| Aug 2026 | none: a fifth of $250 is under one share at $90.21 | none: under one share at $67.62 |
-| Sep 2026 | 1 at $90.24 | 1 at $70.54 |
-| Oct 2026 | 1 at $95.27 | 1 at $69.98 |
-| Nov 2026 | 1 at $83.69, sized on a close of $82.59 | 2 at $68.33, sized on a close of $67.67 |
-| Dec 2026 | 4 at $75.59, sized on a close of $73.35 | 3 at $63.87, sized on a close of $62.74 |
+| Aug 2026 | 1 at $90.21 | 2 at $67.62 |
+| Sep 2026 | 3 at $90.24 | 4 at $70.54 |
+| Oct 2026 | 4 at $95.27 | 5 at $69.98 |
+| Nov 2026 | 5 at $83.69, sized on a close of $82.59 | 6 at $68.33, sized on a close of $67.67 |
+| Dec 2026 | 12 at $75.59, sized on a close of $73.35 | 9 at $63.87, sized on a close of $62.74 |
+| Taken out, late December | $1,263.33 | $1,475.32 |
 
-After December: QLD 7 shares and $672.92 in reserve, SSO 7 shares and
-$775.88, with $1,250 put into each. Every share count is the one the rules
-call for at US$250, so no month is marked ≠. Every buy above was made that day
-at that price, as part of a larger order (August's too: 1 QLD and 2 SSO).
+With December's dividends in: QLD 25 shares and $675.99 in reserve, $2,736.67
+put in; SSO 26 shares and $781.31, $2,524.68 put in (each $4,000 less what came
+out). SSO's November is marked ≠: the rules said 7 and he bought 6.
 
 ---
 

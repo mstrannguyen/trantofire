@@ -78,7 +78,7 @@
       var day = {};
       f.rows.forEach(function (r) { day[r.month] = LIVE.buyDate(r, f.d); });
       f.buys = f.hist.map(function (h, i) {
-        return { on: day[h.month], month: h.month, shares: h.shares, reserve: h.reserve, put: h.moneyIn - (i ? f.hist[i - 1].moneyIn : 0) };
+        return { on: day[h.month], month: h.month, shares: h.shares, reserve: h.reserve, put: h.moneyIn - (i ? f.hist[i - 1].moneyIn : 0), out: h.takenOut };
       });
     });
     var first = on.reduce(function (a, f) { return !a || f.buys[0].on < a ? f.buys[0].on : a; }, "");
@@ -196,17 +196,21 @@
         if (rate > 0) sum += b.put / rate; else ok = false;
       });
     });
-    return ok && sum > 0 ? sum : null;
+    return ok && Math.abs(sum) > 0.5 ? sum : null;
+  }
+  // cash taken out in a period, said under the net figure
+  function cameOut(from, to) {
+    return held().reduce(function (t, f) { return t + f.buys.reduce(function (q, b) { return q + (b.on >= from && b.on <= to ? b.out || 0 : 0); }, 0); }, 0);
   }
   function fell(f, year) {
     return (year && f.from.slice(0, 4) !== f.to.slice(0, 4) ? dmy(f.from) : dm(f.from)) + " to " + (year ? dmy(f.to) : dm(f.to));
   }
   function row(p, total) {
-    var D = W.D, all = part(W.all, p.a, p.b), f = fall(W.all, D, p.a, p.b), u = under(W.all, D, p.a, p.b), a = audIn(D[p.a], D[p.b]);
+    var D = W.D, all = part(W.all, p.a, p.b), f = fall(W.all, D, p.a, p.b), u = under(W.all, D, p.a, p.b), a = audIn(D[p.a], D[p.b]), gone = cameOut(D[p.a], D[p.b]);
     var sub = total ? "since " + dmy(D[0]) : p.b === D.length - 1 ? "to " + dm(W.last) : p.a === 0 ? "from " + dm(D[0]) : "";
     var deep = Math.round(f.d * 1000) / 10, share = u.p * 100;
     return "<tr><td>" + p.name + (sub ? "<small>" + sub + "</small>" : "") + "</td>" +
-      '<td class="put">' + usd(all.put) + (a ? "<small>" + A(a) + "</small>" : "") + "</td>" +
+      '<td class="put">' + usd(all.put) + (a ? "<small>" + A(a) + "</small>" : "") + (gone ? "<small>" + usd(all.put + gone) + " in, " + usd(gone) + " out</small>" : "") + "</td>" +
       funds.map(function (x) {
         var w = W.funds[x.sym], q = w ? part(w, p.a, p.b) : null;
         return cell(q, false, total && q ? "<small>" + usd(q.put) + " put in</small>" : "");
@@ -233,10 +237,10 @@
 
   /* ---------- the tiles ---------- */
   function sums() {
-    var s = { value: 0, put: 0, cash: 0, etf: 0, cost: 0, interest: 0, divs: 0 };
+    var s = { value: 0, put: 0, out: 0, cash: 0, etf: 0, cost: 0, interest: 0, divs: 0 };
     held().forEach(function (f) {
       var v = now(f);
-      s.value += v.portfolio; s.put += v.moneyIn; s.cash += v.reserve; s.etf += v.etfValue;
+      s.value += v.portfolio; s.put += v.moneyIn; s.out += v.takenOutTotal || 0; s.cash += v.reserve; s.etf += v.etfValue;
       s.cost += (v.shares || 0) * (v.avgCost || 0); s.interest += v.interestTotal || 0; s.divs += v.dividendTotal || 0;
     });
     // to the cent from its parts, as Progress prints it
@@ -266,7 +270,7 @@
     text("t-fy-sub", yr ? E.signedUsd(yr.pl, 2) + " since " + yr.since : "Waiting on the prices from Yahoo Finance.");
 
     text("t-all", E.signedPct(s.ret)); tone("t-all", s.ret, true);
-    text("t-all-sub", E.signedUsd(s.pl, 2) + " on " + usd(s.put) + " put in, cash included");
+    text("t-all-sub", E.signedUsd(s.pl, 2) + " on " + usd(s.put) + (s.out ? " (" + usd(s.put + s.out) + " put in, " + usd(s.out) + " taken out)" : " put in") + ", cash included");
     text("t-win", (buys ? Math.round(wins / buys * 100) : 0) + "%");
     text("t-win-sub", wins + " of " + count(buys, "buy") + " worth more than " + (buys === 1 ? "it" : "they") + " cost");
     text("t-buys", String(buys));

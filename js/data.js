@@ -38,6 +38,8 @@
                 Leave it out when there was neither.
        note:    a short line shown beside that month in the log
        contribution: if you put in something other than the usual amount
+       out:     cash taken out of this fund's reserve after that month's buy,
+                for something else. It comes off the money in too.
 
        { month: "2026-09", price: 71.20, fill: 71.35, fee: 9.50,
          shares: 6, note: "Order only partly filled" },
@@ -67,11 +69,13 @@
 window.TTF_DATA = [
 
   // ───────── 2026 ─────────
-  { month: "2026-08", price: 90.21 },
-  { month: "2026-09", price: 90.24 },
-  { month: "2026-10", price: 95.27, date: "2026-10-14" },
-  { month: "2026-11", price: 82.59, fill: 83.69, date: "2026-11-02" },
-  { month: "2026-12", price: 73.35, fill: 75.59, date: "2026-12-01" },
+  // US$800 a month to December 2026. In late December some of the cash that was
+  // waiting came out (out:). From January 2027 it is the CONTRIBUTION in js/config.js.
+  { month: "2026-08", price: 90.21, contribution: 800 },
+  { month: "2026-09", price: 90.24, contribution: 800 },
+  { month: "2026-10", price: 95.27, date: "2026-10-14", contribution: 800 },
+  { month: "2026-11", price: 82.59, fill: 83.69, date: "2026-11-02", contribution: 800 },
+  { month: "2026-12", price: 73.35, fill: 75.59, date: "2026-12-01", contribution: 800, out: 1263.33 },
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },
@@ -367,13 +371,12 @@ window.TTF_DATA = [
 window.TTF_DATA_SSO = [
 
   // ───────── 2026 ─────────
-  { month: "2026-08", price: 67.62 },   // a few percent below SSO's record high is
-  // the baseline tier, 20% of 250 is 50, and 50 is under the price of one share.
-  // No figure quoted here on purpose, since the high comes live from Yahoo
-  { month: "2026-09", price: 70.54 },
-  { month: "2026-10", price: 69.98, date: "2026-10-14" },
-  { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02" },
-  { month: "2026-12", price: 62.74, fill: 63.87, date: "2026-12-01" },
+  // US$800 a month to December 2026, as QLD's above
+  { month: "2026-08", price: 67.62, contribution: 800 },
+  { month: "2026-09", price: 70.54, contribution: 800 },
+  { month: "2026-10", price: 69.98, date: "2026-10-14", contribution: 800 },
+  { month: "2026-11", price: 67.67, fill: 68.33, date: "2026-11-02", contribution: 800, shares: 6 },
+  { month: "2026-12", price: 62.74, fill: 63.87, date: "2026-12-01", contribution: 800, out: 1475.32 },
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },

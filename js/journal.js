@@ -107,12 +107,12 @@ window.TTF_JOURNAL = [
 
     // shows on the card at all times, under the first paragraph (js/journal-render.js)
     added: {
-      date: "31 December",
+      date: "1 January",
       body: [
-        "I've scaled this down to make room for other strategies that I don't cover on this blog. From August to December I put US$800 a month into each fund, and that includes buying more QLD on 1 December, after the fall. From January it's US$250, with the same rules.",
-        "This site only follows SSO and QLD, so nothing here shows how the other strategies are going.",
-        "The log now counts US$250 a month from August, so it shows 7 shares of each fund. I own 25 QLD and 26 SSO, all bought on the same days at the same prices.",
-        "1 January 2027: I'm adding three more funds here from this month. SCHD, GDE and DBMF get US$100 a month each, and SSO and QLD stay at US$250."
+        "From August to December I put US$800 a month into each fund, so US$1,600 a month in all. That bought 25 QLD and 26 SSO, including 12 QLD on 1 December, after the fall.",
+        "In late December I scaled this down to make room for other strategies that I don't cover on this blog. I didn't sell any shares. I took out some of the cash that was waiting, US$1,263 from QLD and US$1,475 from SSO. That left US$673 for QLD and US$776 for SSO.",
+        "From January it's US$800 a month for all five funds: US$250 each for SSO and QLD, with the same rules, and US$100 each for three new ones, SCHD, GDE and DBMF.",
+        "For the last two weeks of December this site counted a smaller amount, so it showed fewer shares than I own. It now shows every share I've bought and the cash I took out."
       ]
     },
 
@@ -335,7 +335,7 @@ window.TTF_JOURNAL = [
     mood:  "Starting a long way under the high",
 
     body: [
-      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the first US$250 is US$50, which isn't enough for one share of either, so the log has no buy this month. The cash stays put and earns interest."
+      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the cash went in. The rest stays put and earns interest."
     ],
 
     macro: {

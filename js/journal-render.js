@@ -171,7 +171,8 @@
         '<dl class="entry-figs">' + cells.map(function (c) {
           return "<div><dt>" + c[0] + "</dt><dd>" + c[1] + "</dd></div>";
         }).join("") + "</dl>" +
-        (m.dividends > 0 ? '<p class="entry-note">The cash for this buy includes ' + usd(m.dividends, 2) + " of " + esc(x.sym) + " dividends, paid since the last buy.</p>" : "");
+        (m.dividends > 0 ? '<p class="entry-note">The cash for this buy includes ' + usd(m.dividends, 2) + " of " + esc(x.sym) + " dividends, paid since the last buy.</p>" : "") +
+        (m.takenOut > 0 ? '<p class="entry-note">I took ' + usd(m.takenOut) + " out of this cash later in the month. The reserve is what was left.</p>" : "");
     }).join("");
   }
 

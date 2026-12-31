@@ -88,6 +88,7 @@
     var interest = 0;    // cumulative interest earned on the reserve
     var feesPaid = 0;    // cumulative brokerage actually paid
     var mgmtDrag = 0;    // ESTIMATE of the fund's expense ratio, not deducted
+    var outTotal = 0;    // cash taken out of the reserve, to date
     var out      = [];
 
     var divs     = 0;    // cumulative dividends, after the US tax
@@ -175,6 +176,14 @@
       shares  += bought;
       invested += spent;
       moneyIn += contribution;
+
+      // Cash taken out of the reserve after this month's buy, for something
+      // else. It was mine and it left, so it comes off the money in as well as
+      // the reserve, and the return in dollars doesn't move.
+      var takenOut = isFinite(r.out) && Number(r.out) > 0 ? Number(r.out) : 0;
+      reserve  -= takenOut;
+      moneyIn  -= takenOut;
+      outTotal += takenOut;
 
       /* ---------- the annual rebalance ----------
 
@@ -269,6 +278,8 @@
         fee:        fee,
         spent:      spent,
         reserve:    reserve,
+        takenOut:       takenOut,        // cash taken out after this buy
+        takenOutTotal:  outTotal,        // the same, to date
         rebalance:      reb,             // null in every month but the one
         interest:       monthInterest,   // earned this month
         interestTotal:  interest,        // earned to date
@@ -396,6 +407,7 @@
       shares:     shares,
       reserve:    reserve,
       moneyIn:    moneyIn,
+      takenOutTotal: last.takenOutTotal || 0,
       invested:   invested,
       etfValue:   etfValue,
       etfPl:      etfValue - invested,          // gain on the shares alone
