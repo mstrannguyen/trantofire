@@ -1,10 +1,10 @@
-/* Home page: what the five funds hold.
+/* Home page: what the five funds and the waiting cash hold.
 
    One pie a fund. SSO's and QLD's are the index each follows: the seven biggest
    companies, then everyone else in one slice. The same seven lead both, in the
    same order, so each company keeps one colour in both. SCHD's is its own seven
    biggest, none of them the same companies. GLDM's is one slice, all of it gold,
-   and DBMF's is the size of its bets. A line runs from each slice to
+   DBMF's is the size of its bets, and SGOV's is one slice of Treasury bills. A line runs from each slice to
    its name and its share, so nothing is told by colour alone.
 
    THE NUMBERS ARE HELD IN THIS FILE, in percent.
@@ -12,6 +12,8 @@
      indexes. Alphabet has two kinds of share in both, added together here.
    - SCHD: its own list. It is rebalanced every three months, so the order moves.
    - GLDM: gold bars, all of it. It doesn't need updating.
+   - SGOV: Treasury bills, 99.5% of it on 30 December 2026 and the rest in a cash
+     fund, so it says over 99%. It doesn't need updating.
    - DBMF: every futures contract's size in dollars, a rise or a fall counted the
      same, as a share of them all. It changes every week.
    To bring them up to date, change the lists and the days here, then the words,
@@ -47,7 +49,8 @@
     "in-dbmf": { name: "DBMF's bets by size, 23 December 2026", last: "US bonds", lastTip: "Betting US government bonds fall", wide: true,
       // the small ones first, so every slice with a line is on the side the names are on
       top: [["Gold and oil", 4.5, "", "Betting gold falls and oil rises"], ["Shares", 6.8, "", "Emerging markets up, Europe, Japan and Australia down"],
-            ["Japanese yen", 10.9, "", "Betting the yen rises"], ["Euro", 32.3, "", "Betting the euro falls"]] }
+            ["Japanese yen", 10.9, "", "Betting the yen rises"], ["Euro", 32.3, "", "Betting the euro falls"]] },
+    "in-sgov": { name: "SGOV", last: "US Treasury bills", lastSay: "Over 99%", lastTip: "Short loans to the US government, paid back within three months", top: [] }
   };
 
   function round1(v) { return Math.round(v * 10 + 1e-6) / 10; }
@@ -65,7 +68,7 @@
 
     CK.fit(host, 560, function (W) {
       var small = W < 400, R = small ? Math.min(X.wide ? 62 : 74, Math.round(W * (X.wide ? 0.19 : 0.225))) : X.wide ? 104 : 112;
-      var fs = small ? 13.5 : 15.5, step = small ? 21 : 27, gap = small ? 30 : 46, valueAt = X.wide ? (small ? 144 : 172) : small ? 104 : 126, solo = !X.top.length;   // solo: GLDM's, one slice and no names beside it
+      var fs = small ? 13.5 : 15.5, step = small ? 21 : 27, gap = small ? 30 : 46, valueAt = X.wide ? (small ? 144 : 172) : small ? 104 : 126, solo = !X.top.length;   // solo: GLDM's and SGOV's, one slice and no names beside it
       var H = Math.max(small ? 2 * R + 12 : 236, 7 * step + 8), group = solo ? 2 * R : 2 * R + gap + valueAt, x0 = Math.max(2, (W - group) / 2);
       var cx = x0 + R, cy = H / 2, nameX = cx + R + gap;
       var el = CK.el;

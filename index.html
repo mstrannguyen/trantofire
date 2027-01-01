@@ -377,7 +377,7 @@
 
   .why-h{margin:88px 0 34px}
   @media (max-width:560px){ .why-h{margin:64px 0 26px} }
-  /* what the five funds hold: the five pies (js/holdings.js) and the table under them */
+  /* what the five funds and the cash hold: the six pies (js/holdings.js) and the table under them */
   .in-chart{padding:26px 16px 24px}
   .in-chart:empty{padding:0;border:0;background:none;box-shadow:none}
   @media (max-width:560px){ .in-chart{padding:20px 10px 18px} }
@@ -387,8 +387,9 @@
   .in-table td{font-weight:600}
   .in-table td .ix-sub{font-weight:400}
   .in-table .none{font-weight:400;color:var(--muted)}
-  /* five pies, two to a row, the last one in the middle */
-  @media (min-width:861px){ .in-grid .ix-fig:last-child{grid-column:1 / -1;width:calc(50% - 13px);margin:0 auto} }
+  /* six pies, two to a row. The line under each name keeps the cards level */
+  .in-grid .ix-fig figcaption,.in-grid .ix-name,.in-grid .ix-read{display:block}
+  .in-grid .ix-read{margin-top:3px}
   .in-five th:nth-child(n+2),.in-five td:nth-child(n+2){text-align:left}
   .in-five td{font-weight:400;line-height:1.5}
   .in-five td:first-child{font-weight:600}
@@ -613,8 +614,8 @@
 <section class="band" id="fund-why">
   <div class="wrap narrow center">
     <span class="orn"></span>
-    <p class="eyebrow">The five funds</p>
-    <h2>What the five funds hold.</h2>
+    <p class="eyebrow">The five funds and the cash</p>
+    <h2>What they hold.</h2>
     <p class="lede">SSO follows the S&amp;P 500, about 500 of the biggest companies in the US. QLD follows the Nasdaq-100, the 100 biggest on the Nasdaq that aren't banks or insurers. The other three are there because they hold different things.</p>
   </div>
 
@@ -639,6 +640,10 @@
       <figure class="ix-fig">
         <figcaption><span class="ix-name">DBMF: Managed Futures</span><span class="ix-read" id="in-dbmf-read">Its bets on 23 December 2026, by size</span></figcaption>
         <div class="cmp-chart in-chart" id="in-dbmf"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">SGOV: US Treasury Bills</span><span class="ix-read" id="in-sgov-read">Where SSO's and QLD's cash waits</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-sgov"></div>
       </figure>
     </div>
     <p class="ix-key">Touch a slice to read more. The companies are as they stood in late December 2026. DBMF can change its bets every week.</p>
@@ -736,6 +741,7 @@
           <tr><td>SCHD</td><td>About 100 companies</td><td>Food and household goods 20.5%, health care 18.8%, energy 14.7%</td></tr>
           <tr><td>GLDM</td><td>Gold bars</td><td>All of it is gold</td></tr>
           <tr><td>DBMF</td><td>10 markets</td><td>US government bonds, currencies, shares, gold and oil</td></tr>
+          <tr><td>SGOV</td><td>US Treasury bills</td><td>Short loans to the US government, paid back within three months</td></tr>
         </tbody>
       </table>
     </div>
@@ -744,7 +750,7 @@
     <p>They overlap a lot: 86 companies are in both. But the S&amp;P 500 also has the banks and oil companies that the Nasdaq-100 leaves out. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit. Since 2009, QLD by itself would have made more.</p>
     <details class="how"><summary>Where these figures come from</summary>
       <p class="cmp-note">The S&amp;P 500 and the Nasdaq-100 are from the holdings of SPY and QQQ, the funds that track them, on 30 December 2026, as InsiderFinance lists them. Alphabet has two kinds of share in both, added together here. The overlap is Slickcharts', for the same two funds. The better year is the higher return of SPY and QQQ with dividends in. SCHD's companies are GNG Research's list for 26 December. DBMF's bets are from StockAnalysis for 23 December: each bet's size in dollars as a share of all of them, whether it's betting on a rise or a fall. A bet on two-year bonds moves a lot less than one the same size on shares.</p>
-      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GLDM's are its published ones, and its fall in 2026 is worked out from GLD, an older fund of the same gold. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
+      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GLDM's are its published ones, and its fall in 2026 is worked out from GLD, an older fund of the same gold. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. On 30 December 2026 iShares had 99.5% of it in Treasury bills and the rest in a cash fund. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
     </details>
   </div>
 </section>
@@ -1011,7 +1017,7 @@
 <script src="js/signal.js?v=19" defer></script>
 
 <script src="js/chartkit.js?v=9" defer></script>
-<script src="js/holdings.js?v=8" defer></script>
+<script src="js/holdings.js?v=9" defer></script>
 <script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=7" defer></script>
 <script src="js/since.js?v=15" defer></script>

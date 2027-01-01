@@ -69,7 +69,7 @@ owner, 1 Jan 2027). Until December 2026 there were two, QLD and SSO.
 - Home's first section after the opening, `#funds`, is the pie. The cards that
   group the funds by job, with "Why it works" and "The cost" under each, are in
   `#fund-why`, after the signal and the overview (moved there 1 Jan 2027, the
-  owner), under the five pies since later that day ("incorporate these below the
+  owner), under the pies since later that day ("incorporate these below the
   pies. Move the pies up"). The owner asked for that split and those
   two headings
 - See "The five together" below for the test, its figures and its method
@@ -299,8 +299,8 @@ happened and what it did to the position, not just a column of prices.
   big falls shaded. The series are typed into the file (SPY's and QQQ's
   adjusted closes at each month end, plus each fall's high, low and recovery
   day). See "The two indexes" below
-- `js/holdings.js`: the five pies above them, one a fund. The shares are typed
-  into the file. See "What the five funds hold" below
+- `js/holdings.js`: the six pies above them, one a fund and one for SGOV. The shares are typed
+  into the file. See "What they hold" below
 - `js/dca.js`: not used by any page since 1 Jan 2027, when its section came off
   Strategy. See "Dollar-cost averaging" below
 - `js/dips.js` — the two charts in Home's "How it works": US$250 a month into
@@ -420,7 +420,7 @@ Strategy runs, in the owner's order (1 Jan 2027): What I buy each month, The fiv
 together (kept short: the chart, a table, a paragraph and why she doesn't
 rebalance), then everything on SSO and QLD (The intention, Why 2× with Cooper
 and Lifecycle investing in folds, The tiers, Worked example with SGOV), then How the other three diversify the portfolio
-(`#others`), What I leave out, How this could go wrong (three main risks; the owner took
+(`#others`), How this could go wrong (three main risks; the owner took
 three others off on 2 Jan 2027), Comments.
 The page's colour and cream alternate from the tiers down.
 
@@ -594,7 +594,7 @@ paragraphs that end on what SSO and QLD did in the same falls.
 - The page prints the end values in each figure's caption before the script
   runs. `resting()` in the script writes the same words, so change both
 
-## What the five funds hold
+## What they hold (the five funds and the cash)
 
 Home, `#fund-why`, after the signal and the overview. Built 31 Dec 2026 for the
 two indexes and cut down on 1 Jan 2027 (the owner: "a pie chart for the other
@@ -605,7 +605,8 @@ diversified they are by the companies under them but in a more concise way").
   "SCHD: 100 Quality Dividend Shares", "GLDM: Gold",
   "DBMF: Managed Futures". SCHD's index ranks dividend payers on four measures
   and keeps the best 100, so no "top", which reads as the biggest dividends
-- **It runs:** five pies, "Why I buy each one" (the cards), one table with a row
+- **It runs:** six pies (SGOV's since 2 Jan 2027, the owner: "add a pie chart for
+  cash reserve"), "Why I buy each one" (the cards), one table with a row
   a fund, one paragraph on why hold both SSO and QLD. The performance is its own
   section after that, `#indexes`: the two charts ("Twenty-six years of the
   S&P 500 and the Nasdaq-100"), the four falls and Year by year. The eleven
@@ -617,14 +618,16 @@ diversified they are by the companies under them but in a more concise way").
   /nasdaq-100-companies for SPY and QQQ, 30 December 2026. SCHD:
   gngresearch.com/stock/SCHD/holdings, 26 December, after its December
   rebalance, checked against a second list; none of the seven giants is in it.
-  GLDM: gold bars and nothing else, so its pie is one yellow circle. DBMF: stockanalysis.com/etf/dbmf/holdings, 23
+  GLDM: gold bars and nothing else, so its pie is one yellow circle. SGOV: iShares, 30
+  December, 99.46% Treasury bills and the rest in a cash fund, so its circle says
+  "Over 99%". The days the bills fall due change every week, so they're left out. DBMF: stockanalysis.com/etf/dbmf/holdings, 23
   December: euro -71%, two-year notes -57%, ten-year -41%, long bond -2%, yen
   +24%, developed markets outside the US -10%, gold -7%, emerging markets +5%,
   oil +3%, S&P 500 under 1%. The pie is each one's size over the total of 220,
   whichever way the bet goes
 - **The pies' colours, the owner's choice (1 Jan 2027):** dark blue `#2B3975`, sky
   blue `#54C1E8`, coral `#EC9880` and yellow `#FFCC00`. Yellow is always the
-  biggest slice. In the five funds' own pies the named slices start with those and
+  biggest slice. In the funds' own pies the named slices start with those and
   go on with teal `#138D90`, brick `#C9502F`, green `#7DB43C` and brown `#6B4423`, so
   no two in a pie are the same ("add other colour so they all have different one but
   keep the structure of the yellow, dark blue, sky blue"). Every slice has a line to
@@ -1115,8 +1118,8 @@ upload it to the chat, get the two files back, commit.
   portfolio (it only buys and holds, tax, whipsaws), never about not wanting
   to watch a chart, trade or time a buy. TQQQ and UPRO are described as funds for a big crash
   that could be a great way to build wealth, with rules that aren't part of this
-  portfolio. "What I leave out" has those two and 9-Sig. The SMA method came off on 1
-  Jan 2027 (the owner). Don't put it back. My Story's note under "How this site makes money" says the rest of the
+  portfolio. Strategy's "What I leave out" (those two and 9-Sig) came off on 2 Jan
+  2027, and the SMA method on 1 Jan (the owner). Don't put them back. My Story's note under "How this site makes money" says the rest of the
   money isn't shown and can include other funds the site writes about
 - **SSO and QLD are index funds** (31 Dec 2026, the owner: "this is an index
   fund. Make it clearer that its about leveraged of the same index funds").
