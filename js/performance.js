@@ -21,7 +21,7 @@
    pages. The periods in a column add up to its total in dollars. They don't
    multiply up to its percentage, because money goes in every month.
 
-   THE EFFECTIVE DRAWDOWN is the biggest fall of everything there was, with the
+   THE WORST FALL is the effective drawdown: the biggest fall of everything there was, with the
    cash and the money put in since counted: fall() below. It's the one meaning
    of a fall on this page (since 2 Jan 2027). Strategy's worst fall is a fund's or
    a test's own, with new money left out, so it isn't the same sum.
@@ -238,7 +238,7 @@
     var P = periods(), cut = span === "month" && !every && P.length > 12, show = cut ? P.slice(-12) : P;
     out.innerHTML = '<div class="tbl-wrap"><table class="heat pf"><thead><tr><th>' + (span === "month" ? "Month" : span === "quarter" ? "Quarter" : "Year to June") + "</th><th>Put in</th>" +
       funds.map(function (f) { return "<th>" + f.sym + "</th>"; }).join("") +
-      "<th>All together</th><th>The same money in the S&amp;P 500</th><th>Effective drawdown, all together</th><th>Furthest below what I put in</th></tr></thead><tbody>" +
+      "<th>All together</th><th>The same money in the S&amp;P 500</th><th>Worst fall, all together</th><th>Furthest below what I put in</th></tr></thead><tbody>" +
       show.map(function (p) { return row(p, false); }).join("") + "</tbody><tfoot>" + row({ name: "Total", a: 0, b: W.D.length - 1 }, true) + "</tfoot></table></div>" +
       '<p class="heat-key">' + KEY.map(function (k) { return '<span><i class="' + k[0] + '"></i>' + k[1] + "</span>"; }).join("") + "</p>";
     if (state) state.hidden = true;
@@ -320,7 +320,7 @@
   function holdings() {
     var body = $("h-rows");
     if (!body) return;
-    var asOf = "", cash = [];
+    var asOf = "";
     body.innerHTML = funds.map(function (f) {
       var name = '<td class="f">' + f.sym + "<small>" + esc(f.job) + "</small></td>", price = f.q ? f.q.price : f.hist.length ? now(f).price : null;
       if (f.q && f.q.asOf) asOf = f.q.asOf;
@@ -333,7 +333,6 @@
       }
       var v = now(f), cost = v.shares * (v.avgCost || 0), gain = v.etfValue - cost, r = cost ? gain / cost : 0, got = f.hist.filter(function (h) { return h.bought > 0; });
       var last = got.length ? got[got.length - 1].month : "", lr = f.rows.filter(function (q) { return q.month === last; })[0];
-      cash.push(f.sym + " " + usd(v.reserve));
       return "<tr>" + name +
         '<td data-l="Return" class="' + E.signClass(r, 1, true) + '"><b>' + (cost ? E.signedPct(r) : "\u2014") + "</b><small>" + (cost ? E.signedUsd(gain, 2) : "all in cash") + "</small></td>" +
         '<td data-l="Next buy">' + pill + "</td>" +
@@ -348,10 +347,10 @@
         : "From January 2027 it holds most of SSO's and QLD's cash, " + usd(g.cash) + " now. Its return shows here once it has paid something.") + "</td></tr>";
     var live = held().every(function (f) { return f.live; });
     text("h-asof", live ? "Prices from Yahoo Finance" + (asOf ? ", " + LIVE.asOfLabel(asOf) + " Sydney time" : "") + "." : "At the last prices I logged. Waiting on Yahoo Finance.");
-    text("h-cash", "The return here is only on the shares. The cash that's waiting, " + usd(sums().cash) + " (" + cash.join(", ") + "), counts in the figures above.");
+    text("h-cash", "The return in the first table is only on the shares. The figures at the top of the page count the cash that's waiting as well.");
   }
 
-  /* ---------- the whole portfolio, by financial year ----------
+  /* ---------- the whole portfolio, by financial year: return and worst fall ----------
 
      The same sums as the table below it (part(), on W.all), so the last line
      here is the Total return at the top of the page.
@@ -372,40 +371,31 @@
   function years() {
     var body = $("a-rows"), foot = $("a-foot");
     if (!body || !foot) return;
-    if (!W) { body.innerHTML = '<tr><td colspan="5" class="say">Waiting on the daily prices from Yahoo Finance.</td></tr>'; foot.innerHTML = ""; return; }
+    if (!W) { body.innerHTML = '<tr><td colspan="7" class="say">Waiting on the daily prices from Yahoo Finance.</td></tr>'; foot.innerHTML = ""; return; }
     var D = W.D, n = D.length - 1, out = [], was = null;
     D.forEach(function (t, k) { var y = fy(t); if (y !== was) { out.push({ y: y, a: k, b: k }); was = y; } out[out.length - 1].b = k; });
-    var ret = function (q) { return '<td class="' + E.signClass(q.ret, 1, true) + '">' + E.signedPct(q.ret) + "<small>" + E.signedUsd(q.gain, 0) + "</small></td>"; };
-    var line = function (name, sub, a, b) {
-      var all = part(W.all, a, b), gone = cameOut(D[a], D[b]);
-      return "<tr><td>" + name + "<small>" + sub + "</small></td><td>" + usd(all.put) + (gone ? "<small>" + usd(all.put + gone) + " in, " + usd(gone) + " out</small>" : "") + "</td>" +
-        ret(all) + ret(part(W.spx, a, b)) + "<td>" + usd(W.all.V[b]) + "</td></tr>";
+    var ret = function (x, a, b, first) {
+      var q = part(x, a, b);
+      return '<td class="' + E.signClass(q.ret, 1, true) + (first ? " g" : "") + '">' + E.signedPct(q.ret) + "<small>" + E.signedUsd(q.gain, 0) + "</small></td>";
+    };
+    var drop = function (x, a, b, first, now) {
+      var f = fall(x, D, a, b), q = now ? fall(x, D, a, b, true) : null, some = Math.round(f.d * 1000) > 0;
+      return '<td class="' + (some ? "neg" : "") + (first ? " g" : "") + '">' + (some ? E.signedPct(-f.d) + "<small>" + E.signedUsd(Math.round(f.low) - Math.round(f.high), 0) + "</small><small>" + fell(f, true) + "</small>" : "none") +
+        (q ? '<small class="now">' + (Math.round(q.d * 1000) > 0 ? "now " + E.signedPct(-q.d) : "now at its high") + "</small>" : "") + "</td>";
+    };
+    var line = function (name, sub, a, b, total) {
+      var put = part(W.all, a, b).put, gone = cameOut(D[a], D[b]), worth = usd(W.all.V[b]);
+      return "<tr><td>" + name + "<small>" + sub + '</small><small class="ph">' + usd(put) + " in, worth " + worth + "</small></td>" +
+        '<td class="wide">' + usd(put) + (gone ? "<small>" + usd(put + gone) + " in, " + usd(gone) + " out</small>" : "") + '</td><td class="wide">' + worth + "</td>" +
+        ret(W.all, a, b, true) + ret(W.spx, a, b) + drop(W.all, a, b, true, total) + drop(W.spx, a, b, false, total) + "</tr>";
     };
     body.innerHTML = out.map(function (p) {
-      var open = p.b === n && !(D[n].slice(5) === "06-30");
-      return line(fyName(p.y), (p.a === 0 ? "from " + dmy(D[0]) : "July to June") + (open ? ", so far" : ""), p.a, p.b);
+      return line(fyName(p.y), (p.a === 0 ? "from " + dmy(D[0]) : "July to June") + (p.b === n && D[n].slice(5) !== "06-30" ? ", so far" : ""), p.a, p.b);
     }).join("");
     var next = new Date(Date.parse(D[0]) + 366 * 864e5), full = Date.parse(D[n]) - Date.parse(D[0]) >= 365 * 864e5;
-    var rate = function (x) { var r = full ? yearly(x) : 0; return full ? '<td class="' + E.signClass(r, 1, true) + '">' + E.signedPct(r) + "</td>" : "<td>\u2014</td>"; };
-    foot.innerHTML = line("Since the start", "from " + dmy(D[0]), 0, n) +
-      '<tr><td>A year on average<small>annualised</small></td><td></td>' + rate(W.all) + rate(W.spx) + "<td>" + (full ? "" : "<small>from " + MON[next.getUTCMonth()] + " " + next.getUTCFullYear() + "</small>") + "</td></tr>";
-  }
-
-  /* ---------- the effective drawdown, beside the same money in the S&P 500 ---------- */
-  function drops() {
-    var body = $("d-rows"), foot = $("d-foot");
-    if (!body || !foot) return;
-    if (!W) { body.innerHTML = '<tr><td colspan="3" class="say">Waiting on the daily prices from Yahoo Finance.</td></tr>'; foot.innerHTML = ""; return; }
-    var D = W.D, n = D.length - 1, was = null, out = [];
-    D.forEach(function (t, k) { var y = fy(t); if (y !== was) { out.push({ y: y, a: k, b: k }); was = y; } out[out.length - 1].b = k; });
-    var td = function (f) {
-      return Math.round(f.d * 1000) ? '<td class="neg">' + E.signedPct(-f.d) + "<small>" + usd(f.high) + " to " + usd(f.low) + "</small><small>" + fell(f, true) + "</small></td>" : "<td>none</td>";
-    };
-    var line = function (name, sub, a, b, end) {
-      return "<tr><td>" + name + (sub ? "<small>" + sub + "</small>" : "") + "</td>" + td(fall(W.all, D, a, b, end)) + td(fall(W.spx, D, a, b, end)) + "</tr>";
-    };
-    body.innerHTML = out.map(function (p) { return line(fyName(p.y), (p.a === 0 ? "from " + dmy(D[0]) : "July to June") + (p.b === n && D[n].slice(5) !== "06-30" ? ", so far" : ""), p.a, p.b); }).join("");
-    foot.innerHTML = line("Since the start", "", 0, n) + line("Where it is now", "below its high", 0, n, true);
+    var rate = function (x, first) { var r = full ? yearly(x) : 0; return '<td class="' + (full ? E.signClass(r, 1, true) : "") + (first ? " g" : "") + '">' + (full ? E.signedPct(r) : "\u2014") + "</td>"; };
+    foot.innerHTML = line("Since the start", "from " + dmy(D[0]), 0, n, true) +
+      "<tr><td>A year on average<small>" + (full ? "annualised" : "annualised, from " + MON[next.getUTCMonth()] + " " + next.getUTCFullYear()) + '</small></td><td class="wide"></td><td class="wide"></td>' + rate(W.all, true) + rate(W.spx) + '<td class="g"></td><td></td></tr>';
   }
 
   /* ---------- where the money is ---------- */
@@ -513,7 +503,7 @@
   var more = $("pf-more");
   if (more) more.addEventListener("click", function () { every = !every; table(); });
 
-  function paint() { tiles(); holdings(); years(); drops(); where(); table(); }
+  function paint() { tiles(); holdings(); years(); where(); table(); }
 
   /* First what is logged, then the live prices, then the daily history. */
   paint();

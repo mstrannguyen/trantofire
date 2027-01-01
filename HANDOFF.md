@@ -660,10 +660,11 @@ diversified they are by the companies under them but in a more concise way").
 The owner asked for it "for only the public portfolio", between Progress and
 Journal. Its parts: tiles over a table of what is held (This financial year is hidden until July 2027, because until then it's the same as Total return); every fund's
 return by month, quarter or financial year in coloured cells, beside the same
-money in the S&P 500, the effective drawdown and the furthest it was below what she put
-in; under what is held, the whole portfolio by financial year and the effective
-drawdown, each beside the same money in the S&P 500 (2 Jan 2027); and a ring with
-where the money is, by fund or by what it's in.
+money in the S&P 500, the worst fall and the furthest it was below what she put
+in; under what is held, one table of the whole portfolio by financial year, its return and
+its worst fall, each beside the same money in the S&P 500 (2 Jan 2027). The ring with
+where the money is, by fund or by what it's in, sits with the table of what is held, under the one
+heading (2 Jan 2027, the owner).
 
 - **Nothing to update by hand.** It reads the log in `js/data.js` and Yahoo's
   prices. A new month adds its own row
@@ -678,7 +679,7 @@ where the money is, by fund or by what it's in.
 - **A year on average** is the yearly rate that turns the money, on the days it
   went in and came out, into today's value (a money-weighted return). It shows by itself
   once there's a full year, from August 2027
-- **The effective drawdown** is the value on a later day, with cash taken out since
+- **The worst fall** is the effective drawdown: the value on a later day, with cash taken out since
   added back, against the value on an earlier day plus what went in since: the
   deepest of those (`fall()`). It counts the cash and the new money, so it isn't the same sum as
   Strategy's biggest fall, which leaves new money out. **Furthest below what
