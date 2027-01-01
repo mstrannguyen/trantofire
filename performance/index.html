@@ -196,6 +196,16 @@
     #holdings td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--ink2);font-weight:400}
   }
 
+  .all-h{font-size:32px;margin-bottom:8px}
+  table.own.yrs td,table.own.yrs th{white-space:normal}
+  @media (min-width:821px){ table.own.yrs{table-layout:fixed} table.own.yrs th:first-child{width:24%} table.own.dd th:first-child{width:30%} }
+  table.own.yrs td:first-child{font-weight:600} table.own.yrs td:first-child small{font-weight:400}
+  table.own.yrs tfoot tr + tr td{border-top:1px solid var(--hair)}
+  table.own.yrs tfoot small{font-weight:400}
+  @media (max-width:640px){ .all-h{font-size:27px;text-wrap:balance} table.own.yrs{font-size:14.5px} table.own.yrs th{font-size:12px;padding:12px 5px 10px} table.own.yrs td{padding:12px 5px} table.own.yrs th:first-child,table.own.yrs td:first-child{padding-left:12px} table.own.yrs th:last-child,table.own.yrs td:last-child{padding-right:12px} table.own.yrs small{font-size:11px} }
+
+  @media (max-width:640px){ table.own.dd{table-layout:fixed} table.own.dd th:first-child{width:27%} }
+
   /* the switches over the table and over the ring */
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:#fff}
   .seg button{font-family:var(--body);font-size:15.5px;color:var(--ink);background:none;border:0;border-left:1px solid var(--line);padding:9px 20px;cursor:pointer;line-height:1.3}
@@ -301,6 +311,32 @@
         </table>
       </div>
       <p class="note" id="h-cash"></p>
+
+      <div class="center" style="margin-top:72px" id="years">
+        <h3 class="all-h">The whole portfolio, by financial year.</h3>
+        <p class="under">All five funds and the cash that's waiting, added up.</p>
+      </div>
+      <div class="tbl">
+        <table class="own yrs">
+          <thead><tr><th>Year to June</th><th>Put in</th><th>Return</th><th>The same money in the S&amp;P 500</th><th>Worth at the end</th></tr></thead>
+          <tbody id="a-rows"></tbody>
+          <tfoot id="a-foot"></tfoot>
+        </table>
+      </div>
+      <p class="note">A year on average is the steady yearly rate that would turn what I put in, on the days I put it in, into what it's worth now. It starts after a full year, because a few months stretched into a year would look a lot better or worse than it was.</p>
+
+      <div class="center" style="margin-top:72px" id="drops">
+        <h3 class="all-h">How far it has fallen.</h3>
+        <p class="under">The effective drawdown is the biggest fall from a high, with my cash and any money I put in after it counted.</p>
+      </div>
+      <div class="tbl">
+        <table class="own yrs dd">
+          <thead><tr><th>Year to June</th><th>My portfolio</th><th>The same money in the S&amp;P 500</th></tr></thead>
+          <tbody id="d-rows"></tbody>
+          <tfoot id="d-foot"></tfoot>
+        </table>
+      </div>
+      <p class="note">The dollars are what there was at the high plus what I put in after it, then what it was all worth at the low. Cash I took out in between is added back.</p>
     </div>
   </section>
 
@@ -319,7 +355,7 @@
       <div id="pf-table"></div>
       <p style="text-align:center;margin:18px 0 0"><button type="button" class="more" id="pf-more" hidden>Show every month</button></p>
       <details class="how"><summary>How I worked this out</summary>
-        <p class="note">A return is the change in value, divided by what was there at the start plus what went in. The total does the same from the first day, so it matches the return on money in on Home and on Progress. Dollars are rounded, so a row can be a dollar out. The S&amp;P 500 column puts the same money into VOO on the same days, with its dividends put back in and no brokerage. The biggest fall is from a high to the low that followed, with the new money left out. The last column is the furthest the whole lot was below what I'd put in by then. Cash I took out comes off what I put in on the day of that month's buy. A$ is at the exchange rate on the day the money went in. A financial year runs from July to June.</p>
+        <p class="note">A return is the change in value, divided by what was there at the start plus what went in. The total does the same from the first day, so it matches the return on money in on Home and on Progress. Dollars are rounded, so a row can be a dollar out. The S&amp;P 500 column puts the same money into VOO on the same days, with its dividends put back in and no brokerage. The effective drawdown is the biggest fall from a high, with the cash and the money put in since counted. The last column is the furthest the whole lot was below what I'd put in by then. Cash I took out comes off what I put in on the day of that month's buy. A$ is at the exchange rate on the day the money went in. A financial year runs from July to June.</p>
       </details>
     </div>
   </section>
@@ -381,7 +417,7 @@
 <script src="../js/engine.js?v=19" defer></script>
 <script src="../js/live.js?v=27" defer></script>
 <script src="../js/chartkit.js?v=9" defer></script>
-<script src="../js/performance.js?v=10" defer></script>
+<script src="../js/performance.js?v=11" defer></script>
 
 <script src="../js/comments.js?v=6" defer></script>
 </body>

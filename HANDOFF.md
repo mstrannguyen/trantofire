@@ -307,7 +307,11 @@ happened and what it did to the position, not just a column of prices.
   and QLD apart, three to a row. Live from Yahoo's monthly history (`total`), from
   the end of each fund's first month, so the yearly figures equal the "Since
   start" column lower down. SSO and QLD share one log scale, the rest start at
-  $0. SGOV has its own route, `/api/price-sgov`, for this alone
+  $0. SGOV has its own route, `/api/price-sgov`, for this alone.
+  Every card but GLDM's ends with the dividend yield, the dividends per share and
+  what US$10,000 was paid (2 Jan 2027, the owner). They're typed, for a whole
+  calendar year: each January add up the year's payments by ex-dividend date,
+  divide by the price on 31 December, and change the cards and the source note
 - `js/dca.js`: not used by any page since 1 Jan 2027, when its section came off
   Strategy. See "Dollar-cost averaging" below
 - `js/dips.js` — the two charts in Home's "How it works": US$250 a month into
@@ -654,10 +658,11 @@ diversified they are by the companies under them but in a more concise way").
 ## The Performance page (added 1 Jan 2027)
 
 The owner asked for it "for only the public portfolio", between Progress and
-Journal. Three parts: tiles over a table of what is held (This financial year is hidden until July 2027, because until then it's the same as Total return); every fund's
+Journal. Its parts: tiles over a table of what is held (This financial year is hidden until July 2027, because until then it's the same as Total return); every fund's
 return by month, quarter or financial year in coloured cells, beside the same
-money in the S&P 500, the biggest fall and the furthest it was below what she put
-in; and a ring with
+money in the S&P 500, the effective drawdown and the furthest it was below what she put
+in; under what is held, the whole portfolio by financial year and the effective
+drawdown, each beside the same money in the S&P 500 (2 Jan 2027); and a ring with
 where the money is, by fund or by what it's in.
 
 - **Nothing to update by hand.** It reads the log in `js/data.js` and Yahoo's
@@ -670,7 +675,13 @@ where the money is, by fund or by what it's in.
   went in. In dollars a column adds up to its total, because each cell is
   rounded on the running total. The percentages don't multiply up to the total,
   because money goes in every month
-- **The biggest fall** leaves new money out, as on Strategy. **Furthest below what
+- **A year on average** is the yearly rate that turns the money, on the days it
+  went in and came out, into today's value (a money-weighted return). It shows by itself
+  once there's a full year, from August 2027
+- **The effective drawdown** is the value on a later day, with cash taken out since
+  added back, against the value on an earlier day plus what went in since: the
+  deepest of those (`fall()`). It counts the cash and the new money, so it isn't the same sum as
+  Strategy's biggest fall, which leaves new money out. **Furthest below what
   I put in** is the most the value was under the money put in by then
 - **The S&P 500 column** is the same money into VOO on the same days, at the
   close with dividends put back in (`total` in `daily()`), in fractions, with no

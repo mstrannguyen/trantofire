@@ -1,5 +1,5 @@
-/* The Performance page: five tiles, what is held, every fund's return period by
-   period, and where the money is.
+/* The Performance page: five tiles, what is held, the whole portfolio by
+   financial year, every fund's return period by period, and where the money is.
 
    NOTHING IS STORED HERE. The buys come from js/data.js through the engine and
    the prices come from Yahoo when the page loads, so there is nothing to update
@@ -21,10 +21,10 @@
    pages. The periods in a column add up to its total in dollars. They don't
    multiply up to its percentage, because money goes in every month.
 
-   THE WORST FALL leaves the new money out: each day's change is worked out on
-   the day before's value plus what went in that morning, and the fall is from
-   the highest point of those changes to the lowest point after it. A period
-   starts from the close before it. Same meaning as the worst fall on Strategy.
+   THE EFFECTIVE DRAWDOWN is the biggest fall of everything there was, with the
+   cash and the money put in since counted: fall() below. It's the one meaning
+   of a fall on this page (since 2 Jan 2027). Strategy's worst fall is a fund's or
+   a test's own, with new money left out, so it isn't the same sum.
 
    THE S&P 500 COLUMN puts the same money into VOO on the same days, at the
    close, with its dividends put back in, in fractions of a share and with no
@@ -140,11 +140,21 @@
              // rounded on the running total, so a column adds up as printed
              gain: Math.round(after) - Math.round(before), cash: !!x.S && !x.S[b] && !(a && x.S[a - 1]) };
   }
-  function fall(x, D, a, b) {
-    var top = a ? x.IX[a - 1] : 1, on = a ? D[a - 1] : D[0], out = { d: 0, from: on, to: on };
-    for (var k = a; k <= b; k++) {
-      if (x.IX[k] >= top) { top = x.IX[k]; on = D[k]; }
-      else if (1 - x.IX[k] / top > out.d) out = { d: 1 - x.IX[k] / top, from: on, to: D[k] };
+  /* The effective drawdown in days a to b: what there was on a later day, with
+     anything taken out since added back, against what there was on an earlier
+     day plus what went in since. The deepest of those, or with end given, the
+     deepest that ends on day b. A period starts from the close before it, and
+     the first one from nothing, so its first day counts against what went in. */
+  function fall(x, D, a, b, end) {
+    var out = { d: 0, from: D[a], to: D[a], high: 0, low: 0 };
+    for (var s = a - 1; s < b; s++) {
+      var base = s < 0 ? 0 : x.V[s], back = 0;
+      for (var k = s + 1; k <= b; k++) {
+        if (x.C[k] > 0) base += x.C[k]; else back -= x.C[k];
+        if (end && k < b) continue;
+        var d = base > 0 ? 1 - (x.V[k] + back) / base : 0;
+        if (d > out.d) out = { d: d, from: D[Math.max(s, 0)], to: D[k], high: base, low: x.V[k] + back };
+      }
     }
     return out;
   }
@@ -228,7 +238,7 @@
     var P = periods(), cut = span === "month" && !every && P.length > 12, show = cut ? P.slice(-12) : P;
     out.innerHTML = '<div class="tbl-wrap"><table class="heat pf"><thead><tr><th>' + (span === "month" ? "Month" : span === "quarter" ? "Quarter" : "Year to June") + "</th><th>Put in</th>" +
       funds.map(function (f) { return "<th>" + f.sym + "</th>"; }).join("") +
-      "<th>All together</th><th>The same money in the S&amp;P 500</th><th>Biggest fall, all together</th><th>Furthest below what I put in</th></tr></thead><tbody>" +
+      "<th>All together</th><th>The same money in the S&amp;P 500</th><th>Effective drawdown, all together</th><th>Furthest below what I put in</th></tr></thead><tbody>" +
       show.map(function (p) { return row(p, false); }).join("") + "</tbody><tfoot>" + row({ name: "Total", a: 0, b: W.D.length - 1 }, true) + "</tfoot></table></div>" +
       '<p class="heat-key">' + KEY.map(function (k) { return '<span><i class="' + k[0] + '"></i>' + k[1] + "</span>"; }).join("") + "</p>";
     if (state) state.hidden = true;
@@ -341,6 +351,63 @@
     text("h-cash", "The return here is only on the shares. The cash that's waiting, " + usd(sums().cash) + " (" + cash.join(", ") + "), counts in the figures above.");
   }
 
+  /* ---------- the whole portfolio, by financial year ----------
+
+     The same sums as the table below it (part(), on W.all), so the last line
+     here is the Total return at the top of the page.
+
+     A YEAR ON AVERAGE is the steady yearly rate that turns what went in, on the
+     days it went in (and what came out), into what it's worth now. A plain
+     compound rate needs one sum put in on one day; with money going in every
+     month this is the one that is right. Nothing is shown until there is a full
+     year of it: on a few months it would blow a small move up into a big one. */
+  function yearly(x) {
+    var D = W.D, n = D.length - 1, last = Date.parse(D[n]), flows = [];
+    x.C.forEach(function (c, k) { if (c) flows.push([(last - Date.parse(D[k])) / 31557600000, c]); });
+    var worth = function (r) { return flows.reduce(function (t, f) { return t + f[1] * Math.pow(1 + r, f[0]); }, 0); };
+    var lo = -0.99, hi = 10;
+    for (var i = 0; i < 100; i++) { var m = (lo + hi) / 2; if (worth(m) > x.V[n]) hi = m; else lo = m; }
+    return (lo + hi) / 2;
+  }
+  function years() {
+    var body = $("a-rows"), foot = $("a-foot");
+    if (!body || !foot) return;
+    if (!W) { body.innerHTML = '<tr><td colspan="5" class="say">Waiting on the daily prices from Yahoo Finance.</td></tr>'; foot.innerHTML = ""; return; }
+    var D = W.D, n = D.length - 1, out = [], was = null;
+    D.forEach(function (t, k) { var y = fy(t); if (y !== was) { out.push({ y: y, a: k, b: k }); was = y; } out[out.length - 1].b = k; });
+    var ret = function (q) { return '<td class="' + E.signClass(q.ret, 1, true) + '">' + E.signedPct(q.ret) + "<small>" + E.signedUsd(q.gain, 0) + "</small></td>"; };
+    var line = function (name, sub, a, b) {
+      var all = part(W.all, a, b), gone = cameOut(D[a], D[b]);
+      return "<tr><td>" + name + "<small>" + sub + "</small></td><td>" + usd(all.put) + (gone ? "<small>" + usd(all.put + gone) + " in, " + usd(gone) + " out</small>" : "") + "</td>" +
+        ret(all) + ret(part(W.spx, a, b)) + "<td>" + usd(W.all.V[b]) + "</td></tr>";
+    };
+    body.innerHTML = out.map(function (p) {
+      var open = p.b === n && !(D[n].slice(5) === "06-30");
+      return line(fyName(p.y), (p.a === 0 ? "from " + dmy(D[0]) : "July to June") + (open ? ", so far" : ""), p.a, p.b);
+    }).join("");
+    var next = new Date(Date.parse(D[0]) + 366 * 864e5), full = Date.parse(D[n]) - Date.parse(D[0]) >= 365 * 864e5;
+    var rate = function (x) { var r = full ? yearly(x) : 0; return full ? '<td class="' + E.signClass(r, 1, true) + '">' + E.signedPct(r) + "</td>" : "<td>\u2014</td>"; };
+    foot.innerHTML = line("Since the start", "from " + dmy(D[0]), 0, n) +
+      '<tr><td>A year on average<small>annualised</small></td><td></td>' + rate(W.all) + rate(W.spx) + "<td>" + (full ? "" : "<small>from " + MON[next.getUTCMonth()] + " " + next.getUTCFullYear() + "</small>") + "</td></tr>";
+  }
+
+  /* ---------- the effective drawdown, beside the same money in the S&P 500 ---------- */
+  function drops() {
+    var body = $("d-rows"), foot = $("d-foot");
+    if (!body || !foot) return;
+    if (!W) { body.innerHTML = '<tr><td colspan="3" class="say">Waiting on the daily prices from Yahoo Finance.</td></tr>'; foot.innerHTML = ""; return; }
+    var D = W.D, n = D.length - 1, was = null, out = [];
+    D.forEach(function (t, k) { var y = fy(t); if (y !== was) { out.push({ y: y, a: k, b: k }); was = y; } out[out.length - 1].b = k; });
+    var td = function (f) {
+      return Math.round(f.d * 1000) ? '<td class="neg">' + E.signedPct(-f.d) + "<small>" + usd(f.high) + " to " + usd(f.low) + "</small><small>" + fell(f, true) + "</small></td>" : "<td>none</td>";
+    };
+    var line = function (name, sub, a, b, end) {
+      return "<tr><td>" + name + (sub ? "<small>" + sub + "</small>" : "") + "</td>" + td(fall(W.all, D, a, b, end)) + td(fall(W.spx, D, a, b, end)) + "</tr>";
+    };
+    body.innerHTML = out.map(function (p) { return line(fyName(p.y), (p.a === 0 ? "from " + dmy(D[0]) : "July to June") + (p.b === n && D[n].slice(5) !== "06-30" ? ", so far" : ""), p.a, p.b); }).join("");
+    foot.innerHTML = line("Since the start", "", 0, n) + line("Where it is now", "below its high", 0, n, true);
+  }
+
   /* ---------- where the money is ---------- */
   // the biggest slice is always the yellow one: if that isn't QLD, the two swap colours
   function colours() {
@@ -446,7 +513,7 @@
   var more = $("pf-more");
   if (more) more.addEventListener("click", function () { every = !every; table(); });
 
-  function paint() { tiles(); holdings(); where(); table(); }
+  function paint() { tiles(); holdings(); years(); drops(); where(); table(); }
 
   /* First what is logged, then the live prices, then the daily history. */
   paint();

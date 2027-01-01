@@ -403,6 +403,9 @@
   .job p:last-child{margin-bottom:0}
   .job p b{color:var(--ink);font-weight:600}
   .job-cash{background:var(--cream)}
+  .job .dv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto 0 0;padding-top:14px;border-top:1px solid var(--hair)}
+  .job .dv dt{font-size:13px;color:var(--ink2);line-height:1.35} .job .dv dd{margin:2px 0 0;font-family:var(--display);font-size:25px;line-height:1.2;color:var(--ink)}
+  .job .dv-s{font-size:14px;line-height:1.5;color:var(--ink2);margin:8px 0 0}
   @media (min-width:681px){ .job .each + p{min-height:3.16em} }
   .gr{min-height:168px;touch-action:pan-y} .gr svg{display:block;width:100%;height:auto}
   .job .gr-read{font-size:14px;line-height:1.5;min-height:3em;color:var(--ink);font-weight:600;margin:4px 0 14px}
@@ -663,6 +666,8 @@
         <p class="gr-read" id="gr-SSO-read">Reading its price history from Yahoo Finance.</p>
         <p><b>Why it works</b> In a good year it goes up about twice as much as the index.</p>
         <p><b>The cost</b> It falls about twice as far as well. In 2022 it fell 39.0%, and 47% from high to low.</p>
+        <dl class="dv"><div><dt>Dividend yield</dt><dd>1.0%</dd></div><div><dt>Per share in 2026</dt><dd>US$0.58</dd></div></dl>
+        <p class="dv-s">Paid every three months. On US$10,000 that was about US$95, before tax.</p>
       </div>
       <div class="job">
         <p class="k">Growth</p>
@@ -673,6 +678,8 @@
         <p class="gr-read" id="gr-QLD-read">Reading its price history from Yahoo Finance.</p>
         <p><b>Why it works</b> It's grown the most of the five. It made 117.7% in 2023.</p>
         <p><b>The cost</b> It falls hard too. In 2022 it fell 60.5%, and 64% from high to low.</p>
+        <dl class="dv"><div><dt>Dividend yield</dt><dd>0.3%</dd></div><div><dt>Per share in 2026</dt><dd>US$0.24</dd></div></dl>
+        <p class="dv-s">Paid every three months. On US$10,000 that was about US$33, before tax.</p>
       </div>
       <div class="job">
         <p class="k">Dividend shares</p>
@@ -683,6 +690,8 @@
         <p class="gr-read" id="gr-SCHD-read">Reading its price history from Yahoo Finance.</p>
         <p><b>Why it works</b> It holds up better when technology falls. In 2022 it fell 3.3%.</p>
         <p><b>The cost</b> It gets left behind when technology runs, and it's still shares. It fell a third in early 2020.</p>
+        <dl class="dv"><div><dt>Dividend yield</dt><dd>3.1%</dd></div><div><dt>Per share in 2026</dt><dd>US$1.06</dd></div></dl>
+        <p class="dv-s">Paid every three months. On US$10,000 that was about US$306, before tax. It's gone up every year since 2012.</p>
       </div>
       <div class="job">
         <p class="k">Gold</p>
@@ -703,6 +712,8 @@
         <p class="gr-read" id="gr-DBMF-read">Reading its price history from Yahoo Finance.</p>
         <p><b>Why it works</b> It was one of the few things that went up in 2022. It made 21.6%.</p>
         <p><b>The cost</b> It can fall when there's no clear trend. It was down 8.9% in 2023.</p>
+        <dl class="dv"><div><dt>Dividend yield</dt><dd>7.1%</dd></div><div><dt>Per share in 2026</dt><dd>US$2.18</dd></div></dl>
+        <p class="dv-s">Paid every three months, most of it in December. On US$10,000 that was about US$710, before tax. It changes a lot from year to year.</p>
       </div>
       <div class="job job-cash">
         <p class="k">Cash that's waiting</p>
@@ -713,9 +724,11 @@
         <p class="gr-read" id="gr-SGOV-read">Reading its price history from Yahoo Finance.</p>
         <p><b>Why it works</b> A share stays close to US$100 and pays interest every month. In 2022 it made 1.6%.</p>
         <p><b>The cost</b> When shares keep going up, it gets left behind.</p>
+        <dl class="dv"><div><dt>Dividend yield</dt><dd>3.7%</dd></div><div><dt>Per share in 2026</dt><dd>US$3.67</dd></div></dl>
+        <p class="dv-s">Paid every month. On US$10,000 that was about US$365, before tax.</p>
       </div>
     </div>
-    <p class="ix-key">Each graph is US$10,000 put in when the fund began, with the dividends put back in and before tax. They start in different years and on different scales, so the heights can't be compared. SSO's and QLD's go up ten times with each line. Move across one to read any month.</p>
+    <p class="ix-key">Each graph is US$10,000 put in when the fund began, with the dividends put back in and before tax. They start in different years and on different scales, so the heights can't be compared. SSO's and QLD's go up ten times with each line. Move across one to read any month. The yield is what a fund paid in 2026 over its price on 31 December, and each fund's dividends buy more of it.</p>
   </div>
 
   <div class="wrap narrow">
@@ -740,7 +753,7 @@
     <p>They overlap a lot: 86 companies are in both. But the S&amp;P 500 also has the banks and oil companies that the Nasdaq-100 leaves out. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit. Since 2009, QLD by itself would have made more.</p>
     <details class="how"><summary>Where these figures come from</summary>
       <p class="cmp-note">The S&amp;P 500 and the Nasdaq-100 are from the holdings of SPY and QQQ, the funds that track them, on 30 December 2026, as InsiderFinance lists them. Alphabet has two kinds of share in both, added together here. The overlap is Slickcharts', for the same two funds. The better year is the higher return of SPY and QQQ with dividends in. SCHD's companies are GNG Research's list for 26 December. DBMF's bets are from StockAnalysis for 23 December: each bet's size in dollars as a share of all of them, whether it's betting on a rise or a fall. A bet on two-year bonds moves a lot less than one the same size on shares.</p>
-      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GLDM's are its published ones, and its fall in 2026 is worked out from GLD, an older fund of the same gold. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. On 30 December 2026 iShares had 99.5% of it in Treasury bills and the rest in a cash fund. Each graph runs from the end of the fund's first month to the latest price on Yahoo Finance, month by month. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
+      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GLDM's are its published ones, and its fall in 2026 is worked out from GLD, an older fund of the same gold. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. Its dividends were US$0.27 a share in 2012, its first full year, adjusted for its share split in 2024. The dividends in 2026 came to US$0.5786 a share for SSO, US$0.2413 for QLD, US$1.0557 for SCHD, US$2.1830 for DBMF and US$3.6678 for SGOV, and the prices on 31 December were US$60.83, US$73.58, US$34.52, US$30.73 and US$100.40. About US$0.72 of DBMF's was profit on its trades, paid out at the end of December. SGOV is the iShares 0-3 Month Treasury Bond ETF. On 30 December 2026 iShares had 99.5% of it in Treasury bills and the rest in a cash fund. Each graph runs from the end of the fund's first month to the latest price on Yahoo Finance, month by month. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
     </details>
   </div>
 </section>
