@@ -398,6 +398,8 @@
   .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:var(--loss);margin-left:16px}
   .ix-key span{white-space:nowrap}
 
+  .why-h{margin:88px 0 34px}
+  @media (max-width:560px){ .why-h{margin:64px 0 26px} }
   /* what the five funds hold: the five pies (js/holdings.js) and the table under them */
   .in-chart{padding:26px 16px 24px}
   .in-chart:empty{padding:0;border:0;background:none;box-shadow:none}
@@ -635,7 +637,38 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">The five funds</p>
-    <h2>Why I buy each one.</h2>
+    <h2>What the five funds hold.</h2>
+    <p class="lede">SSO follows the S&amp;P 500, about 500 of the biggest companies in the US. QLD follows the Nasdaq-100, the 100 biggest on the Nasdaq that aren't banks or insurers. The other three are there because they hold different things.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="ix-grid in-grid">
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">SSO: the S&amp;P 500</span><span class="ix-read" id="in-spx-read">The seven biggest are 32.9% of it</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-spx"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">QLD: the Nasdaq-100</span><span class="ix-read" id="in-ndx-read">The same seven are 35.2% of it</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-ndx"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">SCHD: dividend shares</span><span class="ix-read" id="in-schd-read">It holds none of those seven</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-schd"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">GDE: shares and gold</span><span class="ix-read" id="in-gde-read">About US$90 of each for every US$100</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-gde"></div>
+      </figure>
+      <figure class="ix-fig">
+        <figcaption><span class="ix-name">DBMF: managed futures</span><span class="ix-read" id="in-dbmf-read">Its bets on 23 December 2026, by size</span></figcaption>
+        <div class="cmp-chart in-chart" id="in-dbmf"></div>
+      </figure>
+    </div>
+    <p class="ix-key">Touch a slice to read more. The companies are as they stood in late December 2026. DBMF can change its bets every week.</p>
+  </div>
+
+  <div class="wrap narrow center">
+    <h2 class="why-h">Why I buy each one.</h2>
   </div>
 
   <div class="wrap">
@@ -644,7 +677,7 @@
         <p class="k">Growth</p>
         <h3>SSO and QLD</h3>
         <p class="each">US$250 a month each. Fees 0.84% and 0.89% a year</p>
-        <p>SSO follows the S&amp;P 500 and QLD follows the Nasdaq-100. Each aims for twice its index's move every day.</p>
+        <p>Each aims for twice its index's move every day.</p>
         <h4>Why it works</h4>
         <ul>
           <li>In a good year they go up about twice as much as the index. QLD made 117.7% in 2023.</li>
@@ -714,7 +747,25 @@
 
   <div class="wrap narrow">
     <p style="margin-top:40px">The Strategy page has <a href="strategy/index.html#sgov">how the cash works</a>, and the research for and against <a href="strategy/index.html#dbmf">managed futures</a> and <a href="strategy/index.html#gold">gold</a>.</p>
-    <details class="how"><summary>How I worked this out</summary>
+
+    <h3 class="yr-h">How spread out they are.</h3>
+    <div class="table-scroll">
+      <table class="annual falls in-table in-five">
+        <thead><tr><th>Fund</th><th>What it holds</th><th>Where most of it is</th></tr></thead>
+        <tbody>
+          <tr><td>SSO</td><td>About 500 companies</td><td>Technology 35.0%, financials 12.3%, health care 10.3%</td></tr>
+          <tr><td>QLD</td><td>100 companies</td><td>Technology 55.7%, shops, cars and travel 11.6%, media 11.2%</td></tr>
+          <tr><td>SCHD</td><td>About 100 companies</td><td>Food and household goods 20.5%, health care 18.8%, energy 14.7%</td></tr>
+          <tr><td>GDE</td><td>500 companies and gold</td><td>Half and half. The companies are nearly the same ones as SSO's</td></tr>
+          <tr><td>DBMF</td><td>10 markets</td><td>US government bonds, currencies, shares, gold and oil</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="yr-h">Why hold both SSO and QLD?</h3>
+    <p>They overlap a lot: 86 companies are in both. But the S&amp;P 500 also has the banks and oil companies that the Nasdaq-100 leaves out. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit. Since 2009, QLD by itself would have made more.</p>
+    <details class="how"><summary>Where these figures come from</summary>
+      <p class="cmp-note">The S&amp;P 500 and the Nasdaq-100 are from the holdings of SPY and QQQ, the funds that track them, on 30 December 2026, as InsiderFinance lists them. Alphabet has two kinds of share in both, added together here. The overlap is Slickcharts', for the same two funds. The better year is the higher return of SPY and QQQ with dividends in. SCHD's companies are GNG Research's list for 26 December. GDE's split is the one WisdomTree, which runs it, aims for. DBMF's bets are from StockAnalysis for 23 December: each bet's size in dollars as a share of all of them, whether it's betting on a rise or a fall. A bet on two-year bonds moves a lot less than one the same size on shares.</p>
       <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GDE's are its published yearly returns, and its two falls are PortfoliosLab's. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. SGOV is the iShares 0-3 Month Treasury Bond ETF. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
     </details>
   </div>
@@ -734,60 +785,9 @@
 <section class="band" id="indexes">
   <div class="wrap narrow center">
     <span class="orn"></span>
-    <p class="eyebrow">What's inside</p>
-    <h2>What the five funds hold.</h2>
-    <p class="lede">SSO follows the S&amp;P 500, about 500 of the biggest companies in the US. QLD follows the Nasdaq-100, the 100 biggest on the Nasdaq that aren't banks or insurers. The other three are there because they hold different things.</p>
-  </div>
-
-  <div class="wrap">
-    <div class="ix-grid in-grid">
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">SSO: the S&amp;P 500</span><span class="ix-read" id="in-spx-read">The seven biggest are 32.9% of it</span></figcaption>
-        <div class="cmp-chart in-chart" id="in-spx"></div>
-      </figure>
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">QLD: the Nasdaq-100</span><span class="ix-read" id="in-ndx-read">The same seven are 35.2% of it</span></figcaption>
-        <div class="cmp-chart in-chart" id="in-ndx"></div>
-      </figure>
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">SCHD: dividend shares</span><span class="ix-read" id="in-schd-read">It holds none of those seven</span></figcaption>
-        <div class="cmp-chart in-chart" id="in-schd"></div>
-      </figure>
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">GDE: shares and gold</span><span class="ix-read" id="in-gde-read">About US$90 of each for every US$100</span></figcaption>
-        <div class="cmp-chart in-chart" id="in-gde"></div>
-      </figure>
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">DBMF: managed futures</span><span class="ix-read" id="in-dbmf-read">Its bets on 23 December 2026, by size</span></figcaption>
-        <div class="cmp-chart in-chart" id="in-dbmf"></div>
-      </figure>
-    </div>
-    <p class="ix-key">Touch a slice to read more. The companies are as they stood in late December 2026. DBMF can change its bets every week.</p>
-  </div>
-
-  <div class="wrap narrow">
-    <h3 class="yr-h">How spread out they are.</h3>
-    <div class="table-scroll">
-      <table class="annual falls in-table in-five">
-        <thead><tr><th>Fund</th><th>What it holds</th><th>Where most of it is</th></tr></thead>
-        <tbody>
-          <tr><td>SSO</td><td>About 500 companies</td><td>Technology 35.0%, financials 12.3%, health care 10.3%</td></tr>
-          <tr><td>QLD</td><td>100 companies</td><td>Technology 55.7%, shops, cars and travel 11.6%, media 11.2%</td></tr>
-          <tr><td>SCHD</td><td>About 100 companies</td><td>Food and household goods 20.5%, health care 18.8%, energy 14.7%</td></tr>
-          <tr><td>GDE</td><td>500 companies and gold</td><td>Half and half. The companies are nearly the same ones as SSO's</td></tr>
-          <tr><td>DBMF</td><td>10 markets</td><td>US government bonds, currencies, shares, gold and oil</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="yr-h">Why hold both SSO and QLD?</h3>
-    <p>They overlap a lot: 86 companies are in both. But the S&amp;P 500 also has the banks and oil companies that the Nasdaq-100 leaves out. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit. Since 2009, QLD by itself would have made more.</p>
-    <details class="how"><summary>Where these figures come from</summary>
-      <p class="cmp-note">The S&amp;P 500 and the Nasdaq-100 are from the holdings of SPY and QQQ, the funds that track them, on 30 December 2026, as InsiderFinance lists them. Alphabet has two kinds of share in both, added together here. The overlap is Slickcharts', for the same two funds. The better year is the higher return of SPY and QQQ with dividends in. SCHD's companies are GNG Research's list for 26 December. GDE's split is the one WisdomTree, which runs it, aims for. DBMF's bets are from StockAnalysis for 23 December: each bet's size in dollars as a share of all of them, whether it's betting on a rise or a fall. A bet on two-year bonds moves a lot less than one the same size on shares.</p>
-    </details>
-
-    <h3 class="yr-h">Twenty-six years of the S&amp;P 500 and the Nasdaq-100.</h3>
-    <p>These two charts show each index by itself, before any doubling: $10,000 put in at the end of 1999 and left until the end of 2025. The shaded parts are the four big falls.</p>
+    <p class="eyebrow">The two indexes</p>
+    <h2>Twenty-six years of the <span style="white-space:nowrap">S&amp;P 500</span> and the <span style="white-space:nowrap">Nasdaq-100.</span></h2>
+    <p class="lede">These two charts show each index by itself, before any doubling: $10,000 put in at the end of 1999 and left until the end of 2025. The shaded parts are the four big falls.</p>
   </div>
 
   <div class="wrap">

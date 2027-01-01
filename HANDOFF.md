@@ -70,7 +70,8 @@ DBMF 100 no rebalance") there are five funds and US$800 a month. Until December
 - Home's first section after the opening, `#funds`, is the pie. The cards that
   group the funds by job, with "Why it works" and "The cost" under each, are in
   `#fund-why`, after the signal and the overview (moved there 1 Jan 2027, the
-  owner). The owner asked for that split and those
+  owner), under the five pies since later that day ("incorporate these below the
+  pies. Move the pies up"). The owner asked for that split and those
   two headings. GDE is never called a hedge or protection: it is 90% in shares
 - See "The five together" below for the test, its figures and its method
 
@@ -569,14 +570,15 @@ paragraphs that end on what SSO and QLD did in the same falls.
 
 ## What the five funds hold
 
-Home, `#indexes`, above the charts of the two indexes. Built 31 Dec 2026 for the
+Home, `#fund-why`, after the signal and the overview. Built 31 Dec 2026 for the
 two indexes and cut down on 1 Jan 2027 (the owner: "a pie chart for the other
 funds", "cut the description of the two indexes shorter but able to show how
 diversified they are by the companies under them but in a more concise way").
 
-- **It runs:** five pies, one table with a row a fund, one paragraph on why hold
-  both SSO and QLD, then the performance: the two charts ("Twenty-six years of
-  the S&P 500 and the Nasdaq-100"), the four falls and Year by year. The eleven
+- **It runs:** five pies, "Why I buy each one" (the cards), one table with a row
+  a fund, one paragraph on why hold both SSO and QLD. The performance is its own
+  section after the strip, `#indexes`: the two charts ("Twenty-six years of the
+  S&P 500 and the Nasdaq-100"), the four falls and Year by year. The eleven
   sectors, the overlap table and the twelve biggest companies in the world went
   on that day. Don't put them back
 - **The pies are in `js/holdings.js`**, the table and the days in `index.html`.
