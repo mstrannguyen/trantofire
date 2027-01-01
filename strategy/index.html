@@ -200,7 +200,8 @@
   .risk .eyebrow{color:var(--glint)}
   .risk .lede{color:#CFCAC2}
   .risk .orn{display:block;margin:0 auto 24px;width:56px;height:4px;border-radius:2px;background:var(--line)}
-  .risk-list{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px}
+  .risk .lede{text-align:center}
+  .risk-list{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
   .risk-list li{padding:30px 0;border-top:1px solid rgba(255,255,255,.16)}
   .risk-list h3{color:#fff;font-size:23px;margin-bottom:8px}
   .risk-list p{margin:0;font-size:16px;line-height:1.7;color:#BDB7AE}
@@ -1000,16 +1001,13 @@
     <span class="orn"></span>
     <p class="eyebrow">The risks</p>
     <h2>How this could go wrong.</h2>
-    <p class="lede">This is a leveraged strategy and it can fail. These are the ways I know of.</p>
+    <p class="lede">This is a leveraged strategy and it can fail. These are the main risks.</p>
   </div>
   <div class="wrap">
     <ul class="risk-list">
       <li><h3>The bottom tier is the last one</h3><p>At −60% I spend all the cash. If the fall keeps going to −70% or −80%, all I have left is the next US$250 a month. It has happened before: QLD fell 64% from its 2021 high to its 2022 low.</p></li>
       <li><h3>Daily reset, not 2× the period</h3><p>QLD and SSO aim for twice their index's <em>daily</em> move. Over months and years in a choppy market you can end up well below twice the index's return, and you can lose money while the index is flat.</p></li>
-      <li><h3>The other three can fall as well</h3><p>SCHD holds shares, so in a crash it goes down with SSO and QLD. GLDM and DBMF don't need shares to go up, but they have their own bad years, and both fell with shares in late 2026.</p></li>
-      <li><h3>The mix drifts</h3><p>I don't rebalance, so SSO and QLD can grow into most of the money. If a big fall comes late in the twenty years, the other three may be too small to help much.</p></li>
       <li><h3>Currency and concentration</h3><p>I'm in Australia buying US funds, so I'm also exposed to the Australian dollar against the US dollar, with no hedge. And a handful of companies make up a lot of both indexes.</p></li>
-      <li><h3>The rules have not met a crash yet</h3><p>The rules are easy to follow on a spreadsheet. Spending all my cash in a market that has more than halved will be harder, and I haven't had to do it yet.</p></li>
     </ul>
   </div>
 </section>
@@ -1041,7 +1039,7 @@
 <script src="../js/chartkit.js?v=9" defer></script>
 <script src="../js/config.js?v=26" defer></script>
 <script src="../js/live.js?v=26" defer></script>
-<script src="../js/mix.js?v=6" defer></script>
+<script src="../js/mix.js?v=7" defer></script>
 <script src="../js/marks.js?v=5" defer></script>
 <script src="../js/comments.js?v=6" defer></script>
 </body>

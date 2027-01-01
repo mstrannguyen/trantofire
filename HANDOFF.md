@@ -420,7 +420,8 @@ Strategy runs, in the owner's order (1 Jan 2027): What I buy each month, The fiv
 together (kept short: the chart, a table, a paragraph and why she doesn't
 rebalance), then everything on SSO and QLD (The intention, Why 2× with Cooper
 and Lifecycle investing in folds, The tiers, Worked example with SGOV), then How the other three diversify the portfolio
-(`#others`), What I leave out, How this could go wrong, Comments.
+(`#others`), What I leave out, How this could go wrong (three main risks; the owner took
+three others off on 2 Jan 2027), Comments.
 The page's colour and cream alternate from the tiers down.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
@@ -627,7 +628,8 @@ diversified they are by the companies under them but in a more concise way").
   go on with teal `#138D90`, brick `#C9502F`, green `#7DB43C` and brown `#6B4423`, so
   no two in a pie are the same ("add other colour so they all have different one but
   keep the structure of the yellow, dark blue, sky blue"). Every slice has a line to
-  its name. The US$800 pie has SSO dark blue, QLD yellow (it ties with SSO for the
+  its name. The US$800 pie has each fund's dollars
+  with its share beside them (31.25% and 12.5%, so they add to 100). It has SSO dark blue, QLD yellow (it ties with SSO for the
   biggest), SCHD a deeper coral `#D9573F`, GLDM coral and DBMF sky blue.
   Performance's pie has the same, and if another slice gets bigger than QLD's it
   swaps colours with QLD (`colours()` in performance.js). A fund's waiting cash is

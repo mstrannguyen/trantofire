@@ -55,7 +55,7 @@
     if (!host) return;
     function calm() { if (read) read.textContent = rest; }
     CK.fit(host, 560, function (W) {
-      var small = W < 400, R = small ? Math.min(78, Math.round(W * 0.25)) : 118, H = 2 * R + (small ? 74 : 86);
+      var small = W < 400, R = small ? Math.min(72, Math.round(W * 0.2)) : 118, H = 2 * R + (small ? 74 : 86);
       var cx = W / 2, cy = H / 2, a0 = 0, groups = [];
       var s = CK.svg(host, W, H, label + ": " + X.parts.map(function (p) { return p[0] + " " + say(p[1]); }).join(", ") + ".");
       function at(a, r) { return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
@@ -72,7 +72,7 @@
         var anchor = foot || crown ? "middle" : side > 0 ? "start" : "end";
         var y = foot ? L[1] + 13 : crown ? L[1] - 17 : L[1] - 1 - 14 * Math.max(0, Math.cos(mid) - 0.3);
         var t1 = CK.text(s, L[0], y, p[0], { "text-anchor": anchor, "font-size": small ? "13.5" : "15.5", "font-weight": "600", fill: K.ink });
-        var t2 = CK.text(s, L[0], y + (small ? 15 : 17), say(p[1]), { "text-anchor": anchor, "font-size": small ? "12.5" : "14", fill: K.greyText });
+        var t2 = CK.text(s, L[0], y + (small ? 15 : 17), say(p[1]), { "text-anchor": anchor, "font-size": W < 340 ? "11.5" : small ? "12.5" : "14", fill: K.greyText });
         g.appendChild(t1); g.appendChild(t2);
         groups.push(g);
         a0 = a1;
@@ -165,7 +165,7 @@
 
   function start() {
     var $ = function (id) { return document.getElementById(id); };
-    pie($("mx-pie"), $("mx-pie-read"), MONTHLY, "US$800 a month, split five ways", money,
+    pie($("mx-pie"), $("mx-pie-read"), MONTHLY, "US$800 a month, split five ways", function (v) { return money(v) + " (" + v / MONTHLY.all * 100 + "%)"; },
       function (p) { return p[0] + ": " + money(p[1]) + " of every US$800"; }, "US$800 a month");
     chart($("mx-chart"), $("mx-chart-read"));
     years();
