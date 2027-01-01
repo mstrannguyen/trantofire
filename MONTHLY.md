@@ -1,6 +1,6 @@
 # The monthly update
 
-Ten minutes, once a month. Five buys: QLD, SSO, SCHD, GDE and DBMF. Only two files ever change:
+Ten minutes, once a month. Five buys: QLD, SSO, SCHD, GLDM and DBMF. Only two files ever change:
 `js/data.js` and `js/journal.js`. Everything else on the site is calculated from them.
 
 ---
@@ -33,8 +33,8 @@ Say what it is:
 **3. Send the buy details, for all five funds**
 
 There are five buys a month: US$250 each in QLD and SSO by the tiers, and
-US$100 each in SCHD, GDE and DBMF, all of it. They go in five arrays in the
-same file: `TTF_DATA` (QLD), `TTF_DATA_SSO`, `TTF_DATA_SCHD`, `TTF_DATA_GDE`
+US$100 each in SCHD, GLDM and DBMF, all of it. They go in five arrays in the
+same file: `TTF_DATA` (QLD), `TTF_DATA_SSO`, `TTF_DATA_SCHD`, `TTF_DATA_GLDM`
 and `TTF_DATA_DBMF`. For each one:
 
 - the month
@@ -54,8 +54,8 @@ independent and none waits for another.
 **In January, April, July and October: the dividends too**
 
 QLD and SSO pay late in March, June, September and December, and share a line.
-SCHD and DBMF pay four times a year on their own days, and GDE pays in October
-and December, so each of those gets a line of its own. The line goes in
+SCHD and DBMF pay four times a year on their own days, so each of those gets a
+line of its own. GLDM is gold and pays nothing. The line goes in
 `TTF_DIVIDENDS`, at the very bottom of `js/data.js`: the ex-dividend date, the
 day it was paid, and the dollars a share for each fund with all their
 decimals. The broker's app has them, and so does each fund's page on

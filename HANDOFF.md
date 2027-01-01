@@ -50,21 +50,20 @@ one. Anything else you read in an old file or an old chat is superseded.
 
 ### The five funds on the monthly schedule
 
-From January 2027 (1 Jan 2027, the owner: "SSO 250, qld 250, SCHD 100, GDE 100,
-DBMF 100 no rebalance") there are five funds and US$800 a month. Until December
-2026 there were two, QLD and SSO.
+From January 2027 there are five funds and US$800 a month, never rebalanced (the
+owner, 1 Jan 2027). Until December 2026 there were two, QLD and SSO.
 
 | Fund | Its job on the site | A month | How it's bought |
 |---|---|---|---|
 | SSO | Growth, 2× S&P 500 | US$250 | By the tiers |
 | QLD | Growth, 2× Nasdaq-100 | US$250 | By the tiers |
 | SCHD | Dividend shares | US$100 | All of its cash, every month |
-| GDE | Gold + shares | US$100 | All of its cash, every month |
+| GLDM | Gold | US$100 | All of its cash, every month |
 | DBMF | Managed futures | US$100 | All of its cash, every month |
 
 - **None of the five is ever rebalanced and none is sold.** Strategy says what
   that cost in the test, and why. Keep both halves
-- SCHD, GDE and DBMF have no tiers, no reserve in SGOV and no record high on the
+- SCHD, GLDM and DBMF have no tiers, no reserve in SGOV and no record high on the
   page. `EVERY: true` in `js/config.js` marks them. The engine spends all the
   cash the fund has on whole shares and leaves room for the $3
 - Home's first section after the opening, `#funds`, is the pie. The cards that
@@ -72,7 +71,7 @@ DBMF 100 no rebalance") there are five funds and US$800 a month. Until December
   `#fund-why`, after the signal and the overview (moved there 1 Jan 2027, the
   owner), under the five pies since later that day ("incorporate these below the
   pies. Move the pies up"). The owner asked for that split and those
-  two headings. GDE is never called a hedge or protection: it is 90% in shares
+  two headings
 - See "The five together" below for the test, its figures and its method
 
 What follows is about QLD and SSO.
@@ -123,32 +122,27 @@ What follows is about QLD and SSO.
   then it's plain cash. SGOV's figures there: a deepest fall of
   0.03% from May 2020 to 30 Dec 2026, and 1.6%, 5.1% and 3.7% in 2022, 2023 and
   2026, from its adjusted closes; fee 0.09%
-- **Managed futures and gold** (Strategy, 1 Jan 2027, the owner: "Add some
-  literature or information on managed futures DBMF and why it is a good hedge",
-  then "adding the section on the managed futures and gold stuff"). `#others`
-  has a table of SPY's falls and the live year-by-year table. `#dbmf` and
-  `#gold` each say what the fund does and a short paragraph on the research, with
-  the research for and against it, and the papers, in a closed fold under that
-  (1 Jan 2027). Keep both sides in both, in the paragraph as well as the fold. GDE is never called a hedge by itself
-- **Why GDE and not plain gold** (`#why-gde` on Strategy, 1 Jan 2027, the owner:
-  "Add some more reasonings to why i pick GDE"). US$100 on the first trading day
-  of each month from July 2006 to 30 December 2026, US$24,600 in: GDE US$179,972,
-  SPY US$111,728, GLD US$61,011. After tax at 39%, US$3 a buy and whole shares:
-  US$124,452, US$84,734 and US$51,789. Falls 53.2%, 55.2% and 45.6%. Waits 1.7,
-  4.9 and 8.9 years (gold 22 Aug 2011 to 29 Jul 2020, when SPY made 246%). Both
-  fell in 17 of 235 twelve-month stretches: GDE -20.1%, SPY -16.0%, GLD -4.3%.
-  The run where gold won, September 2000 to August 2011, stays beside it, and so
-  does the line that GDE's years before March 2022 are worked out. WisdomTree and
-  Return Stacked sell these funds, and the page says so. GDE is never "gold with
-  dividends": what it pays out is mostly gold's gains
+- **The other three** (Strategy `#others`, 1 Jan 2027, the owner: "combine managed
+  futures and gold and schd into one section and talk about how it helps
+  diversify the port"). One section in place of three: what each one adds
+  (`#schd`, `#gold`, `#dbmf` are its items), SPY's falls, the live year-by-year
+  table and a short part on the research, both sides of it. The research for and
+  against, with the papers, stays in two closed folds. Don't split it again, and
+  don't write about funds that mix gold with shares (the owner, the same night).
+  US$100 on the first trading day of each month from July 2006 to 30 December
+  2026, US$24,600 in: SPY US$111,728, GLD US$61,011. After tax at 39%, US$3 a buy
+  and whole shares: US$84,734 and US$51,789. Gold's wait: 22 Aug 2011 to 29 Jul
+  2020. Keep what gold cost next to what it adds
 - **The table of SPY's falls** is typed: every fall of more than 10% from a
   record high since GLD began in November 2004, high to low on SPY's adjusted
-  closes to 30 Dec 2026, eight of them. Gold is GLD. Add a row when SPY next
+  closes to 30 Dec 2026, eight of them. Gold is GLD. SPY's own fall is under each date, not in a column, so
+  the table fits a phone. Add a row when SPY next
   falls 10% and has made a new high, and check the 2026 row if SPY goes below its
   15 Dec 2026 low first. The monthly counts are month-end to month-end: DBMF, SPY
-  down in 33 of 91 months from June 2019, DBMF up in 16 of them; gold, SPY down
-  in 90 of 265 from December 2004, gold up in 42 of them. No GDE column: its
-  daily prices here are worked out, only its months are published
+  down in 33 of 91 months from June 2019, DBMF up in 16 of them, gold in 11 and
+  SCHD in 5, at least one of the three in 23, all five funds down in 6; gold, SPY
+  down in 90 of 265 from December 2004, gold up in 42 of them. SCHD's column
+  starts with the 2015 fall, as it began in October 2011
 - **Dividends** (from 30 Dec 2026): each payment, after the 15% the US holds
   back (`DIV_TAX`), joins that fund's own reserve on the day it is paid and the
   next buy counts it. A return, not money in, as interest is. The payments are
@@ -280,16 +274,16 @@ happened and what it did to the position, not just a column of prices.
 
 ### Architecture
 
-- `js/config.js` — `SLEEVES` (QLD, SSO, SCHD, GDE, DBMF), shared CASH_RATE 0.04 to CASH_RATE_TO, BROKERAGE 3
+- `js/config.js` — `SLEEVES` (QLD, SSO, SCHD, GLDM, DBMF), shared CASH_RATE 0.04 to CASH_RATE_TO, BROKERAGE 3
 - `js/engine.js` — the strategy as code. `run(rows, cfg)`, ticker-agnostic
 - `js/data.js` — `TTF_DATA` (QLD), `TTF_DATA_SSO`, `TTF_DATA_SCHD`,
-  `TTF_DATA_GDE` and `TTF_DATA_DBMF`. The only regular edit
+  `TTF_DATA_GLDM` and `TTF_DATA_DBMF`. The only regular edit
 - `js/live.js` — Yahoo via the proxy. `get()`, `quoteFor(sym)`, `series(sym)`,
   `daily(sym)`, `asOfLabel()`
 - `js/marks.js` — fills record highs printed in page text (`data-hwm="QLD|SSO"`)
 - `js/signal.js` — home page cards, one per fund plus combined totals
 - `js/progress.js` — Progress page: a tab for each fund and All, charts, log
-  table. SCHD, GDE and DBMF show no tier, no fall from the high and no price
+  table. SCHD, GLDM and DBMF show no tier, no fall from the high and no price
   chart. Their tabs say when the first buy is until one is logged
 - `js/performance.js` — Performance page. See "The Performance page" below
 - `js/benchmark.js` — per-fund comparison. QLD against QQQ and TQQQ, SSO
@@ -351,8 +345,8 @@ happened and what it did to the position, not just a column of prices.
 - `js/funds.js` — fills the return columns in the home page fund table
 - `js/comments.js` — FastComments loader. Tenant ID lives here
 - `_redirects` — the `/api/*` PROXY rules. Twenty of them: monthly for
-  TQQQ, QQQ, QLD, UPRO, SSO, VOO, SPY, SCHD, GDE, DBMF; daily for TQQQ, QQQ,
-  QLD, SSO, VOO, UPRO, SCHD, GDE, DBMF, and for the Australian dollar (AUDUSD=X, from 25 July 2026). SPY's is
+  TQQQ, QQQ, QLD, UPRO, SSO, VOO, SPY, SCHD, GLDM, DBMF; daily for TQQQ, QQQ,
+  QLD, SSO, VOO, UPRO, SCHD, GLDM, DBMF, and for the Australian dollar (AUDUSD=X, from 25 July 2026). SPY's is
   for Home alone
 - `_headers` — CSP `script-src 'self'`, so NO inline scripts. HSTS commented out
 
@@ -425,8 +419,8 @@ the classes after it (`band` or `band band-cream`) need to flip to keep that.
 Strategy runs, in the owner's order (1 Jan 2027): What I buy each month, The five
 together (kept short: the chart, a table, a paragraph and why she doesn't
 rebalance), then everything on SSO and QLD (The intention, Why 2× with Cooper
-and Lifecycle investing in folds, The tiers, Worked example with SGOV), then Managed futures and gold (`#others`), DBMF
-(`#dbmf`), Gold (`#gold`), What I leave out, How this could go wrong, Comments.
+and Lifecycle investing in folds, The tiers, Worked example with SGOV), then How the other three diversify the portfolio
+(`#others`), What I leave out, How this could go wrong, Comments.
 The page's colour and cream alternate from the tiers down.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
@@ -532,36 +526,35 @@ Every page was read against its sources and against the other pages.
 
 - **One finished sum on past prices**, 3 June 2019 to 30 December 2026: US$800 on
   the first trading day of every month, US$72,800 in all. The five funds
-  US$157,650 and a worst fall of 39.7%; SSO and QLD alone at US$400 each
+  US$151,696 and a worst fall of 38.2%; SSO and QLD alone at US$400 each
   US$174,519 and 53.1%; QQQ US$144,206 and 35.1%; SPY US$128,163 and 33.5%.
-  Evened up every January the five make US$167,772 and fall 34.7%. The worst fall
+  Evened up every January the five make US$162,035 and fall 32.0%. The worst fall
   leaves the new money out. The series are in `js/mix.js`
 - **It starts in June 2019** because DBMF began in May 2019. The site doesn't
   rebuild the five together for 2008, and says it can't show that fall. Only
-  GDE by itself goes back further, in `#why-gde`
+  gold by itself goes back further, in `#others`
 - **The method** is in the note under it. SSO and QLD by the tiers with their
   cash at the Treasury bill rate, the other three all in every month, fractions
   allowed, dividends back into the fund that paid them, no brokerage, currency
-  or tax. GDE before April 2022 is rebuilt from SPY and GLD, and its months since
-  are set to its published returns
+  or tax. GLDM's prices are GLD's with the difference in fees put back (GLD 0.40% a
+  year, GLDM 0.18% to January 2022 and 0.10% since). They land within about 0.1 of a
+  point of GLDM's published return in every year from 2019 to 2025
 - **Say what it cost.** The five finished behind SSO and QLD alone. That stays
   beside the smaller fall, and so does the line that evening them up would have
   done better in this test. Beside it is the longer run (1 Jan 2027): from
-  2 January 2009, US$172,800 in, US$1,762,966 evened up each January and
-  US$2,109,384 left alone, worst falls 44.0% and 53.4%, the same sum with a
-  trend-following index less costs for DBMF before May 2019 and US sector funds
-  for SCHD before October 2011
+  2 January 2009, US$172,800 in, US$1,572,201 evened up each January and
+  US$2,029,145 left alone, worst falls 40.5% and 53.6%, the same sum with a
+  trend-following index less costs for DBMF before May 2019, US sector funds for
+  SCHD before October 2011 and GLD for GLDM before June 2018
 - **Kept short** (1 Jan 2027, the owner). The 2022 column, the paragraphs on
   2020 and 2022 and the pie of what the five had grown into came off. The
   year-by-year table moved to `#others`. Don't put the rest back
 - **The year-by-year table is live** from Yahoo, as Home's is. A new year needs
   nothing
-- **Fees**: SCHD 0.06%, GDE 0.20%, DBMF 0.85%, as the funds listed them in
+- **Fees**: SCHD 0.06%, GLDM 0.10%, DBMF 0.85%, as the funds listed them in
   December 2026. They are on Home (the cards and the footer) and in
   `js/config.js`
-- **Things people say about these funds that the prices don't show.** GDE doesn't
-  move against the Nasdaq-100: month by month since April 2022 it has gone the
-  same way (0.65 with QLD, 0.72 with SSO). Gold was about level over 2022 (GLD
+- **Gold inside each year.** Gold was about level over 2022 (GLD
   -0.8%), and up over 2008 (+4.9%), with a fall inside each year
 
 ## The two indexes (Home, added 22 Nov 2026)
@@ -608,10 +601,9 @@ funds", "cut the description of the two indexes shorter but able to show how
 diversified they are by the companies under them but in a more concise way").
 
 - The main words in a pie's heading have capitals (the owner, 1 Jan 2027):
-  "SCHD: 100 Quality Dividend Shares", "GDE: Top 500 US Shares and Gold",
+  "SCHD: 100 Quality Dividend Shares", "GLDM: Gold",
   "DBMF: Managed Futures". SCHD's index ranks dividend payers on four measures
-  and keeps the best 100, so no "top", which reads as the biggest dividends. GDE
-  holds the 500 biggest US companies itself and isn't an S&P 500 fund.
+  and keeps the best 100, so no "top", which reads as the biggest dividends
 - **It runs:** five pies, "Why I buy each one" (the cards), one table with a row
   a fund, one paragraph on why hold both SSO and QLD. The performance is its own
   section after that, `#indexes`: the two charts ("Twenty-six years of the
@@ -624,7 +616,7 @@ diversified they are by the companies under them but in a more concise way").
   /nasdaq-100-companies for SPY and QQQ, 30 December 2026. SCHD:
   gngresearch.com/stock/SCHD/holdings, 26 December, after its December
   rebalance, checked against a second list; none of the seven giants is in it.
-  GDE: WisdomTree's own split. DBMF: stockanalysis.com/etf/dbmf/holdings, 23
+  GLDM: gold bars and nothing else, so its pie is one yellow circle. DBMF: stockanalysis.com/etf/dbmf/holdings, 23
   December: euro -71%, two-year notes -57%, ten-year -41%, long bond -2%, yen
   +24%, developed markets outside the US -10%, gold -7%, emerging markets +5%,
   oil +3%, S&P 500 under 1%. The pie is each one's size over the total of 220,
@@ -636,7 +628,7 @@ diversified they are by the companies under them but in a more concise way").
   no two in a pie are the same ("add other colour so they all have different one but
   keep the structure of the yellow, dark blue, sky blue"). Every slice has a line to
   its name. The US$800 pie has SSO dark blue, QLD yellow (it ties with SSO for the
-  biggest), SCHD a deeper coral `#D9573F`, GDE coral and DBMF sky blue.
+  biggest), SCHD a deeper coral `#D9573F`, GLDM coral and DBMF sky blue.
   Performance's pie has the same, and if another slice gets bigger than QLD's it
   swaps colours with QLD (`colours()` in performance.js). A fund's waiting cash is
   its colour lighter, never striped (the owner's choice too). Checked side by side for

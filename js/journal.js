@@ -111,7 +111,7 @@ window.TTF_JOURNAL = [
       body: [
         "From August to December I put US$800 a month into each fund, so US$1,600 a month in all. That bought 25 QLD and 26 SSO, including 12 QLD on 1 December, after the fall.",
         "In late December I scaled this down to make room for other strategies that I don't cover on this blog. I didn't sell any shares. I took out some of the cash that was waiting, US$1,263 from QLD and US$1,475 from SSO. That left US$673 for QLD and US$776 for SSO.",
-        "From January it's US$800 a month for all five funds: US$250 each for SSO and QLD, with the same rules, and US$100 each for three new ones, SCHD, GDE and DBMF.",
+        "From January it's US$800 a month for all five funds: US$250 each for SSO and QLD, with the same rules, and US$100 each for three new ones, SCHD, GLDM and DBMF.",
         "For the last two weeks of December this site counted a smaller amount, so it showed fewer shares than I own. It now shows every share I've bought and the cash I took out."
       ]
     },

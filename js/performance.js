@@ -41,7 +41,7 @@
     { sym: "SSO",  job: "Growth, 2\u00d7 S&P 500",     colour: "#2B3975" },
     { sym: "QLD",  job: "Growth, 2\u00d7 Nasdaq-100",  colour: "#FFCC00" },
     { sym: "SCHD", job: "Dividend shares",             colour: "#D9573F" },
-    { sym: "GDE",  job: "Gold + shares",               colour: "#EC9880" },
+    { sym: "GLDM", job: "Gold",                        colour: "#EC9880" },
     { sym: "DBMF", job: "Managed futures",             colour: "#54C1E8" }
   ];
   var CASH = "#EC9880", SUN = "#FFCC00", LINE = "#A99E92";

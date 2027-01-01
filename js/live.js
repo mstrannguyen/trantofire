@@ -163,7 +163,7 @@
   var ROUTES = { TQQQ: PROXY, QQQ: "/api/price-qqq", QLD: "/api/price-qld",
                  UPRO: "/api/price-upro", SSO: "/api/price-sso",
                  VOO: "/api/price-voo", SPY: "/api/price-spy",
-                 SCHD: "/api/price-schd", GDE: "/api/price-gde", DBMF: "/api/price-dbmf" };
+                 SCHD: "/api/price-schd", GLDM: "/api/price-gldm", DBMF: "/api/price-dbmf" };
   var seriesCache = {};
 
   function monthKey(unixSeconds) {
@@ -290,7 +290,7 @@
 
   var DAILY = { TQQQ: "/api/daily-tqqq", QQQ: "/api/daily-qqq", QLD: "/api/daily-qld",
                 SSO: "/api/daily-sso", VOO: "/api/daily-voo", UPRO: "/api/daily-upro",
-                SCHD: "/api/daily-schd", GDE: "/api/daily-gde", DBMF: "/api/daily-dbmf" };
+                SCHD: "/api/daily-schd", GLDM: "/api/daily-gldm", DBMF: "/api/daily-dbmf" };
   var dailyCache = {};
 
   function dayKey(unixSeconds) {

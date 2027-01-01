@@ -8,7 +8,7 @@
  * the first day the site is up, long before the first buy.
  *
  * One card per fund up top. QLD's and SSO's are shaded by their own tier and
- * say how much of the cash to spend. SCHD, GDE and DBMF have no tiers, so
+ * say how much of the cash to spend. SCHD, GLDM and DBMF have no tiers, so
  * theirs say the monthly amount. The portfolio row underneath is every fund
  * added together, with the split in the small print.
  */

@@ -29,10 +29,10 @@
 
 /api/price-spy  https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1mo&range=max  200
 
-# SCHD, GDE and DBMF, bought every month from January 2027.
+# SCHD, GLDM and DBMF, bought every month from January 2027.
 
 /api/price-schd https://query1.finance.yahoo.com/v8/finance/chart/SCHD?interval=1mo&range=max 200
-/api/price-gde  https://query1.finance.yahoo.com/v8/finance/chart/GDE?interval=1mo&range=max  200
+/api/price-gldm https://query1.finance.yahoo.com/v8/finance/chart/GLDM?interval=1mo&range=max 200
 /api/price-dbmf https://query1.finance.yahoo.com/v8/finance/chart/DBMF?interval=1mo&range=max 200
 
 # Daily closes for the three funds the benchmark compares. Monthly bars only
@@ -48,7 +48,7 @@
 /api/daily-voo  https://query1.finance.yahoo.com/v8/finance/chart/VOO?interval=1d&range=5y  200
 /api/daily-upro https://query1.finance.yahoo.com/v8/finance/chart/UPRO?interval=1d&range=5y 200
 /api/daily-schd https://query1.finance.yahoo.com/v8/finance/chart/SCHD?interval=1d&range=5y 200
-/api/daily-gde  https://query1.finance.yahoo.com/v8/finance/chart/GDE?interval=1d&range=5y  200
+/api/daily-gldm https://query1.finance.yahoo.com/v8/finance/chart/GLDM?interval=1d&range=5y 200
 /api/daily-dbmf https://query1.finance.yahoo.com/v8/finance/chart/DBMF?interval=1d&range=5y 200
 
 # The Australian dollar in US dollars, every day from the week before the

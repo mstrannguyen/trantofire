@@ -657,7 +657,7 @@ window.TTF_DATA_SSO = [
 
 
 /* ---------------------------------------------------------------------------
-   SCHD, GDE AND DBMF, from January 2027.
+   SCHD, GLDM AND DBMF, from January 2027.
 
    US$100 a month each, with no tiers: all of the fund's cash goes in every
    month. The lines work the same way as the two funds above. Type the last
@@ -944,7 +944,7 @@ window.TTF_DATA_SCHD = [
 ];
 
 
-window.TTF_DATA_GDE = [
+window.TTF_DATA_GLDM = [
 
   // ───────── 2027 ─────────
   // { month: "2027-01", price: 0.00 },
@@ -1509,14 +1509,14 @@ window.TTF_DATA_DBMF = [
 
    One line for each day a fund pays. QLD and SSO pay on the same day, late in
    March, June, September and December, so they share a line. SCHD and DBMF pay
-   four times a year too, on days of their own. GDE pays in October and
-   December.
+   four times a year too, on days of their own. GLDM is
+   gold and pays nothing.
 
        ex:    the ex-dividend date. The dividend goes to whoever held the
               shares the day before it
        paid:  the day it was paid
        QLD:   dollars a share, before tax, all the decimals
-       SSO:   the same for SSO, and SCHD:, GDE: and DBMF: for theirs. A line
+       SSO:   the same for SSO, and SCHD: and DBMF: for theirs. A line
               only needs the funds that paid that day
 
    That is all. The site works out how many shares were held, what they were
@@ -1532,6 +1532,5 @@ window.TTF_DIVIDENDS = [
   // { ex: "2027-03-00", paid: "2027-03-00", QLD: 0.00000, SSO: 0.00000 },
   // { ex: "2027-03-00", paid: "2027-03-00", SCHD: 0.0000 },
   // { ex: "2027-03-00", paid: "2027-03-00", DBMF: 0.0000 },
-  // { ex: "2027-10-00", paid: "2027-10-00", GDE: 0.00000 },
 
 ];

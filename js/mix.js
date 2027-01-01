@@ -10,14 +10,13 @@
 
    THE SUM: US$800 on the first trading day of every month. SSO and QLD get
    US$250 each and follow the tiers, with the rest of their cash earning what
-   Treasury bills paid. SCHD, GDE and DBMF get US$100 each, all of it spent.
+   Treasury bills paid. SCHD, GLDM and DBMF get US$100 each, all of it spent.
    Nothing is ever sold. The other line is US$400 each in SSO and QLD by the
    same tiers. Fractions of a share, dividends back into the fund that paid
    them, no brokerage, currency or tax. SSO, QLD, SCHD and DBMF are their own
-   adjusted prices. GDE from April 2022 is set to its published monthly
-   returns. Before that it is rebuilt from SPY and GLD, 90% of each day's move
-   in both, less T-bill interest on the gold, its 0.20% fee and 0.97% a year,
-   the figure that makes the same sum land on the real fund's result since.
+   adjusted prices. GLDM's are worked out from GLD's, an older fund of the same
+   gold, with the difference between their fees put back (GLD 0.40% a year, GLDM
+   0.18% to January 2022 and 0.10% since).
 
    The year-by-year table is worked out from Yahoo's monthly history when the
    page loads, as Home's is (js/years.js). Nothing in it is stored. */
@@ -28,19 +27,18 @@
   if (!CK) return;
   var el = CK.el, K = CK.K;
 
-  var COLOUR = { SSO: "#2B3975", QLD: "#FFCC00", SCHD: "#D9573F", GDE: "#EC9880", DBMF: "#54C1E8" };
+  var COLOUR = { SSO: "#2B3975", QLD: "#FFCC00", SCHD: "#D9573F", GLDM: "#EC9880", DBMF: "#54C1E8" };
   var LINE = "#A99E92";
 
-  var MONTHLY = { all: 800, parts: [["SSO", 250], ["QLD", 250], ["SCHD", 100], ["GDE", 100], ["DBMF", 100]] };
+  var MONTHLY = { all: 800, parts: [["SSO", 250], ["QLD", 250], ["SCHD", 100], ["GLDM", 100], ["DBMF", 100]] };
 
   // the value at the end of each month, June 2019 to December 2026
   var FIVE = [
-    836,1650,2463,3290,4186,5129,6134,7027,7204,6889,9261,10781,12134,14309,16953,16391,
-    16513,19900,22164,22704,23917,25890,28876,29906,32118,34201,36731,34502,39348,40244,42960,39227,
-    38118,41361,36003,36044,32537,37798,36015,32022,35686,38831,35899,40434,39827,43650,44953,47655,
-    52921,56596,55597,52179,51367,59414,64631,66733,72718,76985,72968,79599,85974,86543,89093,93117,
-    92429,100763,98668,103496,101033,92626,91893,102749,112474,116694,121060,131787,139916,140026,140312,147196,
-    147446,134006,160592,180327,174845,166482,178278,180429,169764,157150,157650];
+    831,1644,2463,3282,4169,5092,6080,6976,7228,7034,9299,10764,12097,14193,16713,16228,16402,19579,21757,22328,
+    23486,25355,28194,29181,31356,33352,35785,33739,38340,39272,41794,38294,37279,40352,35495,35731,32401,37291,35671,32018,
+    35398,38446,35785,40095,39552,43207,44460,47133,52099,55580,54744,51643,50955,58448,63405,65458,71127,75072,71398,77677,
+    83724,84201,86563,90420,89773,97469,95659,100142,97910,90119,89519,99475,108517,112421,116335,126319,133918,133891,134070,140321,
+    140778,128779,153260,171971,167580,159361,170124,172705,162592,150992,151696];
   var TWO = [
     824,1632,2396,3237,4153,5146,6175,7082,7188,6568,9340,11137,12775,15170,18619,17646,
     17452,21816,24360,24958,26175,28229,31955,32449,35893,38425,41845,38482,44812,46121,49003,43191,
@@ -134,7 +132,7 @@
   }
 
   /* ---------- year by year, live ---------- */
-  var FUNDS = ["SSO", "QLD", "SCHD", "GDE", "DBMF"], FROM = 2020;
+  var FUNDS = ["SSO", "QLD", "SCHD", "GLDM", "DBMF"], FROM = 2020;
   function sign(v) { var n = Math.round(v * 1000) / 10; return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(n).toFixed(1) + "%"; }
   function sound(s, from) {                                       // no month missing from the first one used, and no wild one
     var ks = Object.keys(s.total).sort().filter(function (k) { return k >= from; });
@@ -159,7 +157,7 @@
           return '<td class="' + CK.heat((b / a - 1) * 100) + '">' + sign(b / a - 1) + "</td>";
         }).join("") + "</tr>";
       }
-      out.innerHTML = '<div class="table-scroll"><table class="annual heat"><caption>In US dollars, with dividends put back in. GDE began in March 2022, so 2023 is its first full year.</caption><thead><tr><th>Year</th>' +
+      out.innerHTML = '<div class="table-scroll"><table class="annual heat"><caption>In US dollars, with dividends put back in.</caption><thead><tr><th>Year</th>' +
         FUNDS.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table></div>" + CK.heatKey;
       state.hidden = true;
     }).catch(fail);

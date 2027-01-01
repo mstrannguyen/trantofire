@@ -3,16 +3,15 @@
    One pie a fund. SSO's and QLD's are the index each follows: the seven biggest
    companies, then everyone else in one slice. The same seven lead both, in the
    same order, so each company keeps one colour in both. SCHD's is its own seven
-   biggest, none of them the same companies. GDE's is its split between shares
-   and gold, and DBMF's is the size of its bets. A line runs from each slice to
+   biggest, none of them the same companies. GLDM's is one slice, all of it gold,
+   and DBMF's is the size of its bets. A line runs from each slice to
    its name and its share, so nothing is told by colour alone.
 
    THE NUMBERS ARE HELD IN THIS FILE, in percent.
    - SSO, QLD: the holdings of SPY and QQQ, the funds that track the two
      indexes. Alphabet has two kinds of share in both, added together here.
    - SCHD: its own list. It is rebalanced every three months, so the order moves.
-   - GDE: the split WisdomTree aims for, US$90 of shares and US$90 of gold
-     futures for every US$100. It doesn't need updating.
+   - GLDM: gold bars, all of it. It doesn't need updating.
    - DBMF: every futures contract's size in dollars, a rise or a fall counted the
      same, as a share of them all. It changes every week.
    To bring them up to date, change the lists and the days here, then the words,
@@ -44,8 +43,7 @@
       top: [["Apple", 7.55], ["Microsoft", 5.19], ["Nvidia", 5.11], ["Alphabet", 4.92], ["Amazon", 4.48], ["Broadcom", 4.29], ["Meta", 3.61]] },
     "in-schd": { name: "SCHD, 26 December 2026", last: "91 others", wide: true,
       top: [["Texas Instruments", 4.33], ["Verizon", 4.33], ["Abbott", 4.11], ["Procter & Gamble", 4.10], ["Qualcomm", 4.09], ["Coca-Cola", 4.05], ["Amgen", 4.02]] },
-    "in-gde": { name: "GDE, for every US$100 in it", last: "Gold", lastSay: "US$90", lastTip: "Gold futures worth about US$90, on top",
-      at: 146, top: [["500 companies", 50, "US$90", "About US$90 in 500 big US companies"]] },
+    "in-gldm": { name: "GLDM", last: "Gold", lastSay: "100%", lastTip: "Gold bars, kept in a vault", top: [] },
     "in-dbmf": { name: "DBMF's bets by size, 23 December 2026", last: "US bonds", lastTip: "Betting US government bonds fall", wide: true,
       // the small ones first, so every slice with a line is on the side the names are on
       top: [["Gold and oil", 4.5, "", "Betting gold falls and oil rises"], ["Shares", 6.8, "", "Emerging markets up, Europe, Japan and Australia down"],
@@ -67,8 +65,8 @@
 
     CK.fit(host, 560, function (W) {
       var small = W < 400, R = small ? Math.min(X.wide ? 62 : 74, Math.round(W * (X.wide ? 0.19 : 0.225))) : X.wide ? 104 : 112;
-      var fs = small ? 13.5 : 15.5, step = small ? 21 : 27, gap = small ? 30 : 46, valueAt = X.at && !small ? X.at : X.wide ? (small ? 144 : 172) : small ? (X.at ? 124 : 104) : 126;
-      var H = Math.max(small ? 2 * R + 12 : 236, 7 * step + 8), group = 2 * R + gap + valueAt, x0 = Math.max(2, (W - group) / 2);
+      var fs = small ? 13.5 : 15.5, step = small ? 21 : 27, gap = small ? 30 : 46, valueAt = X.wide ? (small ? 144 : 172) : small ? 104 : 126, solo = !X.top.length;   // solo: GLDM's, one slice and no names beside it
+      var H = Math.max(small ? 2 * R + 12 : 236, 7 * step + 8), group = solo ? 2 * R : 2 * R + gap + valueAt, x0 = Math.max(2, (W - group) / 2);
       var cx = x0 + R, cy = H / 2, nameX = cx + R + gap;
       var el = CK.el;
       var s = CK.svg(host, W, H, X.name + ": " + parts.map(function (p) { return p.name + " " + p.say; }).join(", ") + ".");
@@ -79,12 +77,13 @@
         var a1 = a0 + p.v / 100 * 2 * Math.PI, mid = (a0 + a1) / 2, A = at(a0, R), B = at(a1, R);
         var g = el("g", {});
         s.appendChild(g);
-        g.appendChild(el("path", { d: "M" + cx.toFixed(1) + "," + cy.toFixed(1) + " L" + A[0].toFixed(2) + "," + A[1].toFixed(2) +
+        if (solo) g.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: R, fill: p.fill }));
+        else g.appendChild(el("path", { d: "M" + cx.toFixed(1) + "," + cy.toFixed(1) + " L" + A[0].toFixed(2) + "," + A[1].toFixed(2) +
           " A" + R + "," + R + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + B[0].toFixed(2) + "," + B[1].toFixed(2) + " Z",
           fill: p.fill, stroke: CK.K.card, "stroke-width": "2", "stroke-linejoin": "round" }));
         if (p.others) {
           // on the wide yellow slice a little under the middle; on one of half or less, in the middle of it
-          var half = p.v < 50.5, tx = half ? cx + R * (small ? 0.48 : 0.54) * Math.sin(mid) : cx - R * 0.42, ty = half ? cy - R * (small ? 0.48 : 0.54) * Math.cos(mid) - 4 : cy + R * 0.24;
+          var half = p.v < 50.5, tx = solo ? cx : half ? cx + R * (small ? 0.48 : 0.54) * Math.sin(mid) : cx - R * 0.42, ty = solo ? cy - 3 : half ? cy - R * (small ? 0.48 : 0.54) * Math.cos(mid) - 4 : cy + R * 0.24;
           CK.text(s, tx, ty, p.name, { "text-anchor": "middle", "font-size": small ? "13" : "15.5", fill: CK.K.ink, "pointer-events": "none" });
           CK.text(s, tx, ty + (small ? 17 : 21), p.say, { "text-anchor": "middle", "font-size": small ? "13.5" : "16.5", "font-weight": "600", fill: CK.K.ink, "pointer-events": "none" });
         } else {

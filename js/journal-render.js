@@ -152,7 +152,7 @@
      get a block. */
   function figures(month) {
     return rowsAt(month).filter(function (x) { return x.own; }).map(function (x) {
-      var m = x.d, own = m.tier.every;             // SCHD, GDE and DBMF: no tiers
+      var m = x.d, own = m.tier.every;             // SCHD, GLDM and DBMF: no tiers
       var cells = own ? [
         [m.bought > 0 ? "Price paid" : "Last close", usd(m.bought > 0 ? m.fill : m.price, 2)],
         ["Buys",        "Every month"],

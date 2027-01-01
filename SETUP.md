@@ -62,7 +62,7 @@ Do this after you place your buy order.
 27. Click the **`js`** folder, then click **`data.js`**.
 28. Click the **pencil icon** at the top right of the file.
 29. The file holds five lists, one for each fund: `TTF_DATA` is QLD,
-    `TTF_DATA_SSO` is SSO, and `TTF_DATA_SCHD`, `TTF_DATA_GDE` and
+    `TTF_DATA_SSO` is SSO, and `TTF_DATA_SCHD`, `TTF_DATA_GLDM` and
     `TTF_DATA_DBMF` are the three that start in January 2027. Every month is
     already written and commented out.
     In each list, find the month, delete the two slashes at the front and

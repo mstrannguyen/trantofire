@@ -32,7 +32,7 @@ window.TTF = {
      except the rules themselves, so a crash in one does not reach into the
      other's cash.
 
-     SCHD, GDE and DBMF have no ladder. EVERY: true spends all the cash that
+     SCHD, GLDM and DBMF have no ladder. EVERY: true spends all the cash that
      fund has each month, whatever the price. Whole shares only, so a few
      dollars carry over, and the count leaves room for the brokerage.
 
@@ -92,13 +92,13 @@ window.TTF = {
       BROKERAGE:       3
     },
     {
-      sym:          "GDE",               // US shares and gold futures
+      sym:          "GLDM",              // gold bars
       index:        "",
       mult:         1,
-      data:         "TTF_DATA_GDE",
+      data:         "TTF_DATA_GLDM",
       CONTRIBUTION: 100,
       EVERY:        true,
-      EXPENSE_RATIO:   0.0020,
+      EXPENSE_RATIO:   0.0010,
       BROKERAGE:       3
     },
     {

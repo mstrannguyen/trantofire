@@ -494,7 +494,7 @@
     var head = $("tally-h");
     if (head) head.textContent = "Months at each tier" + (what ? " \u00b7 " + what : "");
 
-    var known = history.filter(function (d) { return d.highKnown && !d.tier.every; });   // SCHD, GDE and DBMF have no tiers
+    var known = history.filter(function (d) { return d.highKnown && !d.tier.every; });   // SCHD, GLDM and DBMF have no tiers
     var count = {}, worst = {};
     known.forEach(function (d) {
       var k = d.tier.label;
@@ -728,7 +728,7 @@
     paintCosts(last.mgmtTotal, last.interestTotal, now.dividendTotal);
     $("s-pl-sub").textContent = plLine(last.moneyIn, now.pl, last.interestTotal,
                                        last.etfValue, last.shares * last.avgCost, now.dividendTotal);
-    var ladder = !sleeve.EVERY;                      // SCHD, GDE and DBMF have no tiers, so no fall to measure
+    var ladder = !sleeve.EVERY;                      // SCHD, GLDM and DBMF have no tiers, so no fall to measure
     $("s-dd").firstChild.nodeValue    = ladder && last.highKnown ? ddPct(last.drawdown) : "\u2014";
     $("s-dd-sub").textContent         = !ladder ? "not used for this fund" : last.highKnown
       ? "record high " + usd(last.high, 2)
@@ -1182,7 +1182,7 @@
     /* Each fund gets its own comparison, against the pair named in its sleeve:
        QLD against QQQ and TQQQ, SSO against VOO and UPRO. There is nothing
        sensible to compare on the combined tab, since the schedules run on
-       different indexes, and SCHD, GDE and DBMF have no fund with another
+       different indexes, and SCHD, GLDM and DBMF have no fund with another
        multiple beside them, so it is hidden on all four. */
     var bench = document.getElementById("bench");
     var against = sleeves.filter(function (s) { return s.sym === which && (s.bench || []).length; })[0];
