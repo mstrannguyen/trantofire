@@ -123,6 +123,17 @@ What follows is about QLD and SSO.
   has a table of SPY's falls and the live year-by-year table. `#dbmf` and
   `#gold` each say what the fund does, the research for it and the research
   against it. Keep both sides in both. GDE is never called a hedge by itself
+- **Why GDE and not plain gold** (`#why-gde` on Strategy, 1 Jan 2027, the owner:
+  "Add some more reasonings to why i pick GDE"). US$100 on the first trading day
+  of each month from July 2006 to 30 December 2026, US$24,600 in: GDE US$179,972,
+  SPY US$111,728, GLD US$61,011. After tax at 39%, US$3 a buy and whole shares:
+  US$124,452, US$84,734 and US$51,789. Falls 53.2%, 55.2% and 45.6%. Waits 1.7,
+  4.9 and 8.9 years (gold 22 Aug 2011 to 29 Jul 2020, when SPY made 246%). Both
+  fell in 17 of 235 twelve-month stretches: GDE -20.1%, SPY -16.0%, GLD -4.3%.
+  The run where gold won, September 2000 to August 2011, stays beside it, and so
+  does the line that GDE's years before March 2022 are worked out. WisdomTree and
+  Return Stacked sell these funds, and the page says so. GDE is never "gold with
+  dividends": what it pays out is mostly gold's gains
 - **The table of SPY's falls** is typed: every fall of more than 10% from a
   record high since GLD began in November 2004, high to low on SPY's adjusted
   closes to 30 Dec 2026, eight of them. Gold is GLD. Add a row when SPY next
@@ -510,7 +521,8 @@ Every page was read against its sources and against the other pages.
   Evened up every January the five make US$167,772 and fall 34.7%. The worst fall
   leaves the new money out. The series are in `js/mix.js`
 - **It starts in June 2019** because DBMF began in May 2019. The site doesn't
-  rebuild SCHD, GDE or DBMF for 2008, and says it can't show that fall
+  rebuild the five together for 2008, and says it can't show that fall. Only
+  GDE by itself goes back further, in `#why-gde`
 - **The method** is in the note under it. SSO and QLD by the tiers with their
   cash at the Treasury bill rate, the other three all in every month, fractions
   allowed, dividends back into the fund that paid them, no brokerage, currency
