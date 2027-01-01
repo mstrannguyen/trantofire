@@ -67,7 +67,8 @@ owner, 1 Jan 2027). Until December 2026 there were two, QLD and SSO.
   page. `EVERY: true` in `js/config.js` marks them. The engine spends all the
   cash the fund has on whole shares and leaves room for the $3
 - Home's first section after the opening, `#funds`, is the pie. The cards that
-  group the funds by job, with "Why it works" and "The cost" under each, are in
+  show each fund, with a graph of US$10,000 since it began and a line each on
+  "Why it works" and "The cost", are in
   `#fund-why`, after the signal and the overview (moved there 1 Jan 2027, the
   owner), under the pies since later that day ("incorporate these below the
   pies. Move the pies up"). The owner asked for that split and those
@@ -301,6 +302,12 @@ happened and what it did to the position, not just a column of prices.
   day). See "The two indexes" below
 - `js/holdings.js`: the six pies above them, one a fund and one for SGOV. The shares are typed
   into the file. See "What they hold" below
+- `js/grow.js`: the six small graphs on the cards in "Why I buy each one" (2 Jan
+  2027, the owner: "Add a graph", "keep that more condensed"). One card a fund, SSO
+  and QLD apart, three to a row. Live from Yahoo's monthly history (`total`), from
+  the end of each fund's first month, so the yearly figures equal the "Since
+  start" column lower down. SSO and QLD share one log scale, the rest start at
+  $0. SGOV has its own route, `/api/price-sgov`, for this alone
 - `js/dca.js`: not used by any page since 1 Jan 2027, when its section came off
   Strategy. See "Dollar-cost averaging" below
 - `js/dips.js` — the two charts in Home's "How it works": US$250 a month into

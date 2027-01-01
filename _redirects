@@ -35,6 +35,10 @@
 /api/price-gldm https://query1.finance.yahoo.com/v8/finance/chart/GLDM?interval=1mo&range=max 200
 /api/price-dbmf https://query1.finance.yahoo.com/v8/finance/chart/DBMF?interval=1mo&range=max 200
 
+# SGOV, where the waiting cash sits, for its graph on Home.
+
+/api/price-sgov https://query1.finance.yahoo.com/v8/finance/chart/SGOV?interval=1mo&range=max 200
+
 # Daily closes for the three funds the benchmark compares. Monthly bars only
 # appear once a month has ended, which left the comparison waiting; daily data
 # lets every buy be priced on the day it actually happened. Five years is

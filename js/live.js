@@ -163,7 +163,8 @@
   var ROUTES = { TQQQ: PROXY, QQQ: "/api/price-qqq", QLD: "/api/price-qld",
                  UPRO: "/api/price-upro", SSO: "/api/price-sso",
                  VOO: "/api/price-voo", SPY: "/api/price-spy",
-                 SCHD: "/api/price-schd", GLDM: "/api/price-gldm", DBMF: "/api/price-dbmf" };
+                 SCHD: "/api/price-schd", GLDM: "/api/price-gldm", DBMF: "/api/price-dbmf",
+                 SGOV: "/api/price-sgov" };
   var seriesCache = {};
 
   function monthKey(unixSeconds) {
