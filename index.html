@@ -371,8 +371,6 @@
   @media (max-width:560px){ .ix-chart{padding:18px 10px 10px} .ix-name{font-size:24px;text-wrap:balance} }
   .ix-key{font-size:13.5px;line-height:1.7;color:var(--ink2);text-align:center;max-width:74ch;margin:22px auto 0}
   .ix-key i{display:inline-block;vertical-align:middle;margin-right:7px}
-  .ix-key i.ixk-fall{width:18px;height:12px;background:rgba(35,31,32,.14);border-radius:2px}
-  .ix-key i.ixk-low{width:9px;height:9px;border-radius:50%;background:var(--loss);margin-left:16px}
   .ix-key span{white-space:nowrap}
 
   .why-h{margin:88px 0 34px}
@@ -751,30 +749,13 @@
   <div class="wrap narrow center">
     <span class="orn"></span>
     <p class="eyebrow">The two indexes</p>
-    <h2>Twenty-six years of the <span style="white-space:nowrap">S&amp;P 500</span> and the <span style="white-space:nowrap">Nasdaq-100.</span></h2>
-    <p class="lede">These two charts show each index by itself, before any doubling: $10,000 put in at the end of 1999 and left until the end of 2025. The shaded parts are the four big falls.</p>
-  </div>
-
-  <div class="wrap">
-    <div class="ix-grid">
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">S&amp;P 500</span><span class="ix-read" id="ix-spx-read">$10,000 at the end of 1999 was $73,703 at the end of 2025</span></figcaption>
-        <div class="cmp-chart ix-chart" id="ix-spx"></div>
-      </figure>
-      <figure class="ix-fig">
-        <figcaption><span class="ix-name">Nasdaq-100</span><span class="ix-read" id="ix-ndx-read">$10,000 at the end of 1999 was $79,597 at the end of 2025</span></figcaption>
-        <div class="cmp-chart ix-chart" id="ix-ndx"></div>
-      </figure>
-    </div>
-    <p class="ix-key"><span><i class="ixk-fall"></i>From a high to the low that followed</span> <span><i class="ixk-low"></i>The low, with the fall to it</span><br>Both charts use the same log scale, so a fall of a given size is the same height wherever it happens. Move across a chart to read any month.</p>
+    <h2>The four big falls since 2000.</h2>
   </div>
 
   <div class="wrap narrow">
-    <p style="margin-top:40px">They finished close together, at 8.0% and 8.3% a year. The starting date matters a lot, though. From the end of 2009 instead, the S&amp;P 500 made about 14% a year and the Nasdaq-100 almost 19%.</p>
-
     <div class="table-scroll">
       <table class="annual falls">
-        <caption>The four falls. Each is measured from the high before it to the low. The years to get back run from that high until the index closed above it again.</caption>
+        <caption>Each fall is measured from the high before it to the low. The years to get back run from that high until the index closed above it again.</caption>
         <thead><tr><th>Fall</th><th>S&amp;P 500</th><th>Years to get back</th><th>Nasdaq-100</th><th>Years to get back</th></tr></thead>
         <tbody>
           <tr><td>2000 to 2002<span class="ix-sub">The dot-com bust</span></td><td class="neg">−47.5%</td><td>6.6</td><td class="neg">−83.0%</td><td>14.9</td></tr>
@@ -787,7 +768,7 @@
 
     <p style="margin-top:34px">SSO and QLD fell a lot further. In the financial crisis SSO fell about 85% and QLD 84%. In 2020 they fell 59% and 52% in about a month, and in 2022 they fell 47% and 64%. Neither existed in 2000, but doubling the Nasdaq-100's daily moves through that fall works out to more than 98%.</p>
     <details class="how"><summary>How I worked this out</summary>
-      <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The yearly rates are compound. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
+      <p class="cmp-note">SPY and QQQ, the funds that track the two indexes, stand in for them: daily closes from Yahoo Finance with distributions reinvested, so some of the falls run a point or two under the figure usually quoted for the index itself. The Nasdaq-100's second fall is measured from its 2007 high, which was still 52% under its 2000 record, and its low came in November 2008. SSO's and QLD's falls are from their own daily prices, as ChartRow and PortfoliosLab list them. The figure for 2000 is my arithmetic on QQQ's daily moves, before any fund costs.</p>
     </details>
 
     <h3 class="yr-h" id="years">Year by year, with SSO and QLD beside them.</h3>
@@ -1011,7 +992,6 @@
 <script src="js/chartkit.js?v=9" defer></script>
 <script src="js/holdings.js?v=9" defer></script>
 <script src="js/grow.js?v=1" defer></script>
-<script src="js/indexes.js?v=7" defer></script>
 <script src="js/dips.js?v=7" defer></script>
 <script src="js/since.js?v=15" defer></script>
 <script src="js/mix.js?v=7" defer></script>

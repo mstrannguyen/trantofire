@@ -295,8 +295,8 @@ happened and what it did to the position, not just a column of prices.
   zero. Use it for new charts; quarters of the range put "0%" off zero
 - `js/compare.js` — not loaded by any page since 31 Dec 2026. It drew the
   growth-of-$10k chart that used to be on Home
-- `js/indexes.js` — the two index charts on Home, the S&P 500 and the
-  Nasdaq-100: $10,000 from the end of 1999 to the end of 2025 with the four
+- `js/indexes.js`: not used by any page since 2 Jan 2027, when its two charts
+  came off Home. It drew the S&P 500 and the Nasdaq-100: $10,000 from the end of 1999 to the end of 2025 with the four
   big falls shaded. The series are typed into the file (SPY's and QQQ's
   adjusted closes at each month end, plus each fall's high, low and recovery
   day). See "The two indexes" below
@@ -568,10 +568,12 @@ Every page was read against its sources and against the other pages.
 
 ## The two indexes (Home, added 22 Nov 2026)
 
-A section between what the five funds hold and the family of funds: what the S&P 500
-and the Nasdaq-100 have done undoubled, so the leveraged funds are read
-against it. One chart per index, a table of the four falls, and four
-paragraphs that end on what SSO and QLD did in the same falls.
+`#indexes`, "The four big falls since 2000.": a table of the four falls, a
+paragraph on what SSO and QLD did in them, and Year by year. The two charts of
+1999 to 2025 and the paragraph on 8.0% and 8.3% a year came off on 2 Jan 2027
+(the owner), as each fund has its own graph on the cards above. The falls stay
+because those graphs start in 2006 and don't show 2000 to 2002. The notes below
+on the charts are kept for the figures in the table.
 
 - **The data** is in `js/indexes.js`: SPY and QQQ stand in for the indexes,
   adjusted closes from Yahoo (distributions reinvested), $10,000 at the close
@@ -616,8 +618,7 @@ diversified they are by the companies under them but in a more concise way").
 - **It runs:** six pies (SGOV's since 2 Jan 2027, the owner: "add a pie chart for
   cash reserve"), "Why I buy each one" (the cards), one table with a row
   a fund, one paragraph on why hold both SSO and QLD. The performance is its own
-  section after that, `#indexes`: the two charts ("Twenty-six years of the
-  S&P 500 and the Nasdaq-100"), the four falls and Year by year. The eleven
+  section after that, `#indexes`: the four falls and Year by year. The eleven
   sectors, the overlap table and the twelve biggest companies in the world went
   on that day. Don't put them back
 - **The pies are in `js/holdings.js`**, the table and the days in `index.html`.
