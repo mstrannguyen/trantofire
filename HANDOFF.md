@@ -596,7 +596,8 @@ diversified they are by the companies under them but in a more concise way").
   whichever way the bet goes
 - **SSO's and QLD's seven companies have one colour each in both pies**, and
   every slice has a line to its name. The colours are the owner's choice, from a
-  picture he sent on 31 Dec 2026. Checked for colour blindness in that order;
+  picture he sent on 31 Dec 2026, and since 1 Jan 2027 the sky blue `#54C1E8`
+  in place of every pale blue, in all the pies (DBMF's own colour too). Checked for colour blindness in that order;
   none is the gain green or the loss red
 - The overlap is slickcharts.com/etf/overlap for SPY and QQQ: 86 stocks in both.
   The Nasdaq-100 had the better year in 16 of the 26, the S&P 500 in 2000, 2001,

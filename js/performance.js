@@ -42,7 +42,7 @@
     { sym: "QLD",  job: "Growth, 2\u00d7 Nasdaq-100",  colour: "#F2641A" },
     { sym: "SCHD", job: "Dividend shares",             colour: "#0891B2" },
     { sym: "GDE",  job: "Gold + shares",               colour: "#FFCC00" },
-    { sym: "DBMF", job: "Managed futures",             colour: "#B0C2F8" }
+    { sym: "DBMF", job: "Managed futures",             colour: "#54C1E8" }
   ];
   var CASH = "#A99E92", LINE = "#A99E92";
   var FIRST_BUY = "January 2027";      // shown for a fund with nothing logged yet

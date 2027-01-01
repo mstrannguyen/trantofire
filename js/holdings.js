@@ -19,11 +19,12 @@
    the days and the table in index.html. If SSO's seven and QLD's are no longer
    the same, give a company its own colour and keep it wherever it lands.
 
-   The colours are the owner's choice (31 Dec 2026): the yellow and the four
-   blues of a picture he sent, with the site's own two oranges and teal. Next
-   to each other they were checked for the common kinds of colour blindness in
-   this order round the pie, and none is the site's gain green or loss red. The
-   lines to the names are grey, because the pale blues are too faint for a line.
+   The colours: the yellow, the blue and the sky blue are from a picture the
+   owner sent (31 Dec 2026). He asked for the sky blue in place of the pale
+   blues on 1 Jan 2027, so no pie has a pale blue. The rest are the site's two
+   oranges and teal, a navy and a salmon. Next to each other they were checked
+   for the common kinds of colour blindness in this order round the pie, and
+   none is the site's gain green or loss red. The lines to the names are grey.
    Drawn at the width it is shown at, through chartkit.js. */
 (function () {
   "use strict";
@@ -31,7 +32,7 @@
   var CK = window.TTF_CHART;
   if (!CK) return;
 
-  var SET = ["#2F5FEE", "#54C1E8", "#F2641A", "#BEE7F6", "#F08A24", "#B0C2F8", "#0891B2"];
+  var SET = ["#2F5FEE", "#F08A24", "#2B3975", "#54C1E8", "#F2641A", "#0891B2", "#EC9880"];
   var REST = "#FFCC00", LINE = "#A99E92";
 
   /* top: the slices with a line to their name. last: the yellow one, named on
