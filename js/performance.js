@@ -279,6 +279,31 @@
     text("t-held-sub", "worth " + usd(s.etf) + ", plus " + usd(s.cash) + " in cash" + (fx ? " (" + A(s.value / fx.now) + " in all)" : ""));
   }
 
+  /* ---------- what the waiting cash has earned ----------
+
+     From the month after CASH_RATE_TO the `interest:` on a month's line is what
+     SGOV paid since the buy before, less its brokerage. Each month's is set
+     against SSO's and QLD's cash after the buy before, and the months are
+     multiplied together. It is already inside both funds' figures, so this is
+     never added to a total. Nothing until a line has some. */
+  function sgov() {
+    var on = held().filter(function (f) { return !f.sl.EVERY; }), by = {}, cash = 0, got = 0, ix = 1, from = "";
+    on.forEach(function (f) {
+      cash += now(f).reserve;
+      f.hist.forEach(function (h, i) {
+        if (!i || h.month <= String(base.CASH_RATE_TO)) return;
+        var m = by[h.month] = by[h.month] || { paid: 0, was: 0 };
+        m.paid += h.interest; m.was += f.hist[i - 1].reserve;
+      });
+    });
+    Object.keys(by).sort().forEach(function (k) {
+      if (!by[k].paid) return;
+      from = from || k; got += by[k].paid;
+      if (by[k].was > 0) ix *= 1 + by[k].paid / by[k].was;
+    });
+    return from ? { cash: cash, got: got, ret: ix - 1, from: from } : null;
+  }
+
   /* ---------- what is held ---------- */
   function holdings() {
     var body = $("h-rows");
@@ -304,6 +329,10 @@
         '<td data-l="Shares">' + v.shares + "<small>" + usd(v.etfValue) + "</small></td>" +
         '<td data-l="Average cost">' + usd(v.avgCost, 2) + "</td>" + px + "</tr>";
     }).join("");
+    var g = sgov();
+    if (g) body.innerHTML += '<tr class="sg"><td class="f">SGOV<small>Cash that\'s waiting</small></td>' +
+      '<td data-l="Return" class="' + E.signClass(g.got, 2) + '"><b>' + E.signedPct(g.ret) + "</b><small>" + E.signedUsd(g.got, 2) + "</small></td>" +
+      '<td class="say" colspan="5">It holds most of SSO\'s and QLD\'s cash, ' + usd(g.cash) + ". This is what it has earned since January 2027, after its brokerage. It's already in their figures.</td></tr>";
     var live = held().every(function (f) { return f.live; });
     text("h-asof", live ? "Prices from Yahoo Finance" + (asOf ? ", " + LIVE.asOfLabel(asOf) + " Sydney time" : "") + "." : "At the last prices I logged. Waiting on Yahoo Finance.");
     text("h-cash", "The return here is only on the shares. The cash that's waiting, " + usd(sums().cash) + " (" + cash.join(", ") + "), counts in the figures above.");

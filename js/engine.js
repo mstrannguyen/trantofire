@@ -163,8 +163,9 @@
                     : (isFinite(cfg.BROKERAGE) ? Number(cfg.BROKERAGE) : 0);
 
       // With no ladder the whole of the cash is spent, so the count has to
-      // leave room for the brokerage.
-      var ruleBought = Math.max(0, Math.floor((cfg.EVERY ? target - brokerage : target) / price));
+      // leave room for the brokerage. The hair added is for cash that comes to
+      // exactly a whole number of shares, which the division can leave just under.
+      var ruleBought = Math.max(0, Math.floor(cfg.EVERY ? (target - brokerage) / price + 1e-9 : target / price));
       var bought     = isFinite(r.shares) ? Number(r.shares) : ruleBought;
       var deviated   = bought !== ruleBought;
 
@@ -362,7 +363,7 @@
     var late      = last ? last.late || 0 : 0;        // dividends paid since the last buy
     var available = reserve + interest + cfg.CONTRIBUTION + late;
     var target    = available * tier.pct;
-    var bought    = Math.max(0, Math.floor((cfg.EVERY ? target - (Number(cfg.BROKERAGE) || 0) : target) / price));
+    var bought    = Math.max(0, Math.floor(cfg.EVERY ? (target - (Number(cfg.BROKERAGE) || 0)) / price + 1e-9 : target / price));
 
     return {
       price: price, high: high, highKnown: haveHigh, drawdown: drawdown, tier: tier,

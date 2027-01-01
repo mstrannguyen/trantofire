@@ -109,7 +109,12 @@ What follows is about QLD and SSO.
   interest is what SGOV paid less its brokerage, typed as `interest:` on that
   month's line. `CASH_RATE_TO` in `js/config.js` is the last month at 4%.
   SGOV is only where the cash waits: it is not one of the five funds, and it has
-  no log row, chart or return of its own. **All of it stays in SGOV until a buy
+  no log row or chart. It has one row under the five in Performance's "What I
+  hold" (1 Jan 2027, the owner: "Should the performance add SGOV as well to
+  track return", then "Yes"): what it has paid after its brokerage, in percent
+  and dollars, worked out from the `interest:` figures (`sgov()` in
+  `js/performance.js`). It's already in SSO's and QLD's figures, so it is never
+  added to a total, and the row is there only once a line has some. **All of it stays in SGOV until a buy
   needs it**, and the site explains what SGOV is (1 Jan 2027, the owner:
   "Incorporate the cash reserve in SGOV all the time until its needed to be
   deployed and make it clearer what is sgov"): a card on Home under the four
@@ -587,8 +592,11 @@ two indexes and cut down on 1 Jan 2027 (the owner: "a pie chart for the other
 funds", "cut the description of the two indexes shorter but able to show how
 diversified they are by the companies under them but in a more concise way").
 
-- The word after the colon in a pie's heading has a capital: "SCHD: Dividend
-  shares" (1 Jan 2027, the owner)
+- The main words in a pie's heading have capitals (the owner, 1 Jan 2027):
+  "SCHD: 100 Quality Dividend Shares", "GDE: Top 500 US Shares and Gold",
+  "DBMF: Managed Futures". SCHD's index ranks dividend payers on four measures
+  and keeps the best 100, so no "top", which reads as the biggest dividends. GDE
+  holds the 500 biggest US companies itself and isn't an S&P 500 fund.
 - **It runs:** five pies, "Why I buy each one" (the cards), one table with a row
   a fund, one paragraph on why hold both SSO and QLD. The performance is its own
   section after the strip, `#indexes`: the two charts ("Twenty-six years of the
