@@ -363,7 +363,7 @@
       <button type="button" data-sym="QLD" role="tab" aria-selected="true">QLD<span>2× Nasdaq-100</span></button>
       <button type="button" data-sym="SSO" role="tab" aria-selected="false">SSO<span>2× S&amp;P 500</span></button>
       <button type="button" data-sym="SCHD" role="tab" aria-selected="false">SCHD<span>Dividend shares</span></button>
-      <button type="button" data-sym="GDE" role="tab" aria-selected="false">GDE<span>Shares + gold</span></button>
+      <button type="button" data-sym="GDE" role="tab" aria-selected="false">GDE<span>Gold + shares</span></button>
       <button type="button" data-sym="DBMF" role="tab" aria-selected="false">DBMF<span>Managed futures</span></button>
       <button type="button" data-sym="BOTH" role="tab" aria-selected="false">All<span>combined</span></button>
     </div>
@@ -380,7 +380,7 @@
             <div><dt>Price paid</dt><dd id="r-price">—</dd></div>
             <div><dt>Spent</dt><dd id="r-spend">—</dd></div>
             <div><dt>Shares bought</dt><dd id="r-shares">—</dd></div>
-            <div><dt>Reserve carried</dt><dd id="r-reserve">—</dd></div>
+            <div><dt>Cash left</dt><dd id="r-reserve">—</dd></div>
           </dl>
         </div>
       </div>
@@ -400,7 +400,7 @@
           <div class="stat"><dt>Drawdown from high</dt><dd id="s-dd">—<small id="s-dd-sub">from the record high</small></dd></div>
           <div class="stat"><dt>Shares held</dt><dd id="s-sh">—<small id="s-sh-sub">whole shares only</small></dd></div>
           <div class="stat"><dt>Average cost</dt><dd id="s-avg">—<small id="s-avg-sub">per share</small></dd></div>
-          <div class="stat"><dt>Cash reserve</dt><dd id="s-cash">—<small id="s-cash-sub">in SGOV until a buy needs it</small></dd></div>
+          <div class="stat"><dt>Cash</dt><dd id="s-cash">—<small id="s-cash-sub">in SGOV until a buy needs it</small></dd></div>
           <div class="stat"><dt>Allocation</dt><dd id="s-alloc">—<small id="s-alloc-sub">fund vs cash</small></dd></div>
         </dl>
         <div id="aud" class="aud hidden">
@@ -431,7 +431,7 @@
 
         <div class="chart" id="block-price">
           <h3>The price, its record high and every buy</h3>
-          <p class="sub">The blue line is the record high, so it only ever goes up. The dashed lines are the tier levels, and they go up with it. Each triangle is a buy, and a bigger one means a deeper tier.</p>
+          <p class="sub">The blue line is the record high, so it only ever goes up. The dashed lines are the tiers, and they go up with it. Each triangle is a buy, and a bigger one means a deeper tier.</p>
           <div id="chart0"></div>
           <div class="legend">
             <span><i style="background:var(--k-blue)"></i>Record high</span>
@@ -519,7 +519,7 @@
               <tr>
                 <th>Month</th><th>Price</th><th>From high</th><th>Tier</th>
                 <th>Spend</th><th>Available</th><th>Spent</th><th>Bought</th>
-                <th>Shares</th><th>Avg cost</th><th>Reserve</th>
+                <th>Shares</th><th>Avg cost</th><th>Cash left</th>
                 <th>Portfolio</th><th>Money in</th><th>Return on money in</th>
               </tr>
             </thead>
@@ -527,7 +527,7 @@
           </table>
         </div>
 
-        <p class="note">From August to December 2026 I put US$800 a month into QLD and the same into SSO. In late December I took out some of the cash that was waiting, US$1,263 from QLD and US$1,475 from SSO, so the reserve and the money in both drop that month. No shares were sold. From January 2027 it's US$250 a month each, and US$100 each for SCHD, GDE and DBMF. I also run other strategies that aren't on this site.</p>
+        <p class="note">From August to December 2026 I put US$800 a month into QLD and the same into SSO. In late December I took out some of the cash that was waiting, US$1,263 from QLD and US$1,475 from SSO, so the cash and the money in both drop that month. No shares were sold. From January 2027 it's US$250 a month each, and US$100 each for SCHD, GDE and DBMF. I also run other strategies that aren't on this site.</p>
         <details class="how"><summary>How I worked this out</summary>
           <p class="note" id="srcnote">These figures are all worked out from the prices I log each month and the rules on the Strategy page. If a month is marked ≠, I bought something different from what the rules said, and both numbers are shown. They're in US dollars and include the $3 brokerage on every buy, and the dividends after the 15% US tax. They leave out currency conversion costs and Australian tax, which would make the return a little worse. An ETF takes its management fee out of the fund a little every day, so the price already has it taken off, and taking it off again would count it twice. There's an estimate of what the fees have cost below. Up to December 2026 I counted interest on the cash at a fixed 4% a year, added monthly. From January 2027 the cash is in SGOV, an iShares fund of US Treasury bills with up to three months to run. What it pays me is the interest, less $3 brokerage on each SGOV order. Interest counts as return and not as money I've put in. The line below shows how much there has been.</p>
         </details>
@@ -588,8 +588,8 @@
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
 <script src="../js/chartkit.js?v=9" defer></script>
-<script src="../js/benchmark.js?v=20" defer></script>
-<script src="../js/progress.js?v=41" defer></script>
+<script src="../js/benchmark.js?v=21" defer></script>
+<script src="../js/progress.js?v=42" defer></script>
 
 <script src="../js/comments.js?v=6" defer></script>
 </body>

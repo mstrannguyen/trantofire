@@ -158,21 +158,21 @@
         ["Buys",        "Every month"],
         ["Bought",      m.bought + " share" + (m.bought === 1 ? "" : "s")],
         ["Spent",       usd(m.spent)],
-        ["Left over",   usd(m.reserve)]
+        ["Cash left",   usd(m.reserve)]
       ] : [
         [m.bought > 0 ? "Price paid" : "Last close", usd(m.bought > 0 ? m.fill : m.price, 2)],
         ["From high",   m.highKnown ? ddPct(m.drawdown) : "\u2014"],
         ["Tier",        m.highKnown ? m.tier.label + " \u00b7 " + pct(m.deployPct, 0) : "\u2014"],
         ["Bought",      m.bought + " share" + (m.bought === 1 ? "" : "s")],
         ["Spent",       usd(m.spent)],
-        ["Reserve",     usd(m.reserve)]
+        ["Cash left",   usd(m.reserve)]
       ];
       return '<p class="entry-figs-sym">' + esc(x.sym) + "</p>" +
         '<dl class="entry-figs">' + cells.map(function (c) {
           return "<div><dt>" + c[0] + "</dt><dd>" + c[1] + "</dd></div>";
         }).join("") + "</dl>" +
         (m.dividends > 0 ? '<p class="entry-note">The cash for this buy includes ' + usd(m.dividends, 2) + " of " + esc(x.sym) + " dividends, paid since the last buy.</p>" : "") +
-        (m.takenOut > 0 ? '<p class="entry-note">I took ' + usd(m.takenOut) + " out of this cash later in the month. The reserve is what was left.</p>" : "");
+        (m.takenOut > 0 ? '<p class="entry-note">I took ' + usd(m.takenOut) + " of the cash out later in the month. The cash left is after that.</p>" : "");
     }).join("");
   }
 

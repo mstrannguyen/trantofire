@@ -126,7 +126,7 @@
     ladder: {
       name: "Buying the dips", avg: B.lAvg, rungs: true,
       bar: function (r) { return r.spend; }, barMax: 550, barGrid: [250, 500],
-      barFmt: function (v) { return "$" + commas(v); }, barNote: "dollars the ladder spent"
+      barFmt: function (v) { return "$" + commas(v); }, barNote: "dollars spent by the tiers"
     }
   };
 
@@ -144,7 +144,7 @@
     var n = B.rows.length;
     if (k >= n) {
       return C.rungs
-        ? dayStr(B.end.day) + ": " + B.lS.toFixed(1) + " shares worth " + usd0(B.lS * B.end.p) + ", and " + usd0(B.cash) + " in reserve"
+        ? dayStr(B.end.day) + ": " + B.lS.toFixed(1) + " shares worth " + usd0(B.lS * B.end.p) + ", and " + usd0(B.cash) + " in cash"
         : dayStr(B.end.day) + ": " + B.dS.toFixed(1) + " shares worth " + usd0(B.dS * B.end.p) + " at " + usd(B.end.p);
     }
     var r = B.rows[k];
@@ -172,7 +172,7 @@
       var low = rows.reduce(function (m, r) { return r.p < m.p ? r : m; });
       var s = CK.svg(host, W, H, C.name + ": QLD's month-end closes from " + dayStr(ROWS[0][0]) + " to " + dayStr(B.end.day) +
         ", from " + usd(rows[0].p) + " down to " + usd(low.p) + " and back to " + usd(B.end.p) + ". " + resting(C) + ". " +
-        (C.rungs ? "Bars under the chart show the dollars spent each month, by rung."
+        (C.rungs ? "Bars under the chart show the dollars spent each month, by tier."
                  : "Bars under the chart show the shares each purchase bought, from " + rows[0].shares.toFixed(1) + " to " + (MONTHLY / low.p).toFixed(1) + "."));
 
       var pts = rows.map(function (r) { return [xf(r.t), yf(r.p)]; });

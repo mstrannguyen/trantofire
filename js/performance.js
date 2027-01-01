@@ -258,7 +258,7 @@
     });
     var holding = on.filter(function (f) { return now(f).shares > 0; }).length;
 
-    // this financial year: the same as the total until the July after the first buy
+    // this financial year: the same as the total until the July after the first buy, so its tile is hidden until then
     var d = new Date(), today = W ? W.last : d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-01", y = fy(today), yr = null;
     if (fy(start + "-01") === y) yr = { ret: s.ret, pl: s.pl, since: "the start, " + E.monthLabel(start) };
     else if (W) {
@@ -266,6 +266,7 @@
       var q = part(W.all, a, W.D.length - 1);
       yr = { ret: q.ret, pl: (W.all.V[W.D.length - 1] - W.all.IN[W.D.length - 1]) - (W.all.V[a - 1] - W.all.IN[a - 1]), since: "1 July " + y };
     }
+    var box = document.getElementById("t-fy-box"); if (box) box.hidden = fy(start + "-01") === y;
     text("t-fy", yr ? E.signedPct(yr.ret) : "\u2014"); tone("t-fy", yr ? yr.ret : null, true);
     text("t-fy-sub", yr ? E.signedUsd(yr.pl, 2) + " since " + yr.since : "Waiting on the prices from Yahoo Finance.");
 

@@ -347,8 +347,8 @@
       var lg = function (v) { return Math.log(v) / Math.LN10; };
       var yf = function (v) { return T + (H - T - B) * (1 - (lg(Math.max(v, scale.lo)) - lg(scale.lo)) / (lg(scale.hi) - lg(scale.lo))); };
 
-      var s = CK.svg(host, W, H, sym + ": US$" + commas(rows[0].put) + " a month by the ladder from " + monthName(S.first) + " to " + monthName(S.last) +
-        ", beside the same money in " + idx + (tri ? " and the same ladder in " + tri : "") + ", log scale. " + usd(S.put) + " put in is worth " + usd(S.value) + " in " + sym +
+      var s = CK.svg(host, W, H, sym + ": US$" + commas(rows[0].put) + " a month by the tiers from " + monthName(S.first) + " to " + monthName(S.last) +
+        ", beside the same money in " + idx + (tri ? " and the same tiers in " + tri : "") + ", log scale. " + usd(S.put) + " put in is worth " + usd(S.value) + " in " + sym +
         (tri ? ", " + usd(S.index) + " in " + idx + " and " + usd(S.triValue) + " in " + tri + ". " + tri + " is rebuilt from " + idx + " before " + monthName(S.split) + "."
              : " and " + usd(S.index) + " in " + idx + ".") +
         (S.low.g < -0.0005 ? " At its furthest under the money put in, in " + monthName(S.low.key) + ", " + sym + " was " + pct1(S.low.g) + " under." : ""));
@@ -496,7 +496,7 @@
           d[0].setAttribute("cx", d[1][k2][0].toFixed(1)); d[0].setAttribute("cy", d[1][k2][1].toFixed(1)); d[0].setAttribute("visibility", "visible");
         });
         if (read) read.textContent = monthName(r.key, true) + ": " + usd(r.put) + " put in. " + sym + " " + usd(r.value) + ", " + idx + " " + usd(r.index) +
-          (tri ? ", " + tri + " " + usd(r.tri) + (r.key < S.split ? " (rebuilt)" : "") : "") + ". " + sym + "'s rung: " + RUNGS[r.tier] + ".";
+          (tri ? ", " + tri + " " + usd(r.tri) + (r.key < S.split ? " (rebuilt)" : "") : "") + ". " + sym + "'s tier: " + RUNGS[r.tier] + ".";
       }
       function hide() {
         hair.setAttribute("visibility", "hidden");
@@ -544,7 +544,7 @@
       " to " + monthName(A.last) + ", in US dollars, rounded to the nearest dollar, with distributions put back in. Valued at Yahoo Finance's latest price" + (asOf ? ", as at " + asOf + " Sydney time" : "") + ".</caption>" +
       "<thead><tr><th></th><th>SSO</th><th>QLD</th></tr></thead><tbody>" +
       row("Put in", A.n + " buys", function (S) { return { t: "$" + commas(S.put) }; }) +
-      row("Worth now, by the ladder", null, function (S) { return { t: "$" + commas(S.value), sub: "$" + commas(S.inShares) + " in shares, $" + commas(S.cash) + " in reserve" }; }) +
+      row("Worth now, by the tiers", null, function (S) { return { t: "$" + commas(S.value), sub: "$" + commas(S.inShares) + " in shares, $" + commas(S.cash) + " in cash" }; }) +
       row("The same money in the unleveraged fund", "the same dollars on the same days", function (S) { return { t: "$" + commas(S.index), sub: "in " + S.idx }; }) +
       row("Furthest under the money put in", null, function (S) { return fall(S.low); }) +
       row("The unleveraged fund's furthest under", null, function (S) { return fall(S.idxLow, S.idx + ", "); }) +

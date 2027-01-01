@@ -269,8 +269,6 @@
   }
   .bad-inline{color:#8E4A2C;font-weight:600}
   /* the two dollar-cost averaging charts, laid out as the two index charts on Home are */
-  .dca-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
-  @media (max-width:860px){ .dca-grid{grid-template-columns:1fr;gap:26px} }
   .dca-fig{margin:0;min-width:0}
   .dca-fig figcaption{margin:0 6px 12px}
   .dca-name{display:block;font-family:var(--display);font-size:27px;line-height:1.2}
@@ -280,17 +278,11 @@
   .dca-chart:empty{padding:0;border:0;background:none;box-shadow:none}   /* nothing drawn yet: no empty card, but still a width to draw at */
   @media (max-width:560px){ .dca-chart{padding:18px 10px 10px} .dca-name{font-size:24px} }
   .dca-key{font-size:13.5px;line-height:1.7;color:var(--ink2);text-align:center;max-width:74ch;margin:8px auto 0}
-  .dca-swatches{max-width:none;margin-top:22px;line-height:2}
   .dca-key i{display:inline-block;vertical-align:middle;margin-right:7px}
   .dca-key span{white-space:nowrap;margin:0 9px}
   .dca-key i.k-line{width:22px;height:3px;border-radius:2px;background:var(--k-cyan)}
   .dca-key i.k-dash{width:26px;height:0;border-top:2px dashed var(--ink)}
   .dca-key i.k-under{width:18px;height:12px;border-radius:2px;background:rgba(225,29,72,.14)}
-  .dca-table{margin-top:34px}
-  .dca-table td{white-space:nowrap}
-  .dca-table th{white-space:normal}
-  .dca-table .band-name .sub{white-space:normal}
-  @media (max-width:560px){ .dca-table .band-name{font-size:16.5px} .dca-table .sub{font-size:12px} }
   .clarify{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:34px 36px}
   .clarify-h{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px}
   .clarify p{margin:0 0 18px;font-size:16.5px;line-height:1.7}
@@ -388,6 +380,7 @@
   .how{border-top:1px solid var(--hair);margin:30px 0 0;padding-top:14px}
   .how > summary{cursor:pointer;font-size:15px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px;width:fit-content}
   .how > p{border-top:0!important;padding-top:0!important;margin:12px 0 0!important}
+  .how.fold .mx-h{margin-top:34px} .how.fold > div > p{margin:18px 0 0} .how.fold > .figcap{margin:22px auto 30px!important} .how.fold > .figure{margin:30px 0 0 50%;transform:translateX(-50%);width:min(960px,calc(100vw - 80px));max-width:none} @media (max-width:860px){ .how.fold > .figure{width:min(520px,calc(100vw - 40px))} }
 </style>
 </head>
 <body>
@@ -483,10 +476,10 @@
     <p style="margin-top:34px">The five finished US$16,869 behind SSO and QLD alone, and they fell 40% at worst where SSO and QLD fell 53%. They finished ahead of plain SPY and QQQ, but fell further than either. There's no fall like 2008 in here. SSO fell about 85% in that one and QLD about 84%.</p>
 
     <h3 class="mx-h" id="rebalance">Why I don't rebalance.</h3>
-    <p>Rebalancing means selling some of what's gone up to buy what hasn't. Every sale at a profit is taxed, so I don't do it. It would have helped here: evening the five up every January finished US$10,122 higher before tax, with a biggest fall of 35%. Leaving them alone also means SSO and QLD grow into more of the money.</p>
+    <p>Rebalancing means selling some of what's gone up to buy what hasn't. Every sale at a profit is taxed, so I don't do it. It would have helped here: evening the five up every January finished US$10,122 higher before tax, with a biggest fall of 35%. Over a longer run it finished behind. From January 2009 to December 2026, the same US$800 a month came to US$1.76 million evened up each January and US$2.11 million left alone. The biggest fall was 44% evened up and 53% left alone. Leaving them alone also means SSO and QLD grow into more of the money.</p>
 
     <details class="how"><summary>How I worked this out</summary>
-      <p class="src-note" style="margin-top:34px">SSO and QLD follow the tiers, and their spare cash earns what BIL, a fund of US Treasury bills, paid, because SGOV only began in May 2020. Prices are each fund's own from Yahoo Finance, with dividends put back in. GDE follows its published monthly returns from April 2022. Before that it's rebuilt from SPY and GLD: 90% of each day's move in both, less Treasury bill interest on the gold, its 0.20% fee, and 0.97% a year, which is the figure that makes the same sum land on the real fund's result since. Fractions of a share are allowed, and brokerage, currency and tax are left out. This is a sum on past prices. It isn't a forecast or advice.</p>
+      <p class="src-note" style="margin-top:34px">SSO and QLD follow the tiers, and their spare cash earns what BIL, a fund of US Treasury bills, paid, because SGOV only began in May 2020. Prices are each fund's own from Yahoo Finance, with dividends put back in. GDE follows its published monthly returns from April 2022. Before that it's rebuilt from SPY and GLD: 90% of each day's move in both, less Treasury bill interest on the gold, its 0.20% fee, and 0.97% a year, which is the figure that makes the same sum land on the real fund's result since. Fractions of a share are allowed, and brokerage, currency and tax are left out. The run from January 2009 is the same sum, with US$172,800 put in. DBMF, SCHD and GDE hadn't begun in 2009. Until they do, a trend-following index less costs stands in for DBMF, a mix of US sector funds for SCHD, and GDE is rebuilt as above. This is a sum on past prices. It isn't a forecast or advice.</p>
     </details>
   </div>
 </section>
@@ -558,9 +551,9 @@
 
       <!-- legend -->
       <circle cx="46" cy="46" r="5.5" fill="var(--k-orange)"/>
-      <text x="60" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#574238">Leverage up, spend the reserve</text>
+      <text x="60" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#574238">Leverage up, spend the cash</text>
       <circle cx="360" cy="46" r="5.5" fill="var(--k-up)"/>
-      <text x="374" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#574238">Leverage down, rebuild the reserve</text>
+      <text x="374" y="51" font-family="EB Garamond,Georgia,serif" font-size="13.5" fill="#574238">Leverage down, build up the cash</text>
     </svg>
     <svg class="fig-n" viewBox="0 0 330 310" role="img" aria-labelledby="ccl-title-n ccl-desc-n" xmlns="http://www.w3.org/2000/svg">
       <title id="ccl-title-n">Counter-cyclical leverage</title>
@@ -581,9 +574,9 @@
 
       <!-- legend, one entry to a row -->
       <circle cx="19" cy="14" r="5" fill="var(--k-orange)"/>
-      <text x="31" y="18.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#574238">Leverage up, spend the reserve</text>
+      <text x="31" y="18.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#574238">Leverage up, spend the cash</text>
       <circle cx="19" cy="36" r="5" fill="var(--k-up)"/>
-      <text x="31" y="40.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#574238">Leverage down, rebuild the reserve</text>
+      <text x="31" y="40.5" font-family="EB Garamond,Georgia,serif" font-size="13" fill="#574238">Leverage down, build up the cash</text>
 
       <line x1="14" y1="282" x2="316" y2="282" stroke="#33211A" stroke-opacity=".18"/>
       <text x="14" y="301" font-family="EB Garamond,Georgia,serif" font-size="11.5" fill="#735D51" letter-spacing="2">TIME</text>
@@ -615,13 +608,19 @@
   <p class="figcap">The idea is Henrique Centieiro's counter-cyclical leverage framework, published on TradingView. The drawing is mine.</p>
 </section>
 
-<section class="band">
+<section class="band" id="leverage">
   <div class="wrap narrow center">
     <span class="orn"></span>
-    <p class="eyebrow">Optimal leverage</p>
+    <p class="eyebrow">Why 2×</p>
     <h2>How much leverage is too much.</h2>
-    <p class="lede">More leverage doesn't always mean a better return. Tony Cooper worked this out in a 2010 paper. On a chart, the long-run return of a leveraged fund looks like a hill: it goes up as you add leverage, peaks, then comes back down. Go far enough past the peak and you lose money over the long run even while the index is going up.</p>
-    <p class="lede">The peak is at roughly the index's return divided by the square of its volatility. Because the volatility is squared, it matters a lot more than the return does.</p>
+    <p class="lede">More leverage doesn't always mean a better return. Past a certain point it adds risk and takes return away. Tony Cooper worked out where that point was in a 2010 paper: about 2× for the Nasdaq-100 and about 3× for the S&amp;P 500.</p>
+  </div>
+
+  <div class="wrap narrow">
+  <details class="how fold"><summary>Cooper's chart and figures</summary>
+  <div>
+    <p>On a chart, the long-run return of a leveraged fund looks like a hill: it goes up as you add leverage, peaks, then comes back down. Go far enough past the peak and you lose money over the long run even while the index is going up.</p>
+    <p>The peak is at roughly the index's return divided by the square of its volatility. Because the volatility is squared, it matters a lot more than the return does.</p>
   </div>
 
   <div class="figure">
@@ -721,7 +720,7 @@
   </div>
   <p class="figcap">The shape of Cooper's result, drawn from his return and volatility figures for the two indexes. The vertical scale has no numbers because the height of the hill depends on which decades you measure. The chart only shows where the peak is.</p>
 
-  <div class="wrap narrow">
+  <div>
     <div class="table-scroll">
       <table class="methods">
         <caption>Cooper's own figures. Return is the compound annual return of the index. Volatility is its annualised daily standard deviation. Peak leverage is where his return-versus-leverage curves top out.</caption>
@@ -746,7 +745,7 @@
     <p style="margin-top:34px">The Nasdaq-100's peak comes earlier because it was about a third more volatile, and a more volatile index can't take as much leverage. Across the ten markets Cooper tested, the best amount was usually near 2, and it never got to 4.</p>
   </div>
 
-  <div class="wrap">
+  <div>
     <ul class="grid2">
       <li>
         <h3>Below the peak</h3>
@@ -759,17 +758,30 @@
     </ul>
   </div>
 
-  <div class="wrap narrow">
+  <div>
     <p class="src-note" style="margin-top:30px">Figures and formula from Tony Cooper, <a href="https://ssrn.com/abstract=1664823">Alpha Generation and Risk Smoothing using Managed Volatility</a>, Double-Digit Numerics, 2010. I drew the curves above from his result.</p>
+  </div>
+  </details>
+  </div>
+
+  <div class="wrap narrow" id="lifecycle">
+    <h3 class="mx-h">Using less leverage as you get older.</h3>
+    <p>Ian Ayres and Barry Nalebuff, both at Yale, found that having more in shares early on and less later did better than the usual way. They cap it at two to one. I've ended up at two as well.</p>
+    <details class="how fold"><summary>What they found</summary>
+    <p>They wrote <em>Lifecycle Investing</em> in 2010. When you start investing you have very little in the market and decades of contributions still to come. By the end you have a large balance and almost nothing left to add. So most people have too little in shares early on and a lot late.</p>
+    <p>Their fix is to take more exposure early, when there isn't much money at stake, and less later. Using stock data back to 1871, they found that did better than standard lifecycle funds and better than being fully in shares. They cap it at two to one, because past that the risk of being wiped out early is bigger than the benefit.</p>
+    <p>They wrote about borrowing. A leveraged ETF gets to a similar place without a loan in my name, so there's no margin call and I can't lose more than I put in. It can still fall ninety percent while I hold it. And SSO and QLD won't keep up with UPRO or TQQQ in a good run.</p>
+    <p class="src-note">Ian Ayres and Barry Nalebuff, <em>Lifecycle Investing</em> (2010), and their paper <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1149340">Life-Cycle Investing and Leverage: Buying Stock on Margin Can Reduce Retirement Risk</a>.</p>
+    </details>
   </div>
 </section>
 
 <section class="band band-cream" id="tiers">
   <div class="wrap narrow center">
     <span class="orn"></span>
-    <p class="eyebrow">The tier ladder</p>
-    <h2>How much I spend at each level.</h2>
-    <p class="lede">This is for SSO and QLD. It depends on how far the fund's last close is below its record high. Each one is measured against its own high and has its own cash. The percentage is of <strong>all the cash I have for that fund</strong>: this month's US$250 plus what's waiting in SGOV, with its interest and any dividends.</p>
+    <p class="eyebrow">The tiers</p>
+    <h2>How much I spend at each tier.</h2>
+    <p class="lede">This is for SSO and QLD. It depends on how far the fund's last close is below its record high. Each one is measured against its own high and has its own cash. The percentage is of <strong>all the cash I have for that fund</strong>: this month's US$250 plus what's waiting, with its interest and any dividends.</p>
     <div class="hwm-pair">
       <dl class="hwm"><dt>QLD record high</dt><dd><span data-hwm="QLD">loading</span><small>live from Yahoo Finance</small></dd></dl>
       <dl class="hwm"><dt>SSO record high</dt><dd><span data-hwm="SSO">loading</span><small>live from Yahoo Finance</small></dd></dl>
@@ -783,7 +795,7 @@
           <span class="flag" data-rung="0" hidden></span>
           <h3>Near the high</h3>
           <p class="deploy">Spend <span class="amt">20%</span> of the cash</p>
-          <p class="rung-note">The other four fifths waits in SGOV. A fund can sit at this level for years.</p>
+          <p class="rung-note">The other four fifths waits. A fund can sit at this tier for years.</p>
         </div>
       </div>
       <div class="rung r1">
@@ -814,7 +826,7 @@
         </div>
       </div>
     </div>
-    <p class="gauge-foot">I measure the fall on the fund itself. A 2× fund falls roughly twice as far as its index, so it gets to these levels a lot sooner than the index would.</p>
+    <p class="gauge-foot">I measure the fall on the fund itself. A 2× fund falls roughly twice as far as its index, so it gets to these tiers a lot sooner than the index would.</p>
   </div>
 </section>
 
@@ -823,100 +835,31 @@
     <span class="orn"></span>
     <p class="eyebrow">Worked example</p>
     <h2>Four months at US$250.</h2>
-    <p class="lede">This starts from nothing, with US$250 going into one fund on the same day each month. What I don't spend goes into SGOV and stays there until a buy needs it.</p>
+    <p class="lede">This starts from nothing, with US$250 going into one fund on the same day each month. What I don't spend stays as cash until a buy needs it.</p>
   </div>
   <div class="wrap narrow">
     <div class="table-scroll">
       <table class="money ex">
-        <caption>All figures in US dollars, rounded to the nearest dollar. Cash available is what's in SGOV plus the new $250.</caption>
-        <thead><tr><th>Month</th><th>The fund vs its high</th><th>Tier</th><th>Cash available</th><th>Spent</th><th>In or out of SGOV</th><th>Left in SGOV</th></tr></thead>
+        <caption>All figures in US dollars, rounded to the nearest dollar. Cash available is what was left the month before, plus the new $250.</caption>
+        <thead><tr><th>Month</th><th>The fund vs its high</th><th>Tier</th><th>Cash available</th><th>Spent</th><th>Cash left</th></tr></thead>
         <tbody>
-          <tr><td class="band-name">Month 1</td><td>−4%</td><td>Baseline <span class="sub">20%</span></td><td>$250</td><td class="total">$50</td><td>+$200</td><td>$200</td></tr>
-          <tr><td class="band-name">Month 2</td><td>−9%</td><td>Baseline <span class="sub">20%</span></td><td>$450</td><td class="total">$90</td><td>+$160</td><td>$360</td></tr>
-          <tr><td class="band-name">Month 3</td><td>−14%</td><td>Baseline <span class="sub">20%</span></td><td>$610</td><td class="total">$122</td><td>+$128</td><td>$488</td></tr>
-          <tr><td class="band-name">Month 4</td><td>−43%</td><td>Deep dip <span class="sub">67%</span></td><td>$738</td><td class="total">$494</td><td>−$244</td><td>$244</td></tr>
+          <tr><td class="band-name">Month 1</td><td>−4%</td><td>Baseline <span class="sub">20%</span></td><td>$250</td><td class="total">$50</td><td>$200</td></tr>
+          <tr><td class="band-name">Month 2</td><td>−9%</td><td>Baseline <span class="sub">20%</span></td><td>$450</td><td class="total">$90</td><td>$360</td></tr>
+          <tr><td class="band-name">Month 3</td><td>−14%</td><td>Baseline <span class="sub">20%</span></td><td>$610</td><td class="total">$122</td><td>$488</td></tr>
+          <tr><td class="band-name">Month 4</td><td>−43%</td><td>Deep dip <span class="sub">67%</span></td><td>$738</td><td class="total">$494</td><td>$244</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p style="margin-top:34px">By month four there's $488 waiting in SGOV, because I only spent a fifth of the cash each month. Then the market falls, and I spend <strong>$494</strong> in one buy at prices 43% below the high. The new $250 pays for part of it, and I sell $244 of SGOV for the rest.</p>
+    <p style="margin-top:34px">By month four there's $488 of cash waiting, because I only spent a fifth of it each month. Then the market falls, and I spend <strong>$494</strong> in one buy at prices 43% below the high. The new $250 pays for part of it, and the cash that was waiting pays for the rest.</p>
     <p>The table leaves out interest, dividends, the $3 brokerage and rounding down to whole shares. They're all in my real log on the Progress page.</p>
 
     <div class="clarify" id="sgov" style="margin-top:34px">
       <p class="clarify-h">What SGOV is</p>
       <p>SGOV is the iShares 0-3 Month Treasury Bond ETF. It holds US Treasury bills, which are short loans to the US government, all paid back within three months. A share stays close to US$100 because the interest is paid out every month.</p>
       <p>It doesn't fall when shares do. Since it began in May 2020 the furthest it fell was 0.03%. What it pays follows US interest rates: 1.6% in 2022, 5.1% in 2023 and 3.7% in 2026.</p>
-      <p><strong>All of SSO's and QLD's spare cash stays in SGOV until a buy needs it.</strong> I can only buy whole shares of it, so up to about US$100 can sit as plain cash.</p>
+      <p><strong>SSO's and QLD's spare cash stays in SGOV until a buy needs it.</strong> I buy it once about US$500 is waiting, so the $3 brokerage stays small. Until then it's plain cash.</p>
     </div>
-  </div>
-</section>
-
-
-<section class="band band-cream" id="dca">
-  <div class="wrap narrow center">
-    <span class="orn"></span>
-    <p class="eyebrow">Dollar-cost averaging</p>
-    <h2>The same amount every month, whatever the price.</h2>
-    <p class="lede">Dollar-cost averaging means putting in the same amount on a set schedule and not waiting for a better price. It buys more shares when the price is low and fewer when it's high.</p>
-    <p class="lede">People say that one crash wipes out a 3× fund. I checked the worst starting day I could find for TQQQ, the 3× fund on the Nasdaq-100: 27 March 2000, the top of the dot-com boom. One chart is $10,000 put in that day and left alone. The other adds $500 a month.</p>
-  </div>
-
-  <div class="wrap">
-    <div class="dca-grid">
-      <figure class="dca-fig">
-        <figcaption><span class="dca-name">Bought once</span><span class="dca-read" id="dca-once-read">$10,000 on 27 March 2000 was $2,270 at the end of 2025</span></figcaption>
-        <div class="dca-chart" id="dca-once"></div>
-      </figure>
-      <figure class="dca-fig">
-        <figcaption><span class="dca-name">Bought every month</span><span class="dca-read" id="dca-monthly-read">$164,500 put in by the end of 2025 was worth $13,047,097</span></figcaption>
-        <div class="dca-chart" id="dca-monthly"></div>
-      </figure>
-    </div>
-    <p class="dca-key dca-swatches"><span><i class="k-line"></i>What the holding was worth</span> <span><i class="k-dash"></i>Money put in</span> <span><i class="k-under"></i>Worth less than the money put in</span></p>
-    <p class="dca-key">Each step up the side is ten times the one below, on both charts. Left of the dotted line the fund is rebuilt from QQQ, because TQQQ only began in February 2010.</p>
-  </div>
-
-  <div class="wrap narrow">
-    <p style="margin-top:44px">For the single purchase, the warning is right. The $10,000 was worth $4.76 in October 2002, and $2,270 at the end of 2025.</p>
-    <p>The monthly buyer did just as badly at first. A year in, they had put in $16,000 and held $757, and in November 2008 they were 90% down again. But they were still buying at the bottom. The sixteen purchases from September 2008 to December 2009 cost $8,000 and ended as $3.7 million, more than a quarter of the total.</p>
-
-    <div class="table-scroll">
-      <table class="methods dca-table">
-        <caption>What each holding was worth on six days. The percentage under a figure is against the money put in by that day: $10,000 for the single purchase.</caption>
-        <thead><tr><th>Day</th><th>Bought once</th><th>Bought every month: put in</th><th>Bought every month: worth</th></tr></thead>
-        <tbody>
-          <tr><td class="band-name">9 Oct 2002<br><span class="sub">the low of the dot-com crash</span></td><td>$4.76<span class="sub bad">−99.95%</span></td><td>$25,500</td><td>$2,028<span class="sub bad">−92%</span></td></tr>
-          <tr><td class="band-name">31 Oct 2007<br><span class="sub">the next high</span></td><td>$39.63<span class="sub bad">−99.60%</span></td><td>$55,500</td><td>$85,579<span class="sub ok">+54%</span></td></tr>
-          <tr><td class="band-name">9 Mar 2009<br><span class="sub">the fund's lowest close</span></td><td>$2.10<span class="sub bad">−99.98%</span></td><td>$64,000</td><td>$6,781<span class="sub bad">−89%</span></td></tr>
-          <tr><td class="band-name">End of 2021<br><span class="sub">before 2022's fall</span></td><td>$1,713<span class="sub bad">−82.9%</span></td><td>$140,500</td><td>$9,799,908<span class="sub ok">+6,875%</span></td></tr>
-          <tr><td class="band-name">End of 2022<br><span class="sub">after it</span></td><td>$358<span class="sub bad">−96.4%</span></td><td>$146,500</td><td>$2,052,366<span class="sub ok">+1,301%</span></td></tr>
-          <tr><td class="band-name">End of 2025<br><span class="sub">where the charts stop</span></td><td>$2,270<span class="sub bad">−77.3%</span></td><td>$164,500</td><td>$13,047,097<span class="sub ok">+7,831%</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin-top:34px">So one crash does wipe out money that's already in the fund. Money that goes in afterwards buys at much lower prices, and I add money every month.</p>
-    <p>There are catches. TQQQ only began in February 2010, so I rebuilt the first ten years from QQQ's daily moves. One bad year can take most of it back: in 2022 the monthly buyer went from $9.8 million to $2.1 million. And you'd have had to keep paying in while you were 95% down. TQQQ isn't one of my funds. QLD and SSO don't fall as far.</p>
-    <details class="how"><summary>How I worked this out</summary>
-      <p class="src-note" style="margin-top:30px">Both charts run from the close of 27 March 2000, the Nasdaq-100's high, to the close of 31 December 2025. From 11 February 2010 the fund is TQQQ's own adjusted closes from Yahoo Finance. Before that it is rebuilt from QQQ's adjusted closes: three times each day's move, less 0.95% a year for the fee, and less twice the sum of the federal funds rate and 0.47% a year for what the swaps cost. The 0.47% is the figure that makes the same sum, run from February 2010 to the end of 2025, land on the real fund's result. The $500 goes in at the first close of each month from April 2000. Fractions of a share are allowed, and brokerage, currency and tax are left out. This is a sum on past prices. It isn't a forecast or advice.</p>
-    </details>
-  </div>
-</section>
-
-
-<section class="band" id="lifecycle">
-  <div class="wrap narrow center">
-    <span class="orn"></span>
-    <p class="eyebrow">Lifecycle investing</p>
-    <h2>Using less leverage as you get older.</h2>
-  </div>
-
-  <div class="wrap narrow">
-    <p>Ian Ayres and Barry Nalebuff, both at Yale, wrote <em>Lifecycle Investing</em> in 2010. When you start investing you have very little in the market and decades of contributions still to come. By the end you have a large balance and almost nothing left to add. So most people have too little in shares early on and a lot late.</p>
-    <p>Their fix is to take more exposure early, when there isn't much money at stake, and less later. Using stock data back to 1871, they found that did better than standard lifecycle funds and better than being fully in shares. They cap it at two to one, because past that the risk of being wiped out early is bigger than the benefit. I've ended up at two as well.</p>
-    <p>They wrote about borrowing. A leveraged ETF gets to a similar place without a loan in my name, so there's no margin call and I can't lose more than I put in. It can still fall ninety percent while I hold it. And SSO and QLD won't keep up with UPRO or TQQQ in a good run.</p>
-
-    <p class="src-note">Ian Ayres and Barry Nalebuff, <em>Lifecycle Investing</em> (2010), and their paper <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1149340">Life-Cycle Investing and Leverage: Buying Stock on Margin Can Reduce Retirement Risk</a>.</p>
   </div>
 </section>
 
@@ -972,21 +915,25 @@
     <p>Long falls suit DBMF because it has time to change sides. It can also make money from other markets. In 2022 most of what these funds made came from betting against bonds and on the US dollar.</p>
     <p>From one month to the next I can't count on it. SPY fell in 33 of the 91 months since June 2019, and DBMF went up in 16 of them.</p>
 
-    <h3 class="mx-h">What the research says for it.</h3>
+    <h3 class="mx-h">What the research says.</h3>
+    <p>A simple version of this, run on old prices, made money in eight of the ten worst falls for a mix of shares and bonds since 1880. Real funds made money in 2008 and 2022 too. But it can do nothing for years: from 2010 to 2019 the 20 biggest made 1.6% a year, and the S&amp;P 500 made 13.5% a year.</p>
+    <p>DBMF gets an eighth of what I put in. That helps in a year like 2022, but SSO and QLD are still most of the money, so a crash will still hurt.</p>
+
+    <details class="how fold"><summary>The research for and against managed futures</summary>
+    <h3 class="mx-h">For it.</h3>
     <ul class="ruled">
       <li><h4>137 years of prices</h4><p>Hurst, Ooi and Pedersen ran a simple trend-following fund on old prices for 67 markets, from 1880 to 2016. It made money in eight of the ten worst falls for a mix of 60% shares and 40% bonds. They work at AQR, which sells funds like this.</p></li>
       <li><h4>Real funds in 2008 and 2022</h4><p>An index of the 20 biggest managed futures funds made 13.1% in 2008 and 20.1% in 2022. The S&amp;P 500 fell 37% and 18% in those years.</p></li>
     </ul>
 
-    <h3 class="mx-h">What it says against it.</h3>
+    <h3 class="mx-h">Against it.</h3>
     <ul class="ruled">
       <li><h4>It can do nothing for ten years</h4><p>From 2010 to 2019 that same index made 1.6% a year. The S&amp;P 500 made 13.5% a year.</p></li>
       <li><h4>Not everyone finds the effect</h4><p>Moskowitz, Ooi and Pedersen found trends in 58 markets. Huang, Li, Wang and Zhou went back over that study in 2020 and called the evidence weak. A 2026 paper by Kurth and others found that following short trends stopped paying around 2009.</p></li>
       <li><h4>A sudden turn hurts it</h4><p>DBMF fell 20% from October 2022 to March 2023, while SPY went up 9%.</p></li>
     </ul>
-    <p style="margin-top:34px">DBMF gets an eighth of what I put in. That helps in a year like 2022, but SSO and QLD are still most of the money, so a crash will still hurt.</p>
 
-    <details class="how"><summary>The papers and where the figures come from</summary>
+    <h3 class="mx-h">The papers and where the figures come from.</h3>
       <p class="src-note" style="margin-top:30px">Hurst, Ooi and Pedersen, <a href="https://www.aqr.com/insights/research/journal-article/a-century-of-evidence-on-trend-following-investing">A Century of Evidence on Trend-Following Investing</a>, 2017. Moskowitz, Ooi and Pedersen, <a href="https://papers.ssrn.com/abstract=2089463">Time Series Momentum</a>, 2012. Huang, Li, Wang and Zhou, <a href="https://econpapers.repec.org/RePEc:eee:jfinec:v:135:y:2020:i:3:p:774-794">Time Series Momentum: Is It There?</a>, 2020. Kurth, Eisler, Rej and Bouchaud, <a href="https://arxiv.org/abs/2607.01550">Is Trend Still Your Friend?</a>, 2026. The index is the SG CTA Index, called Newedge CTA in 2008. Its 2008 figure is from <a href="https://www.portfolio-institutional.co.uk/features/ctas-doing-what-it-says-on-the-tin/">portfolio institutional</a> and its 2022 figure from <a href="https://proflexfinance.com/insights/trend-following-crisis-alpha">Proflex Finance</a>. The 2010 to 2019 figures and what paid in 2022 are from <a href="https://universa.net/UniversaResearch_CTAs_202211.pdf">Universa</a>, which prefers a different kind of hedge. How DBMF works is from <a href="https://etfdb.com/managed-futures-content-hub/dbi-eyeing-single-fund-replication/">ETF Database</a>. DBMF's, SPY's, SSO's and QLD's figures are from their prices on Yahoo Finance to 30 December 2026.</p>
     </details>
   </div>
@@ -1022,7 +969,12 @@
     <p style="margin-top:34px">GDE finished ahead of both because every US$100 in it has about US$180 in shares and gold. That hurts when both fall. Over the twelve-month stretches when they did, GDE was down 20% on average, shares 16% and gold 4%.</p>
     <p>Plain gold did better when shares went nowhere. From September 2000 to August 2011, US$100 a month became US$47,346 in gold and US$43,138 in GDE.</p>
 
-    <h3 class="mx-h">What the research says for it.</h3>
+    <h3 class="mx-h">What the research says.</h3>
+    <p>Gold went up in 15 of the S&amp;P 500's 20 worst quarters from 1968 to the middle of 2025. But it can stay down for decades. It reached US$850 an ounce in January 1980 and didn't get back there until January 2008.</p>
+    <p>GDE gets an eighth of what I put in as well. It only began in March 2022, so the fund itself hasn't been through a crash like 2008.</p>
+
+    <details class="how fold"><summary>The research for and against gold</summary>
+    <h3 class="mx-h">For it.</h3>
     <ul class="ruled">
       <li><h4>It held up for US shares</h4><p>Baur and Lucey found that gold had little to do with US, UK and German shares on average, and held up in their worst falls. Baur and McDermott found the same for US shares from 1979 to 2009, but not for Australian, Canadian or Japanese ones.</p></li>
       <li><h4>What I found</h4><p>SPY fell in 90 of the 265 months since December 2004, by 3.6% on average. Gold gained 0.3% on average in those months.</p></li>
@@ -1030,16 +982,15 @@
       <li><h4>Gold added on top</h4><p>Return Stacked tested a mix of 60% shares and 40% bonds from 1971 to 2024. With 20% gold added on top, it made 9.4% a year where the plain mix made 8.5%, and its worst fall was 26.5% where the plain mix fell 30%. That's before fees, and they sell funds that work this way.</p></li>
     </ul>
 
-    <h3 class="mx-h">What it says against it.</h3>
+    <h3 class="mx-h">Against it.</h3>
     <ul class="ruled">
       <li><h4>The help can be short</h4><p>Baur and Lucey also found that gold only held up for about 15 trading days after a very bad day for shares.</p></li>
       <li><h4>It's not much good against inflation</h4><p>Erb and Harvey found gold unreliable against inflation over periods as long as 20 years.</p></li>
       <li><h4>It can stay down for decades</h4><p>Gold reached US$850 an ounce in January 1980 and didn't get back there until January 2008. It's well down now too: from its high in January 2026 to 30 December it fell 35%.</p></li>
       <li><h4>It's been falling with shares lately</h4><p>WisdomTree found almost no link between gold's daily moves and the S&amp;P 500's since 1980, but a clear one in 2026. From the end of August to late November, gold fell on 77% of the days shares fell.</p></li>
     </ul>
-    <p style="margin-top:34px">GDE gets an eighth of what I put in as well. It only began in March 2022, so the fund itself hasn't been through a crash like 2008.</p>
 
-    <details class="how"><summary>The papers and where the figures come from</summary>
+    <h3 class="mx-h">The papers and where the figures come from.</h3>
       <p class="src-note" style="margin-top:30px">Baur and Lucey, <a href="https://econpapers.repec.org/paper/iisdispap/iiisdp198.htm">Is Gold a Hedge or a Safe Haven?</a>, 2010. Baur and McDermott, <a href="https://econpapers.repec.org/paper/iisdispap/iiisdp310.htm">Is Gold a Safe Haven? International Evidence</a>, 2010. Erb and Harvey, <a href="https://www.nber.org/papers/w18706">The Golden Dilemma</a>, 2013. How GDE works is from <a href="https://www.wisdomtree.com/us/insights/blog/gold-equities-an-interesting-marriage">WisdomTree</a>, which runs it. Its two falls are PortfoliosLab's. The 1980 to 2008 prices are from <a href="https://meltvalue.com/gold-price-crash-history">MeltValue</a>. The 20 worst quarters are from WisdomTree's <a href="https://www.wisdomtree.com/us/insights/blog/golds-enduring-role-in-strengthening-portfolio-resilience/pdf">Gold's Enduring Role in Strengthening Portfolio Resilience</a>, 2025, and the link with shares is from its <a href="https://www.wisdomtree.com/us/insights/blog/gold-and-equities-why-they-are-moving-together-and-why-it-isn-t-unprecedented">Gold and Equities</a>, December 2026. Return Stacked's test is as <a href="https://alphaarchitect.com/a-golden-opportunity-to-upgrade-a-60-40/">Alpha Architect</a> reports it. The other gold figures are GLD's prices on Yahoo Finance to 30 December 2026, after its fee.</p>
       <p class="src-note">For the US$100 a month, each fund is bought on the first trading day of the month, with dividends put back in. Fractions of a share are allowed, and brokerage, currency and tax are left out. GDE pays most of its gold gains out as income, so tax takes more from it: after Australian tax and US$3 a buy, the three come to about US$124,000, US$85,000 and US$52,000. GDE's earlier years are rebuilt the same way as in the five funds' sum above, and gold's before November 2004 are from the gold price. The biggest fall and the longest wait are the fund's own since July 2006. Shares and gold both fell in 17 of the 235 twelve-month stretches since then. This is a sum on past prices. It isn't a forecast or advice.</p>
     </details>
@@ -1058,7 +1009,7 @@
       <li>
         <div class="what">A higher multiple: TQQQ and UPRO</div>
         <div class="body">
-        <p>These are 3× the same two indexes. I think of them as funds for a big crash. Bought after a very large fall, they could be a great way to build wealth. They also fall further: QLD fell about 60% in 2022 and TQQQ fell 79%. So they need their own rules for when to buy, and those aren't part of this portfolio.</p>
+        <p>These are 3× the same two indexes. I think of them as funds for a big crash. Bought after a very large fall, they could be a great way to build wealth. They also fall further: from their 2021 highs to their 2022 lows QLD fell 64% and TQQQ fell 82%. So they need their own rules for when to buy, and those aren't part of this portfolio.</p>
         </div>
       </li>
       <li>
@@ -1080,12 +1031,12 @@
   </div>
   <div class="wrap">
     <ul class="risk-list">
-      <li><h3>The bottom tier is the last one</h3><p>At −60% I spend the whole reserve. If the fall keeps going to −70% or −80%, all I have left is the next US$250 a month. It has happened before: from its 2021 high to its 2022 low QLD fell 64% and TQQQ fell 82%.</p></li>
+      <li><h3>The bottom tier is the last one</h3><p>At −60% I spend all the cash. If the fall keeps going to −70% or −80%, all I have left is the next US$250 a month. It has happened before: QLD fell 64% from its 2021 high to its 2022 low.</p></li>
       <li><h3>Daily reset, not 2× the period</h3><p>QLD and SSO aim for twice their index's <em>daily</em> move. Over months and years in a choppy market you can end up well below twice the index's return, and you can lose money while the index is flat.</p></li>
       <li><h3>The other three can fall as well</h3><p>SCHD and GDE both hold shares, so in a crash they go down with SSO and QLD. GDE can fall with gold too. DBMF is the only one that doesn't need shares to go up, and it has its own bad years.</p></li>
       <li><h3>The mix drifts</h3><p>I don't rebalance, so SSO and QLD can grow into most of the money. If a big fall comes late in the twenty years, the other three may be too small to help much.</p></li>
       <li><h3>Currency and concentration</h3><p>I'm in Australia buying US funds, so I'm also exposed to the Australian dollar against the US dollar, with no hedge. And a handful of companies make up a lot of both indexes.</p></li>
-      <li><h3>The rules have not met a crash yet</h3><p>The rules are easy to follow on a spreadsheet. Spending my whole reserve in a market that has more than halved will be harder, and I haven't had to do it yet.</p></li>
+      <li><h3>The rules have not met a crash yet</h3><p>The rules are easy to follow on a spreadsheet. Spending all my cash in a market that has more than halved will be harder, and I haven't had to do it yet.</p></li>
     </ul>
   </div>
 </section>
@@ -1108,14 +1059,13 @@
   <div class="wrap">
     <div class="foot-mark"><img class="mk" src="../mark.png" alt="" width="56" height="42"><span>Tran to Fire.</span></div>
     <p><strong>I am not a financial adviser.</strong> I do not hold an Australian Financial Services Licence, I am not an authorised representative of any licensee, and I am not a registered tax agent. Nothing on this website is personal advice, general advice, a recommendation, or an offer to deal in a financial product. It is a public record of my long-term buy and hold portfolio, including the parts that don't work.</p>
-    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month; the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage, interest and dividends, and every figure ignores FX conversion costs and Australian tax.</p>
+    <p>Leveraged exchange-traded funds can and do lose the overwhelming majority of their value. Past performance says nothing about future returns. Consider your own circumstances and seek licensed advice before acting on anything you read here. Figures are in US dollars, because all five funds are US-listed and I put in a fixed amount of US dollars every month; the AUD cost of that moves with the exchange rate. The worked example leaves out brokerage, interest and dividends. The other figures leave out currency conversion costs, and Australian tax unless they say after tax.</p>
     <p class="foot-links"><a href="../privacy/index.html">Privacy</a></p>
     <p>© 2026–2027 Tran to Fire</p>
   </div>
 </footer>
 
 <script src="../js/chartkit.js?v=9" defer></script>
-<script src="../js/dca.js?v=6" defer></script>
 <script src="../js/config.js?v=25" defer></script>
 <script src="../js/live.js?v=25" defer></script>
 <script src="../js/mix.js?v=5" defer></script>

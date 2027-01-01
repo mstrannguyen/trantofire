@@ -439,7 +439,7 @@
     var el = $("srcnote-figs");
     if (!el) return;
     el.textContent = "So far: fund management fees, already inside the prices above, have cost an estimated " +
-      usd(mgmt || 0, 2) + ", interest on the cash reserve has added " + usd(interest || 0, 2) +
+      usd(mgmt || 0, 2) + ", interest on the cash has added " + usd(interest || 0, 2) +
       ", and dividends have added " + usd(divs || 0, 2) + " after the US tax.";
   }
 

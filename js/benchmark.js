@@ -571,8 +571,8 @@
         if (usable < FUNDS.length) {
           var dead = FUNDS.filter(function (f) { return !series[f.sym] && !dailies[f.sym]; })
                           .map(function (f) { return f.sym; }).join(", ");
-          return fail("Prices unavailable for " + dead + ". Yahoo did not answer, or the " +
-                      "/api routes in _redirects are not deployed.");
+          return fail("Yahoo Finance didn't answer for " + dead + ", so there's nothing to compare yet. " +
+                      "Try again in a few minutes.");
         }
 
         var out   = build(history, series, dailies, rawByMonth, FUNDS, sleeve.sym);

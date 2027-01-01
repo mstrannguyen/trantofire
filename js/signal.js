@@ -86,7 +86,7 @@
       divs      += v.dividends || 0;
       // "average cost", as on the Progress page: the $3 is in it, so it is not a price paid
       setText("sg-hold-" + sl.sym, v.shares + " share" + (v.shares === 1 ? "" : "s") +
-        ", average cost " + usd(v.avgCost, 2) + " \u00b7 " + usd(v.reserve) + (sl.EVERY ? " left over" : " in reserve"));
+        ", average cost " + usd(v.avgCost, 2) + " \u00b7 " + usd(v.reserve) + (sl.EVERY ? " left over" : " in cash"));
     });
     if (!any) return;
 

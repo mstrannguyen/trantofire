@@ -114,20 +114,22 @@ What follows is about QLD and SSO.
   track return", then "Yes"): what it has paid after its brokerage, in percent
   and dollars, worked out from the `interest:` figures (`sgov()` in
   `js/performance.js`). It's already in SSO's and QLD's figures, so it is never
-  added to a total. Until a line has some, the row has a dash and says so. **All of it stays in SGOV until a buy
+  added to a total. Until a line has some, the row has a dash and says so. **It stays in SGOV until a buy
   needs it**, and the site explains what SGOV is (1 Jan 2027, the owner:
   "Incorporate the cash reserve in SGOV all the time until its needed to be
   deployed and make it clearer what is sgov"): a card on Home under the four
-  jobs, a card on Strategy (`#sgov`) under the worked example, and a column in
-  that example for money in and out. SGOV's figures there: a deepest fall of
+  jobs and a card on Strategy (`#sgov`) under the worked example. It is bought
+  once about US$500 is waiting, so the US$3 brokerage stays small, and until
+  then it's plain cash. SGOV's figures there: a deepest fall of
   0.03% from May 2020 to 30 Dec 2026, and 1.6%, 5.1% and 3.7% in 2022, 2023 and
   2026, from its adjusted closes; fee 0.09%
 - **Managed futures and gold** (Strategy, 1 Jan 2027, the owner: "Add some
   literature or information on managed futures DBMF and why it is a good hedge",
   then "adding the section on the managed futures and gold stuff"). `#others`
   has a table of SPY's falls and the live year-by-year table. `#dbmf` and
-  `#gold` each say what the fund does, the research for it and the research
-  against it. Keep both sides in both. GDE is never called a hedge by itself
+  `#gold` each say what the fund does and a short paragraph on the research, with
+  the research for and against it, and the papers, in a closed fold under that
+  (1 Jan 2027). Keep both sides in both, in the paragraph as well as the fold. GDE is never called a hedge by itself
 - **Why GDE and not plain gold** (`#why-gde` on Strategy, 1 Jan 2027, the owner:
   "Add some more reasonings to why i pick GDE"). US$100 on the first trading day
   of each month from July 2006 to 30 December 2026, US$24,600 in: GDE US$179,972,
@@ -305,10 +307,8 @@ happened and what it did to the position, not just a column of prices.
   day). See "The two indexes" below
 - `js/holdings.js`: the five pies above them, one a fund. The shares are typed
   into the file. See "What the five funds hold" below
-- `js/dca.js` — the two dollar-cost averaging charts on Strategy: TQQQ from
-  the 27 Mar 2000 high to the end of 2025, bought once and bought every
-  month. One series is typed into the file and both holdings are worked out
-  from it. See "Dollar-cost averaging" below
+- `js/dca.js`: not used by any page since 1 Jan 2027, when its section came off
+  Strategy. See "Dollar-cost averaging" below
 - `js/dips.js` — the two charts in Home's "How it works": US$250 a month into
   QLD through its fall of 2022, spent plainly and spent by the ladder. QLD's
   30 month-end closes are typed into the file and the ladder comes from
@@ -377,9 +377,9 @@ in that order on every page (31 Dec 2026, the owner), so people meet her before
 the rules, and Home ends with the same five pages in the same order.
 Performance came in between Progress and Journal on 1 Jan 2027 (the owner).
 
-Home runs: Five funds, every month (the pie), the signal now, the overview, Why I buy each one (the cards), the four facts in a strip, The two
-indexes, The family of funds, How it works (the two ideas, the ladder, both
-of them in QLD's fall of 2022, then the ladder on both funds every month
+Home runs: Five funds, every month (the pie), the signal now, the overview, Why I buy each one (the cards), The two
+indexes, The family of funds, How it works (the two ideas, with a link to the
+tiers on Strategy, both of them in QLD's fall of 2022, then the tiers on both funds every month
 since 2006 beside SPY and QQQ, with UPRO and TQQQ as a comparison), Where to
 start, Comments.
 
@@ -394,6 +394,18 @@ owner: "anything to remove", then "Yes" to the list). Do not put them back:
 - "The practical rules" on Strategy. The ladder, the worked example and
   Progress already say all of it, and the page now ends on the risks
 
+The pages were made shorter on 1 Jan 2027 (the owner, to a list of sixteen: "Do
+all, but keep the tqqq and upro one"). Off Home: the strip of four facts, which
+repeated the top of the page, and the block with the four tiers, which is on
+Strategy. Off Strategy: "The same amount every month, whatever the price" (TQQQ
+since 2000). Closed in a fold on Strategy: Cooper's chart and figures, what Ayres
+and Nalebuff found, and the research on managed futures and gold, each with its
+main point left above it. **The family of funds (TQQQ, QLD, UPRO, SSO) stays on
+Home.** Words: it's "cash" and "tier" on every page, never reserve, rung or
+ladder. Falls of 2022 are from the high to the low (SSO 47%, QLD 64%, TQQQ 82%)
+unless the line says the whole of 2022 (39.0%, 60.5%), SPY's dates, or Australian
+dollars (61%, on My Story).
+
 Two sections were taken off Home on 22 Nov 2026 at the owner's request. "What
 I'm trying" said the plan holds most of the money in cash near a high, and
 the ladder does not: the reserve levels off at about four months of
@@ -405,18 +417,17 @@ Home's footer lost the line that dated the tax settings "described here",
 because none are now. It still tells readers to see a tax agent about the
 2027 rules.
 
-The sections alternate the page's colour and cream from the strip down: the
-strip is cream, The two indexes page, The family of funds cream, How it works
+The sections alternate the page's colour and cream from The two indexes down:
+The two indexes page, The family of funds cream, How it works
 page, Where to start cream. Take a section out or put one in and
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
 Strategy runs, in the owner's order (1 Jan 2027): What I buy each month, The five
 together (kept short: the chart, a table, a paragraph and why she doesn't
-rebalance), then everything on SSO and QLD (The intention, Optimal leverage
-(Cooper), The tier ladder, Worked example with SGOV, Dollar-cost averaging,
-Lifecycle investing), then Managed futures and gold (`#others`), DBMF
+rebalance), then everything on SSO and QLD (The intention, Why 2× with Cooper
+and Lifecycle investing in folds, The tiers, Worked example with SGOV), then Managed futures and gold (`#others`), DBMF
 (`#dbmf`), Gold (`#gold`), What I leave out, How this could go wrong, Comments.
-The page's colour and cream alternate from the tier ladder down.
+The page's colour and cream alternate from the tiers down.
 
 What the funds hold (corrected 21 Nov 2026, set out in a table 22 Nov 2026).
 The home page once said none of these funds hold the shares in their index,
@@ -535,7 +546,11 @@ Every page was read against its sources and against the other pages.
   are set to its published returns
 - **Say what it cost.** The five finished behind SSO and QLD alone. That stays
   beside the smaller fall, and so does the line that evening them up would have
-  done better in this test
+  done better in this test. Beside it is the longer run (1 Jan 2027): from
+  2 January 2009, US$172,800 in, US$1,762,966 evened up each January and
+  US$2,109,384 left alone, worst falls 44.0% and 53.4%, the same sum with a
+  trend-following index less costs for DBMF before May 2019 and US sector funds
+  for SCHD before October 2011
 - **Kept short** (1 Jan 2027, the owner). The 2022 column, the paragraphs on
   2020 and 2022 and the pie of what the five had grown into came off. The
   year-by-year table moved to `#others`. Don't put the rest back
@@ -551,7 +566,7 @@ Every page was read against its sources and against the other pages.
 
 ## The two indexes (Home, added 22 Nov 2026)
 
-A section between the strip of four facts and the family of funds: what the S&P 500
+A section between what the five funds hold and the family of funds: what the S&P 500
 and the Nasdaq-100 have done undoubled, so the leveraged funds are read
 against it. One chart per index, a table of the four falls, and four
 paragraphs that end on what SSO and QLD did in the same falls.
@@ -599,7 +614,7 @@ diversified they are by the companies under them but in a more concise way").
   holds the 500 biggest US companies itself and isn't an S&P 500 fund.
 - **It runs:** five pies, "Why I buy each one" (the cards), one table with a row
   a fund, one paragraph on why hold both SSO and QLD. The performance is its own
-  section after the strip, `#indexes`: the two charts ("Twenty-six years of the
+  section after that, `#indexes`: the two charts ("Twenty-six years of the
   S&P 500 and the Nasdaq-100"), the four falls and Year by year. The eleven
   sectors, the overlap table and the twelve biggest companies in the world went
   on that day. Don't put them back
@@ -631,7 +646,7 @@ diversified they are by the companies under them but in a more concise way").
 ## The Performance page (added 1 Jan 2027)
 
 The owner asked for it "for only the public portfolio", between Progress and
-Journal. Three parts: five tiles over a table of what is held; every fund's
+Journal. Three parts: tiles over a table of what is held (This financial year is hidden until July 2027, because until then it's the same as Total return); every fund's
 return by month, quarter or financial year in coloured cells, beside the same
 money in the S&P 500, the biggest fall and the furthest it was below what she put
 in; and a ring with
@@ -669,9 +684,10 @@ where the money is, by fund or by what it's in.
   different. The page was also loaded with VOO and the exchange rate missing, and
   with nothing from Yahoo at all
 
-## Dollar-cost averaging (Strategy, added 22 Nov 2026)
+## Dollar-cost averaging (Strategy, added 22 Nov 2026, taken off 1 Jan 2027)
 
-A section after the worked example: what
+The owner took it off with the rest of the shortening. `js/dca.js` is still here
+and nothing uses it. What it was: a section after the worked example: what
 dollar-cost averaging is, and what it did in the hardest case there is. Two
 charts of TQQQ from the Nasdaq-100's high on 27 Mar 2000 to the end of 2025:
 $10,000 put in that day and nothing after, and the same $10,000 followed by

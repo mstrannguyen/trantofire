@@ -44,7 +44,7 @@ and `TTF_DATA_DBMF`. For each one:
 - the number of shares you bought, always. It is checked against the count the
   site works out, and goes into the line as `shares:` only if the two differ
 - the brokerage, only if it was not $3
-- the interest, from January 2027: what SGOV paid on that fund's reserve since
+- the interest, from January 2027: what SGOV paid on that fund's cash since
   the last buy, less the brokerage on SGOV's orders (`interest:` on the line;
   leave it out when there was neither)
 

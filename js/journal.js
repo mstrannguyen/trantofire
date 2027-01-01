@@ -99,10 +99,10 @@ window.TTF_JOURNAL = [
   {
     month: "2026-12",
     title: "QLD's first Dip month, after the worst November since 2008",
-    mood:  "QLD on the first rung, SSO on baseline",
+    mood:  "QLD on the Dip tier, SSO on baseline",
 
     body: [
-      "QLD is on the first rung for the first time since the log began. Its last close of November was more than 20% under its record, so a third of its cash went in instead of a fifth. Last month's entry said another bad stretch for tech would do that, and November was one. SSO fell as well but is still inside the baseline band, for a fifth month."
+      "QLD is on the Dip tier for the first time since the log began. Its last close of November was more than 20% under its record, so a third of its cash went in instead of a fifth. Last month's entry said another bad stretch for tech would do that, and November was one. SSO fell as well but is still inside the baseline band, for a fifth month."
     ],
 
     // shows on the card at all times, under the first paragraph (js/journal-render.js)
@@ -134,7 +134,7 @@ window.TTF_JOURNAL = [
 
         "At home the RBA raised the cash rate to 4.85% on 3 November, its fifth rise this year and the highest rate since 2008. The vote was 6 to 3, with three members wanting to hold. The bank now expects inflation to stay above 3% until late 2027, about three quarters later than it forecast in August. On 25 November the ABS reported that consumer prices rose 4.9% in the year to October, up from 4.3%. Electricity was up 25.2% now that last year's rebates have ended, and transport 10.6% on the price of fuel. The trimmed mean, which left fuel out this month, rose to 3.8% from 3.6%. The board meets again on 8 December, and 35 of the 37 forecasters in Finder's survey expect it to hold.",
 
-        "For my two funds, the main thing is that QLD dropped to the first rung. Nvidia and the other chipmakers are a much bigger share of the Nasdaq-100 than of the S&P 500, so the same month cost that index more, and QLD about twice that again. A month like this also costs a 2x fund a bit more than twice the index's fall. It resets its leverage every day, so it loses a little extra when the index swings hard in both directions, and November had a 6% fall in a day, a 10% fall in a week and a 6% rise in a day. QLD's last close of November was about 11% under its last close of October, where twice the Nasdaq-100's fall is about 9%. SSO's was about 7% under, against about 6%."
+        "For my two funds, the main thing is that QLD dropped to the Dip tier. Nvidia and the other chipmakers are a much bigger share of the Nasdaq-100 than of the S&P 500, so the same month cost that index more, and QLD about twice that again. A month like this also costs a 2x fund a bit more than twice the index's fall. It resets its leverage every day, so it loses a little extra when the index swings hard in both directions, and November had a 6% fall in a day, a 10% fall in a week and a 6% rise in a day. QLD's last close of November was about 11% under its last close of October, where twice the Nasdaq-100's fall is about 9%. SSO's was about 7% under, against about 6%."
       ],
 
       table: {
@@ -171,10 +171,10 @@ window.TTF_JOURNAL = [
   {
     month: "2026-11",
     title: "A record on 6 October, then earnings week",
-    mood:  "Baseline on both, QLD near the first rung",
+    mood:  "Baseline on both, QLD near the Dip tier",
 
     body: [
-      "Baseline on both funds for a fourth month, but QLD is closer to the first rung than it has been since the log began. The Nasdaq-100 set a record on 6 October and spent the rest of the month giving it back, so QLD went in a long way under a fresh high while SSO sits only a little below its own. If tech has another bad stretch, the next QLD buy will be a Dip month and a third of the cash goes in instead of a fifth."
+      "Baseline on both funds for a fourth month, but QLD is closer to the Dip tier than it has been since the log began. The Nasdaq-100 set a record on 6 October and spent the rest of the month giving it back, so QLD went in a long way under a fresh high while SSO sits only a little below its own. If tech has another bad stretch, the next QLD buy will be a Dip month and a third of the cash goes in instead of a fifth."
     ],
 
     macro: {
@@ -230,7 +230,7 @@ window.TTF_JOURNAL = [
     mood:  "Baseline, third month running",
 
     body: [
-      "Baseline on both funds for the third month in a row. QLD has closed some of the distance to its record since the last buy and SSO has slipped a little further from its own, but both are a long way above the first rung."
+      "Baseline on both funds for the third month in a row. QLD has closed some of the distance to its record since the last buy and SSO has slipped a little further from its own, but both are a long way above the Dip tier."
     ],
 
     macro: {
@@ -282,9 +282,9 @@ window.TTF_JOURNAL = [
     mood:  "Baseline on both, for a second month",
 
     body: [
-      "Baseline again on both funds. QLD is a good deal further under its record than SSO, and neither is close to the first rung.",
+      "Baseline again on both funds. QLD is a good deal further under its record than SSO, and neither is close to the Dip tier.",
 
-      "The reserve earned its first interest this month. It's tiny for now."
+      "The cash earned its first interest this month. It's tiny for now."
     ],
 
     macro: {
@@ -335,7 +335,7 @@ window.TTF_JOURNAL = [
     mood:  "Starting a long way under the high",
 
     body: [
-      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the first rung. A fifth of the cash went in. The rest stays put and earns interest."
+      "Both funds start on the baseline tier. QLD was about 11% under its record and SSO under 4%, so neither has reached the Dip tier. A fifth of the cash went in. The rest stays put and earns interest."
     ],
 
     macro: {
