@@ -285,7 +285,8 @@
      SGOV paid since the buy before, less its brokerage. Each month's is set
      against SSO's and QLD's cash after the buy before, and the months are
      multiplied together. It is already inside both funds' figures, so this is
-     never added to a total. Nothing until a line has some. */
+     never added to a total. from is empty until a line has some, and the row
+     then has a dash for its return, as a fund not bought yet has. */
   function sgov() {
     var on = held().filter(function (f) { return !f.sl.EVERY; }), by = {}, cash = 0, got = 0, ix = 1, from = "";
     on.forEach(function (f) {
@@ -301,7 +302,7 @@
       from = from || k; got += by[k].paid;
       if (by[k].was > 0) ix *= 1 + by[k].paid / by[k].was;
     });
-    return from ? { cash: cash, got: got, ret: ix - 1, from: from } : null;
+    return { cash: cash, got: got, ret: ix - 1, from: from };
   }
 
   /* ---------- what is held ---------- */
@@ -330,9 +331,10 @@
         '<td data-l="Average cost">' + usd(v.avgCost, 2) + "</td>" + px + "</tr>";
     }).join("");
     var g = sgov();
-    if (g) body.innerHTML += '<tr class="sg"><td class="f">SGOV<small>Cash that\'s waiting</small></td>' +
-      '<td data-l="Return" class="' + E.signClass(g.got, 2) + '"><b>' + E.signedPct(g.ret) + "</b><small>" + E.signedUsd(g.got, 2) + "</small></td>" +
-      '<td class="say" colspan="5">It holds most of SSO\'s and QLD\'s cash, ' + usd(g.cash) + ". This is what it has earned since January 2027, after its brokerage. It's already in their figures.</td></tr>";
+    body.innerHTML += '<tr class="sg"><td class="f">SGOV<small>Cash that\'s waiting</small></td>' +
+      '<td data-l="Return"' + (g.from ? ' class="' + E.signClass(g.got, 2) + '"><b>' + E.signedPct(g.ret) + "</b><small>" + E.signedUsd(g.got, 2) + "</small>" : ">\u2014") + "</td>" +
+      '<td class="say" colspan="5">' + (g.from ? "It holds most of SSO's and QLD's cash, " + usd(g.cash) + ". This is what it has earned since January 2027, after its brokerage. It's already in their figures."
+        : "From January 2027 it holds most of SSO's and QLD's cash, " + usd(g.cash) + " now. Its return shows here once it has paid something.") + "</td></tr>";
     var live = held().every(function (f) { return f.live; });
     text("h-asof", live ? "Prices from Yahoo Finance" + (asOf ? ", " + LIVE.asOfLabel(asOf) + " Sydney time" : "") + "." : "At the last prices I logged. Waiting on Yahoo Finance.");
     text("h-cash", "The return here is only on the shares. The cash that's waiting, " + usd(sums().cash) + " (" + cash.join(", ") + "), counts in the figures above.");

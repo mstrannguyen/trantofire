@@ -114,7 +114,7 @@ What follows is about QLD and SSO.
   track return", then "Yes"): what it has paid after its brokerage, in percent
   and dollars, worked out from the `interest:` figures (`sgov()` in
   `js/performance.js`). It's already in SSO's and QLD's figures, so it is never
-  added to a total, and the row is there only once a line has some. **All of it stays in SGOV until a buy
+  added to a total. Until a line has some, the row has a dash and says so. **All of it stays in SGOV until a buy
   needs it**, and the site explains what SGOV is (1 Jan 2027, the owner:
   "Incorporate the cash reserve in SGOV all the time until its needed to be
   deployed and make it clearer what is sgov"): a card on Home under the four
