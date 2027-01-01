@@ -575,6 +575,8 @@ two indexes and cut down on 1 Jan 2027 (the owner: "a pie chart for the other
 funds", "cut the description of the two indexes shorter but able to show how
 diversified they are by the companies under them but in a more concise way").
 
+- The word after the colon in a pie's heading has a capital: "SCHD: Dividend
+  shares" (1 Jan 2027, the owner)
 - **It runs:** five pies, "Why I buy each one" (the cards), one table with a row
   a fund, one paragraph on why hold both SSO and QLD. The performance is its own
   section after the strip, `#indexes`: the two charts ("Twenty-six years of the
