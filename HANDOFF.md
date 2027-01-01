@@ -528,7 +528,8 @@ Every page was read against its sources and against the other pages.
 - **One finished sum on past prices**, 3 June 2019 to 30 December 2026: US$800 on
   the first trading day of every month, US$72,800 in all. The five funds
   US$151,696 and a worst fall of 38.2%; SSO and QLD alone at US$400 each
-  US$174,519 and 53.1%; QQQ US$144,206 and 35.1%; SPY US$128,163 and 33.5%.
+  US$174,519 and 53.1%; QQQ US$144,206 and 35.1%; SPY US$128,163 and 33.5%, shown as 34% because
+  SPY's own fall was 33.7%, as Home and the table of falls say.
   Evened up every January the five make US$162,035 and fall 32.0%. The worst fall
   leaves the new money out. The series are in `js/mix.js`
 - **It starts in June 2019** because DBMF began in May 2019. The site doesn't
