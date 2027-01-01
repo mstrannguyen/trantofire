@@ -629,10 +629,12 @@ diversified they are by the companies under them but in a more concise way").
   +24%, developed markets outside the US -10%, gold -7%, emerging markets +5%,
   oil +3%, S&P 500 under 1%. The pie is each one's size over the total of 220,
   whichever way the bet goes
-- **The pies have four colours, the owner's choice (1 Jan 2027):** dark blue
-  `#2B3975`, sky blue `#54C1E8`, coral `#EC9880` and yellow `#FFCC00`. Yellow is
-  always the biggest slice. In the five funds' own pies the other three come in
-  turn, so a colour repeats but never beside itself, and every slice has a line to
+- **The pies' colours, the owner's choice (1 Jan 2027):** dark blue `#2B3975`, sky
+  blue `#54C1E8`, coral `#EC9880` and yellow `#FFCC00`. Yellow is always the
+  biggest slice. In the five funds' own pies the named slices start with those and
+  go on with teal `#138D90`, brick `#C9502F`, green `#7DB43C` and brown `#6B4423`, so
+  no two in a pie are the same ("add other colour so they all have different one but
+  keep the structure of the yellow, dark blue, sky blue"). Every slice has a line to
   its name. The US$800 pie has SSO dark blue, QLD yellow (it ties with SSO for the
   biggest), SCHD a deeper coral `#D9573F`, GDE coral and DBMF sky blue.
   Performance's pie has the same, and if another slice gets bigger than QLD's it

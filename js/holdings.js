@@ -19,11 +19,11 @@
    the days and the table in index.html. If SSO's seven and QLD's are no longer
    the same, give a company its own colour and keep it wherever it lands.
 
-   The colours (the owner's choice, 1 Jan 2027): dark blue, sky blue and coral,
-   in turn round the pie, and yellow for the biggest slice. Only those four, so a
-   colour comes back, never beside itself, and every slice has a line to its
-   name. Side by side they were checked for the common kinds of colour blindness,
-   and none is the site's gain green or loss red. The lines to the names are grey.
+   The colours (the owner's choice, 1 Jan 2027): yellow for the biggest slice,
+   then dark blue, sky blue and coral from the top, then teal, brick, green and
+   brown, so no two slices in a pie are the same. Every slice also has a line to
+   its name. Side by side they were checked for the common kinds of colour
+   blindness, and none is the site's gain green or loss red. No purple. The lines to the names are grey.
    Drawn at the width it is shown at, through chartkit.js. */
 (function () {
   "use strict";
@@ -31,7 +31,7 @@
   var CK = window.TTF_CHART;
   if (!CK) return;
 
-  var SET = ["#2B3975", "#54C1E8", "#EC9880", "#2B3975", "#54C1E8", "#EC9880", "#2B3975"];
+  var SET = ["#2B3975", "#54C1E8", "#EC9880", "#138D90", "#C9502F", "#7DB43C", "#6B4423"];
   var REST = "#FFCC00", LINE = "#A99E92";
 
   /* top: the slices with a line to their name. last: the yellow one, named on
