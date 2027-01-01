@@ -38,13 +38,13 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var FUNDS = [
-    { sym: "SSO",  job: "Growth, 2\u00d7 S&P 500",     colour: "#2F5FEE" },
-    { sym: "QLD",  job: "Growth, 2\u00d7 Nasdaq-100",  colour: "#F2641A" },
-    { sym: "SCHD", job: "Dividend shares",             colour: "#0891B2" },
-    { sym: "GDE",  job: "Gold + shares",               colour: "#FFCC00" },
+    { sym: "SSO",  job: "Growth, 2\u00d7 S&P 500",     colour: "#2B3975" },
+    { sym: "QLD",  job: "Growth, 2\u00d7 Nasdaq-100",  colour: "#FFCC00" },
+    { sym: "SCHD", job: "Dividend shares",             colour: "#D9573F" },
+    { sym: "GDE",  job: "Gold + shares",               colour: "#EC9880" },
     { sym: "DBMF", job: "Managed futures",             colour: "#54C1E8" }
   ];
-  var CASH = "#A99E92", LINE = "#A99E92";
+  var CASH = "#EC9880", SUN = "#FFCC00", LINE = "#A99E92";
   var FIRST_BUY = "January 2027";      // shown for a fund with nothing logged yet
 
   var funds = FUNDS.map(function (f) {
@@ -310,17 +310,28 @@
   }
 
   /* ---------- where the money is ---------- */
+  // the biggest slice is always the yellow one: if that isn't QLD, the two swap colours
+  function colours() {
+    var list = held().map(function (f) { var v = now(f); return { k: f.sym, v: view === "fund" ? v.portfolio : v.etfValue, c: f.colour }; }), out = {};
+    if (view !== "fund") list.push({ k: "cash", v: sums().cash, c: CASH });
+    var top = list.reduce(function (a, b) { return !a || b.v > a.v ? b : a; }, null), sun = list.filter(function (x) { return x.c === SUN; })[0];
+    if (top && top !== sun) { if (sun) sun.c = top.c; top.c = SUN; }
+    list.forEach(function (x) { out[x.k] = x.c; });
+    return out;
+  }
+  // a fund's cash: its colour, lighter (38% of it on white; the dark blue that way has a hint of purple, so it has a light blue-grey)
+  function lighter(hex) { return hex === "#2B3975" ? "#A9BBD4" : "#" + [1, 3, 5].map(function (i) { return Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.38 + 255 * 0.62).toString(16).toUpperCase(); }).join(""); }
   function slices() {
-    var on = held(), out = [];
+    var on = held(), out = [], C = colours();
     if (view === "fund") {
       on.forEach(function (f) {
         var v = now(f);
-        if (v.etfValue > 0) out.push({ sym: f.sym, name: f.sym, sub: "shares", v: v.etfValue, fill: f.colour });
-        if (v.reserve > 0.005) out.push({ sym: f.sym, name: f.sym, sub: "cash", v: v.reserve, stripe: f.colour });
+        if (v.etfValue > 0) out.push({ sym: f.sym, name: f.sym, sub: "shares", v: v.etfValue, fill: C[f.sym] });
+        if (v.reserve > 0.005) out.push({ sym: f.sym, name: f.sym, sub: "cash", v: v.reserve, fill: lighter(C[f.sym]) });
       });
     } else {
-      on.forEach(function (f) { var v = now(f); if (v.etfValue > 0) out.push({ sym: f.sym, name: f.sym, sub: "", v: v.etfValue, fill: f.colour }); });
-      out.push({ sym: "cash", name: "Cash", sub: "", v: sums().cash, fill: CASH });
+      on.forEach(function (f) { var v = now(f); if (v.etfValue > 0) out.push({ sym: f.sym, name: f.sym, sub: "", v: v.etfValue, fill: C[f.sym] }); });
+      out.push({ sym: "cash", name: "Cash", sub: "", v: sums().cash, fill: C.cash });
     }
     return out;
   }
@@ -331,7 +342,6 @@
     return out.map(function (v) { return (v / 10).toFixed(1) + "%"; });
   }
 
-  var stripes = 0;
   function donut() {
     var host = $("w-pie"), read = $("w-read"), S = slices(), all = S.reduce(function (a, s) { return a + s.v; }, 0), pct = shares(S.map(function (s) { return s.v; }), all);
     if (!host || !(all > 0)) return;
@@ -342,18 +352,11 @@
       var small = w < 420, R = small ? Math.round(w * 0.255) : 126, r = Math.round(R * 0.58), H = 2 * R + (small ? 60 : 64), cx = w / 2, cy = H / 2, a0 = 0, sides = { l: [], r: [] }, groups = [];
       var s = CK.svg(host, w, H, "Where the money is: " + S.map(function (x, i) { return x.name + (x.sub ? " " + x.sub : "") + " " + pct[i]; }).join(", ") + ".");
       var at = function (a, q) { return [cx + q * Math.sin(a), cy - q * Math.cos(a)]; };
-      var defs = el("defs", {}); s.appendChild(defs);
       S.forEach(function (x, i) {
-        var a1 = a0 + Math.min(x.v / all, 0.99999) * 2 * Math.PI, mid = (a0 + a1) / 2, big = a1 - a0 > Math.PI ? 1 : 0, p = [at(a0, R), at(a1, R), at(a1, r), at(a0, r)], fill = x.fill;
-        if (x.stripe) {
-          var id = "pf-stripe-" + (++stripes), pt = el("pattern", { id: id, width: "7", height: "7", patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
-          pt.appendChild(el("rect", { width: "7", height: "7", fill: "#FFFFFF" }));
-          pt.appendChild(el("rect", { width: "3.2", height: "7", fill: x.stripe }));
-          defs.appendChild(pt); fill = "url(#" + id + ")";
-        }
+        var a1 = a0 + Math.min(x.v / all, 0.99999) * 2 * Math.PI, mid = (a0 + a1) / 2, big = a1 - a0 > Math.PI ? 1 : 0, p = [at(a0, R), at(a1, R), at(a1, r), at(a0, r)];
         var g = el("g", {});
         g.appendChild(el("path", { d: "M" + p[0].join(",") + " A" + R + "," + R + " 0 " + big + " 1 " + p[1].join(",") + " L" + p[2].join(",") + " A" + r + "," + r + " 0 " + big + " 0 " + p[3].join(",") + " Z",
-          fill: fill, stroke: K.card, "stroke-width": "2.5", "stroke-linejoin": "round" }));
+          fill: x.fill, stroke: K.card, "stroke-width": "2.5", "stroke-linejoin": "round" }));
         s.appendChild(g); groups.push(g);
         if (x.v / all >= 0.02) (Math.sin(mid) >= 0 ? sides.r : sides.l).push({ x: x, i: i, g: g, mid: mid, y: at(mid, R + 16)[1], h: small ? 31 : 35 });
         a0 = a1;
@@ -378,12 +381,12 @@
 
   function money(v) { return usd(v) + (fx ? "<small>" + A(v / fx.now) + "</small>" : ""); }
   function where() {
-    var body = $("w-rows"), foot = $("w-total"), head = $("w-cash-h"), s = sums();
+    var body = $("w-rows"), foot = $("w-total"), head = $("w-cash-h"), s = sums(), C = colours();
     if (!body) return;
     var list = view === "fund"
-      ? held().map(function (f) { var v = now(f); return { name: f.sym, sub: esc(f.job), v: v.portfolio, cash: v.reserve, sw: f.colour, parts: v }; })
-      : held().map(function (f) { var v = now(f); return { name: f.sym, sub: v.shares + " shares at " + usd(v.price, 2), v: v.etfValue, sw: f.colour }; })
-          .concat([{ name: "Cash", sub: "waiting for the next buys, mostly in SGOV", v: s.cash, sw: CASH }]);
+      ? held().map(function (f) { var v = now(f); return { name: f.sym, sub: esc(f.job), v: v.portfolio, cash: v.reserve, sw: C[f.sym], parts: v }; })
+      : held().map(function (f) { var v = now(f); return { name: f.sym, sub: v.shares + " shares at " + usd(v.price, 2), v: v.etfValue, sw: C[f.sym] }; })
+          .concat([{ name: "Cash", sub: "waiting for the next buys, mostly in SGOV", v: s.cash, sw: C.cash }]);
     var pct = shares(list.map(function (x) { return x.v; }), s.value);
     if (head) head.hidden = view !== "fund";
     body.innerHTML = list.map(function (x, i) {

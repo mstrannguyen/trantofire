@@ -28,7 +28,7 @@
   if (!CK) return;
   var el = CK.el, K = CK.K;
 
-  var COLOUR = { SSO: "#2F5FEE", QLD: "#F2641A", SCHD: "#0891B2", GDE: "#FFCC00", DBMF: "#54C1E8" };
+  var COLOUR = { SSO: "#2B3975", QLD: "#FFCC00", SCHD: "#D9573F", GDE: "#EC9880", DBMF: "#54C1E8" };
   var LINE = "#A99E92";
 
   var MONTHLY = { all: 800, parts: [["SSO", 250], ["QLD", 250], ["SCHD", 100], ["GDE", 100], ["DBMF", 100]] };

@@ -11,24 +11,24 @@ shorter and it is the only file you need for a routine update.
 
 ## Who and what
 
-Tran, in Sydney. Building a public FIRE blog about his long-term buy and hold
+Tran, in Sydney. Building a public FIRE blog about her long-term buy and hold
 portfolio, modelled loosely on aussiefirebug.com.
 
 Not retiring — enjoys the job. Wants wealth beyond index returns. The site is
-about this portfolio only, and it isn't all of his money.
+about this portfolio only, and it isn't all of her money.
 
 **Never call it an experiment, a test or a trial** (1 Jan 2027, the owner:
 "Remove references to experiment across the website. This is my long term buy
 and hold portfolio"). "Test" is fine for a sum on past prices. Home's opening
-paragraph is his pick of three from the same night. It is about growth he can
+paragraph is her pick of three from the same night. It is about growth she can
 live with, spread over shares, gold, managed futures and cash. Keep amounts and
 rules out of it.
 
-**Never say he has lost money, or "made and lost"** (1 Jan 2027, the owner: "its
+**Never say she has lost money, or "made and lost"** (1 Jan 2027, the owner: "its
 not lost when its holding long term"). Performance is headed "Tracking my
 portfolio". A figure under zero is "down", a "change" or a "return", and Progress
 says "Return so far". The figures themselves are never softened or hidden: the
-minus signs, the biggest fall and the furthest below what he put in all stay.
+minus signs, the biggest fall and the furthest below what she put in all stay.
 
 **Keep it short** (1 Jan 2027, the owner: "Cut some of the explanation shorter so
 readers are not overwhelmed with lots of information, remove duplication"). Home
@@ -82,7 +82,7 @@ What follows is about QLD and SSO.
   total. The amount is `CONTRIBUTION` in `js/config.js`
 - **To December 2026 it was US$800 a month into each**, from August. Those months
   carry `contribution: 800` in `js/data.js`. They bought 25 QLD and 26 SSO
-- **In late December 2026 he scaled it down** to make room for other strategies
+- **In late December 2026 she scaled it down** to make room for other strategies
   and took cash out of the reserves: US$1,263.33 from QLD and US$1,475.32 from
   SSO, `out:` on December's lines. No shares were sold. The engine takes `out:`
   off the reserve and off the money in, after that month's buy, so the return in
@@ -203,7 +203,7 @@ month was on the baseline tier except QLD's December, its first Dip month:
 
 With December's dividends in: QLD 25 shares and $675.99 in reserve, $2,736.67
 put in; SSO 26 shares and $781.31, $2,524.68 put in (each $4,000 less what came
-out). SSO's November is marked ≠: the rules said 7 and he bought 6.
+out). SSO's November is marked ≠: the rules said 7 and she bought 6.
 
 ---
 
@@ -357,7 +357,7 @@ step that drag-and-drop deploys skip. The proxy needs no build.
 ### Pages
 
 Home, My Story, Strategy, Progress, Performance, Journal, Privacy. The menu runs
-in that order on every page (31 Dec 2026, the owner), so people meet him before
+in that order on every page (31 Dec 2026, the owner), so people meet her before
 the rules, and Home ends with the same five pages in the same order.
 Performance came in between Progress and Journal on 1 Jan 2027 (the owner).
 
@@ -395,7 +395,7 @@ page, Where to start cream. Take a section out or put one in and
 the classes after it (`band` or `band band-cream`) need to flip to keep that.
 
 Strategy runs, in the owner's order (1 Jan 2027): What I buy each month, The five
-together (kept short: the chart, a table, a paragraph and why he doesn't
+together (kept short: the chart, a table, a paragraph and why she doesn't
 rebalance), then everything on SSO and QLD (The intention, Optimal leverage
 (Cooper), The tier ladder, Worked example with SGOV, Dollar-cost averaging,
 Lifecycle investing), then Managed futures and gold (`#others`), DBMF
@@ -448,7 +448,7 @@ of the loan is in the last table's two bottom rows and nowhere else.
   paragraph, "about 6.7% now" in the first table, the table's caption and its
   mortgage column (6.7% in three rows), "about a point a year ahead", "it'd be a
   tie" and the source note together. Chapter three's opening uses 6.7% once too
-- **Chapter three starts from chapter two** (31 Dec 2026, the owner: he wants a
+- **Chapter three starts from chapter two** (31 Dec 2026, the owner: she wants a
   higher return from the same index, worth doing over paying off the mortgage
   and filling up super, because that is where the rate and tax changes lead).
   The sums are the last table's: 7.7% a year for a plain fund outside super,
@@ -457,12 +457,12 @@ of the loan is in the last table's two bottom rows and nowhere else.
 - **How My Story runs** (31 Dec 2026, the owner: "see if that story flows"):
   what Sydney costs, so which should a spare dollar go to; house, loan and
   shares, ending with rates and tax today; so money outside the loan and super
-  has to earn more, how he found leveraged funds, what they are, the four
-  warnings; who he learned it from, ending with the test and that it is only
-  part of his finances. There is no chapter five: "Where I am right now" went on
+  has to earn more, how she found leveraged funds, what they are, the four
+  warnings; who she learned it from, ending with the test and that it is only
+  part of her finances. There is no chapter five: "Where I am right now" went on
   31 Dec 2026 (the owner: "do I even need that section"), because Home and
   Strategy say the rest. Don't put it back. Its line about not planning to retire
-  early is in chapter three, with super (his words, keep them). A point is made in one
+  early is in chapter three, with super (her words, keep them). A point is made in one
   chapter only. The one line saying the plain funds suit most people stays
 
 ## Corrections of 22 Nov 2026: what was checked, and what moves together
@@ -594,11 +594,16 @@ diversified they are by the companies under them but in a more concise way").
   +24%, developed markets outside the US -10%, gold -7%, emerging markets +5%,
   oil +3%, S&P 500 under 1%. The pie is each one's size over the total of 220,
   whichever way the bet goes
-- **SSO's and QLD's seven companies have one colour each in both pies**, and
-  every slice has a line to its name. The colours are the owner's choice, from a
-  picture he sent on 31 Dec 2026, and since 1 Jan 2027 the sky blue `#54C1E8`
-  in place of every pale blue, in all the pies (DBMF's own colour too). Checked for colour blindness in that order;
-  none is the gain green or the loss red
+- **The pies have four colours, the owner's choice (1 Jan 2027):** dark blue
+  `#2B3975`, sky blue `#54C1E8`, coral `#EC9880` and yellow `#FFCC00`. Yellow is
+  always the biggest slice. In the five funds' own pies the other three come in
+  turn, so a colour repeats but never beside itself, and every slice has a line to
+  its name. The US$800 pie has SSO dark blue, QLD yellow (it ties with SSO for the
+  biggest), SCHD a deeper coral `#D9573F`, GDE coral and DBMF sky blue.
+  Performance's pie has the same, and if another slice gets bigger than QLD's it
+  swaps colours with QLD (`colours()` in performance.js). A fund's waiting cash is
+  its colour lighter, never striped (the owner's choice too). Checked side by side for
+  colour blindness; none is the gain green or the loss red
 - The overlap is slickcharts.com/etf/overlap for SPY and QQQ: 86 stocks in both.
   The Nasdaq-100 had the better year in 16 of the 26, the S&P 500 in 2000, 2001,
   2002, 2004, 2005, 2006, 2008, 2016, 2021 and 2022
@@ -608,7 +613,7 @@ diversified they are by the companies under them but in a more concise way").
 The owner asked for it "for only the public portfolio", between Progress and
 Journal. Three parts: five tiles over a table of what is held; every fund's
 return by month, quarter or financial year in coloured cells, beside the same
-money in the S&P 500, the biggest fall and the furthest it was below what he put
+money in the S&P 500, the biggest fall and the furthest it was below what she put
 in; and a ring with
 where the money is, by fund or by what it's in.
 
@@ -1068,7 +1073,7 @@ upload it to the chat, get the two files back, commit.
     a plain bar
   - Every word on every page was measured at 4.5:1 or better on its own ground
     (3:1 from 24px up). The charts' `--k-*` colours did not change
-  - He turned down: a sky, yellow, teal and coral version ("too much"), a
+  - She turned down: a sky, yellow, teal and coral version ("too much"), a
     pale blue band, the coral, a dark red heading, pale gold, and the
     deeper orange
 - **The site speaks for this portfolio only** (31 Dec 2026, the owner). It
@@ -1199,7 +1204,7 @@ The whole site was read for these on 29 Nov 2026 (the owner: "Language less
 AI", "Remove things like any clumsiness is mine") and again on 30 Dec 2026
 ("double check the website to make the language less AI"), when most of the
 sentences on Home, Strategy, My Story, Progress and Privacy were rewritten
-the way he would say them, and the most mechanical lines of the Journal's
+the way she would say them, and the most mechanical lines of the Journal's
 five entries with them. No figure, date, source or rule changed. New copy
 has to pass the same list.
 - Em-dashes in prose. Currently zero across all seven pages. Keep it there.
