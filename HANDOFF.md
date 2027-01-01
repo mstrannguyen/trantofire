@@ -305,9 +305,12 @@ happened and what it did to the position, not just a column of prices.
 - `js/grow.js`: the six small graphs on the cards in "Why I buy each one" (2 Jan
   2027, the owner: "Add a graph", "keep that more condensed"). One card a fund, SSO
   and QLD apart, three to a row. Live from Yahoo's monthly history (`total`), from
-  the end of each fund's first month, so the yearly figures equal the "Since
+  the end of each fund's first full month (Yahoo's monthly history leaves out the part month
+  before it), so the yearly figures equal the "Since
   start" column lower down. SSO and QLD share one log scale, the rest start at
   $0. SGOV has its own route, `/api/price-sgov`, for this alone.
+  Under the fee each card has the fund's AUM and inception date (2 Jan 2027, the
+  owner). The AUM is typed: bring it up to date with the pies, every three months.
   Every card but GLDM's ends with the dividend yield, the dividends per share and
   what US$10,000 was paid (2 Jan 2027, the owner). They're typed, for a whole
   calendar year: each January add up the year's payments by ex-dividend date,

@@ -406,7 +406,9 @@
   .job .dv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto 0 0;padding-top:14px;border-top:1px solid var(--hair)}
   .job .dv dt{font-size:13px;color:var(--ink2);line-height:1.35} .job .dv dd{margin:2px 0 0;font-family:var(--display);font-size:25px;line-height:1.2;color:var(--ink)}
   .job .dv-s{font-size:14px;line-height:1.5;color:var(--ink2);margin:8px 0 0}
-  @media (min-width:681px){ .job .each + p{min-height:3.16em} }
+  .job .fs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+  .job .fs dt{font-size:13px;color:var(--ink2);line-height:1.35} .job .fs dd{margin:1px 0 0;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--ink);white-space:nowrap}
+  @media (min-width:681px){ .job .fs + p{min-height:3.16em} }
   .gr{min-height:168px;touch-action:pan-y} .gr svg{display:block;width:100%;height:auto}
   .job .gr-read{font-size:14px;line-height:1.5;min-height:3em;color:var(--ink);font-weight:600;margin:4px 0 14px}
   .mx-fig{max-width:620px;margin:40px auto 0}
@@ -661,6 +663,7 @@
         <p class="k">Growth</p>
         <h3>SSO</h3>
         <p class="each">US$250 a month. Fee 0.84% a year</p>
+        <dl class="fs"><div><dt>AUM</dt><dd>US$6.6 billion</dd></div><div><dt>Inception date</dt><dd>19 June 2006</dd></div></dl>
         <p>It aims for twice the S&amp;P 500's move every day.</p>
         <div class="gr" id="gr-SSO"></div>
         <p class="gr-read" id="gr-SSO-read">Reading its price history from Yahoo Finance.</p>
@@ -673,6 +676,7 @@
         <p class="k">Growth</p>
         <h3>QLD</h3>
         <p class="each">US$250 a month. Fee 0.89% a year</p>
+        <dl class="fs"><div><dt>AUM</dt><dd>US$12.7 billion</dd></div><div><dt>Inception date</dt><dd>19 June 2006</dd></div></dl>
         <p>It aims for twice the Nasdaq-100's move every day.</p>
         <div class="gr" id="gr-QLD"></div>
         <p class="gr-read" id="gr-QLD-read">Reading its price history from Yahoo Finance.</p>
@@ -685,6 +689,7 @@
         <p class="k">Dividend shares</p>
         <h3>SCHD</h3>
         <p class="each">US$100 a month. Fee 0.06% a year</p>
+        <dl class="fs"><div><dt>AUM</dt><dd>US$124.9 billion</dd></div><div><dt>Inception date</dt><dd>20 October 2011</dd></div></dl>
         <p>About 100 US companies that have paid a dividend for at least ten years in a row.</p>
         <div class="gr" id="gr-SCHD"></div>
         <p class="gr-read" id="gr-SCHD-read">Reading its price history from Yahoo Finance.</p>
@@ -697,6 +702,7 @@
         <p class="k">Gold</p>
         <h3>GLDM</h3>
         <p class="each">US$100 a month. Fee 0.10% a year</p>
+        <dl class="fs"><div><dt>AUM</dt><dd>US$27.5 billion</dd></div><div><dt>Inception date</dt><dd>25 June 2018</dd></div></dl>
         <p>It owns gold bars, so its price follows the price of gold.</p>
         <div class="gr" id="gr-GLDM"></div>
         <p class="gr-read" id="gr-GLDM-read">Reading its price history from Yahoo Finance.</p>
@@ -707,6 +713,7 @@
         <p class="k">Managed futures</p>
         <h3>DBMF</h3>
         <p class="each">US$100 a month. Fee 0.85% a year</p>
+        <dl class="fs"><div><dt>AUM</dt><dd>US$5.5 billion</dd></div><div><dt>Inception date</dt><dd>7 May 2019</dd></div></dl>
         <p>It follows trends in many markets, and it can bet on a price falling.</p>
         <div class="gr" id="gr-DBMF"></div>
         <p class="gr-read" id="gr-DBMF-read">Reading its price history from Yahoo Finance.</p>
@@ -719,6 +726,7 @@
         <p class="k">Cash that's waiting</p>
         <h3>SGOV</h3>
         <p class="each">SSO's and QLD's cash. Fee 0.09% a year</p>
+        <dl class="fs"><div><dt>AUM</dt><dd>US$127.7 billion</dd></div><div><dt>Inception date</dt><dd>26 May 2020</dd></div></dl>
         <p>A fund of US Treasury bills, which are short loans to the US government.</p>
         <div class="gr" id="gr-SGOV"></div>
         <p class="gr-read" id="gr-SGOV-read">Reading its price history from Yahoo Finance.</p>
@@ -728,7 +736,7 @@
         <p class="dv-s">Paid every month. On US$10,000 that was about US$365, before tax.</p>
       </div>
     </div>
-    <p class="ix-key">Each graph is US$10,000 put in when the fund began, with the dividends put back in and before tax. They start in different years and on different scales, so the heights can't be compared. SSO's and QLD's go up ten times with each line. Move across one to read any month. The yield is what a fund paid in 2026 over its price on 31 December, and each fund's dividends buy more of it.</p>
+    <p class="ix-key">Each graph is US$10,000 put in at the end of the fund's first full month, with the dividends put back in and before tax. They start in different years and on different scales, so the heights can't be compared. SSO's and QLD's go up ten times with each line. Move across one to read any month. The yield is what a fund paid in 2026 over its price on 31 December, and each fund's dividends buy more of it. AUM is all the money people have in the fund, at the end of December 2026.</p>
   </div>
 
   <div class="wrap narrow">
@@ -753,7 +761,7 @@
     <p>They overlap a lot: 86 companies are in both. But the S&amp;P 500 also has the banks and oil companies that the Nasdaq-100 leaves out. From 2000 to 2025 the Nasdaq-100 had the better year 16 times and the S&amp;P 500 had it 10 times, and I don't know which one the next twenty years will suit. Since 2009, QLD by itself would have made more.</p>
     <details class="how"><summary>Where these figures come from</summary>
       <p class="cmp-note">The S&amp;P 500 and the Nasdaq-100 are from the holdings of SPY and QQQ, the funds that track them, on 30 December 2026, as InsiderFinance lists them. Alphabet has two kinds of share in both, added together here. The overlap is Slickcharts', for the same two funds. The better year is the higher return of SPY and QQQ with dividends in. SCHD's companies are GNG Research's list for 26 December. DBMF's bets are from StockAnalysis for 23 December: each bet's size in dollars as a share of all of them, whether it's betting on a rise or a fall. A bet on two-year bonds moves a lot less than one the same size on shares.</p>
-      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GLDM's are its published ones, and its fall in 2026 is worked out from GLD, an older fund of the same gold. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. Its dividends were US$0.27 a share in 2012, its first full year, adjusted for its share split in 2024. The dividends in 2026 came to US$0.5786 a share for SSO, US$0.2413 for QLD, US$1.0557 for SCHD, US$2.1830 for DBMF and US$3.6678 for SGOV, and the prices on 31 December were US$60.83, US$73.58, US$34.52, US$30.73 and US$100.40. About US$0.72 of DBMF's was profit on its trades, paid out at the end of December. SGOV is the iShares 0-3 Month Treasury Bond ETF. On 30 December 2026 iShares had 99.5% of it in Treasury bills and the rest in a cash fund. Each graph runs from the end of the fund's first month to the latest price on Yahoo Finance, month by month. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
+      <p class="cmp-note">Yearly returns are each fund's own, with dividends put back in, from Yahoo Finance. GLDM's are its published ones, and its fall in 2026 is worked out from GLD, an older fund of the same gold. SCHD's ten-year rule is from its index, the Dow Jones U.S. Dividend 100. Its dividends were US$0.27 a share in 2012, its first full year, adjusted for its share split in 2024. The dividends in 2026 came to US$0.5786 a share for SSO, US$0.2413 for QLD, US$1.0557 for SCHD, US$2.1830 for DBMF and US$3.6678 for SGOV, and the prices on 31 December were US$60.83, US$73.58, US$34.52, US$30.73 and US$100.40. About US$0.72 of DBMF's was profit on its trades, paid out at the end of December. SGOV is the iShares 0-3 Month Treasury Bond ETF. On 30 December 2026 iShares had 99.5% of it in Treasury bills and the rest in a cash fund. AUM and inception dates are the funds' own, for 31 December, except that SGOV's AUM is for 30 December and GLDM's is TradingView's figure. Each graph runs from the end of the fund's first full month to the latest price on Yahoo Finance, month by month. Fees are the ones the funds listed in December 2026. The figures for 2026 are to 30 December.</p>
     </details>
   </div>
 </section>
