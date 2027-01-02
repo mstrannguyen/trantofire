@@ -50,7 +50,7 @@ one. Anything else you read in an old file or an old chat is superseded.
 
 ### The five funds on the monthly schedule
 
-From January 2027 there are five funds and US$800 a month, never rebalanced (the
+From January 2027 there are five funds and US$800 a month, never sold to rebalance (the
 owner, 1 Jan 2027). Until December 2026 there were two, QLD and SSO.
 
 | Fund | Its job on the site | A month | How it's bought |
@@ -61,8 +61,12 @@ owner, 1 Jan 2027). Until December 2026 there were two, QLD and SSO.
 | GLDM | Gold | US$100 | All of its cash, every month |
 | DBMF | Managed futures | US$100 | All of its cash, every month |
 
-- **None of the five is ever rebalanced and none is sold.** Strategy says what
-  that cost in the test, and why. Keep both halves
+- **None of the five is ever sold to rebalance.** Strategy says what
+  that cost in the test, and why. Keep both halves. Since 2 Jan 2027 it also says the
+  cash does a kind of rebalancing (the owner): more of it builds up near a record
+  high, and more of it is spent as prices fall. So every page says "don't sell to
+  rebalance", never "don't rebalance" (Home, Strategy and its description, Progress's
+  Allocation tile)
 - SCHD, GLDM and DBMF have no tiers, no reserve in SGOV and no record high on the
   page. `EVERY: true` in `js/config.js` marks them. The engine spends all the
   cash the fund has on whole shares and leaves room for the $3

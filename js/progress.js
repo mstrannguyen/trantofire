@@ -739,7 +739,7 @@
     if (!ladder) $("s-cash-sub").textContent = "left over for next month";
     $("s-alloc").firstChild.nodeValue = Math.round(now.pctEtf * 100) + "% / " + Math.round(now.pctCash * 100) + "%";
     var allocSub = $("s-alloc-sub");
-    if (allocSub) allocSub.textContent = "fund / cash \u00b7 never rebalanced";
+    if (allocSub) allocSub.textContent = "fund / cash \u00b7 never sold to rebalance";
 
     hide("block-return");
     CK.clear($("chart3"));
