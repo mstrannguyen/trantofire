@@ -317,6 +317,8 @@ happened and what it did to the position, not just a column of prices.
   $0. SGOV has its own route, `/api/price-sgov`, for this alone.
   SSO and QLD say what they are beside the name: "2x daily leverage of S&P
   500" and "2x daily leverage of Nasdaq-100" (2 Jan 2027, the owner).
+  All six cards are white: SGOV's was cream until 2 Jan 2027 (the owner: "the
+  background colour should be the same as the rest").
   The small heading over each name (Growth, Gold and the rest) is the pies' dark
   blue `#2B3975` (2 Jan 2027, the owner).
   Under the fee each card has the fund's AUM and inception date (2 Jan 2027, the
@@ -1176,8 +1178,11 @@ upload it to the chat, get the two files back, commit.
     that the fund was orange, what it was measured against a bright blue and 3x teal
   - **sky blue** `#54C1E8` (`--k-sky`): the fund itself, and any line that is by
     itself (the cards, what the rules bought, the return on money invested, the price
-    and the drawdown on Progress, the five funds, QLD beside the house, the Nasdaq-100 on the leverage chart). Too light
-    for words, so its words are ink
+    and the drawdown on Progress, the five funds, QLD beside the house, the Nasdaq-100 on the leverage chart). The
+    figures beside a line are ink, as sky blue is light for small words. The heading
+    over a graph or a pie is sky blue too, weight 600 (2 Jan 2027, the owner: "Change
+    all headings of graphs into sky blue"): `.ix-name`, `.dca-name`, Progress's
+    `.chart h3` and My Story's `.hs-h.gh`. Section titles stay red
   - **orange** `#F2641A` (`--k-orange`, words `#C2410C`): whatever it is measured
     against (QQQ or SPY, the return on money in, the house, SSO and QLD alone,
     the S&P 500 on the leverage chart)
