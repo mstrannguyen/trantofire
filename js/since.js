@@ -5,11 +5,11 @@
    QLD and TQQQ on the Nasdaq-100. Each starts with nothing and puts the
    month's contribution into one fund on the first trading day of every
    month, from the first full month SSO and QLD traded to the month the page
-   is opened in, spent by the ladder. Orange is what SSO or QLD was worth at
-   each month's end, shares and reserve together. The dashed blue line is the
+   is opened in, spent by the ladder. Sky blue is what SSO or QLD was worth at
+   each month's end, shares and reserve together. The dashed orange line is the
    same dollars spent on the same days on the unleveraged fund on the same
    index, SPY beside SSO and QQQ beside QLD, with the same reserve beside it.
-   The teal line is the same ladder and the same monthly amount in the 3x
+   The dark blue line is the same ladder and the same monthly amount in the 3x
    fund on the same index, UPRO beside SSO and TQQQ beside QLD. The grey line
    is the money put in.
 
@@ -40,7 +40,7 @@
    arrive, or arrives with a hole, a price that cannot be right or no
    adjusted prices, nothing is drawn and the page says so. UPRO and TQQQ
    are not allowed to take the charts down with them. If one of them cannot
-   be used, its chart is drawn without the teal line and one line on the
+   be used, its chart is drawn without the dark blue line and one line on the
    page says which fund and why. The first version of 6 Dec 2026 drew
    nothing unless all six passed, and it also expected each history to begin
    in an exact month. On the live site that left the block empty the day it
@@ -57,7 +57,7 @@
    so their highs of 2007 stand as the record for years after the real funds
    began. SPY and QQQ have no ladder of their own: they get the dollars the
    ladder spent on SSO or QLD, on the same days, so the only difference
-   between the orange line and the blue one is the fund. UPRO and TQQQ run
+   between the sky blue line and the orange one is the fund. UPRO and TQQQ run
    the ladder on their own prices and keep their own reserve. Fractions of a
    share are allowed.
 
@@ -81,9 +81,9 @@
    fund's price fell. The month of the first buy and the monthly amount in
    the paragraph above the charts are set here too.
 
-   Orange is the fund and blue is what it is measured against, as everywhere
+   Sky blue is the fund and orange is what it is measured against, as everywhere
    on the site, and the unleveraged fund's line is dashed as it is on
-   Progress. Teal is 3x, as on the leverage chart. The strip along the foot
+   Progress. Dark blue is 3x, as on the leverage chart. The strip along the foot
    of each chart is the rung each month's SSO or QLD buy was on, in the tier
    colours. Pure SVG through js/chartkit.js, drawn at the width it is shown
    at. Moving a pointer or a finger across a chart reads out the month under
@@ -223,7 +223,7 @@
   /* A 3x fund over the months the charts run: its rebuilt months up to the
      month it began, then Yahoo's real ones from `anchor` on. Returns
      { series, split }, or { why } with a few plain words on what was wrong,
-     and then that chart is drawn without its teal line.
+     and then that chart is drawn without its dark blue line.
 
      The real months get the same three checks as the four funds, with a
      wider gap for a bad print: a 3x fund moves further in a month, and in
@@ -411,23 +411,23 @@
       var triPts = tri ? rows.map(function (r, i) { return [xf(i), yf(r.tri)]; }) : null;
       var valPts = rows.map(function (r, i) { return [xf(i), yf(r.value)]; });
       var path = function (pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); };
-      CK.area(s, valPts, H - B, CK.K.orange, 0.13);
+      CK.area(s, valPts, H - B, CK.K.sky, 0.13);
       s.appendChild(el("path", { d: path(putPts), fill: "none", stroke: CK.K.grey, "stroke-width": "1.75", "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      s.appendChild(el("path", { d: path(idxPts), fill: "none", stroke: CK.K.blue, "stroke-width": "1.75", "stroke-dasharray": "5 3", "stroke-linejoin": "round" }));
-      if (triPts) s.appendChild(el("path", { d: path(triPts), fill: "none", stroke: CK.K.cyan, "stroke-width": "1.75", "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      s.appendChild(el("path", { d: path(valPts), fill: "none", stroke: CK.K.orange, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      s.appendChild(el("path", { d: path(idxPts), fill: "none", stroke: CK.K.orange, "stroke-width": "1.75", "stroke-dasharray": "5 3", "stroke-linejoin": "round" }));
+      if (triPts) s.appendChild(el("path", { d: path(triPts), fill: "none", stroke: CK.K.navy, "stroke-width": "1.75", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      s.appendChild(el("path", { d: path(valPts), fill: "none", stroke: CK.K.sky, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
       // where each line ends, named in the right-hand gutter
       var lastV = valPts[n - 1], lastI = idxPts[n - 1], lastP = putPts[n - 1], lastT = triPts ? triPts[n - 1] : null;
       s.appendChild(el("circle", { cx: lastP[0], cy: lastP[1], r: "3", fill: CK.K.grey, stroke: CK.K.card, "stroke-width": "1.5" }));
-      s.appendChild(el("circle", { cx: lastI[0], cy: lastI[1], r: "3.5", fill: CK.K.blue, stroke: CK.K.card, "stroke-width": "1.5" }));
-      if (lastT) s.appendChild(el("circle", { cx: lastT[0], cy: lastT[1], r: "3.5", fill: CK.K.cyan, stroke: CK.K.card, "stroke-width": "1.5" }));
-      CK.mark(s, lastV[0], lastV[1], CK.K.orange, 4);
+      s.appendChild(el("circle", { cx: lastI[0], cy: lastI[1], r: "3.5", fill: CK.K.orange, stroke: CK.K.card, "stroke-width": "1.5" }));
+      if (lastT) s.appendChild(el("circle", { cx: lastT[0], cy: lastT[1], r: "3.5", fill: CK.K.navy, stroke: CK.K.card, "stroke-width": "1.5" }));
+      CK.mark(s, lastV[0], lastV[1], CK.K.sky, 4);
       var labels = [
-        { y: lastV[1], h: 14, t: sym + " " + short(S.value), c: CK.txt(CK.K.orange), w: "600" },
-        { y: lastI[1], h: 14, t: idx + " " + short(S.index), c: CK.txt(CK.K.blue), w: "600" }
+        { y: lastV[1], h: 14, t: sym + " " + short(S.value), c: CK.txt(CK.K.sky), w: "600" },
+        { y: lastI[1], h: 14, t: idx + " " + short(S.index), c: CK.txt(CK.K.orange), w: "600" }
       ];
-      if (lastT) labels.push({ y: lastT[1], h: 14, t: tri + " " + short(S.triValue), c: CK.txt(CK.K.cyan), w: "600" });
+      if (lastT) labels.push({ y: lastT[1], h: 14, t: tri + " " + short(S.triValue), c: CK.txt(CK.K.navy), w: "600" });
       labels.push({ y: lastP[1], h: 14, t: "In " + short(S.put), c: CK.K.greyText, w: "500" });
       var ends = CK.spread(labels, T + 7, H - B - 7, 2);
       var placed = [];
@@ -475,9 +475,9 @@
       // the month under a pointer or a finger
       var hair = el("line", { x1: 0, y1: T, x2: 0, y2: H - B + 5 + STRIP, stroke: CK.K.ink, "stroke-opacity": ".45", "stroke-width": "1", visibility: "hidden" });
       var dotP = el("circle", { r: "3.5", fill: CK.K.grey, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
-      var dotI = el("circle", { r: "4", fill: CK.K.blue, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
-      var dotT = triPts ? el("circle", { r: "4", fill: CK.K.cyan, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" }) : null;
-      var dotV = el("circle", { r: "4.5", fill: CK.K.orange, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
+      var dotI = el("circle", { r: "4", fill: CK.K.orange, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
+      var dotT = triPts ? el("circle", { r: "4", fill: CK.K.navy, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" }) : null;
+      var dotV = el("circle", { r: "4.5", fill: CK.K.sky, stroke: CK.K.card, "stroke-width": "2", visibility: "hidden" });
       s.appendChild(hair); s.appendChild(dotP); s.appendChild(dotI);
       if (dotT) s.appendChild(dotT);
       s.appendChild(dotV);
@@ -672,14 +672,14 @@
       }
       say(state, left.length
         ? "Yahoo Finance's price history for " + left.join(" and for ") + " could not be used just now, so " +
-          (left.length > 1 ? "the teal lines are" : "that teal line is") + " left out."
+          (left.length > 1 ? "the dark blue lines are" : "that dark blue line is") + " left out."
         : "");
-      if (left.length === FUNDS.length) noTeal();
+      if (left.length === FUNDS.length) noThird();
     });
   }
 
-  /* With no teal line on either chart, the key should not describe one. */
-  function noTeal() {
+  /* With no dark blue line on either chart, the key should not describe one. */
+  function noThird() {
     var swatch = document.querySelector(".sn-key .snk-tri"), entry = swatch && swatch.parentNode, key = entry && entry.parentNode;
     if (!key) return;
     if (entry.previousSibling && entry.previousSibling.nodeName === "BR") key.removeChild(entry.previousSibling);

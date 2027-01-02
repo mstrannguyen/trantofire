@@ -61,9 +61,9 @@
 
   function paint(host) {
     var LINES = [
-      { name: "House", pts: grow[0], c: CK.K.blue,   dash: "2 4", w: "2.4" },
-      { name: "SSO",   pts: grow[1], c: CK.K.orange, dash: "7 4", w: "2.2" },
-      { name: "QLD",   pts: grow[2], c: CK.K.orange, dash: "",    w: "2.6" }
+      { name: "House", pts: grow[0], c: CK.K.orange,   dash: "2 4", w: "2.4" },
+      { name: "SSO",   pts: grow[1], c: CK.K.navy, dash: "7 4", w: "2.2" },
+      { name: "QLD",   pts: grow[2], c: CK.K.sky, dash: "",    w: "2.6" }
     ];
     CK.fit(host, 900, function (W, narrow) {
       var H = narrow ? 330 : 420, L = narrow ? 48 : 70, R = narrow ? 92 : 118, T = 20, B = 44, lo = 8000, hi = 1500000;
@@ -80,7 +80,7 @@
       CK.thin(ticks.map(function (y) {
         return CK.text(s, xf(y), H - 14, String(y), { "text-anchor": y === first ? "start" : y === last ? "end" : "middle" });
       }), 8);
-      CK.area(s, LINES[2].pts.map(function (q) { return [xf(q[0]), yf(q[1])]; }), H - B, CK.K.orange, 0.1);
+      CK.area(s, LINES[2].pts.map(function (q) { return [xf(q[0]), yf(q[1])]; }), H - B, CK.K.sky, 0.1);
       LINES.forEach(function (p) {
         s.appendChild(CK.el("path", { d: p.pts.map(function (q, i) { return (i ? "L" : "M") + xf(q[0]).toFixed(1) + "," + yf(q[1]).toFixed(1); }).join(" "),
           fill: "none", stroke: p.c, "stroke-width": p.w, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": p.dash }));

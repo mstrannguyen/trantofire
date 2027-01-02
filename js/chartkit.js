@@ -4,14 +4,15 @@
    COLOURS. Each one is a CSS variable, --k-*, set in the :root block of every
    page that has a chart (Home, Strategy, Progress, Journal). The four blocks
    are the same. A colour has two steps: the mark (lines, markers, shading),
-   which clears 3:1 against the white card, and the text step, --k-*-t, for
-   words printed in that colour, which clears 4.5:1.
+   and the text step, --k-*-t, for words printed beside it, which clears 4.5:1.
+   Sky blue is too light for words, so its text step is the ink.
 
-     blue     the record high, and whatever a fund is measured against:
-              the unleveraged fund, the return on every dollar in
-     orange   the fund itself: what the rules bought, the return on the
+     sky      the fund itself: what the rules bought, the return on the
               money spent on shares
-     cyan     3x (TQQQ on the growth chart, 3x on the leverage chart)
+     orange   whatever a fund is measured against: the unleveraged fund,
+              the return on every dollar in, the house
+     navy     a third line (3x, and SSO beside QLD), and the record high
+     cyan     not used on the site now
      up       Baseline, the first tier
      h1 h2 h3 Dip, Deep dip, Crash: amber, orange, red
      red      the same red as a loss
@@ -30,7 +31,7 @@
   var FONT = "EB Garamond,Georgia,serif";
 
   var K = {
-    blue: "var(--k-blue)", orange: "var(--k-orange)", cyan: "var(--k-cyan)",
+    navy: "var(--k-navy)", sky: "var(--k-sky)", orange: "var(--k-orange)", cyan: "var(--k-cyan)",
     up: "var(--k-up)", h1: "var(--k-h1)", h2: "var(--k-h2)", h3: "var(--k-h3)",
     red: "var(--k-red)", gain: "var(--gain)", loss: "var(--loss)",
     ink: "#33211A", grey: "#857C70", greyText: "#735D51", axis: "#735D51", card: "#FFFFFF"
@@ -255,7 +256,7 @@
      ring of the card's colour, with a soft halo of its own colour round it. */
   function mark(s, x, y, colour, r) {
     var rad = r || 4;
-    s.appendChild(el("circle", { cx: (+x).toFixed(1), cy: (+y).toFixed(1), r: (rad + 3).toFixed(1), fill: colour, "fill-opacity": ".2" }));
+    s.appendChild(el("circle", { cx: (+x).toFixed(1), cy: (+y).toFixed(1), r: (rad + 3).toFixed(1), fill: colour === K.navy ? "#A9BBD4" : colour, "fill-opacity": colour === K.navy ? ".45" : ".2" }));   // dark blue made lighter turns purple
     var c = el("circle", { cx: (+x).toFixed(1), cy: (+y).toFixed(1), r: String(rad), fill: colour, stroke: K.card, "stroke-width": "2" });
     s.appendChild(c);
     return c;

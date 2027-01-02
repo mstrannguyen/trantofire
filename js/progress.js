@@ -62,7 +62,7 @@
 
   /* Price, the high-water mark, the tier thresholds, and every buy.
 
-     Blue is the record high. The tiers run from green at Baseline through
+     Sky blue is the price and dark blue the record high. The tiers run from green at Baseline through
      amber and orange to red at Crash, the same colours as the legend under
      the chart and the bands on the drawdown chart. */
   function drawPriceChart(host, rows) {
@@ -139,17 +139,17 @@
         side.push({ y: y(vals[n - 1]), h: 14, text: tier.label, colour: tier.colour });
       });
       s.appendChild(el("path", { d: step(rows.map(function (d) { return d.high; })),
-        fill: "none", stroke: K.blue, "stroke-width": "2" }));
+        fill: "none", stroke: K.navy, "stroke-width": "2" }));
 
       var pts = rows.map(function (d, i) { return [x(i), y(d.price)]; });
       if (n > 1) {
-        CK.area(s, pts, H - B, K.ink, 0.07);
-        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.ink,
-          "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+        CK.area(s, pts, H - B, K.sky, 0.16);
+        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.sky,
+          "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       } else {
         // no line to draw yet, so the price gets a dot, same as the other charts
         s.appendChild(el("circle", { cx: pts[0][0], cy: pts[0][1], r: "5",
-          fill: K.ink, stroke: K.card, "stroke-width": "1.5" }));
+          fill: K.sky, stroke: K.card, "stroke-width": "1.5" }));
       }
 
       rows.forEach(function (d, i) {
@@ -164,8 +164,8 @@
       });
 
       var last = rows[n - 1];
-      side.push({ y: y(last.high),  h: 22, boxed: K.blue, ink: "#FFFFFF", text: usd(last.high, 2) });
-      side.push({ y: y(last.price), h: 22, boxed: K.ink,  ink: "#FFFFFF", text: usd(last.price, 2) });
+      side.push({ y: y(last.high),  h: 22, boxed: K.navy, ink: "#FFFFFF", text: usd(last.high, 2) });
+      side.push({ y: y(last.price), h: 22, boxed: K.sky,  ink: K.ink, text: usd(last.price, 2) });
       CK.spread(side, T - 6, H - B + 12, 2);
 
       var bx = W - R + (narrow ? 10 : 12), bw = narrow ? 66 : 84;
@@ -227,7 +227,7 @@
       var yTop = y(top), yBot = y(bot);
       if (yBot - yTop > 0.5) {
         var zo = (z - yTop) / (yBot - yTop);
-        var fill = CK.wash(s, K.orange, yTop, yBot,
+        var fill = CK.wash(s, K.sky, yTop, yBot,
           [[0, top > 0 ? 0.30 : 0.02], [zo, 0.02], [1, bot < 0 ? 0.30 : 0.02]]);
         s.appendChild(el("path", { d: pathFrom(pts) + " L" + x(n - 1) + "," + z + " L" + x(0) + "," + z + " Z",
           fill: fill }));
@@ -235,7 +235,7 @@
       s.appendChild(el("line", { x1: L, y1: z, x2: W - R, y2: z, stroke: K.ink,
         "stroke-opacity": ".5", "stroke-width": "1.4" }));
       if (n > 1) {
-        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.orange,
+        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.sky,
           "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       }
       function argmin(a) { var b = 0; for (var i = 1; i < a.length; i++) if (a[i] < a[b]) b = i; return b; }
@@ -307,9 +307,9 @@
      Both series are percentages, so they share one axis. A dual axis here
      would mislead, because the two denominators grow at different rates.
 
-     Orange is the money in the fund, as on the charts above it, and blue is
+     Sky blue is the money in the fund, as on the charts above it, and orange is
      the measure it is set against. */
-  var RET_INVESTED = K.orange, RET_TOTAL = K.blue;
+  var RET_INVESTED = K.sky, RET_TOTAL = K.orange;
 
   function drawReturnChart(host, rows) {
     var n = rows.length;
@@ -403,9 +403,9 @@
       });
       var pts = dds.map(function (v, i) { return [x(i), y(v)]; });
       if (n > 1) {
-        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.ink, "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+        s.appendChild(el("path", { d: pathFrom(pts), fill: "none", stroke: K.sky, "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       } else if (n === 1) {
-        s.appendChild(el("circle", { cx: x(0), cy: y(dds[0]), r: "6", fill: K.ink }));
+        s.appendChild(el("circle", { cx: x(0), cy: y(dds[0]), r: "6", fill: K.sky }));
       }
       xLabels(s, months, x, H, n);
     });

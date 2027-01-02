@@ -45,9 +45,10 @@
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
-    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
+    --k-sky:#54C1E8;    --k-sky-t:#33211A;
     --k-orange:#F2641A; --k-orange-t:#C2410C;
-    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
+    --k-navy:#2B3975;   --k-navy-t:#2B3975;
+    --k-cyan:#0E7490;   --k-cyan-t:#0E7490;
     --k-up:#047857;     --k-up-t:#047857;
     --k-h1:#CD8200;     --k-h1-t:#B45309;
     --k-h2:#D75500;     --k-h2-t:#C2410C;
@@ -143,7 +144,7 @@
   .heat td:first-child,.heat th:first-child{text-align:left}
   .heat tbody td{padding-top:9px;padding-bottom:9px;vertical-align:middle;line-height:1.3}
   .heat tbody td:first-child{font-weight:600;color:var(--ink)}
-  .heat .u2,.heat-key .u2{background:var(--gain);color:#fff} .heat .u1,.heat-key .u1{background:#A7E3D3;color:#0B3F35}
+  .heat .u2,.heat-key .u2{background:var(--k-sky);color:var(--ink)} .heat .u1,.heat-key .u1{background:#CFECF9;color:var(--ink)}
   .heat .z0,.heat-key .z0{background:#F1F1EE;color:#47423F}
   .heat .d1,.heat-key .d1{background:#FBC0CB;color:#6B0F25} .heat .d2,.heat-key .d2{background:var(--loss);color:#fff}
   .heat tbody td:not(:first-child){border:1.5px solid #fff;border-radius:8px}
@@ -176,9 +177,9 @@
   @media (max-width:560px){ .cmp-chart{padding:20px 12px 10px} }
   .hs-key{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:center;margin:18px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
   .hs-key i{display:inline-block;width:24px;height:3px;margin-right:8px;vertical-align:middle;border-radius:2px}
-  .hs-key i.a{background:repeating-linear-gradient(90deg,var(--k-blue) 0 3px,transparent 3px 6px)}
-  .hs-key i.b{background:repeating-linear-gradient(90deg,var(--k-orange) 0 8px,transparent 8px 12px)}
-  .hs-key i.c{background:var(--k-orange)}
+  .hs-key i.a{background:repeating-linear-gradient(90deg,var(--k-orange) 0 3px,transparent 3px 6px)}
+  .hs-key i.b{background:repeating-linear-gradient(90deg,var(--k-navy) 0 8px,transparent 8px 12px)}
+  .hs-key i.c{background:var(--k-sky)}
   .src-note{font-size:13.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--hair);padding-top:20px;margin-top:36px}
 
   /* misconception cards */
@@ -511,8 +512,8 @@
   </div>
 </footer>
 
-<script src="../js/chartkit.js?v=9" defer></script>
-<script src="../js/house.js?v=2" defer></script>
+<script src="../js/chartkit.js?v=10" defer></script>
+<script src="../js/house.js?v=3" defer></script>
 <script src="../js/comments.js?v=6" defer></script>
 </body>
 </html>

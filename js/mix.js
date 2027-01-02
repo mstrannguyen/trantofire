@@ -105,7 +105,7 @@
       for (var i = 0; i < n; i++) if ((5 + i) % 12 === 0) made.push(CK.text(s, x(i), H - 16, String(2019 + (5 + i) / 12), { "text-anchor": "middle" }));
       CK.thin(made, 8);
       var ends = [];
-      [[put, K.grey, "", "1.8", "put in"], [TWO, K.blue, "6 4", "2.2", "SSO and QLD alone"], [FIVE, K.orange, "", "2.8", "the five funds"]].forEach(function (q) {
+      [[put, K.grey, "", "1.8", "put in"], [TWO, K.orange, "6 4", "2.2", "SSO and QLD alone"], [FIVE, K.sky, "", "2.8", "the five funds"]].forEach(function (q) {
         var pts = q[0].map(function (v, i) { return [x(i), y(v)]; });
         if (q[4] === "the five funds") CK.area(s, pts, H - B, q[1], 0.12);
         s.appendChild(el("path", { d: pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), fill: "none", stroke: q[1],

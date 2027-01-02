@@ -45,9 +45,10 @@
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
-    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
+    --k-sky:#54C1E8;    --k-sky-t:#33211A;
     --k-orange:#F2641A; --k-orange-t:#C2410C;
-    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
+    --k-navy:#2B3975;   --k-navy-t:#2B3975;
+    --k-cyan:#0E7490;   --k-cyan-t:#0E7490;
     --k-up:#047857;     --k-up-t:#047857;
     --k-h1:#CD8200;     --k-h1-t:#B45309;
     --k-h2:#D75500;     --k-h2-t:#C2410C;
@@ -239,7 +240,7 @@
   table.pf td.put{background:var(--cream)}
   table.pf tfoot td{border-top:2px solid var(--line);border-radius:0}
   table.pf tfoot td:first-child{background:#fff}
-  .pf .u2,.heat-key .u2{background:var(--gain);color:#fff} .pf .u1,.heat-key .u1{background:#A7E3D3;color:#0B3F35}
+  .pf .u2,.heat-key .u2{background:var(--k-sky);color:var(--ink)} .pf .u1,.heat-key .u1{background:#CFECF9;color:var(--ink)}
   .pf .z0,.heat-key .z0{background:#F1F1EE;color:#47423F}
   .pf .d1,.heat-key .d1{background:#FBC0CB;color:#6B0F25} .pf .d2,.heat-key .d2{background:var(--loss);color:#fff}
   .pf .nb,.heat-key .nb{background:#fff;color:var(--muted);box-shadow:inset 0 0 0 1px var(--hair)} .pf .nb{font-size:12px}
@@ -406,7 +407,7 @@
 <script src="../js/data.js?v=25" defer></script>
 <script src="../js/engine.js?v=19" defer></script>
 <script src="../js/live.js?v=27" defer></script>
-<script src="../js/chartkit.js?v=9" defer></script>
+<script src="../js/chartkit.js?v=10" defer></script>
 <script src="../js/performance.js?v=12" defer></script>
 
 <script src="../js/comments.js?v=6" defer></script>

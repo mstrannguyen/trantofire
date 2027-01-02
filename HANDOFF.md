@@ -311,7 +311,7 @@ happened and what it did to the position, not just a column of prices.
   and QLD apart, three to a row. Live from Yahoo's monthly history (`total`), from
   the end of each fund's first full month (Yahoo's monthly history leaves out the part month
   before it), so the yearly figures equal the "Since
-  start" column lower down. The lines are the pies' sky blue `#54C1E8`, with the
+  start" column lower down. The lines are sky blue `#54C1E8`, with the
   figure at the end in ink (2 Jan 2027, the owner: "change all the graph line to sky
   blue"); they were orange. SSO and QLD share one log scale, the rest start at
   $0. SGOV has its own route, `/api/price-sgov`, for this alone.
@@ -616,7 +616,7 @@ on the charts are kept for the figures in the table.
   in 2020, 47% and 64% in 2022. The 98% for 2000 is arithmetic on QQQ's daily
   moves, since neither fund existed
 - **Teal for both lines** (31 Dec 2026, the owner: "change these into teal
-  lines"; they were blue). Here teal is only the line. Both charts share one log scale so they can be compared.
+  lines"; they were blue). Here teal is only the line. (Not on the page since 2 Jan 2027.) Both charts share one log scale so they can be compared.
   Shading runs from each high to its low. The fall is named at the low, and
   the script tries a list of places for each name until one clears the line,
   the other names and the edges. Checked at eleven widths from 300 to 1200
@@ -822,8 +822,8 @@ gives the cost of the reserve in a rise. The anchor is `#fall-2022`.
   month", that set the two runs side by side ($145 ahead, $780 or 4.7% behind),
   with "What this requires of me" and the Waterloo paper under it. The owner had
   the whole section taken off on 1 Jan 2027. Don't put any of it back
-- **Colours**: teal is the fund here (31 Dec 2026, the owner's choice; it was
-  orange, and still is on the charts that set it beside other funds), blue the
+- **Colours**: sky blue is the fund, as on every chart (2 Jan 2027, the owner;
+  it was teal), dark blue the
   record high, and the rung colours are the tier colours. The bars under "Dollar-cost averaging" are ink
 
 ## Every month since 2006 (Home, "How it works", added 29 Nov 2026, 3x funds added 6 Dec 2026)
@@ -835,13 +835,13 @@ both began in June 2006. Two charts, one for each fund, each starting with
 nothing and putting in US$250 on the first trading day of every month from
 July 2006 to the month the page is opened in. Four lines on each:
 
-- **orange**: SSO or QLD by the ladder, shares and reserve together, at each
+- **sky blue**: SSO or QLD by the ladder, shares and reserve together, at each
   month's end
-- **dashed blue**: the same dollars on the same days in SPY (beside SSO) or
+- **dashed orange**: the same dollars on the same days in SPY (beside SSO) or
   QQQ (beside QLD), with the same reserve beside them. Dashed as the
   unleveraged fund's line is on Progress
-- **teal**: the same ladder and the same US$250 a month in UPRO (beside SSO)
-  or TQQQ (beside QLD), on its own prices with its own reserve. Teal is the
+- **dark blue**: the same ladder and the same US$250 a month in UPRO (beside SSO)
+  or TQQQ (beside QLD), on its own prices with its own reserve. Dark blue is the
   site's 3x colour. A comparison only
 - **grey**: the money put in
 
@@ -927,9 +927,9 @@ anchor is `#since-2006`.
   the charts' last, with the same three checks and a gap of 1.75 times for a
   bad print, because a 3x fund's real month-ends have come as close as 1.46
   (TQQQ, March 2020). If one cannot be used, its chart is drawn without the
-  teal line and a line above the charts names the fund and says why in a few
-  words. With neither, the key drops its teal entry. If drawing with the
-  teal lines throws, the charts are drawn again without them
+  dark blue line and a line above the charts names the fund and says why in a few
+  words. With neither, the key drops its entry for it. If drawing with the
+  3x lines throws, the charts are drawn again without them
 - **What went wrong on 6 Dec 2026.** The first version that day drew nothing
   unless all six histories passed, and it expected SSO and QLD to begin in
   June 2006 and UPRO and TQQQ in the month each began. On the live site the
@@ -947,7 +947,7 @@ anchor is `#since-2006`.
 - **The same money, as on Progress.** SPY and QQQ have no ladder of their
   own. Each month they get the dollars the ladder spent on SSO or QLD, at
   their own close the same day, and the reserve is the same on both sides.
-  So the gap between the orange line and the blue one is the fund and
+  So the gap between the sky blue line and the orange one is the fund and
   nothing else. The rung comes from SSO's or QLD's fall, never the index's
 - **SPY, not VOO**, for the S&P 500. Progress compares SSO with VOO, but VOO
   only began in September 2010. The note under the block says so
@@ -1013,9 +1013,9 @@ anchor is `#since-2006`.
   and matched to the seventh figure, and every figure on the page was worked
   out again on histories of both shapes. The block was loaded with each feed
   missing, a month short, cut short at the front, with a wrong price, with a
-  hole and without adjusted prices, and with the teal drawing made to fail
-- **Colours** as everywhere: orange is the fund, blue is what it is measured
-  against, teal is 3x, and the rungs are the tier colours. The money put in
+  hole and without adjusted prices, and with the 3x drawing made to fail
+- **Colours** as everywhere: sky blue is the fund, orange is what it is measured
+  against, dark blue is 3x, and the rungs are the tier colours. The money put in
   is grey
 
 ## Tables (restyled 22 Nov 2026)
@@ -1038,14 +1038,15 @@ Journal).
 - **Captions and small labels** are `--ink2` and `--muted`, both 4.5:1 or
   better on every ground on the site
 - **Gains and losses** are `--gain` `#047857` / `--loss` `#E11D48`, at weight
-  600: the heat maps' green and red (31 Dec 2026, the owner: the red for
-  a negative and the green for a positive are the same across the site). In
+  600 (31 Dec 2026, the owner: the red for a negative and the green for a
+  positive are the same across the site). The heat maps keep the red, and a
+  rise in them is sky blue since 2 Jan 2027. In
   the Journal, a table cell that is only a signed percentage ("+2.7%",
   "-3.3%") is given the colour by `tone()` in `js/journal-render.js`; a
   figure that is not a gain or a loss, such as an inflation rate, is written
   without a sign
 - **The growth table on Home**: a year's gain is green and a loss red, as
-  everywhere. The two money columns keep their fund's colour, `--k-blue-t` for
+  everywhere. The two money columns keep their fund's colour, `--k-navy-t` for
   QQQ and `--k-cyan-t` for TQQQ.
   2022 has a loss-coloured bar down its left edge, and the totals row is on
   cream, a tint that keeps the teal figures at 4.5:1 at the
@@ -1113,12 +1114,12 @@ upload it to the chat, get the two files back, commit.
   beside a plain one is not a fair picture with distributions left out
 - The since-2006 block **does not show SSO or QLD bought without the
   ladder** (29 Nov 2026, the owner's call)
-- The since-2006 charts carry **UPRO and TQQQ in teal, rebuilt before each
+- The since-2006 charts carry **UPRO and TQQQ in dark blue, rebuilt before each
   fund existed** (6 Dec 2026, the owner's call). The rebuilt months in
   `js/since.js` are the one typed series in that file. Keep the dotted line,
   the "(rebuilt)" in the read-out and the cautions in the third paragraph,
   and keep the rebuild's formula the same as `js/dca.js`. A problem with
-  UPRO's or TQQQ's history may only ever cost a teal line, never the charts
+  UPRO's or TQQQ's history may only ever cost a dark blue line, never the charts
 - **The light orange look (31 Dec 2026, the owner's pick: "E", a soft orange
   from the horse's sun).** Before it that night: a deeper orange (`#FFCB85`),
   pale gold, and the coral look of 25 Dec.
@@ -1169,20 +1170,22 @@ upload it to the chat, get the two files back, commit.
   variables in the `:root` block of Home, Strategy, Progress and Journal, and
   the four blocks must stay the same. Each has a darker step for words
   (`--k-*-t`):
-  - **blue** `#2563EB`: the record high, and whatever a fund is measured
-    against (QQQ or VOO, the return on money in, the S&P 500 on the leverage
-    chart)
-  - **orange** `#F2641A`: the fund itself (what the rules bought, the return
-    on money invested, the Nasdaq-100 on the leverage
-    chart)
-  - **teal** `#0891B2` (`--k-cyan`, words `#0E7490`): 3× (UPRO and
-    TQQQ in the charts since 2006, the 3× marker on the leverage chart). It was
-    purple `#A21CAF` until 22 Nov 2026. **No purple is used anywhere on the
-    site** (Tran, 22 Nov 2026: "I don't like this purple or any other
-    purple"), so do not bring one back for a new chart. Teal was the one hue
-    left that is not already a tier, a gain, a loss or another line: 16 from
-    blue and 31 from orange in OKLab x 100 with full colour vision, and 14.7
-    at worst with red-green colour blindness (the purple managed 9.7)
+  - **Sky blue leads since 2 Jan 2027** (the owner: "change all the graph line
+    to sky blue", then "where there are multi lines. have the sky blue but also have
+    other colours for contrast, not all blue"). The blues are the pies'. Before
+    that the fund was orange, what it was measured against a bright blue and 3x teal
+  - **sky blue** `#54C1E8` (`--k-sky`): the fund itself, and any line that is by
+    itself (the cards, what the rules bought, the return on money invested, the price
+    and the drawdown on Progress, the five funds, QLD beside the house, the Nasdaq-100 on the leverage chart). Too light
+    for words, so its words are ink
+  - **orange** `#F2641A` (`--k-orange`, words `#C2410C`): whatever it is measured
+    against (QQQ or SPY, the return on money in, the house, SSO and QLD alone,
+    the S&P 500 on the leverage chart)
+  - **dark blue** `#2B3975` (`--k-navy`): a third line (UPRO and TQQQ, the 3x marker
+    on the leverage chart, SSO beside QLD and the house) and the record high.
+    Never make it lighter for a shading: it turns purple. Use `#A9BBD4`.
+    **No purple is used anywhere on the site** (Tran, 22 Nov 2026: "I don't like
+    this purple or any other purple"), so do not bring one back for a new chart
   - **green** `#047857`, **amber** `#CD8200`, **orange** `#D75500`,
     **red** `#E11D48`: Baseline, Dip, Deep dip, Crash, on the price chart's
     markers and boundaries and the drawdown chart's bands
@@ -1190,12 +1193,12 @@ upload it to the chat, get the two files back, commit.
     step on 31 Dec 2026 to stay as far from the new red as they were)
   - `--gain` and `--loss`: a Journal bar above and below zero, the low of a
     fall, and the value chart's callouts
-  - **The heat maps** (Home, "Year by year"; My Story, the house): dark green
-    `--gain` for 20% or more, `#A7E3D3` for 5% to 20%, grey `#F1F1EE` for under
+  - **The heat maps** (Home, "Year by year"; My Story, the house): sky blue
+    `--k-sky` for 20% or more, `#CFECF9` for 5% to 20% (green until 2 Jan 2027), grey `#F1F1EE` for under
     5% either way, `#FBC0CB` and `--loss` for the same two steps down. One
     rule and one key for both, `CK.heat` and `CK.heatKey` in `js/chartkit.js`
   - Chosen with a colour-blind simulation and a contrast check, not by eye:
-    every mark is 3:1 or better against the white card and every coloured
+    every mark but sky blue is 3:1 or better against the white card and every coloured
     word 4.5:1 or better. The tier cards and rungs keep the page's own
     cream, two oranges and near-black, and the pills on Progress take the tier cards' four
     colours (see Tables)

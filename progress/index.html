@@ -45,9 +45,10 @@
 
     /* Chart colours. The same block on every page with a chart; what each
        one is for is in js/chartkit.js. -t is the step for words. */
-    --k-blue:#2563EB;   --k-blue-t:#1D4ED8;
+    --k-sky:#54C1E8;    --k-sky-t:#33211A;
     --k-orange:#F2641A; --k-orange-t:#C2410C;
-    --k-cyan:#0891B2;   --k-cyan-t:#0E7490;
+    --k-navy:#2B3975;   --k-navy-t:#2B3975;
+    --k-cyan:#0E7490;   --k-cyan-t:#0E7490;
     --k-up:#047857;     --k-up-t:#047857;
     --k-h1:#CD8200;     --k-h1-t:#B45309;
     --k-h2:#D75500;     --k-h2-t:#C2410C;
@@ -171,7 +172,7 @@
   .chart svg{width:100%;height:auto;display:block;overflow:visible}
   .legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink2)}
   .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
-  .legend i.dash{background:repeating-linear-gradient(90deg,var(--k-blue) 0 6px,transparent 6px 10px);border-radius:0}
+  .legend i.dash{background:repeating-linear-gradient(90deg,var(--k-orange) 0 6px,transparent 6px 10px);border-radius:0}
   .legend i.tri{width:0;height:0;background:none;border-radius:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--k-up);vertical-align:baseline}
   .legend i.d1,.legend i.d2,.legend i.d3{border-radius:0}
   .legend i.d1{background:repeating-linear-gradient(90deg,var(--k-h1) 0 5px,transparent 5px 8.5px)}
@@ -419,10 +420,10 @@
       <div class="wrap">
         <div class="chart hidden" id="bench-chart-block">
           <h3 id="bench-chart-h">The same money, day by day</h3>
-          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what I spent, on the same days, with the same $3 brokerage, so the only difference between them is the leverage. Each open circle is a buy. The shading is orange where the leveraged fund is ahead and blue where the unleveraged one is. Both lines dip a little on a buy day because of the brokerage.</p>
+          <p class="sub">Return on the money spent, at every close since the first buy. Both lines spend what I spent, on the same days, with the same $3 brokerage, so the only difference between them is the leverage. Each open circle is a buy. The shading is blue where the leveraged fund is ahead and orange where the unleveraged one is. Both lines dip a little on a buy day because of the brokerage.</p>
           <div id="bench-chart"></div>
           <div class="legend">
-            <span><i style="background:var(--k-orange)"></i><span id="bench-lg-own">What the rules bought</span></span>
+            <span><i style="background:var(--k-sky)"></i><span id="bench-lg-own">What the rules bought</span></span>
             <span><i class="dash"></i><span id="bench-lg-base">The same money in the unleveraged fund</span></span>
           </div>
           <p class="note" id="bench-chart-sum" style="margin-top:14px"></p>
@@ -431,11 +432,11 @@
 
         <div class="chart" id="block-price">
           <h3>The price, its record high and every buy</h3>
-          <p class="sub">The blue line is the record high, so it only ever goes up. The dashed lines are the tiers, and they go up with it. Each triangle is a buy, and a bigger one means a deeper tier.</p>
+          <p class="sub">The dark blue line is the record high, so it only ever goes up. The dashed lines are the tiers, and they go up with it. Each triangle is a buy, and a bigger one means a deeper tier.</p>
           <div id="chart0"></div>
           <div class="legend">
-            <span><i style="background:var(--k-blue)"></i>Record high</span>
-            <span><i style="background:#33211A"></i><span id="lg-price">Price</span></span>
+            <span><i style="background:var(--k-navy)"></i>Record high</span>
+            <span><i style="background:var(--k-sky)"></i><span id="lg-price">Price</span></span>
             <span><i class="tri" style="border-bottom-color:var(--k-up)"></i>Baseline &middot; spend 20%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h1)"></i>Dip &middot; 33%</span>
             <span><i class="tri" style="border-bottom-color:var(--k-h2)"></i>Deep dip &middot; 67%</span>
@@ -448,17 +449,17 @@
           <p class="sub">This is only the shares, without the cash. Above the line, they're worth more than I paid.</p>
           <div id="chart1"></div>
           <div class="legend">
-            <span><i style="background:var(--k-orange)"></i>Value of the shares, less what they cost</span>
+            <span><i style="background:var(--k-sky)"></i>Value of the shares, less what they cost</span>
           </div>
         </div>
 
         <div class="chart hidden" id="block-return">
           <h3>The return, worked out two ways</h3>
-          <p class="sub">The orange line compares the gain with what I've spent on shares. The blue line compares it with everything I've put in, including the cash. Early on most of the money is still in cash, so the blue line hardly moves while the orange one swings around. They'll get closer as the cash gets spent.</p>
+          <p class="sub">The blue line compares the gain with what I've spent on shares. The orange line compares it with everything I've put in, including the cash. Early on most of the money is still in cash, so the orange line hardly moves while the blue one swings around. They'll get closer as the cash gets spent.</p>
           <div id="chart3"></div>
           <div class="legend">
-            <span><i style="background:var(--k-orange)"></i>Return on money invested</span>
-            <span><i style="background:var(--k-blue)"></i>Return on money in, cash included</span>
+            <span><i style="background:var(--k-sky)"></i>Return on money invested</span>
+            <span><i style="background:var(--k-orange)"></i>Return on money in, cash included</span>
           </div>
         </div>
 
@@ -587,9 +588,9 @@
 <script src="../js/live.js?v=27" defer></script>
 <!-- benchmark.js first: progress.js calls TTF_BENCH.render on its first paint,
      and defer runs these in document order -->
-<script src="../js/chartkit.js?v=9" defer></script>
-<script src="../js/benchmark.js?v=21" defer></script>
-<script src="../js/progress.js?v=44" defer></script>
+<script src="../js/chartkit.js?v=10" defer></script>
+<script src="../js/benchmark.js?v=22" defer></script>
+<script src="../js/progress.js?v=45" defer></script>
 
 <script src="../js/comments.js?v=6" defer></script>
 </body>

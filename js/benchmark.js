@@ -306,15 +306,14 @@
   }
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-  /* Orange for the fund held, blue for the unleveraged one, the same two
-     colours as the return chart further down the page: orange is the money
-     in the fund, blue is what it is measured against. They stay apart for
-     red-green colour blindness (blue against orange is the axis it leaves
-     intact), and the benchmark stays dashed, so colour is never the only
-     signal. Each has a darker step for the figures printed in it. The
+  /* Sky blue for the fund held, orange for the unleveraged one, the same
+     two colours as the return chart further down the page: sky blue is the
+     money in the fund, orange is what it is measured against. They stay apart
+     for red-green colour blindness, and the benchmark stays dashed, so colour
+     is never the only signal. The
      colours are in js/chartkit.js. */
   var CK = window.TTF_CHART;
-  var C_OWN = CK.K.orange, C_BASE = CK.K.blue;
+  var C_OWN = CK.K.sky, C_BASE = CK.K.orange;
 
   function drawCompare(host, pts, ownSym, baseSym) {
     var E = window.TTF_ENGINE, n = pts.length;
@@ -389,7 +388,7 @@
             if (d0 > 0) { ahead += first; behind += second; } else { behind += first; ahead += second; }
           }
         }
-        if (ahead)  s.appendChild(svgEl("path", { d: ahead,  fill: C_OWN,  "fill-opacity": ".16", stroke: "none" }));
+        if (ahead)  s.appendChild(svgEl("path", { d: ahead,  fill: C_OWN,  "fill-opacity": ".22", stroke: "none" }));
         if (behind) s.appendChild(svgEl("path", { d: behind, fill: C_BASE, "fill-opacity": ".13", stroke: "none" }));
       }
 

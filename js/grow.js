@@ -21,7 +21,7 @@
   if (!CK) return;
 
   var START = 10000;
-  var SKY = "#54C1E8";
+  var SKY = CK.K.sky;
   var FUNDS = [["SSO", true], ["QLD", true], ["SCHD"], ["GLDM"], ["DBMF"], ["SGOV"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
                 "September", "October", "November", "December"];
