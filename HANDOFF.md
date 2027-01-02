@@ -313,6 +313,8 @@ happened and what it did to the position, not just a column of prices.
   before it), so the yearly figures equal the "Since
   start" column lower down. SSO and QLD share one log scale, the rest start at
   $0. SGOV has its own route, `/api/price-sgov`, for this alone.
+  SSO and QLD say what they are beside the name: "2x daily leverage of S&P
+  500" and "2x daily leverage of Nasdaq-100" (2 Jan 2027, the owner).
   Under the fee each card has the fund's AUM and inception date (2 Jan 2027, the
   owner). The AUM is typed: bring it up to date with the pies, every three months.
   Every card but GLDM's ends with the dividend yield, the dividends per share and

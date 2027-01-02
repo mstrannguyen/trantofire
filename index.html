@@ -397,7 +397,8 @@
   .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
   .job{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:30px 24px 24px;box-shadow:inset 0 5px 0 var(--line)}
   .job .k{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
-  .job h3{font-size:28px;margin-bottom:2px}
+  .job h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-size:28px;margin-bottom:2px}
+  .job h3 .lev{font-family:var(--body);font-size:14.5px;font-weight:600;letter-spacing:0;color:var(--ink);white-space:nowrap}
   .job .each{font-size:14.5px;color:var(--muted);margin:0 0 12px}
   .job p{font-size:15.5px;line-height:1.58;margin:0 0 12px}
   .job p:last-child{margin-bottom:0}
@@ -661,7 +662,7 @@
     <div class="jobs">
       <div class="job">
         <p class="k">Growth</p>
-        <h3>SSO</h3>
+        <h3>SSO <span class="lev">2x daily leverage of S&amp;P 500</span></h3>
         <p class="each">US$250 a month. Fee 0.84% a year</p>
         <dl class="fs"><div><dt>AUM</dt><dd>US$6.6 billion</dd></div><div><dt>Inception date</dt><dd>19 June 2006</dd></div></dl>
         <p>It aims for twice the S&amp;P 500's move every day.</p>
@@ -674,7 +675,7 @@
       </div>
       <div class="job">
         <p class="k">Growth</p>
-        <h3>QLD</h3>
+        <h3>QLD <span class="lev">2x daily leverage of Nasdaq-100</span></h3>
         <p class="each">US$250 a month. Fee 0.89% a year</p>
         <dl class="fs"><div><dt>AUM</dt><dd>US$12.7 billion</dd></div><div><dt>Inception date</dt><dd>19 June 2006</dd></div></dl>
         <p>It aims for twice the Nasdaq-100's move every day.</p>
