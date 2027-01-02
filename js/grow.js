@@ -12,7 +12,8 @@
 
    No figure is held in this file. If Yahoo does not answer for a fund, its
    graph is left out and the line under it says so. Nothing else changes.
-   Drawn at the width it is shown at, through chartkit.js. */
+   Drawn at the width it is shown at, through chartkit.js. The lines are the
+   pies' sky blue, and the words beside them are ink. */
 (function () {
   "use strict";
 
@@ -20,6 +21,7 @@
   if (!CK) return;
 
   var START = 10000;
+  var SKY = "#54C1E8";
   var FUNDS = [["SSO", true], ["QLD", true], ["SCHD"], ["GLDM"], ["DBMF"], ["SGOV"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
                 "September", "October", "November", "December"];
@@ -74,11 +76,11 @@
       CK.thin(marks, 8);
 
       var pts = P.map(function (p) { return [xf(p.i), yf(p.v)]; }), last = pts[n - 1];
-      CK.area(s, pts, H - B, CK.K.orange, 0.14);
+      CK.area(s, pts, H - B, SKY, 0.22);
       s.appendChild(el("path", { d: pts.map(function (q, k) { return (k ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "),
-        fill: "none", stroke: CK.K.orange, "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      CK.mark(s, last[0], last[1], CK.K.orange, 3.5);
-      CK.text(s, W - R + 8, last[1] + 4, short(end), { "font-size": "12.5", "font-weight": "600", fill: CK.txt(CK.K.orange) });
+        fill: "none", stroke: SKY, "stroke-width": "2.4", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      CK.mark(s, last[0], last[1], SKY, 3.5);
+      CK.text(s, W - R + 8, last[1] + 4, short(end), { "font-size": "12.5", "font-weight": "600", fill: CK.K.ink });
 
       // move across it to read any month
       var rule = el("line", { y1: T, y2: H - B, stroke: CK.K.ink, "stroke-opacity": ".35", visibility: "hidden" }), dot = el("circle", { r: "3.5", fill: CK.K.ink, visibility: "hidden" });
