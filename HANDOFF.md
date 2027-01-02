@@ -61,8 +61,8 @@ owner, 1 Jan 2027). Until December 2026 there were two, QLD and SSO.
 | GLDM | Gold | US$100 | All of its cash, every month |
 | DBMF | Managed futures | US$100 | All of its cash, every month |
 
-- **None of the five is ever sold to rebalance.** Strategy says what
-  that cost in the test, and why. Keep both halves. Since 2 Jan 2027 it also says the
+- **None of the five is ever sold to rebalance.** Strategy says why,
+  with the run from January 2009. Since 2 Jan 2027 it also says the
   cash does a kind of rebalancing (the owner): more of it builds up near a record
   high, and more of it is spent as prices fall. So every page says "don't sell to
   rebalance", never "don't rebalance" (Home, Strategy and its description, Progress's
@@ -504,6 +504,9 @@ of the loan is in the last table's two bottom rows and nowhere else.
   Strategy say the rest. Don't put it back. Its line about not planning to retire
   early is in chapter three, with super (her words, keep them). A point is made in one
   chapter only. The one line saying the plain funds suit most people stays
+- **The opening of My Story** ends on dividend shares, gold and managed futures
+  (2 Jan 2027, the owner). The line after it about writing it down came off: don't
+  put it back, and don't add a closing line there
 
 ## Corrections of 22 Nov 2026: what was checked, and what moves together
 
@@ -560,8 +563,9 @@ Every page was read against its sources and against the other pages.
   year, GLDM 0.18% to January 2022 and 0.10% since). They land within about 0.1 of a
   point of GLDM's published return in every year from 2019 to 2025
 - **Say what it cost.** The five finished behind SSO and QLD alone. That stays
-  beside the smaller fall, and so does the line that evening them up would have
-  done better in this test. Beside it is the longer run (1 Jan 2027): from
+  beside the smaller fall. The line that evening them up would have done better
+  in this test came off on 2 Jan 2027 (the owner): don't put it back. What stays is the
+  longer run, with both worst falls (1 Jan 2027): from
   2 January 2009, US$172,800 in, US$1,572,201 evened up each January and
   US$2,029,145 left alone, worst falls 40.5% and 53.6%, the same sum with a
   trend-following index less costs for DBMF before May 2019, US sector funds for
